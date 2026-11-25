@@ -1,0 +1,15 @@
+.env
+.runtime/
+storage/
+uploads/
+*.log
+*.zip
+*.7z
+*.tar
+*.gz
+*.bak
+*.old
+*.orig
+*.dump
+*.sql
+!assets/database/*.sql

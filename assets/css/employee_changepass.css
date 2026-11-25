@@ -1,0 +1,506 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+}
+
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("../image/bg_evsu.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.05);
+    z-index: -2;
+}
+
+body::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(103, 43, 43, 0.774);
+    z-index: -1;
+}
+
+.forgotpass{
+    margin-top: 100px;
+    margin-left: 38%;
+    text-align: center;
+    background-color: white;
+    padding: 10px;
+    width: 25%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+img{
+    margin-top: 30px;
+    width: 25%;
+}
+
+.forgotpass h2{
+    margin-top: 20px;
+}
+
+.forgotpass p{
+    margin: 5px 0;
+    font-size: 14px;
+    color: gray;
+    line-height: 2;
+}
+
+input{
+    margin-top: 15px;
+    border-radius: 5px;
+    border: 1px solid gray;
+    font-size: larger;
+    width: 85%;
+    padding: 12px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+#newpass, #confirmnewpass{
+    margin-top: 0px;
+}
+
+input::placeholder{
+    font-size: medium;
+}
+
+input:focus{
+    border: 1px solid rgb(37, 99, 235);
+}
+
+input::placeholder{
+    font-size: medium;
+}
+
+input:-webkit-autofill{
+    -webkit-box-shadow: 0 0 0 1000px white inset !important;
+}
+
+.password_requirements{
+    text-align: left;
+    margin-top: -10px;
+    margin-bottom: 25px;
+    font-size: smaller;
+    margin-left: 40px;
+}
+
+.password_requirements p{
+    margin-top: -30px;
+    margin-bottom: -3px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.password_requirements li{
+    color: gray;
+    margin-top: 3px;
+    list-style: none;
+}
+
+.password_requirements li.invalid{
+    color: rgb(220, 53, 69);
+}
+
+.password_requirements li.valid{
+    color: rgb(25, 135, 84);
+}
+
+.password_requirements ul{
+    margin-top: -5px;
+    padding: 0;
+    margin: 0;
+}
+
+.error_message{
+    font-size: 12px;
+    color: rgb(220, 53, 69);
+    margin: 4px 0 12px;
+}
+
+.password_field2 > p, .password_field3 > p{
+    margin-top: -10px;
+    margin-bottom: 30px;
+}
+
+.input_error{
+    border: 1px solid rgb(220, 53, 69) !important;
+}
+
+.input_valid{
+    border: 1px solid rgb(25, 135, 84) !important;
+}
+
+.strength_container{
+    margin-top: 12px;
+}
+
+.strength_bar{
+    width: 90%;
+    height: 6px;
+    background: rgb(221, 221, 221);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#strengthBar{
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+#strengthText{
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.toggle_password1{
+    position: absolute;
+    right: 10%;
+    cursor: pointer;
+    width: 25px;
+    height: 25px;
+    user-select: none;
+}
+
+.toggle_password1, .toggle_password2, .toggle_password3{
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    max-width: 25px;
+    max-height: 25px;
+    margin: 0;
+    object-fit: contain;
+    cursor: pointer;
+    user-select: none;
+    z-index: 10;
+}
+
+.toggle_password2, .toggle_password3{
+    position: absolute;
+    top: 40%;
+}
+
+.input_wrapper{
+    position: relative;
+    width: 100%;
+}
+
+.password_field, .password_field2, .password_field3{
+    position: relative;
+}
+
+label{
+    display: none;
+}
+
+.password_field label{
+    position: absolute;
+    left: 45px;
+    top: 20%;
+    background: white;
+    padding: 0 5px;
+    pointer-events: none;
+}
+
+.password_field2 label{
+    position: absolute;
+    left: 45px;
+    top: 5%;
+    background: white;
+    padding: 0 5px;
+    pointer-events: none;   
+}
+
+.password_field3 label{
+    position: absolute;
+    left: 45px;
+    top: 5%;
+    background: white;
+    padding: 0 5px;
+    pointer-events: none;
+}
+
+.password_field label.active{
+    display: block;
+    top: 10px;
+    font-size: 12px;
+    opacity: 1;
+    
+}
+.password_field2 label.active{
+    display: block;
+    top: -5px;
+    font-size: 12px;
+    opacity: 1;
+}
+
+.password_field3 label.active{
+    display: block;
+    top: -5px;
+    font-size: 12px;
+    opacity: 1;
+}
+
+button{
+    margin-top: -10px;
+    background-color: rgb(128, 0, 0);
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: large;
+    width: 85%;
+    font-weight: 500;
+}
+
+button:hover{
+    background-color: rgb(97, 5, 5);
+}
+
+button:active{
+    opacity: 0.8;
+}
+
+.clicker{
+    margin-top: 15px;
+}
+
+.backer{
+    margin-top: 0px;
+    margin-bottom: 20px;
+    background-color: white;
+    color: rgb(128, 0, 0);
+    border: 1px solid rgba(128, 128, 128, 0.657);
+}
+
+.backer:hover{
+    background-color: rgba(175, 168, 168, 0.352);
+}
+
+/* Tablet Devices */
+@media (max-width: 768px){
+
+    .toggle_password1, .toggle_password2, .toggle_password3{
+        width: 18px;
+        height: 18px;
+        max-width: 18px;
+        max-height: 18px;
+        right: 13px;
+        top: 50%;
+        transform: translateY(-50%);
+        margin: 0;
+        object-fit: contain;
+    }
+
+    .forgotpass{
+        width: 60%;
+        margin: 70px auto 0;
+        padding: 25px 20px;
+    }
+
+    .forgotpass img{
+        width: 100px;
+        max-width: 30%;
+        height: auto;
+        margin-top: 20px;
+    }
+
+    .forgotpass h2{
+        font-size: 25px;
+    }
+
+    .forgotpass p{
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    input{
+        width: 90%;
+        font-size: 16px;
+    }
+
+    button{
+        width: 90%;
+        font-size: 16px;
+    }
+
+    .backer{
+        width: 90%;
+    }
+
+}
+
+/* Mobile Devices */
+@media (max-width: 650px){
+
+    .toggle_password1, .toggle_password2, .toggle_password3{
+        width: 18px;
+        height: 18px;
+        max-width: 18px;
+        max-height: 18px;
+        right: 13px;
+        top: 40%;
+        transform: translateY(-50%);
+        margin: 0;
+        object-fit: contain;
+    }
+
+    .toggle_password2, .toggle_password3{
+        width: 18px;
+        height: 18px;
+        max-width: 18px;
+        max-height: 18px;
+        right: 13px;
+        top: 30%;
+        transform: translateY(-50%);
+        margin: 0;
+        object-fit: contain;
+    }
+
+    .forgotpass{
+        width: 90%;
+        max-width: 400px;
+        margin: 50px auto 0;
+        padding: 25px 15px;
+        border-radius: 10px;
+    }
+
+    .forgotpass img{
+        width: 80px;
+        max-width: 25%;
+        height: auto;
+        margin-top: 10px;
+    }
+
+    .forgotpass h2{
+        font-size: 22px;
+        margin-top: 15px;
+    }
+
+    .forgotpass p{
+        font-size: 13px;
+        line-height: 1.5;
+        padding: 0 10px;
+    }
+
+    input{
+        width: 90%;
+        padding: 11px;
+        font-size: 15px;
+        margin-top: 12px;
+    }
+
+    input::placeholder{
+        font-size: 13px;
+    }
+
+    button{
+        width: 90%;
+        padding: 11px;
+        font-size: 15px;
+    }
+
+    .clicker{
+        margin-top: 12px;
+    }
+
+    .backer{
+        width: 90%;
+        margin-top: 8px;
+        margin-bottom: 15px;
+    }
+
+}
+
+/* Small Mobile Devices */
+@media (max-width: 380px){
+
+    .toggle_password1, .toggle_password2, .toggle_password3{
+        width: 18px;
+        height: 18px;
+        max-width: 18px;
+        max-height: 18px;
+        right: 13px;
+        top: 40%;
+        transform: translateY(-50%);
+        margin: 0;
+        object-fit: contain;
+    }
+
+    .toggle_password2, .toggle_password3{
+        width: 18px;
+        height: 18px;
+        max-width: 18px;
+        max-height: 18px;
+        right: 13px;
+        top: 30%;
+        transform: translateY(-50%);
+        margin: 0;
+        object-fit: contain;
+    }
+
+    .forgotpass{
+        width: 92%;
+        max-width: 350px;
+        margin: 35px auto 0;
+        padding: 20px 12px;
+    }
+
+    .forgotpass img{
+        width: 65px;
+        max-width: 23%;
+        height: auto;
+        margin-top: 5px;
+    }
+
+    .forgotpass h2{
+        font-size: 20px;
+        margin-top: 12px;
+    }
+
+    .forgotpass p{
+        font-size: 12px;
+        line-height: 1.5;
+        padding: 0 5px;
+    }
+
+    input{
+        width: 92%;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    input::placeholder{
+        font-size: 12px;
+    }
+
+    button{
+        width: 92%;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .backer{
+        width: 92%;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+}

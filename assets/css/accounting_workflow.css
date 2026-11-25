@@ -1,0 +1,7 @@
+.assessment_form { display:flex; flex-wrap:wrap; gap:16px; align-items:end; margin:20px 0; }
+.assessment_form label { display:flex; flex-direction:column; gap:8px; flex:1 1 200px; min-width:0; }
+.assessment_form input, .assessment_form select { width:100%; padding:10px; border:1px solid #ccc; border-radius:5px; font:inherit; }
+.table_card_container > p, .table_card_container > form, .table_card_container > h4 { margin-bottom:16px; }
+a.btn_open { display:inline-block; text-decoration:none; }
+.or_form { flex-wrap:wrap; }
+.or_form input[type=number] { width:110px; padding:8px; border:1px solid #ccc; border-radius:5px; }

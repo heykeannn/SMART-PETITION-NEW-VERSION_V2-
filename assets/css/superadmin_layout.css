@@ -1,0 +1,74 @@
+html,
+body{
+    height: 100%;
+}
+
+body{
+    overflow: hidden;
+}
+
+.main{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.main2{
+    position: relative;
+    z-index: 30;
+    flex: 0 0 auto;
+}
+
+.main2 header{
+    position: relative;
+    z-index: 1;
+}
+
+.main_content{
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sidebar{
+    flex: 0 0 240px;
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.content{
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+body.reset_modal_open .content{
+    overflow: hidden;
+}
+
+@media (max-width: 900px){
+
+    .main_content{
+        flex-direction: column;
+    }
+
+    .sidebar{
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        overflow-y: hidden;
+    }
+
+    .content{
+        width: 100%;
+        height: auto;
+    }
+}

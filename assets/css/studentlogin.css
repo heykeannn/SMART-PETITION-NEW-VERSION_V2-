@@ -1,0 +1,144 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    position: relative;
+    min-height: 100vh;
+}
+
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("../image/bg_evsu.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: scale(1.05);
+    z-index: -2;
+}
+
+body::after{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.774);
+    z-index: -1;
+}
+
+/* Shared card layout: auto margins center tall viewports without clipping short ones. */
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px 16px;
+}
+.login_card {
+    width: 100%;
+    max-width: 440px;
+    margin: auto 0;
+    padding: 28px;
+    text-align: center;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    overflow-wrap: anywhere;
+}
+.login_card > img {
+    display: block;
+    width: 76px;
+    height: auto;
+    margin: 0 auto 16px;
+}
+.login_card > h2 { font-size: 24px; line-height: 1.25; }
+.login_card > h4 { color: gray; margin-top: 8px; font-size: 13px; line-height: 1.5; }
+.auth_tabs { display: flex; gap: 8px; margin: 24px 0 20px; }
+.auth_tabs a {
+    flex: 1;
+    padding: 12px 8px;
+    border-bottom: 2px solid transparent;
+    border-radius: 5px 5px 0 0;
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.auth_tabs a:hover { background: #faf4f4; color: maroon; }
+.auth_tabs a[aria-current="page"] { background: #faf4f4; border-bottom-color: maroon; color: maroon; }
+.userinput > h2 { text-align: left; font-size: 22px; font-weight: 500; margin: 0 0 20px; }
+.auth_field_label { display: block; margin-bottom: 7px; text-align: left; font-size: 14px; color: #555; }
+.userinput input:not([type="hidden"]), .userinput select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    margin: 0 0 16px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    background: white;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+}
+.userinput input::placeholder { font-size: 14px; }
+.userinput input:focus, .userinput select:focus { outline: 1px solid rgb(37, 99, 235); border-color: rgb(37, 99, 235); }
+.student_password { position: relative; width: 100%; margin-bottom: 16px; }
+.userinput .student_password input { margin: 0; padding-right: 52px; }
+/* Only submit controls receive the maroon full-width button styling. */
+.clicker { margin-top: 8px; }
+.clicker button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 5px;
+    background: rgb(128, 0, 0);
+    color: white;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.clicker button[type="submit"]:hover { background: rgb(97, 5, 5); }
+.clicker button[type="submit"]:active { opacity: 0.8; }
+.password_toggle {
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    margin: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+}
+.password_toggle img { display: block; width: 22px; height: 22px; margin: 0; opacity: 0.7; }
+.password_toggle:hover img { opacity: 1; }
+.auth_tabs a:focus-visible, .password_toggle:focus-visible, .clicker button:focus-visible, .backpage a:focus-visible { outline: 2px solid maroon; outline-offset: 2px; }
+.backpage { margin-top: 20px; text-align: center; }
+.backpage a { display: inline-block; padding: 4px; text-decoration: none; color: maroon; font-size: 13px; line-height: 1.5; }
+.backpage a:hover { text-decoration: underline; }
+.auth_hint { margin: 10px 0 16px; color: #555; font-size: 13px; line-height: 1.5; text-align: left; }
+.forgot_password { text-align: right; margin: 0 0 16px; }
+.forgot_password a { color: maroon; font-size: 13px; text-decoration: none; }
+.forgot_password a:hover { text-decoration: underline; }
+.forgot_password a:focus-visible { outline: 2px solid maroon; outline-offset: 2px; }
+.sr_only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 480px) {
+    .main { padding: 16px 12px; }
+    .login_card { padding: 24px 20px; }
+    .login_card > h2 { font-size: 22px; }
+    .login_card > img { width: 68px; }
+}

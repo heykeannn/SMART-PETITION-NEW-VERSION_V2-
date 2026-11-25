@@ -1,0 +1,5 @@
+Options -Indexes
+<FilesMatch "(?i)(^\.|\.(sql|md|log|ini|json|lock|zip|bak|old|orig|7z|tar|gz|dump)$)">
+    Require all denied
+</FilesMatch>
+RedirectMatch 404 /(?:app|tools|tests|vendor|storage|\.runtime)(?:/|$)

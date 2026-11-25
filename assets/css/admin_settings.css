@@ -1,0 +1,27 @@
+.settings_card { margin-top: 25px; background: #fff; border: 1px solid rgb(220,220,220); border-left: 4px solid rgb(139,18,16); border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); overflow: hidden; }
+.settings_heading { padding: 22px 24px; border-bottom: 1px solid rgb(230,230,230); }
+.settings_heading h2 { color: rgb(50,50,50); font-size: 20px; }
+.settings_heading p, .setting_copy > p { margin-top: 7px; color: rgb(100,100,100); line-height: 1.5; }
+.setting_row { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 26px 24px; }
+.setting_copy { max-width: 760px; }
+.setting_copy strong { color: rgb(45,45,45); font-size: 16px; }
+.setting_status { font-weight: 700; }
+.setting_status.enabled { color: rgb(32,112,70); }
+.setting_status.disabled { color: rgb(139,18,16); }
+.save_message { min-height: 20px; margin-top: 8px; font-size: 13px; }
+.save_message.success { color: rgb(32,112,70); }
+.save_message.error { color: rgb(180,25,25); }
+.toggle { position: relative; flex: 0 0 auto; cursor: pointer; }
+.toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.toggle_track { position: relative; display: block; width: 86px; height: 40px; border-radius: 22px; background: rgb(125,125,125); transition: background .2s; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.toggle_track::after { content: ''; position: absolute; top: 4px; left: 4px; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.25); transition: transform .2s; }
+.toggle input:checked + .toggle_track { background: rgb(139,18,16); }
+.toggle input:checked + .toggle_track::after { transform: translateX(46px); }
+.toggle input:focus-visible + .toggle_track { outline: 3px solid rgba(139,18,16,.28); outline-offset: 3px; }
+.toggle input:disabled + .toggle_track { opacity: .55; cursor: wait; }
+.toggle_text { position: absolute; top: 13px; color: #fff; font-size: 11px; font-weight: 700; }
+.toggle_on { left: 12px; opacity: 0; }
+.toggle_off { right: 10px; }
+.toggle input:checked + .toggle_track .toggle_on { opacity: 1; }
+.toggle input:checked + .toggle_track .toggle_off { opacity: 0; }
+@media (max-width: 700px) { .setting_row { align-items: flex-start; flex-direction: column; gap: 20px; } .toggle { align-self: flex-start; } }
