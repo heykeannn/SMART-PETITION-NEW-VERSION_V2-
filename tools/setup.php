@@ -28,7 +28,7 @@ try {
     $check = $pdo->prepare('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=?');
     $check->execute([$name]);
     if ((int)$check->fetchColumn() !== 0) throw new RuntimeException('Refusing to change a nonempty database. Back up and review docs/SETUP.md first.');
-    $sql = str_replace('evsu_petition_system', $name, file_get_contents(dirname(__DIR__) . '/assets/database/schema.sql'));
+    $sql = str_replace('evsu_petition_system', $name, file_get_contents(dirname(__DIR__) . '/assets/database/schema/current_schema.sql'));
     $sql = preg_replace('/^--.*$/m', '', $sql);
     foreach (explode(';', $sql) as $statement) if (trim($statement) !== '') $pdo->exec($statement);
     echo "Installed schema in {$name}. No accounts or sample data were inserted.\n";

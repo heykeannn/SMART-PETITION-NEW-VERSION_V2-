@@ -3,6 +3,8 @@ require_once dirname(__DIR__) . '/app/bootstrap.php';
 $pageRole = 'accounting';
 require dirname(__DIR__) . '/app/page.php';
 require_once dirname(__DIR__) . '/app/group_accounting.php';
+require_once dirname(__DIR__) . '/app/paos.php';
+require_once dirname(__DIR__) . '/app/paos_view.php';
 $subject_summary = accounting_groups();
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT) ?: 0;
 $error = '';
@@ -11,11 +13,12 @@ if ($id) {
     catch (DomainException $exception) { http_response_code(404); exit(e($exception->getMessage())); }
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         try {
-            if (post('action') === 'save') save_group_assessment($id,post('basis'),post('rate'),post('hours'));
-            elseif (post('action') === 'publish') publish_group_assessment($id);
+            $action = post('action');
+            if ($action === 'save') save_group_assessment($id,post('basis'),post('rate'),post('hours'));
+            elseif ($action === 'publish') publish_group_assessment($id);
             else throw new DomainException('Invalid assessment action.');
-            flash('Assessment '.(post('action') === 'publish' ? 'published.' : 'draft saved.'));
-            redirect('/accounting/accounting_assessments.php?id='.$id);
+            flash('Assessment '.($action === 'publish' ? 'published.' : 'draft saved. PAOS financial fields were not updated.'));
+            redirect('/accounting/accounting_assessments.php?id='.$id . ($action === 'publish' ? '&paos=1' : ''));
         } catch (DomainException $exception) { $error=$exception->getMessage(); }
     }
     $draft = query('SELECT * FROM group_assessments WHERE group_id=?',[$id])->fetch();
@@ -33,6 +36,7 @@ if ($id) {
     <title>Accounting | Fee Assessments</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/paos.css')) ?>">
 </head>
 <body>
     <div class="main">
@@ -77,6 +81,7 @@ if ($id) {
                     <button type="button" onclick="accountingInstructorRates()">Instructor Rates</button>
                     <button class="dashboard">Assessments</button>
                     <button type="button" onclick="accountingPayment()">Payment Verification</button>
+                    <button type="button" onclick="paosDocuments()">PAOS Documents</button>
                 </nav>
             </aside>
             <main class="content">
@@ -84,6 +89,13 @@ if ($id) {
                     <h3>Fee Assessments</h3>
                     <p>Endorsed petitions requiring computation and confirmation</p>
                 </div>
+                <?php
+                $paosDocument = $id && paos_available() ? paos_document((int)$id) : null;
+                if ($paosDocument): ?>
+                    <div class="reports_container"><?= paos_render_notice($paosDocument,$user,($_GET['paos'] ?? '') === '1'
+                        ? 'PAOS document updated after Accounting publication'
+                        : 'PAOS document for this petition group') ?></div>
+                <?php endif; ?>
                 <div class="reports_container"><?php require dirname(__DIR__) . ($id ? '/app/accounting_assessment_view.php' : '/app/accounting_table.php'); ?></div>
             </main>
         </div>

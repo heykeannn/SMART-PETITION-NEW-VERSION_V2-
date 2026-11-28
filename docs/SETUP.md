@@ -11,7 +11,7 @@ only after the administrator confirms the preview, and unregistered student
 numbers never create accounts.
 
 The optional official registration roster requires
-`assets/database/migration_009_official_student_roster.sql`. Review it and back
+`assets/database/migrations/009_official_student_roster.sql`. Review it and back
 up the database before applying it. Until the table exists, or while it contains
 no rows, student registration retains the existing email-domain and OTP rules.
 Once it contains a row, new registration requires an active exact student-number
@@ -58,11 +58,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Backup failed; stop here.' }
 Run this one repair against the selected database (do not replay migration 007):
 
 ```powershell
-& C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -u root -p evsu_petition_system --execute="source assets/database/migration_008_repair_group_assessments.sql"
+& C:\xampp\mysql\bin\mysql.exe -h 127.0.0.1 -u root -p evsu_petition_system --execute="source assets/database/migrations/008_petition_group_assessment_repair.sql"
 if ($LASTEXITCODE -ne 0) { throw 'Repair stopped; inspect the error before retrying.' }
 ```
 
-[Migration 008](../assets/database/migration_008_repair_group_assessments.sql)
+[Migration 008](../assets/database/migrations/008_petition_group_assessment_repair.sql)
 adds the missing group-assessment table, three nullable assignment columns,
 nullable fee-assessment link, and the two requested named foreign keys.
 The table definition includes the existing canonical indexes, checks and foreign
@@ -125,7 +125,7 @@ Also exercise password login, OTP login, registration and password reset.
 Actual inbox delivery depends on the configured SMTP service.
 
 The two login pages share one database, `evsu_petition_system`. Use
-`assets/database/schema.sql`; the legacy and v2 schemas do not match the PHP.
+`assets/database/schema/current_schema.sql`; the legacy and v2 schemas do not match the PHP.
 The full canonical schema is installed because the student dashboard also reads
 petition and assessment tables immediately after login.
 
@@ -159,7 +159,7 @@ Codes expire after five minutes, allow five attempts and cannot be reused. Resen
 retain the 60-second cooldown and hourly limits. Password login permits 10 attempts
 per Student ID and 50 per IP in 15 minutes. Student dashboard/application return paths are preserved. Students authenticate with their account password or email OTP.
 
-Existing installations must apply [migration_005_student_registration.sql](../assets/database/migration_005_student_registration.sql)
+Existing installations must apply [005_student_account_registration.sql](../assets/database/migrations/005_student_account_registration.sql)
 once to their configured application database before using the updated student
 authentication. It extends `student_otps` for registration challenges that precede
 an account; it does not modify account records or remove foreign keys. Fresh
@@ -184,7 +184,7 @@ role dashboard. Supported employee roles: `department_head`, `superadmin`,
    UPDATE and DELETE privileges on this database. Installation privileges are
    not needed for normal login or the account-creation command.
 7. For an existing installation, back up the database and run
-   `assets/database/migration_phase3_management.sql` once. This adds the `faculty` role and
+   `assets/database/migrations/002_phase3_faculty_management.sql` once. This adds the `faculty` role and
    `faculty_profiles` table required by Phase 3 management. Its load field is
    named `external_load_count`, matching the database naming convention. The
    migration also includes clearly marked demo records for local testing; use

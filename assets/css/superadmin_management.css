@@ -987,6 +987,51 @@ body{
     font-weight: 700;
 }
 
+.delete_modal_textarea{
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgb(205, 205, 205);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+    resize: vertical;
+    outline: none;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.delete_modal_textarea:focus{
+    border-color: rgb(139, 18, 16);
+    box-shadow: 0 0 0 2px rgba(139, 18, 16, 0.1);
+}
+
+.btn_danger.is_loading{
+    position: relative;
+    padding-left: 34px;
+    opacity: 0.85;
+    cursor: wait;
+}
+
+.btn_danger.is_loading::before{
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: delete_student_spin 0.7s linear infinite;
+}
+
+@keyframes delete_student_spin{
+    to{ transform: rotate(360deg); }
+}
+
 .reset_modal .employee_password_field{
     position: relative;
     display: block;

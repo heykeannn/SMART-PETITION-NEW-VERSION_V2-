@@ -10,4 +10,5 @@ try {
     record_assessment_payment((int)post('assessment_id'),post('amount'),post('or_number'));
     flash('Payment recorded and verified successfully.');
 } catch (DomainException $exception) { flash($exception->getMessage()); }
+catch (Throwable $exception) { error_log('Payment processing failed: ' . get_class($exception) . ' code=' . $exception->getCode()); flash('Payment could not be processed. Please contact the system administrator.'); }
 redirect('/accounting/accounting_payment.php');

@@ -6,7 +6,7 @@ require_once __DIR__ . '/app/database_schema.php';
 try {
     $pdo = db();
     $status = 0;
-    $migrationFile = __DIR__ . '/assets/database/migration_013_academic_programs.sql';
+    $migrationFile = __DIR__ . '/assets/database/migrations/013_academic_program_management.sql';
     if (!is_file($migrationFile)) throw new RuntimeException('Migration definition file is missing.');
 
     $sql = preg_replace('/^--.*$/m', '', (string)file_get_contents($migrationFile));

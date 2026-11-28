@@ -353,6 +353,7 @@ body{
 
 .payment_table{
     width: 100%;
+    table-layout: auto;
     border-collapse: separate;
     border-spacing: 0;
     border: none;
@@ -362,19 +363,34 @@ body{
     background-color: rgb(246, 242, 242);
     color: black;
     font-size: 13px;
-    padding: 8px 12px;
+    padding: 10px 12px;
     text-align: left;
     border-top: 1px solid rgba(156, 156, 156, 0.462);
     border-bottom: 1px solid rgba(156, 156, 156, 0.462);
     white-space: nowrap;
+    vertical-align: middle;
 }
 
 .payment_table td{
-    padding: 8px 12px;
+    padding: 10px 12px;
     font-size: 0.9rem;
     color: rgb(51, 65, 85);
     border-bottom: 1px solid rgb(248, 250, 252);
     vertical-align: middle;
+}
+
+.payment_table th:nth-child(2),
+.payment_table td:nth-child(2),
+.payment_table th:nth-child(4),
+.payment_table td:nth-child(4),
+.payment_table th:nth-child(5),
+.payment_table td:nth-child(5),
+.payment_table th:nth-child(6),
+.payment_table td:nth-child(6),
+.payment_table th:nth-child(7),
+.payment_table td:nth-child(7){
+    width: 1%;
+    white-space: nowrap;
 }
 
 .payment_table tbody tr:last-child td{
@@ -424,19 +440,30 @@ body{
 .or_form{
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
+.or_amount_display,
 .or_input{
+    flex: 0 1 110px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 38px;
+    box-sizing: border-box;
     border: 1px solid rgb(203, 213, 225);
     border-radius: 8px;
-    padding: 8px 14px;
+    padding: 8px 12px;
     font-size: 0.85rem;
     outline: none;
-    width: 140px;
     transition: border-color 0.2s ease;
 }
 
+.or_amount_display:focus,
 .or_input:focus{
     border-color: rgb(139, 18, 16);
 }
@@ -446,11 +473,13 @@ body{
     color: rgb(255, 255, 255);
     border: none;
     border-radius: 8px;
-    padding: 8px 18px;
+    height: 38px;
+    padding: 8px 16px;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease;
+    box-sizing: border-box;
 }
 
 .btn_verify:hover{

@@ -77,6 +77,7 @@ $totalLogs = (int)query('SELECT COUNT(*) FROM audit_logs')->fetchColumn();
                     <button onclick="adminReports()">Reports & Analytics </button>
                     <button class="dashboard">System Logs</button>
                     <button onclick="adminSettings()">Settings</button>
+                    <button onclick="paosDocuments()">PAOS Documents</button>
                 </nav>
             </aside>
             <main class="content">

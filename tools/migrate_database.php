@@ -19,7 +19,7 @@ try {
     // Reject the old load-column variant instead of silently overwriting it.
     $cols = $pdo->query('SHOW COLUMNS FROM faculty_profiles')->fetchAll(PDO::FETCH_COLUMN);
     if (!in_array('external_load_count', $cols, true)) throw new RuntimeException('Unexpected faculty profile structure; migration stopped.');
-    $sql = file_get_contents(dirname(__DIR__).'/assets/database/migration_003_schema_reconciliation.sql');
+    $sql = file_get_contents(dirname(__DIR__).'/assets/database/migrations/003_schema_reconciliation.sql');
     $sql = preg_replace('/^--.*$/m', '', $sql);
     foreach (explode(';', $sql) as $statement) if (trim($statement) !== '') $pdo->exec($statement);
     validate_database_schema($pdo, false);

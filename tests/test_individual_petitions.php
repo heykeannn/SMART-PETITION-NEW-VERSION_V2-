@@ -59,7 +59,7 @@ try {
     $server = new PDO('mysql:host='.env('DB_HOST','127.0.0.1').';port='.env('DB_PORT','3306').';charset=utf8mb4', $user, $password, [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
     $server->exec('CREATE DATABASE ' . $testDatabase); $created = true;
     putenv('DB_DATABASE=' . $testDatabase); putenv('DB_USERNAME=' . $user); putenv('DB_PASSWORD=' . $password);
-    $schema = str_replace('evsu_petition_system', $testDatabase, file_get_contents(dirname(__DIR__) . '/assets/database/schema.sql'));
+    $schema = str_replace('evsu_petition_system', $testDatabase, file_get_contents(dirname(__DIR__) . '/assets/database/schema/current_schema.sql'));
     foreach (explode(';', preg_replace('/^\s*--.*$/m', '', $schema)) as $statement) {
         if (trim($statement) !== '') $server->exec($statement);
     }
@@ -114,7 +114,7 @@ try {
         foreach ($actors as $step=>$actor) {
             $_SESSION = ['user_id'=>$actor['user'], 'auth_version'=>1, 'last_seen'=>time()];
             if ($step===1) {
-                expect_denied(fn()=>process_group_approval((int)$group['group_id'], $actor['role'], 1, 'rejected', '', $actor['employee'],1), 'Remarks are required');
+                expect_denied(fn()=>process_group_approval((int)$group['group_id'], $actor['role'], 1, 'rejected', '', $actor['employee'],1), 'Please provide a reason for rejecting this petition.');
                 foreach (query('SELECT d.document_id FROM petition_documents d JOIN petitions p ON p.petition_id=d.petition_id WHERE p.group_id=?',[$group['group_id']])->fetchAll() as $doc) {
                     verify_petition_document((int)$doc['document_id'],'verified',$actor['employee'],1);
                 }
@@ -151,7 +151,7 @@ try {
     foreach ($tables as $table) $before[$table]=query('SELECT * FROM '.$table)->fetchAll();
     db()->exec('ALTER TABLE subject_offerings ALTER COLUMN min_petitioners SET DEFAULT 8');
     db()->exec('ALTER TABLE petition_groups ALTER COLUMN min_petitioners DROP DEFAULT');
-    $migration=file_get_contents(dirname(__DIR__).'/assets/database/migration_004_individual_petitions.sql');
+    $migration=file_get_contents(dirname(__DIR__).'/assets/database/migrations/004_individual_petition_management.sql');
     for ($repeat=0; $repeat<2; $repeat++) db()->exec($migration);
     foreach ($tables as $table) individual_check($before[$table]===query('SELECT * FROM '.$table)->fetchAll(), 'Migration preserves '.$table);
     foreach (['subject_offerings','petition_groups'] as $table) {

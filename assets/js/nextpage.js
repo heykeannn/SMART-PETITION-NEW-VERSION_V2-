@@ -43,6 +43,10 @@ function adminSmanagement(){
     window.location.href = appPath("/superadmin/management.php?section=subjects");
 }
 
+function adminCurriculum(){
+    window.location.href = appPath("/superadmin/curriculum_management.php");
+}
+
 function adminManagement(section = 'users'){
     window.location.href = appPath("/superadmin/management.php?section=" + encodeURIComponent(section));
 }
@@ -113,4 +117,8 @@ function accountingPayment(){
 
 function accountingInstructorRates(){
     window.location.href = appPath("/accounting/accounting_dashboard.php#instructor-rates");
+}
+
+function paosDocuments(){
+    window.location.href = appPath("/paos_documents.php");
 }

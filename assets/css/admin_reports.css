@@ -305,10 +305,10 @@ body{
 }
 
 .content{
-    margin-left: 30px;
+    margin-left: 18px;
     flex: 1;
     background-color: rgb(248, 248, 248);
-    padding: 25px;
+    padding: 18px 20px;
 }
 
 .sidebar_nav button.dashboard{
@@ -320,7 +320,7 @@ body{
 }
 
 .admin_welcome{
-    margin-top: 2%;
+    margin-top: 0;
 }
 
 .admin_welcome h3{
@@ -342,8 +342,8 @@ body{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-    margin-top: 25px;
+    gap: 12px;
+    margin-top: 14px;
 }
 
 .reports_filter select{
@@ -385,16 +385,16 @@ body{
 .dashboard_cards{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin-top: 25px;
+    gap: 14px;
+    margin-top: 14px;
 }
 
 .dashboard_card{
     display: flex;
     align-items: center;
-    gap: 15px;
-    min-height: 110px;
-    padding: 20px;
+    gap: 12px;
+    min-height: 96px;
+    padding: 14px 16px;
     background-color: white;
     border: 1px solid rgb(225, 225, 225);
     border-radius: 8px;
@@ -433,8 +433,8 @@ body{
 .reports_grid{
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 20px;
-    margin-top: 20px;
+    gap: 14px;
+    margin-top: 16px;
 }
 
 .report_panel{
@@ -446,7 +446,7 @@ body{
 }
 
 .report_panel_header{
-    padding: 18px 20px;
+    padding: 14px 18px;
     border-bottom: 1px solid rgb(230, 230, 230);
 }
 
@@ -464,7 +464,7 @@ body{
 .activity_chart{
     display: flex;
     height: 300px;
-    padding: 20px;
+    padding: 16px 18px;
 }
 
 .chart_y_axis{
@@ -550,9 +550,9 @@ body{
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 25px;
+    gap: 16px;
     min-height: 280px;
-    padding: 20px;
+    padding: 16px 18px;
 }
 
 .status_circle{
@@ -630,15 +630,15 @@ body{
 }
 
 .subjects_panel{
-    margin-top: 20px;
+    margin-top: 16px;
 }
 
 .subject_report_list{
-    padding: 5px 20px 15px;
+    padding: 4px 18px 12px;
 }
 
 .subject_report_item{
-    padding: 15px 0;
+    padding: 12px 0;
     border-bottom: 1px solid rgb(235, 235, 235);
 }
 
@@ -683,7 +683,7 @@ body{
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 20px;
+    margin-top: 16px;
 }
 
 .report_actions button{
@@ -768,7 +768,7 @@ body{
     .content{
         margin-left: 0;
         width: 100%;
-        padding: 20px;
+        padding: 16px;
     }
 
     .user_actions{
@@ -862,11 +862,11 @@ body{
     .content{
         margin-left: 0;
         width: 100%;
-        padding: 20px 15px;
+        padding: 16px 14px;
     }
 
     .admin_welcome{
-        margin-top: 10px;
+        margin-top: 0;
     }
 
     .admin_welcome h3{
@@ -924,12 +924,12 @@ body{
 
     .dashboard_cards{
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        gap: 12px;
     }
 
     .dashboard_card{
-        min-height: 90px;
-        padding: 15px;
+        min-height: 88px;
+        padding: 12px;
     }
 
     .dashboard_card_icon{
@@ -1025,7 +1025,7 @@ body{
     }
 
     .content{
-        padding: 15px 12px;
+        padding: 12px;
     }
 
     .admin_welcome h3{
@@ -1091,5 +1091,62 @@ body{
         width: 125px;
         height: 125px;
         border-width: 17px;
+    }
+}
+
+/* Report motion changes only paint properties; the PHP-rendered layout stays in place. */
+.dashboard_cards.report-animations .dashboard_card,
+.report_panel.report-animations,
+.admin_welcome.report-animations,
+.reports_toolbar.report-animations,
+.report_actions.report-animations{
+    animation: report-enter 600ms cubic-bezier(.2,.7,.2,1) both;
+    animation-delay: var(--report-delay, 0ms);
+}
+
+.subjects_panel.report-animations .subject_report_item,
+.status_panel.report-animations .status_legend > div{
+    animation: report-enter 400ms ease-out both;
+    animation-delay: var(--report-delay, 0ms);
+}
+
+.activity_panel.report-animations .chart_bar{
+    transform-origin: center bottom;
+    animation: report-rise 1500ms cubic-bezier(.16,1,.3,1) both;
+    animation-delay: var(--report-delay, 0ms);
+}
+
+.subjects_panel.report-animations .subject_progress > div{
+    transform-origin: left center;
+    animation: report-fill 1200ms cubic-bezier(.16,1,.3,1) both;
+    animation-delay: var(--report-delay, 0ms);
+}
+
+@keyframes report-enter{
+    from{ opacity: 0; transform: translateY(8px); }
+    to{ opacity: 1; transform: translateY(0); }
+}
+
+@keyframes report-rise{
+    from{ transform: scaleY(0); }
+    to{ transform: scaleY(1); }
+}
+
+@keyframes report-fill{
+    from{ transform: scaleX(0); }
+    to{ transform: scaleX(1); }
+}
+
+@media print, (prefers-reduced-motion: reduce){
+    .dashboard_cards.report-animations .dashboard_card,
+    .report_panel.report-animations,
+    .admin_welcome.report-animations,
+    .reports_toolbar.report-animations,
+    .report_actions.report-animations,
+    .subjects_panel.report-animations .subject_report_item,
+    .status_panel.report-animations .status_legend > div,
+    .activity_panel.report-animations .chart_bar,
+    .subjects_panel.report-animations .subject_progress > div{
+        animation: none !important;
     }
 }

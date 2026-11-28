@@ -13,8 +13,8 @@
                     <td class="ref_code"><?= e($row['reference']) ?></td>
                     <td><div class="subject_cell"><span class="subject_code"><?= e($row['subject_code']) ?></span><span class="subject_title"><?= e($row['subject_title']) ?></span></div></td>
                     <td><?= e($row['instructor'] ?: 'Not yet assigned') ?></td><td><?= (int)$row['petitioners'] ?></td>
-                    <td><?= $row['rate_amount'] !== null ? '₱'.e($row['rate_amount']).' / '.e($row['rate_basis'] === 'hourly' ? 'hour' : 'group') : ($row['hourly_rate'] !== null ? '₱'.e($row['hourly_rate']).' / hour' : 'Not Set') ?></td>
-                    <td><?= $row['total_amount'] !== null ? '₱'.e($row['total_amount']) : 'Pending assessment' ?></td>
+                    <td><?= $row['rate_amount'] !== null ? e('₱' . number_format((float)$row['rate_amount'], 2, '.', ',')).' / '.e($row['rate_basis'] === 'hourly' ? 'hour' : 'group') : ($row['hourly_rate'] !== null ? e('₱' . number_format((float)$row['hourly_rate'], 2, '.', ',')).' / hour' : 'Not Set') ?></td>
+                    <td><?= $row['total_amount'] !== null ? e('₱' . number_format((float)$row['total_amount'], 2, '.', ',')) : 'Pending assessment' ?></td>
                     <td><span class="status_badge <?= $row['status']==='PUBLISHED'?'green':'yellow' ?>"><?= e($row['status']) ?></span></td>
                     <td><a class="btn_open" href="<?= e(url('/accounting/accounting_assessments.php?id='.$row['group_id'])) ?>">Open</a></td>
                 </tr>

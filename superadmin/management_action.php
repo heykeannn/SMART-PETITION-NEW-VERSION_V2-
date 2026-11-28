@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 require_once dirname(__DIR__) . '/app/academic_setup.php';
+require_once dirname(__DIR__) . '/app/student_records.php';
 $user = require_role('superadmin');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405); header('Allow: POST'); exit('POST required.');
@@ -30,7 +31,7 @@ function optional_id(string $name): ?int {
     return $id;
 }
 
-$section = preg_replace('/[^a-z]/', '', strtolower(post('section'))) ?: 'users';
+$section = preg_replace('/[^a-z_]/', '', strtolower(post('section'))) ?: 'users';
 $action = post('action');
 $pdo = db();
 $pdo->beginTransaction();
@@ -281,12 +282,29 @@ try {
             audit('official_roster_toggled', (int)$user['user_id']);
             $successMessage = $row['is_active'] ? 'Roster entry deactivated.' : 'Roster entry activated.';
             break;
+        case 'delete_student':
+            $studentId = positive_id('student_id');
+            $confirmText = post('confirm_text');
+            if ($confirmText !== 'DELETE') throw new DomainException('Type DELETE exactly to confirm student deletion.');
+            $reason = required_text('deletion_reason', 255);
+            $adminPassword = is_string($_POST['admin_password'] ?? null) ? $_POST['admin_password'] : '';
+            // The surrounding transaction in this endpoint covers the user
+            // deactivation, student soft delete, and audit insert.
+            student_account_soft_delete($studentId, (int)$user['user_id'], $reason, $adminPassword);
+            $successMessage = 'Student account deleted successfully.';
+            break;
         default: throw new DomainException('Unknown management action.');
     }
     $pdo->commit(); flash($successMessage);
 } catch (Throwable $error) {
     if ($pdo->inTransaction()) $pdo->rollBack();
-    if ($error instanceof DomainException) flash($error->getMessage()); else { error_log('Management action failed: ' . get_class($error)); flash('Unable to save the record. Check duplicate values or related records.'); }
+    if ($error instanceof DomainException) flash($error->getMessage());
+    else {
+        error_log('Management action failed: ' . get_class($error));
+        flash($action === 'delete_student'
+            ? 'Unable to delete the student account. Please try again.'
+            : 'Unable to save the record. Check duplicate values or related records.');
+    }
 }
 $redirectTo = post('redirect_to');
 if ($redirectTo !== '' && str_starts_with($redirectTo, '/superadmin/')) {

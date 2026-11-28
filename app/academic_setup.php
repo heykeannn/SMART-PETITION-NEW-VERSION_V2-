@@ -45,7 +45,7 @@ function pending_enrollment_students(): array {
         FROM students s
         JOIN users u ON u.user_id=s.user_id
         JOIN programs p ON p.program_id=s.program_id
-        WHERE u.role='student' AND u.is_active=1
+        WHERE u.role='student' AND u.is_active=1 AND s.is_deleted=0
           AND NOT EXISTS (SELECT 1 FROM student_term_enrollments en
                           WHERE en.student_id=s.student_id AND en.status='enrolled')
         ORDER BY u.created_at ASC,s.student_id ASC

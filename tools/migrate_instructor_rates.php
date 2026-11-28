@@ -8,7 +8,7 @@ function migration_fail(string $message): never {
     exit(1);
 }
 function migration_statements(): array {
-    $path = dirname(__DIR__) . '/assets/database/migration_016_accounting_instructor_rates.sql';
+    $path = dirname(__DIR__) . '/assets/database/migrations/016_accounting_instructor_rates.sql';
     $sql = preg_replace('/^--.*$/m', '', (string)file_get_contents($path));
     return array_values(array_filter(array_map('trim', explode(';', $sql)), static fn(string $s): bool => $s !== ''));
 }

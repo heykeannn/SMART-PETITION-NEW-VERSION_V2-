@@ -1,0 +1,27 @@
+-- ============================================================
+-- PROJECT: Smart Petitioned Subject Management System (EVSU)
+-- TITLE: Individual Petition Policy Defaults
+-- MIGRATION ID: 004
+-- DATABASE: evsu_petition_system
+-- SOURCE FILE: migration_004_individual_petitions.sql (pre-reorganization)
+-- ============================================================
+-- PURPOSE:
+-- Changes the minimum-petitioner defaults to 1 so an eligible student may
+-- submit a petition individually. The historical columns and values remain
+-- for compatibility and are not used as approval policy.
+--
+-- AFFECTED TABLES:
+-- subject_offerings, petition_groups
+--
+-- DEPENDENCIES:
+-- Canonical schema with both tables.
+--
+-- EXECUTION NOTES:
+-- Only column defaults change. Safe to repeat. No petition, student, or
+-- approval record is updated or deleted. No schema_versions row is written.
+-- ============================================================
+-- Run against the existing application database. Safe to repeat.
+-- Retain historical values and columns for compatibility; neither is an approval policy.
+-- Only defaults change. No petition, student, or approval records are updated.
+ALTER TABLE subject_offerings ALTER COLUMN min_petitioners SET DEFAULT 1;
+ALTER TABLE petition_groups ALTER COLUMN min_petitioners SET DEFAULT 1;

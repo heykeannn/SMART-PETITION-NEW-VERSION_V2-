@@ -43,9 +43,54 @@
                         </optgroup>
                     <?php endforeach; ?>
                 </select>
-                <label class="sr_only" for="year_level">Year Level</label>
-                <input type="number" id="year_level" name="year_level" placeholder="Year Level" min="1" max="32767" step="1" value="<?= e(post('year_level')) ?>" required>
-                <div class="clicker"><button type="submit">Complete Registration</button></div>
+                <label class="sr_only" for="curriculum_id">Applicable Curriculum</label>
+                <select id="curriculum_id" name="curriculum_id">
+                    <option value="">Select curriculum (after program)</option>
+                    <?php foreach ($curriculums as $c): ?>
+                        <option value="<?= (int)$c['curriculum_id'] ?>" <?= post('curriculum_id') === (string)$c['curriculum_id'] ? 'selected' : '' ?>><?= e($c['curriculum_name']) ?> <?= e($c['effective_academic_year'] ?? '') ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <?php if (post('program_id') !== '' && !$curriculums): ?><p class="auth_hint">No applicable curriculum has been configured for the selected program. You may finish registration, but new petition subject selection will remain unavailable until an academic profile can be configured.</p><?php endif; ?>
+                <label class="sr_only" for="year_level">Current Year Level</label>
+                <input type="number" id="year_level" name="year_level" placeholder="Current Year Level" min="1" max="32767" step="1" value="<?= e(post('year_level')) ?>" required>
+                <label class="sr_only" for="target_year_level">Target Petition Year Level</label>
+                <select id="target_year_level" name="target_year_level">
+                    <option value="">Target petition year level</option>
+                    <?php foreach ([1=>'First Year',2=>'Second Year',3=>'Third Year'] as $y=>$l): ?>
+                        <option value="<?= $y ?>" <?= post('target_year_level') === (string)$y ? 'selected' : '' ?>><?= e($l) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <label class="sr_only" for="target_semester">Target Petition Semester</label>
+                <select id="target_semester" name="target_semester">
+                    <option value="">Target petition semester</option>
+                    <?php foreach (['1st Semester','2nd Semester'] as $s): ?>
+                        <option value="<?= e($s) ?>" <?= post('target_semester') === $s ? 'selected' : '' ?>><?= e($s) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <div class="clicker">
+                    <button type="submit" name="action" value="preview">Preview Subjects</button>
+                    <button type="submit" name="action" value="register">Complete Registration</button>
+                </div>
+                <?php if (is_array($preview)): ?>
+                    <h3>Subject Preview</h3>
+                    <?php if (!$preview): ?><p>No subjects found for the selected curriculum target.</p><?php else: ?>
+                    <table border="1" cellpadding="6">
+                        <thead><tr><th>Code</th><th>Title</th><th>Year</th><th>Semester</th><th>Prerequisites</th></tr></thead>
+                        <tbody>
+                        <?php foreach ($preview as $s): ?>
+                            <?php $csId=(int)$s['curriculum_subject_id']; $pr=subject_prerequisite_display((int)post('curriculum_id'), $csId); ?>
+                            <tr>
+                                <td><?= e($s['subject_code']) ?></td>
+                                <td><?= e($s['subject_name']) ?></td>
+                                <td><?= (int)$s['curriculum_year_level'] ?></td>
+                                <td><?= e($s['curriculum_semester']) ?></td>
+                                <td><?= e($pr['label'] ?? prerequisite_verification_label($pr['status'])) ?><?= $pr['items'] ? ': '.e(implode(', ', array_map(fn($r)=>$r['subject_code'], $pr['items']))) : '' ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                    <?php endif; ?>
+                <?php endif; ?>
             </form>
         </div>
     </div>

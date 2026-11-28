@@ -3,7 +3,7 @@
 require_once dirname(__DIR__) . '/app/student_password_reset.php';
 $resetBefore = query('SELECT * FROM users ORDER BY user_id')->fetchAll();
 $resetOtpCount = query('SELECT COUNT(*) FROM student_otps')->fetchColumn();
-db()->exec(file_get_contents(dirname(__DIR__) . '/assets/database/migration_006_student_password_reset.sql'));
+db()->exec(file_get_contents(dirname(__DIR__) . '/assets/database/migrations/006b_student_password_recovery.sql'));
 expect_login($resetBefore === query('SELECT * FROM users ORDER BY user_id')->fetchAll()
     && $resetOtpCount === query('SELECT COUNT(*) FROM student_otps')->fetchColumn(), 'Reset migration preserves accounts and OTP rows');
 

@@ -9,7 +9,7 @@ try {
         echo "System settings migration already applied.\n";
         exit;
     }
-    $sql = file_get_contents(dirname(__DIR__) . '/assets/database/migration_010_system_settings.sql');
+    $sql = file_get_contents(dirname(__DIR__) . '/assets/database/migrations/010_system_configuration_settings.sql');
     $sql = preg_replace('/^--.*$/m', '', $sql);
     foreach (explode(';', $sql) as $statement) if (trim($statement) !== '') db()->exec($statement);
     echo "System settings migration applied.\n";

@@ -2,15 +2,9 @@
 declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/group_accounting.php';
+require_once __DIR__ . '/curriculum_management.php';
 function available_offerings(array $student): array {
-    return query("SELECT s.subject_id, s.subject_code, s.subject_name, t.semester_id, t.semester, t.academic_year
-        FROM subject_offerings o JOIN subjects s ON s.subject_id=o.subject_id
-        JOIN semesters t ON t.semester_id=o.semester_id
-        JOIN subject_programs sp ON sp.subject_id=s.subject_id AND sp.program_id=?
-        JOIN student_term_enrollments en ON en.semester_id=t.semester_id AND en.student_id=?
-        WHERE s.is_active=1 AND t.is_active=1 AND o.accepts_petitions=1 AND o.is_regular_offered=0
-        AND en.status='enrolled' AND UTC_TIMESTAMP() BETWEEN t.petition_open_at AND t.petition_close_at
-        ORDER BY t.academic_year DESC, t.semester_id, s.subject_code", [$student['program_id'], $student['student_id']])->fetchAll();
+    return student_curriculum_petition_subjects((int)($student['student_id'] ?? 0));
 }
 function upload_directory(): string {
     $directory = env('UPLOAD_DIR');
@@ -43,19 +37,36 @@ function save_petition(array $user, array $student, array $fields, array $file):
     try {
         // The offering row serializes group formation and simultaneous submissions.
         $offering = query('SELECT * FROM subject_offerings WHERE subject_id=? AND semester_id=? FOR UPDATE', [$subject, $term])->fetch();
-        $eligible = false;
-        foreach (available_offerings($student) as $row) if ((int)$row['subject_id'] === $subject && (int)$row['semester_id'] === $term) $eligible = true;
-        if (!$offering || !$eligible) throw new DomainException('This subject/term is unavailable for your verified enrollment and program.');
-        if (query("SELECT petition_id FROM petitions WHERE student_id=? AND subject_id=? AND semester_id=? AND status IN ('pending','under_review','approved')", [$student['student_id'], $subject, $term])->fetch()) throw new DomainException('You already have an active petition for this subject and term.');
-        $group = query('SELECT * FROM petition_groups WHERE subject_id=? AND semester_id=? FOR UPDATE', [$subject, $term])->fetch();
+        $eligibleRow = null;
+        foreach (student_curriculum_petition_subjects((int)$student['student_id']) as $candidate) {
+            if ((int)$candidate['subject_id'] === $subject && (int)$candidate['semester_id'] === $term) { $eligibleRow = $candidate; break; }
+        }
+        if (!$offering || !$eligibleRow) throw new DomainException('This subject/term is unavailable for your verified enrollment and program.');
+        $curriculumSubjectId = (int)($eligibleRow['curriculum_subject_id'] ?? 0);
+        $curriculumSubjectDb = $curriculumSubjectId > 0 ? $curriculumSubjectId : null;
+        if ($curriculumSubjectId > 0) {
+            $duplicate = query("SELECT petition_id FROM petitions WHERE student_id=? AND curriculum_subject_id=? AND semester_id=? AND status IN ('pending','under_review','approved')", [$student['student_id'], $curriculumSubjectId, $term])->fetch();
+            $group = query('SELECT * FROM petition_groups WHERE curriculum_subject_id=? AND semester_id=? FOR UPDATE', [$curriculumSubjectId, $term])->fetch();
+        } else {
+            // Legacy rows have NULL curriculum_subject_id. The offering lock above
+            // serializes this lookup and prevents duplicate legacy groups despite
+            // MariaDB allowing multiple NULLs in a unique index.
+            $duplicate = query("SELECT petition_id FROM petitions WHERE student_id=? AND subject_id=? AND curriculum_subject_id IS NULL AND semester_id=? AND status IN ('pending','under_review','approved')", [$student['student_id'], $subject, $term])->fetch();
+            $group = query('SELECT * FROM petition_groups WHERE subject_id=? AND curriculum_subject_id IS NULL AND semester_id=? FOR UPDATE', [$subject, $term])->fetch();
+        }
+        if ($duplicate) throw new DomainException('You already have an active petition for this subject and term.');
         if (!$group) {
             // Legacy column retained for compatibility. Participation count is not an approval condition.
-            query('INSERT INTO petition_groups (reference_no, subject_id, semester_id, min_petitioners) VALUES (?, ?, ?, 1)', ['EVSU-G-' . strtoupper(bin2hex(random_bytes(6))), $subject, $term]);
-            $group = ['group_id'=>(int)$pdo->lastInsertId(), 'status'=>'pending'];
+            if ($curriculumSubjectId > 0) {
+                query('INSERT INTO petition_groups (reference_no, subject_id, curriculum_subject_id, semester_id, min_petitioners) VALUES (?, ?, ?, ?, 1)', ['EVSU-G-' . strtoupper(bin2hex(random_bytes(6))), $subject, $curriculumSubjectId, $term]);
+            } else {
+                query('INSERT INTO petition_groups (reference_no, subject_id, semester_id, min_petitioners) VALUES (?, ?, ?, 1)', ['EVSU-G-' . strtoupper(bin2hex(random_bytes(6))), $subject, $term]);
+            }
+            $group = ['group_id'=>(int)$pdo->lastInsertId(), 'status'=>'pending', 'curriculum_subject_id'=>$curriculumSubjectDb];
         }
         if (!in_array($group['status'], ['pending','under_review'], true)) throw new DomainException('This petition group is no longer accepting submissions.');
         if (query("SELECT 1 FROM petition_approvals WHERE group_id=? AND sequence_no=1 AND status='approved'", [$group['group_id']])->fetchColumn()) throw new DomainException('This petition group is no longer accepting submissions after Department Head approval.');
-        query('INSERT INTO petitions (reference_no, group_id, student_id, subject_id, semester_id, declared_grade, reason) VALUES (?, ?, ?, ?, ?, ?, ?)', ['EVSU-P-' . strtoupper(bin2hex(random_bytes(6))), $group['group_id'], $student['student_id'], $subject, $term, $grade, trim($reason)]);
+        query('INSERT INTO petitions (reference_no, group_id, student_id, subject_id, curriculum_subject_id, semester_id, declared_grade, reason) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', ['EVSU-P-' . strtoupper(bin2hex(random_bytes(6))), $group['group_id'], $student['student_id'], $subject, $curriculumSubjectDb, $term, $grade, trim($reason)]);
         $id = (int)$pdo->lastInsertId();
         query('INSERT INTO petition_group_members (group_id, student_id, petition_id) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE petition_id=VALUES(petition_id), joined_at=UTC_TIMESTAMP()', [$group['group_id'], $student['student_id'], $id]);
         $original = mb_substr(basename(str_replace('\\', '/', (string)$file['name'])), 0, 255);
@@ -71,17 +82,19 @@ function save_petition(array $user, array $student, array $fields, array $file):
     }
 }
 function student_petitions(int $studentId): array {
-    return query("SELECT p.*, p.petition_id AS id, s.subject_code, s.subject_name AS subject_title,
+    $identity = academic_identity_sql('s', 'd', 'p');
+    return query("SELECT p.*, p.petition_id AS id, {$identity['code']} AS subject_code, {$identity['title']} AS subject_title,
         (SELECT CONCAT(e.first_name,' ',e.last_name) FROM employees e WHERE e.employee_id=g.assigned_faculty_id) AS instructor, t.academic_year, t.semester,
         (SELECT COUNT(*) FROM petition_group_members gm JOIN petitions p2 ON p2.petition_id=gm.petition_id WHERE gm.group_id=p.group_id AND p2.status IN ('pending','under_review','approved')) AS current_petitioners
-        FROM petitions p JOIN subjects s ON s.subject_id=p.subject_id JOIN petition_groups g ON g.group_id=p.group_id
+        FROM petitions p JOIN subjects s ON s.subject_id=p.subject_id {$identity['join']} JOIN petition_groups g ON g.group_id=p.group_id
         JOIN semesters t ON t.semester_id=p.semester_id WHERE p.student_id=? ORDER BY p.created_at DESC", [$studentId])->fetchAll();
 }
 function department_groups(int $departmentId): array {
-    return query("SELECT g.*, g.group_id AS id, s.subject_code, s.subject_name AS subject_title,
+    $identity = academic_identity_sql('s', 'd', 'g');
+    return query("SELECT g.*, g.group_id AS id, {$identity['code']} AS subject_code, {$identity['title']} AS subject_title,
         (SELECT CONCAT(e.first_name,' ',e.last_name) FROM employees e WHERE e.employee_id=g.assigned_faculty_id) AS instructor,
         (SELECT COUNT(*) FROM petition_group_members gm JOIN petitions p ON p.petition_id=gm.petition_id WHERE gm.group_id=g.group_id AND p.status IN ('pending','under_review','approved')) AS current_petitioners
-        FROM petition_groups g JOIN subjects s ON s.subject_id=g.subject_id WHERE s.department_id=? ORDER BY g.created_at DESC", [$departmentId])->fetchAll();
+        FROM petition_groups g JOIN subjects s ON s.subject_id=g.subject_id {$identity['join']} WHERE s.department_id=? ORDER BY g.created_at DESC", [$departmentId])->fetchAll();
 }
 
 /**
@@ -90,6 +103,7 @@ function department_groups(int $departmentId): array {
  * returned once so multiple approval records cannot duplicate student rows.
  */
 function superadmin_petitions(string $category = 'all'): array {
+    $identity = academic_identity_sql('s', 'd', 'p');
     $filters = [
         'all' => '',
         'pending' => " AND g.status IN ('pending','under_review','awaiting_payment')",
@@ -99,13 +113,13 @@ function superadmin_petitions(string $category = 'all'): array {
     if (!array_key_exists($category, $filters)) throw new InvalidArgumentException('Invalid petition category.');
 
     $rows = query("SELECT p.petition_id,p.reference_no,p.group_id,p.status AS petition_status,
-        g.status AS group_status,s.subject_code,s.subject_name,
+        g.status AS group_status,{$identity['code']} AS subject_code,{$identity['title']} AS subject_name,
         st.student_number,st.first_name,st.last_name,pr.program_code,
         (SELECT COUNT(*) FROM petition_group_members gm WHERE gm.group_id=g.group_id) AS affected_students,
         COALESCE(ap.completed_step,0) AS completed_step
         FROM petitions p
         JOIN petition_groups g ON g.group_id=p.group_id
-        JOIN subjects s ON s.subject_id=p.subject_id
+        JOIN subjects s ON s.subject_id=p.subject_id {$identity['join']}
         JOIN students st ON st.student_id=p.student_id
         JOIN programs pr ON pr.program_id=st.program_id
         LEFT JOIN (
@@ -132,7 +146,8 @@ function superadmin_petitions(string $category = 'all'): array {
     return $rows;
 }
 function student_assessments(int $studentId): array {
-    return query("SELECT a.assessment_id AS id,p.petition_id, g.reference_no, s.subject_code, s.subject_name AS subject_title,
+    $identity = academic_identity_sql('s', 'd', 'p');
+    return query("SELECT a.assessment_id AS id,p.petition_id, g.reference_no, {$identity['code']} AS subject_code, {$identity['title']} AS subject_title,
         COALESCE(ga.total_amount,a.amount) AS total_fee, a.amount AS my_share,t.academic_year,t.semester,
         ga.student_count,CONCAT(e.first_name,' ',e.last_name) AS instructor,
         COALESCE((SELECT SUM(pay.amount) FROM payments pay WHERE pay.assessment_id=a.assessment_id AND pay.status='paid' AND pay.verified_at IS NOT NULL),0) AS paid_amount,
@@ -140,6 +155,7 @@ function student_assessments(int $studentId): array {
         JOIN petition_groups g ON g.group_id=p.group_id JOIN semesters t ON t.semester_id=p.semester_id
         LEFT JOIN group_assessments ga ON ga.group_assessment_id=a.group_assessment_id
         LEFT JOIN employees e ON e.employee_id=COALESCE(ga.faculty_id,g.assigned_faculty_id)
+        {$identity['join']}
         WHERE p.student_id=? AND a.status='issued' ORDER BY a.assessment_id DESC", [$studentId])->fetchAll();
 }
 
@@ -153,6 +169,15 @@ const PETITION_WORKFLOW = [
     3 => 'campus_director',
     4 => 'vpaa',
     5 => 'university_president',
+];
+
+const PETITION_APPROVAL_SUGGESTIONS = [
+    'Approved',
+    'Reviewed and approved',
+    'Verified and approved',
+    'Requirements are complete',
+    'Recommended for approval',
+    'No further concerns',
 ];
 
 function workflow_step_for_role(string $role): ?int {
@@ -172,6 +197,54 @@ function current_workflow_step(int $groupId): int {
         [$groupId]
     )->fetch();
     return (int)($row['completed_step'] ?? 0) + 1;
+}
+
+function approved_workflow_prefix(int $groupId, int $lastStep): bool {
+    if ($lastStep < 1) return true;
+    $records = query('SELECT sequence_no, approval_role, status FROM petition_approvals WHERE group_id=? AND sequence_no<=? ORDER BY sequence_no', [$groupId, $lastStep])->fetchAll();
+    if (count($records) !== $lastStep) return false;
+    foreach ($records as $index => $record) {
+        $step = $index + 1;
+        if ((int)$record['sequence_no'] !== $step || $record['approval_role'] !== workflow_role_for_step($step) || $record['status'] !== 'approved') return false;
+    }
+    return true;
+}
+
+function executive_approval_dashboard(string $role): array {
+    $step = workflow_step_for_role($role);
+    if (!in_array($step, [4, 5], true)) throw new InvalidArgumentException('Invalid executive approval role.');
+    $identity = academic_identity_sql('s', 'v', 'g');
+    $rows = query("SELECT g.group_id,g.reference_no,g.status AS group_status,{$identity['code']} AS subject_code,{$identity['title']} AS subject_title,
+        CONCAT(e.first_name,' ',e.last_name) AS instructor,
+        (SELECT COUNT(*) FROM petition_group_members gm JOIN petitions p ON p.petition_id=gm.petition_id
+         WHERE gm.group_id=g.group_id AND p.status IN ('pending','under_review','approved')) AS petitioners,
+        current_approval.status AS decision
+         FROM petition_groups g JOIN subjects s ON s.subject_id=g.subject_id {$identity['join']}
+        LEFT JOIN employees e ON e.employee_id=g.assigned_faculty_id
+        LEFT JOIN petition_approvals prior_approval ON prior_approval.group_id=g.group_id
+            AND prior_approval.sequence_no=? AND prior_approval.approval_role=? AND prior_approval.status='approved'
+        LEFT JOIN petition_approvals current_approval ON current_approval.group_id=g.group_id
+            AND current_approval.sequence_no=? AND current_approval.approval_role=?
+        WHERE prior_approval.approval_id IS NOT NULL OR current_approval.approval_id IS NOT NULL
+        ORDER BY g.created_at DESC,g.group_id DESC", [$step-1, workflow_role_for_step($step-1), $step, $role])->fetchAll();
+    $summary = []; $awaiting = 0; $acted = 0; $affected = 0;
+    foreach ($rows as $row) {
+        $pending = $row['decision'] === null && $row['group_status'] === 'under_review'
+            && approved_workflow_prefix((int)$row['group_id'], $step-1)
+            && group_fully_paid((int)$row['group_id']);
+        if (!$pending && $row['decision'] === null) continue;
+        if ($pending) { $awaiting++; $affected += (int)$row['petitioners']; }
+        else $acted++;
+        $status = $pending ? 'AWAITING MY APPROVAL' : ($row['decision'] === 'rejected' ? 'REJECTED'
+            : ($row['group_status'] === 'approved' || $row['group_status'] === 'completed' ? 'FULLY APPROVED' : 'ACTED ON'));
+        $summary[] = [
+            'group_id'=>(int)$row['group_id'], 'reference'=>$row['reference_no'],
+            'subject_code'=>$row['subject_code'], 'subject_title'=>$row['subject_title'],
+            'petitioners'=>(int)$row['petitioners'], 'instructor'=>$row['instructor'] ?: 'Not yet assigned',
+            'status'=>$status,
+        ];
+    }
+    return ['rows'=>$summary, 'awaiting'=>$awaiting, 'acted'=>$acted, 'affected'=>$affected];
 }
 
 function verify_petition_document(int $documentId, string $status, int $employeeId, ?int $departmentId = null): void {
@@ -213,8 +286,11 @@ function process_group_approval(int $groupId, string $role, int $sequenceNo, str
     if (!in_array($decision, ['approved', 'rejected'], true)) {
         throw new DomainException('Decision must be either approved or rejected.');
     }
-    if ($decision === 'rejected' && trim($remarks) === '') {
-        throw new DomainException('Remarks are required when rejecting a petition.');
+    if ($decision === 'rejected') {
+        $reason = trim($remarks);
+        if ($reason === '' || in_array(mb_strtolower($reason), array_map('mb_strtolower', PETITION_APPROVAL_SUGGESTIONS), true)) {
+            throw new DomainException('Please provide a reason for rejecting this petition.');
+        }
     }
 
     $actor = current_user();
@@ -252,8 +328,11 @@ function process_group_approval(int $groupId, string $role, int $sequenceNo, str
     }
 
     $expectedStep = current_workflow_step($groupId);
-    if ($expectedStep !== $sequenceNo) {
+    if ($expectedStep !== $sequenceNo || !approved_workflow_prefix($groupId, $sequenceNo - 1)) {
         throw new DomainException('This petition is not awaiting your approval stage.');
+    }
+    if ($decision === 'approved' && $sequenceNo >= 2 && !group_fully_paid($groupId)) {
+        throw new DomainException('Full payment of every issued student assessment is required before this approval.');
     }
 
         if ($role === 'department_head' && $decision === 'approved') {
@@ -283,7 +362,11 @@ function process_group_approval(int $groupId, string $role, int $sequenceNo, str
         }
 
         audit('petition_group_' . $decision, (int)$actor['user_id'], $groupId);
-        if ($ownsTransaction) $pdo->commit();
+        if ($ownsTransaction) {
+            $pdo->commit();
+            require_once __DIR__ . '/paos.php';
+            paos_after_decision($groupId,$sequenceNo,$decision,$remarks);
+        }
     } catch (Throwable $e) {
         if ($ownsTransaction && $pdo->inTransaction()) $pdo->rollBack();
         throw $e;
@@ -299,9 +382,10 @@ function administratively_cancel_petition_group(int $petitionId, string $reason)
     $pdo = db(); $ownsTransaction = !$pdo->inTransaction();
     if ($ownsTransaction) $pdo->beginTransaction();
     try {
-        $group = query("SELECT g.*,s.subject_code,s.subject_name,p.reference_no AS selected_reference
+        $identity = academic_identity_sql('s', 'v', 'g');
+        $group = query("SELECT g.*,{$identity['code']} AS subject_code,{$identity['title']} AS subject_name,p.reference_no AS selected_reference
             FROM petitions p JOIN petition_groups g ON g.group_id=p.group_id
-            JOIN subjects s ON s.subject_id=g.subject_id WHERE p.petition_id=? FOR UPDATE", [$petitionId])->fetch();
+            JOIN subjects s ON s.subject_id=g.subject_id {$identity['join']} WHERE p.petition_id=? FOR UPDATE", [$petitionId])->fetch();
         if (!$group) throw new DomainException('Petition not found.');
         if (!in_array($group['status'], ['pending','under_review'], true)) throw new DomainException('Only pending or under-review petition groups can be administratively cancelled.');
         if (query("SELECT 1 FROM fee_assessments fa JOIN petitions p ON p.petition_id=fa.petition_id
@@ -337,7 +421,12 @@ function administratively_cancel_petition_group(int $petitionId, string $reason)
         query("UPDATE petitions SET status='cancelled' WHERE group_id=?", [$group['group_id']]);
         query("UPDATE petition_groups SET status='cancelled' WHERE group_id=?", [$group['group_id']]);
         audit('petition_group_administratively_cancelled', (int)$actor['user_id'], (int)$group['group_id'], $reason);
-        if ($ownsTransaction) $pdo->commit();
+        if ($ownsTransaction) {
+            $pdo->commit();
+            require_once __DIR__ . '/paos.php';
+            try { paos_mark_closed((int)$group['group_id'],'cancelled',$reason); }
+            catch (Throwable $error) { error_log('PAOS cancellation update failed: ' . get_class($error)); }
+        }
         return ['group_id'=>(int)$group['group_id'],'reference_no'=>$group['selected_reference'],'affected_students'=>count($members)];
     } catch (Throwable $error) {
         if ($ownsTransaction && $pdo->inTransaction()) $pdo->rollBack();

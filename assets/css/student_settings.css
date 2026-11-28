@@ -13,3 +13,4 @@
 .settings_actions button, .settings_actions a { padding: 12px 20px; border: 1px solid #800000; border-radius: 6px; font: inherit; text-decoration: none; cursor: pointer; color: #800000; background: #fff; }
 .settings_actions .settings_primary { background: #800000; color: #fff; }
 @media (max-width: 600px) { .settings_grid { grid-template-columns: 1fr; } .settings_card { padding: 18px; } }
+.settings_notice{padding:10px 12px;background:#fff8e8;border-left:3px solid #d49b24;color:#6e5419;font-size:13px}

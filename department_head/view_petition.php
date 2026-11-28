@@ -4,6 +4,8 @@ $pageRole = 'department_head';
 require dirname(__DIR__) . '/app/page.php';
 require_once dirname(__DIR__) . '/app/petitions.php';
 require_once dirname(__DIR__) . '/app/group_accounting.php';
+require_once dirname(__DIR__) . '/app/paos.php';
+require_once dirname(__DIR__) . '/app/paos_view.php';
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 if (!$id) {
@@ -12,15 +14,17 @@ if (!$id) {
 }
 
 // Load group details scoped to Department Head's department
+$identity = academic_identity_sql('s', 'v', 'g');
 $group = query(
-    'SELECT g.*, s.subject_code, s.subject_name, s.units, s.department_id,
+    "SELECT g.*, {$identity['code']} AS subject_code, {$identity['title']} AS subject_name, {$identity['units']} AS units, s.department_id,
             t.academic_year, t.semester, d.department_name,
-            (SELECT COUNT(*) FROM petition_group_members gm JOIN petitions p2 ON p2.petition_id = gm.petition_id WHERE gm.group_id = g.group_id AND p2.status IN ("pending","under_review","approved")) AS current_petitioners
+            (SELECT COUNT(*) FROM petition_group_members gm JOIN petitions p2 ON p2.petition_id = gm.petition_id WHERE gm.group_id = g.group_id AND p2.status IN ('pending','under_review','approved')) AS current_petitioners
      FROM petition_groups g
      JOIN subjects s ON s.subject_id = g.subject_id
+     {$identity['join']}
      JOIN semesters t ON t.semester_id = g.semester_id
      JOIN departments d ON d.department_id = s.department_id
-     WHERE g.group_id = ? AND s.department_id = ?',
+     WHERE g.group_id = ? AND s.department_id = ?",
     [$id, (int)$accountProfile['department_id']]
 )->fetch();
 
@@ -52,7 +56,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $remarks = post('remarks');
             process_group_approval($id, 'department_head', 1, $decision, $remarks, (int)$accountProfile['employee_id'], (int)$accountProfile['department_id']);
             flash('Petition group decision recorded: ' . strtoupper($decision) . '.');
-            redirect('/department_head/view_petition.php?id=' . $id);
+            redirect('/department_head/view_petition.php?id=' . $id . ($decision === 'approved' ? '&paos=1' : ''));
         }
     } catch (DomainException $e) {
         $error = $e->getMessage();
@@ -118,6 +122,7 @@ foreach ($approvals as $appr) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Review Petition Group | EVSU</title>
     <link rel="stylesheet" href="<?= e(url('/assets/css/department_groups.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/approval_remarks.css')) ?>">
     <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <meta name="app-base" content="<?= e(base_path()) ?>">
@@ -379,6 +384,14 @@ foreach ($approvals as $appr) {
             </a>
 
             <?php messages($error); ?>
+            <?php
+            $paosDocument = paos_available() ? paos_document((int)$id) : null;
+            if ($paosDocument) {
+                echo paos_render_notice($paosDocument,$user,($_GET['paos'] ?? '') === '1'
+                    ? 'PAOS document updated after your Department Head action'
+                    : 'PAOS document for this petition group');
+            }
+            ?>
 
             <!-- Header Card -->
             <div class="header_card">
@@ -563,20 +576,29 @@ foreach ($approvals as $appr) {
                         <?php endif; ?>
                     </div>
                 <?php else: ?>
-                    <form method="post" action="view_petition.php?id=<?= $id ?>" class="decision_form">
+                    <form method="post" action="view_petition.php?id=<?= $id ?>" class="decision_form" data-approval-form>
                         <?= csrf_field() ?>
                         <input type="hidden" name="action" value="decide_group">
                         
+                        <div class="approval_suggestions" role="group" aria-label="Suggested Remarks">
+                            <span class="approval_suggestions_label">Suggested Remarks</span>
+                            <div class="approval_suggestions_chips">
+                                <?php foreach (PETITION_APPROVAL_SUGGESTIONS as $suggestion): ?>
+                                    <button type="button" class="approval_suggestion" data-approval-suggestion="<?= e($suggestion) ?>" aria-pressed="false"><?= e($suggestion) ?></button>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
                         <label for="remarks" class="field_label">
                             Evaluation Remarks / Recommendation:
                         </label>
-                        <textarea name="remarks" id="remarks" rows="4" placeholder="Enter evaluation notes, instructor recommendation, or reason if rejecting..."></textarea>
+                        <textarea name="remarks" id="remarks" data-approval-remarks rows="4" placeholder="Enter evaluation notes, instructor recommendation, or reason if rejecting..."></textarea>
+                        <p class="approval_remarks_help">Remarks are optional for approval but required for rejection.</p>
 
                         <div class="decision_buttons">
                             <button type="submit" name="decision" value="approved" class="btn_approve">
                                 <i class="fa-solid fa-check"></i> Approve Petition Group
                             </button>
-                            <button type="submit" name="decision" value="rejected" class="btn_reject" onclick="return confirm('Are you sure you want to REJECT this petition group?');">
+                            <button type="submit" name="decision" value="rejected" class="btn_reject" data-confirm-reject="Are you sure you want to REJECT this petition group?">
                                 <i class="fa-solid fa-xmark"></i> Reject Petition Group
                             </button>
                         </div>
@@ -588,6 +610,7 @@ foreach ($approvals as $appr) {
 
     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/student_dropdown.js')) ?>"></script>
+    <script src="<?= e(asset_url('/assets/js/approval_remarks.js')) ?>"></script>
     <script>
         (function () {
             const select = document.getElementById('faculty_id');

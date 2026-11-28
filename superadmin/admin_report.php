@@ -18,7 +18,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
-    <link rel="stylesheet" href="<?= e(url('/assets/css/admin_reports.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/admin_reports.css') . '?v=' . filemtime(dirname(__DIR__) . '/assets/css/admin_reports.css')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Super Admin Reports & Analytics - EVSU Petition Portal</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
@@ -99,7 +99,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
                         </div>
                         <div class="dashboard_card_content">
                             <span>Total Petitions</span>
-                            <h3><?= $counts['total'] ?></h3>
+                            <h3 data-report-count="<?= $counts['total'] ?>"><?= $counts['total'] ?></h3>
                         </div>
                     </div>
                     <div class="dashboard_card">
@@ -108,7 +108,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
                         </div>
                         <div class="dashboard_card_content">
                             <span>Approved</span>
-                            <h3><?= $counts['approved'] ?></h3>
+                            <h3 data-report-count="<?= $counts['approved'] ?>"><?= $counts['approved'] ?></h3>
                         </div>
                     </div>
                     <div class="dashboard_card">
@@ -117,7 +117,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
                         </div>
                         <div class="dashboard_card_content">
                             <span>Pending</span>
-                            <h3><?= $counts['pending'] ?></h3>
+                            <h3 data-report-count="<?= $counts['pending'] ?>"><?= $counts['pending'] ?></h3>
                         </div>
                     </div>
                     <div class="dashboard_card">
@@ -126,7 +126,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
                         </div>
                         <div class="dashboard_card_content">
                             <span title="Includes administratively cancelled petition groups">Rejected</span>
-                            <h3><?= $counts['rejected'] ?></h3>
+                            <h3 data-report-count="<?= $counts['rejected'] ?>"><?= $counts['rejected'] ?></h3>
                         </div>
                     </div>
                 </div>
@@ -157,7 +157,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
                                 <div class="chart_bars">
                                     <?php foreach ($report['monthly'] as $month): ?>
                                     <div class="chart_column" title="<?= e($month['label'] . ': ' . $month['count'] . ' petition groups') ?>">
-                                        <small class="chart_value"><?= (int)$month['count'] ?></small>
+                                        <small class="chart_value" data-report-count="<?= (int)$month['count'] ?>"><?= (int)$month['count'] ?></small>
                                         <div class="chart_bar" style="height: <?= $month['count'] ? round(100*$month['count']/$axisMaximum, 2) : 0 ?>%;"></div>
                                         <span><?= e($month['label']) ?></span>
                                     </div>
@@ -176,7 +176,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
                         <div class="status_chart">
                             <div class="status_circle" style="background: <?= $counts['total'] ? 'conic-gradient(rgb(139,18,16) 0 ' . $approvedEnd . '%, rgb(220,170,50) ' . $approvedEnd . '% ' . $pendingEnd . '%, rgb(150,150,150) ' . $pendingEnd . '% 100%)' : 'rgb(235,235,235)' ?>;" title="Approved <?= $counts['approved'] ?>, Pending <?= $counts['pending'] ?>, Rejected <?= $counts['rejected'] ?>">
                                 <div>
-                                    <strong><?= $counts['total'] ?></strong>
+                                    <strong data-report-count="<?= $counts['total'] ?>"><?= $counts['total'] ?></strong>
                                     <span>Total</span>
                                 </div>
                             </div>
@@ -184,17 +184,17 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
                                 <div>
                                     <span class="legend_dot approved"></span>
                                     <p>Approved</p>
-                                    <strong><?= $counts['approved'] ?> (<?= $counts['total'] ? round(100*$counts['approved']/$counts['total'], 1) : 0 ?>%)</strong>
+                                    <strong><span data-report-count="<?= $counts['approved'] ?>"><?= $counts['approved'] ?></span> (<span data-report-percent="<?= $counts['total'] ? round(100*$counts['approved']/$counts['total'], 1) : 0 ?>"><?= $counts['total'] ? round(100*$counts['approved']/$counts['total'], 1) : 0 ?></span>%)</strong>
                                 </div>
                                 <div>
                                     <span class="legend_dot pending"></span>
                                     <p>Pending</p>
-                                    <strong><?= $counts['pending'] ?> (<?= $counts['total'] ? round(100*$counts['pending']/$counts['total'], 1) : 0 ?>%)</strong>
+                                    <strong><span data-report-count="<?= $counts['pending'] ?>"><?= $counts['pending'] ?></span> (<span data-report-percent="<?= $counts['total'] ? round(100*$counts['pending']/$counts['total'], 1) : 0 ?>"><?= $counts['total'] ? round(100*$counts['pending']/$counts['total'], 1) : 0 ?></span>%)</strong>
                                 </div>
                                 <div>
                                     <span class="legend_dot rejected"></span>
                                     <p title="Includes administratively cancelled petition groups">Rejected</p>
-                                    <strong><?= $counts['rejected'] ?> (<?= $counts['total'] ? round(100*$counts['rejected']/$counts['total'], 1) : 0 ?>%)</strong>
+                                    <strong><span data-report-count="<?= $counts['rejected'] ?>"><?= $counts['rejected'] ?></span> (<span data-report-percent="<?= $counts['total'] ? round(100*$counts['rejected']/$counts['total'], 1) : 0 ?>"><?= $counts['total'] ? round(100*$counts['rejected']/$counts['total'], 1) : 0 ?></span>%)</strong>
                                 </div>
                             </div>
                         </div>
@@ -213,7 +213,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
                         <div class="subject_report_item">
                             <div class="subject_report_info">
                                 <strong><?= e($subject['subject_code'] . ' - ' . $subject['subject_name']) ?></strong>
-                                <span><?= (int)$subject['petition_count'] ?> <?= (int)$subject['petition_count'] === 1 ? 'petition' : 'petitions' ?></span>
+                                <span><span data-report-count="<?= (int)$subject['petition_count'] ?>"><?= (int)$subject['petition_count'] ?></span> <?= (int)$subject['petition_count'] === 1 ? 'petition' : 'petitions' ?></span>
                             </div>
                             <div class="subject_progress">
                                 <div style="width: <?= $counts['total'] ? round(100*$subject['petition_count']/$counts['total'], 2) : 0 ?>%;"></div>
@@ -238,6 +238,7 @@ $pendingEnd = $counts['total'] ? 100 * ($counts['approved'] + $counts['pending']
 
     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/admin_dropdown.js')) ?>"></script>
+    <script src="<?= e(url('/assets/js/admin_reports_animations.js') . '?v=' . filemtime(dirname(__DIR__) . '/assets/js/admin_reports_animations.js')) ?>"></script>
 
 </body>
 </html>

@@ -1,0 +1,3 @@
+program_code,curriculum_name,curriculum_version,effective_academic_year,subject_code,subject_title,academic_units,lecture_hours,laboratory_hours,curriculum_year_level,curriculum_semester,classification,prerequisite_subject_codes,prerequisite_verification_status,prerequisite_source_reference
+BSIT,BSIT Curriculum,REV-2025-2026,2025-2026,IT101,Introduction to Computing,3,3,0,1,1st Semester,required,,UNVERIFIED,Approved curriculum reference
+BSIT,BSIT Curriculum,REV-2025-2026,2025-2026,IT102,Computer Programming,3,2,3,1,2nd Semester,required,IT101,UNVERIFIED,Approved curriculum reference

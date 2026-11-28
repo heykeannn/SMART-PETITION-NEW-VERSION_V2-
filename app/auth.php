@@ -112,7 +112,7 @@ function request_otp(string $email, string $purpose = 'login'): void {
     $_SESSION['otp_challenge'] = $challenge;
     $_SESSION['otp_email'] = $email;
     $_SESSION['otp_sent_at'] = time();
-    $user = query("SELECT u.*, s.student_id FROM users u JOIN students s ON s.user_id=u.user_id WHERE u.email=? AND u.role='student' AND u.is_active=1", [$email])->fetch();
+    $user = query("SELECT u.*, s.student_id FROM users u JOIN students s ON s.user_id=u.user_id WHERE u.email=? AND u.role='student' AND u.is_active=1 AND s.is_deleted=0", [$email])->fetch();
     if (!$user && $purpose !== 'registration') { audit('otp_requested'); return; } // Identical browser flow for unregistered/inactive addresses.
     $otp = (string)random_int(100000, 999999);
     $pdo = db(); $pdo->beginTransaction();
@@ -142,7 +142,7 @@ function verify_otp(string $challenge, string $otp, string $purpose = 'login'): 
     if (!rate_limit('otp-verify-ip', $_SERVER['REMOTE_ADDR'] ?? '', 30, 900)) return null;
     $pdo = db(); $pdo->beginTransaction();
     try {
-        $row = query('SELECT o.*, u.user_id, u.is_active, u.role, u.auth_version FROM student_otps o JOIN students s ON s.student_id=o.student_id JOIN users u ON u.user_id=s.user_id WHERE o.challenge_id=? AND o.purpose=? FOR UPDATE', [$challenge, $purpose])->fetch();
+        $row = query('SELECT o.*, u.user_id, u.is_active, u.role, u.auth_version FROM student_otps o JOIN students s ON s.student_id=o.student_id JOIN users u ON u.user_id=s.user_id WHERE o.challenge_id=? AND o.purpose=? AND s.is_deleted=0 FOR UPDATE', [$challenge, $purpose])->fetch();
         if (!$row || !$row['is_active'] || $row['role'] !== 'student' || $row['consumed_at'] || $row['revoked_at'] || $row['attempts'] >= 5 || strtotime($row['expires_at']) <= time()) { $pdo->commit(); return null; }
         query('UPDATE student_otps SET attempts=attempts+1 WHERE challenge_id=?', [$challenge]);
         if (!preg_match('/^\d{6}$/D', $otp) || !password_verify(hash_hmac('sha256', $otp, app_key()), $row['otp_hash'])) {

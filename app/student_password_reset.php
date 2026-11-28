@@ -35,7 +35,7 @@ function complete_student_password_reset(string $password, string $confirm): voi
     $pdo = db();
     $pdo->beginTransaction();
     try {
-        $account = query("SELECT u.*, s.student_id FROM users u JOIN students s ON s.user_id=u.user_id WHERE u.user_id=? AND u.role='student' FOR UPDATE", [$pending['user_id']])->fetch();
+        $account = query("SELECT u.*, s.student_id FROM users u JOIN students s ON s.user_id=u.user_id WHERE u.user_id=? AND u.role='student' AND s.is_deleted=0 FOR UPDATE", [$pending['user_id']])->fetch();
         $otp = query("SELECT * FROM student_otps WHERE challenge_id=? AND purpose='password_reset' FOR UPDATE", [$pending['challenge']])->fetch();
         if (!$account || !$account['is_active'] || $account['email'] !== $pending['email']
             || (int)$account['auth_version'] !== $pending['auth_version']

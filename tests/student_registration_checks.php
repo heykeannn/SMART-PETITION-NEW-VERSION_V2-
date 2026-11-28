@@ -15,7 +15,7 @@ $beforeUsers = query('SELECT * FROM users ORDER BY user_id')->fetchAll();
 $beforeStudents = query('SELECT * FROM students ORDER BY student_id')->fetchAll();
 $beforeOtpCount = (int)query('SELECT COUNT(*) FROM student_otps')->fetchColumn();
 query('ALTER TABLE student_otps DROP INDEX idx_otp_registration_email, DROP COLUMN email, DROP COLUMN purpose, MODIFY student_id INT NOT NULL');
-$migration = preg_replace('/^--.*$/m', '', file_get_contents(dirname(__DIR__) . '/assets/database/migration_005_student_registration.sql'));
+$migration = preg_replace('/^--.*$/m', '', file_get_contents(dirname(__DIR__) . '/assets/database/migrations/005_student_account_registration.sql'));
 db()->exec($migration);
 expect_login($beforeUsers === query('SELECT * FROM users ORDER BY user_id')->fetchAll() && $beforeStudents === query('SELECT * FROM students ORDER BY student_id')->fetchAll() && $beforeOtpCount === (int)query('SELECT COUNT(*) FROM student_otps')->fetchColumn(), 'Migration preserves existing accounts, profiles and OTP records');
 $_SESSION = [];

@@ -1,0 +1,491 @@
+/* ==========================================================================
+   Shared dashboard skeleton loading
+   Used by every role dashboard after sign-in. The header and sidebar remain
+   interactive; only the main dashboard region is replaced by placeholders.
+   ========================================================================== */
+
+:root {
+    --evsu-skeleton-base: #e8ecf1;
+    --evsu-skeleton-highlight: #f7f9fb;
+    --evsu-skeleton-radius: 8px;
+    --evsu-skeleton-duration: 1.35s;
+}
+
+/* The scope keeps the real dashboard in normal flow so its height is reserved.
+   The skeleton is painted on top of it, which prevents layout shifting. */
+.skeleton_scope {
+    position: relative;
+}
+
+.skeleton_scope .skeleton_content {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.32s ease, visibility 0s linear 0s;
+}
+
+.skeleton_scope .skeleton_overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+/* Loading state is added to <html> by the shared script before the body is
+   parsed, so the real content is never painted behind the skeleton. */
+html.evsu-skeleton-loading .skeleton_scope .skeleton_content {
+    opacity: 0;
+    visibility: hidden;
+    user-select: none;
+    transition: opacity 0.32s ease, visibility 0s linear 0.32s;
+}
+
+html.evsu-skeleton-loading .skeleton_scope .skeleton_overlay {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease, visibility 0s linear 0s;
+}
+
+/* CSS-only safety net: if JavaScript fails after adding the loading class,
+   the dashboard still becomes visible instead of remaining hidden forever. */
+@keyframes evsu-skeleton-content-fallback {
+    to {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+@keyframes evsu-skeleton-overlay-fallback {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+html.evsu-skeleton-loading .skeleton_scope .skeleton_content {
+    animation: evsu-skeleton-content-fallback 0s linear 7s forwards;
+}
+
+html.evsu-skeleton-loading .skeleton_scope .skeleton_overlay {
+    animation: evsu-skeleton-overlay-fallback 0s linear 7s forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Placeholder primitives
+   -------------------------------------------------------------------------- */
+
+.skel_line,
+.skel_block {
+    display: block;
+    flex: 0 0 auto;
+    min-width: 0;
+    background-color: var(--evsu-skeleton-base);
+    background-image: linear-gradient(
+        100deg,
+        var(--evsu-skeleton-base) 20%,
+        var(--evsu-skeleton-highlight) 42%,
+        var(--evsu-skeleton-base) 64%
+    );
+    background-size: 220% 100%;
+    border-radius: var(--evsu-skeleton-radius);
+    animation: evsu-skeleton-shimmer var(--evsu-skeleton-duration) ease-in-out infinite;
+}
+
+.skel_line {
+    height: 12px;
+}
+
+.skel_block {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes evsu-skeleton-shimmer {
+    0% {
+        background-position: 180% 0;
+    }
+    100% {
+        background-position: -20% 0;
+    }
+}
+
+.skel_circle {
+    border-radius: 50%;
+}
+
+.skel_round {
+    border-radius: 999px;
+}
+
+.skel_stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.skel_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* Height helpers */
+.skel_h10 { height: 10px; }
+.skel_h11 { height: 11px; }
+.skel_h12 { height: 12px; }
+.skel_h13 { height: 13px; }
+.skel_h14 { height: 14px; }
+.skel_h16 { height: 16px; }
+.skel_h18 { height: 18px; }
+.skel_h20 { height: 20px; }
+.skel_h22 { height: 22px; }
+.skel_h24 { height: 24px; }
+.skel_h28 { height: 28px; }
+.skel_h30 { height: 30px; }
+.skel_h32 { height: 32px; }
+.skel_h34 { height: 34px; }
+.skel_h38 { height: 38px; }
+.skel_h40 { height: 40px; }
+
+/* Width helpers */
+.skel_w32 { width: 32px; }
+.skel_w40 { width: 40px; }
+.skel_w44 { width: 44px; }
+.skel_w56 { width: 56px; }
+.skel_w64 { width: 64px; }
+.skel_w70 { width: 70px; }
+.skel_w80 { width: 80px; }
+.skel_w90 { width: 90px; }
+.skel_w100 { width: 100px; }
+.skel_w110 { width: 110px; }
+.skel_w120 { width: 120px; }
+.skel_w140 { width: 140px; }
+.skel_w150 { width: 150px; }
+.skel_w160 { width: 160px; }
+.skel_w170 { width: 170px; }
+.skel_w180 { width: 180px; }
+.skel_w200 { width: 200px; }
+.skel_w220 { width: 220px; }
+.skel_w240 { width: 240px; }
+.skel_w260 { width: 260px; }
+.skel_w280 { width: 280px; }
+.skel_w300 { width: 300px; }
+.skel_w320 { width: 320px; }
+.skel_w340 { width: 340px; }
+.skel_w360 { width: 360px; }
+.skel_w420 { width: 420px; }
+.skel_w_full { width: 100%; }
+.skel_p40 { width: 40%; }
+.skel_p50 { width: 50%; }
+.skel_p60 { width: 60%; }
+.skel_p70 { width: 70%; }
+.skel_p75 { width: 75%; }
+.skel_p80 { width: 80%; }
+.skel_p90 { width: 90%; }
+.skel_p100 { width: 100%; }
+
+/* --------------------------------------------------------------------------
+   Shared dashboard card placeholders
+   -------------------------------------------------------------------------- */
+
+.skeleton_scope .skeleton_card {
+    background: #eef1f4 !important;
+    border-color: #e3e7ec !important;
+    border-left-color: #e3e7ec !important;
+    box-shadow: none !important;
+    color: transparent !important;
+}
+
+.skeleton_scope .skeleton_card .card_icon,
+.skeleton_scope .skeleton_card .enrollment_status_icon {
+    background-color: #e4e8ed !important;
+    color: transparent !important;
+}
+
+.skeleton_scope .skeleton_card .card_icon {
+    border-radius: 10px;
+}
+
+.skeleton_card_copy {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.skeleton_welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* The real dashboard's first-child margin collapses through .skeleton_content.
+   Cancel it on the absolutely positioned overlay so both layers align. */
+.skeleton_overlay .skeleton_welcome {
+    margin-top: 0;
+}
+
+.skeleton_welcome .skel_line {
+    max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Super Admin dashboard
+   -------------------------------------------------------------------------- */
+
+.skeleton_superadmin .dashboard_cards {
+    align-items: stretch;
+}
+
+/* --------------------------------------------------------------------------
+   Department Head dashboard
+   -------------------------------------------------------------------------- */
+
+.skeleton_department .dashboard_cards {
+    align-items: stretch;
+}
+
+.skeleton_department .dashboard_cards .skeleton_card {
+    min-height: 128px;
+}
+
+.skeleton_department .instructor_loading {
+    background-color: #ffffff;
+}
+
+.skeleton_department .instructor_item {
+    background-color: #ffffff;
+}
+
+.skeleton_department .instructor_item .skeleton_stack {
+    flex: 1 1 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Accounting dashboard
+   -------------------------------------------------------------------------- */
+
+.skeleton_accounting .report_section > .skel_line:first-child {
+    margin-bottom: 12px;
+}
+
+.skeleton_accounting .assessment_form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.skeleton_accounting .assessment_form .skel_line {
+    flex: 0 1 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Campus Director / Vice President / University President dashboards
+   -------------------------------------------------------------------------- */
+
+.skeleton_executive .report_section > .skel_line:first-child {
+    margin-bottom: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Shared table placeholders
+   -------------------------------------------------------------------------- */
+
+.skeleton_table .table_toolbar {
+    flex-wrap: wrap;
+}
+
+.skeleton_table_body {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.skeleton_table_head,
+.skeleton_table_row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+    align-items: center;
+    min-width: 720px;
+    padding: 14px 20px;
+}
+
+.skeleton_table_head {
+    background-color: rgb(246, 242, 242);
+    border-top: 1px solid rgba(156, 156, 156, 0.46);
+    border-bottom: 1px solid rgba(156, 156, 156, 0.46);
+}
+
+.skeleton_table_row {
+    border-bottom: 1px solid rgb(242, 242, 242);
+}
+
+.skeleton_table_row:last-child {
+    border-bottom: none;
+}
+
+.skeleton_executive .skeleton_table_row {
+    padding: 16px 20px;
+}
+
+.skeleton_accounting .skeleton_table_head,
+.skeleton_accounting .skeleton_table_row {
+    grid-template-columns: 1.1fr 1.6fr 1.2fr 0.5fr 0.9fr 0.9fr 0.8fr 0.5fr;
+    min-width: 860px;
+    padding: 10px 12px;
+}
+
+.skeleton_table_five .skeleton_table_head,
+.skeleton_table_five .skeleton_table_row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-width: 640px;
+}
+
+.skeleton_accounting .skeleton_table_five .skeleton_table_head,
+.skeleton_accounting .skeleton_table_five .skeleton_table_row {
+    grid-template-columns: 1.1fr 1.4fr 0.9fr 0.8fr 1.3fr;
+    min-width: 700px;
+}
+
+.skeleton_table .table_footer {
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* The Instructor Rate Management table is not wrapped in a card in the real
+   dashboard, so its placeholder keeps the same flat, bordered look. */
+.skeleton_table_plain {
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Student dashboard
+   -------------------------------------------------------------------------- */
+
+.skeleton_student .dashboard_cards {
+    align-items: stretch;
+}
+
+.skeleton_student .dashboard_cards .skeleton_card {
+    min-height: 128px;
+}
+
+.skeleton_student .enrollment_status.skeleton_card {
+    align-items: center;
+}
+
+.skeleton_student .enrollment_status_copy {
+    flex: 1 1 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Faculty dashboard
+   -------------------------------------------------------------------------- */
+
+.skeleton_faculty .skeleton_overlay {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.skeleton_faculty .skeleton_overlay .skel_line:last-child {
+    margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive adjustments
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .skeleton_table_head,
+    .skeleton_table_row {
+        min-width: 680px;
+    }
+
+    .skeleton_accounting .skeleton_table_head,
+    .skeleton_accounting .skeleton_table_row {
+        min-width: 780px;
+    }
+}
+
+@media (max-width: 700px) {
+    .skeleton_table .table_toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skeleton_table .table_toolbar .skel_line {
+        width: 100%;
+    }
+
+    .skeleton_department .instructor_item {
+        gap: 12px;
+    }
+
+    .skeleton_welcome .skel_w340,
+    .skeleton_welcome .skel_w360 {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+@media (max-width: 480px) {
+    .skel_w300,
+    .skel_w320,
+    .skel_w340,
+    .skel_w360,
+    .skel_w420 {
+        max-width: 100%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility and print
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .skel_line,
+    .skel_block {
+        animation: none;
+        background-image: none;
+        background-color: var(--evsu-skeleton-base);
+    }
+
+    .skeleton_scope .skeleton_content,
+    .skeleton_scope .skeleton_overlay {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .skeleton_overlay {
+        display: none !important;
+    }
+
+    .skeleton_scope .skeleton_content {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}
+
+/* If JavaScript is disabled, the loading class is never added. As an extra
+   guard, explicitly show the real content and hide placeholders. */
+@media screen {
+    html:not(.evsu-skeleton-loading) .skeleton_scope .skeleton_content {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    html:not(.evsu-skeleton-loading) .skeleton_scope .skeleton_overlay {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

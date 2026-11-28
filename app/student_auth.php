@@ -23,7 +23,7 @@ function student_login(string $number, string $password): ?array {
         || !rate_limit('student-login-account', strtolower($number), 10, 900)) {
         throw new DomainException('Too many login attempts. Please try again in 15 minutes.');
     }
-    $user = query("SELECT u.* FROM users u JOIN students s ON s.user_id=u.user_id WHERE (s.student_number=? OR u.email=?) AND u.role='student'", [$number, $number])->fetch();
+    $user = query("SELECT u.* FROM users u JOIN students s ON s.user_id=u.user_id WHERE (s.student_number=? OR u.email=?) AND u.role='student' AND s.is_deleted=0", [$number, $number])->fetch();
     $hash = $user['password_hash'] ?? '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
     $valid = password_verify($password, $hash);
     if (!$valid || !$user || !$user['is_active'] || !$user['email_verified_at']) {
@@ -76,7 +76,7 @@ function verify_registration_otp(string $challenge, string $otp): bool {
         return true;
     } catch (Throwable $error) { $pdo->rollBack(); throw $error; }
 }
-function complete_student_registration(string $first, string $last, int $program, int $year): array {
+function complete_student_registration(string $first, string $last, int $program, int $year, ?int $curriculumId = null, ?int $targetYear = null, ?string $targetSemester = null): array {
     $pending = $_SESSION['student_pending'] ?? [];
     if (($pending['purpose'] ?? '') !== 'registration' || ($pending['verified_until'] ?? 0) <= time()) throw new DomainException('Verify your email again before completing registration.');
     if (!valid_registration_email((string)($pending['email'] ?? ''))) {
@@ -86,6 +86,12 @@ function complete_student_registration(string $first, string $last, int $program
     }
     if ($first === '' || $last === '' || strlen($first) > 100 || strlen($last) > 100 || $year < 1 || $year > 32767
         || !query('SELECT 1 FROM programs WHERE program_id=? AND is_active=1', [$program])->fetchColumn()) throw new DomainException('Enter your name, select a valid active program, and enter a positive year level.');
+    if ($curriculumId !== null) {
+        $cur = query('SELECT 1 FROM curriculums WHERE curriculum_id=? AND program_id=? AND is_active=1', [$curriculumId, $program])->fetchColumn();
+        if (!$cur) throw new DomainException('Select a valid curriculum for the selected program.');
+    }
+    if ($targetYear !== null && ($targetYear < 1 || $targetYear > 3)) throw new DomainException('Target petition year level must be First through Third Year.');
+    if ($targetSemester !== null && !in_array($targetSemester, ['1st Semester','2nd Semester'], true)) throw new DomainException('Target petition semester must be First or Second Semester.');
     $pdo = db(); $pdo->beginTransaction();
     try {
         $otp = query("SELECT * FROM student_otps WHERE challenge_id=? AND purpose='registration' FOR UPDATE", [$pending['challenge']])->fetch();
@@ -93,6 +99,11 @@ function complete_student_registration(string $first, string $last, int $program
         query("INSERT INTO users (email,password_hash,role,email_verified_at) VALUES (?,?,'student',UTC_TIMESTAMP())", [$pending['email'], $pending['password_hash']]);
         $id = (int)$pdo->lastInsertId();
         query('INSERT INTO students (user_id,student_number,first_name,last_name,program_id,year_level) VALUES (?,?,?,?,?,?)', [$id,$pending['number'],$first,$last,$program,$year]);
+        $studentId = (int)query('SELECT student_id FROM students WHERE user_id=?', [$id])->fetchColumn();
+        if ($curriculumId !== null || $targetYear !== null || $targetSemester !== null) {
+            query('INSERT INTO student_academic_profiles (student_id, curriculum_id, target_petition_year_level, target_petition_semester) VALUES (?,?,?,?)',
+                [$studentId, $curriculumId, $targetYear, $targetSemester]);
+        }
         query('UPDATE student_otps SET revoked_at=UTC_TIMESTAMP() WHERE challenge_id=?', [$pending['challenge']]);
         audit('student_registered', $id);
         $user = query('SELECT * FROM users WHERE user_id=?', [$id])->fetch();

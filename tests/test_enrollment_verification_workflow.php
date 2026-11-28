@@ -69,7 +69,7 @@ try {
     putenv('DB_USERNAME=' . $testUser);
     putenv('DB_PASSWORD=' . $testPassword);
     putenv('APP_ENV=test');
-    $schema = str_replace('evsu_petition_system', $testDatabase, file_get_contents(dirname(__DIR__) . '/assets/database/schema.sql'));
+    $schema = str_replace('evsu_petition_system', $testDatabase, file_get_contents(dirname(__DIR__) . '/assets/database/schema/current_schema.sql'));
     foreach (explode(';', preg_replace('/^\s*--.*$/m', '', $schema)) as $statement) {
         if (trim($statement) !== '') $server->exec($statement);
     }

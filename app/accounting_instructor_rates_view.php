@@ -13,7 +13,7 @@
         <tr>
             <td><?= e($instructor['name']) ?><br><small><?= e($instructor['employee_number']) ?></small></td>
             <td><?= e($instructor['department_name'] ?? '') ?></td><td><?= e($instructor['academic_rank']) ?></td>
-            <td><?= $instructor['hourly_rate'] === null ? 'Not Set' : '₱'.e($instructor['hourly_rate']) ?></td>
+            <td><?= $instructor['hourly_rate'] === null ? 'Not Set' : e('₱' . number_format((float)$instructor['hourly_rate'], 2, '.', ',')) ?></td>
             <td><form method="post" class="assessment_form" action="<?= e(url('/accounting/accounting_dashboard.php')) ?>#instructor-rates">
                 <?= csrf_field() ?><input type="hidden" name="action" value="save_rate"><input type="hidden" name="faculty_id" value="<?= (int)$instructor['faculty_id'] ?>">
                 <label for="rate-<?= (int)$instructor['faculty_id'] ?>">Hourly rate for <?= e($instructor['name']) ?>

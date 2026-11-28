@@ -34,7 +34,7 @@
                     </div>
                     <div class="student_container">
                         <p><?= e($displayName) ?></p>
-                        <span class="dropdown_arrow">âŒ„</span>
+                        <span class="dropdown_arrow">⌄</span>
                     </div>
                     <div class="profile_dropdown" id="profileDropdown">
                         <div class="profile_info">
@@ -67,6 +67,7 @@
                     <?php messages($error); ?>
                     <?php if ($editing): ?><form method="post" action="<?= e(url('/student/student_settings.php')) ?>"><?= csrf_field() ?><?php endif; ?>
                     <div class="settings_grid">
+                        <?php if ($editing && isset($curriculumNotice) && $curriculumNotice !== ''): ?><p class="settings_notice settings_wide"><?= e($curriculumNotice) ?></p><?php endif; ?>
                         <?php foreach (['student_number'=>'Student ID', 'email'=>'Registered Email', 'program_name'=>'Academic Program'] as $key=>$label): ?>
                         <div class="settings_field <?= $key === 'program_name' ? 'settings_wide' : '' ?>">
                             <label for="<?= e($key) ?>"><?= e($label) ?></label>
@@ -82,6 +83,39 @@
                             <?php if ($editing && $key === 'middle_name' && !$hasMiddle): ?><small>Middle name editing is awaiting administrator setup.</small><?php endif; ?>
                         </div>
                         <?php endforeach; ?>
+                        <div class="settings_field settings_wide">
+                            <label for="curriculum_id">Applicable Curriculum</label>
+                            <?php if ($editing): ?>
+                            <select id="curriculum_id" name="curriculum_id">
+                                <option value="">Select curriculum</option>
+                                <?php foreach ($curriculums as $c): ?>
+                                    <option value="<?= (int)$c['curriculum_id'] ?>" <?= (string)($values['curriculum_id'] ?? '') === (string)$c['curriculum_id'] ? 'selected' : '' ?>><?= e($c['curriculum_name']) ?> <?= e($c['effective_academic_year'] ?? '') ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <?php else: ?><input id="curriculum_id" value="<?= e($academicProfile['curriculum_name'] ?? 'Not set') ?>" readonly><?php endif; ?>
+                        </div>
+                        <div class="settings_field">
+                            <label for="target_year_level">Target Petition Year Level</label>
+                            <?php if ($editing): ?>
+                            <select id="target_year_level" name="target_year_level">
+                                <option value="">Select</option>
+                                <?php foreach ([1=>'First Year',2=>'Second Year',3=>'Third Year'] as $y=>$l): ?>
+                                    <option value="<?= $y ?>" <?= (string)($values['target_year_level'] ?? '') === (string)$y ? 'selected' : '' ?>><?= e($l) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <?php else: ?><input id="target_year_level" value="<?= e($values['target_year_level'] ?? 'Not set') ?>" readonly><?php endif; ?>
+                        </div>
+                        <div class="settings_field">
+                            <label for="target_semester">Target Petition Semester</label>
+                            <?php if ($editing): ?>
+                            <select id="target_semester" name="target_semester">
+                                <option value="">Select</option>
+                                <?php foreach (['1st Semester','2nd Semester'] as $s): ?>
+                                    <option value="<?= e($s) ?>" <?= ($values['target_semester'] ?? '') === $s ? 'selected' : '' ?>><?= e($s) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <?php else: ?><input id="target_semester" value="<?= e($values['target_semester'] ?? 'Not set') ?>" readonly><?php endif; ?>
+                        </div>
                         <div class="settings_field">
                             <label for="year_level">Year Level</label>
                             <?php if ($editing): ?>
@@ -94,6 +128,26 @@
                             <?php else: ?><input id="year_level" value="Year <?= (int)$values['year_level'] ?>" readonly><?php endif; ?>
                         </div>
                     </div>
+                    <?php if ($editing && is_array($preview)): ?>
+                    <h3>Subject Preview</h3>
+                    <?php if (!$preview): ?><p>No subjects found for the selected curriculum target.</p><?php else: ?>
+                    <table border="1" cellpadding="6">
+                        <thead><tr><th>Code</th><th>Title</th><th>Year</th><th>Semester</th><th>Prerequisites</th></tr></thead>
+                        <tbody>
+                        <?php foreach ($preview as $s): ?>
+                            <?php $pr=subject_prerequisite_display((int)$selectedCurriculumId, (int)$s['curriculum_subject_id']); ?>
+                            <tr>
+                                <td><?= e($s['subject_code']) ?></td>
+                                <td><?= e($s['subject_name']) ?></td>
+                                <td><?= (int)$s['curriculum_year_level'] ?></td>
+                                <td><?= e($s['curriculum_semester']) ?></td>
+                                <td><?= e($pr['label'] ?? prerequisite_verification_label($pr['status'])) ?><?= $pr['items'] ? ': '.e(implode(', ', array_map(fn($r)=>$r['subject_code'], $pr['items']))) : '' ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                    <?php endif; ?>
+                    <?php endif; ?>
                     <?php if ($editing): ?>
                     <p class="settings_hint">Changing your year level does not change existing petitions or verified enrollment. Subject availability still depends on your program, verified term enrollment and the petition window.</p>
                     <div class="settings_actions"><button class="settings_primary" type="submit">Save Changes</button><a href="<?= e(url('/student/student_dashboard.php')) ?>">Cancel</a></div>

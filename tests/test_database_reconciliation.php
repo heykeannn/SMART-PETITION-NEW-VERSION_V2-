@@ -37,11 +37,11 @@ function request_test(int $actor,array $post=[],string $section='users',string $
 try {
     $server->exec('CREATE DATABASE '.$testDatabase.' CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'); $created=true;
     putenv('DB_DATABASE='.$testDatabase); putenv('DB_USERNAME='.$testUser); putenv('DB_PASSWORD='.$testPassword); putenv('APP_ENV=test');
-    $sql=str_replace('evsu_petition_system',$testDatabase,file_get_contents(dirname(__DIR__).'/assets/database/schema.sql'));
+    $sql=str_replace('evsu_petition_system',$testDatabase,file_get_contents(dirname(__DIR__).'/assets/database/schema/current_schema.sql'));
     // Reproduce the dump before group accounting was installed.
     $sql = explode('-- Incremental additions only.', $sql, 2)[0];
     foreach(explode(';',preg_replace('/^--.*$/m','',$sql)) as $stmt) if(trim($stmt)!=='') $server->exec($stmt);
-    $repair = file_get_contents(dirname(__DIR__).'/assets/database/migration_008_repair_group_assessments.sql');
+    $repair = file_get_contents(dirname(__DIR__).'/assets/database/migrations/008_petition_group_assessment_repair.sql');
     $repairStatements = explode(';', preg_replace('/^--.*$/m', '', $repair));
     foreach ($repairStatements as $stmt) if (trim($stmt) !== '') db()->exec($stmt);
     foreach ($repairStatements as $stmt) if (trim($stmt) !== '') db()->exec($stmt);
@@ -51,7 +51,7 @@ try {
         check((int)query('SELECT COUNT(*) FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=? AND CONSTRAINT_NAME=? AND COLUMN_NAME=? AND REFERENCED_TABLE_NAME=? AND REFERENCED_COLUMN_NAME=?', $fk)->fetchColumn() === 1, 'Repair installs correct foreign key '.$fk[1]);
     }
     db()->exec('DROP TABLE official_student_roster');
-    $rosterMigration=preg_replace('/^--.*$/m','',file_get_contents(dirname(__DIR__).'/assets/database/migration_009_official_student_roster.sql'));
+    $rosterMigration=preg_replace('/^--.*$/m','',file_get_contents(dirname(__DIR__).'/assets/database/migrations/009_official_student_roster.sql'));
     foreach(explode(';',$rosterMigration) as $stmt) if(trim($stmt)!=='') db()->exec($stmt);
     foreach(explode(';',$rosterMigration) as $stmt) if(trim($stmt)!=='') db()->exec($stmt);
     check(official_roster_table_exists() && (int)query('SELECT COUNT(*) FROM schema_versions WHERE version=9')->fetchColumn()===1,'Roster migration creates its table and reruns safely');

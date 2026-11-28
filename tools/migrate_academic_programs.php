@@ -32,7 +32,7 @@ try {
     if ($installed && !$force) {
         echo "Migration 013 is already installed.\n";
     } else {
-        $migrationFile = dirname(__DIR__) . '/assets/database/migration_013_academic_programs.sql';
+        $migrationFile = dirname(__DIR__) . '/assets/database/migrations/013_academic_program_management.sql';
         if (!is_file($migrationFile)) throw new RuntimeException('Migration definition file is missing.');
         foreach (['departments', 'programs', 'students', 'subject_programs'] as $table) {
             $check = $pdo->prepare('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=?');

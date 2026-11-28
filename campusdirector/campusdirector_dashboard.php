@@ -101,6 +101,8 @@ foreach ($rawGroups as $row) {
     <title>Campus Director | Dashboard</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/skeleton_loading.css')) ?>">
+    <script src="<?= e(asset_url('/assets/js/skeleton_loading.js')) ?>"></script>
 </head>
 <body>
 
@@ -146,8 +148,59 @@ foreach ($rawGroups as $row) {
                 </nav>
             </aside>
             <main class="content">
-                <div class="studentwelcome">
-                    <h3>EVSU Campus Director Approval Queue</h3>
+                <div class="skeleton_scope" data-skeleton="campus_director">
+                    <div class="skeleton_overlay skeleton_executive" aria-hidden="true">
+                        <div class="studentwelcome skeleton_welcome">
+                            <span class="skel_line skel_w320 skel_h34"></span>
+                            <span class="skel_line skel_w360 skel_h14"></span>
+                        </div>
+                        <div class="reports_container">
+                            <div class="report_section">
+                                <span class="skel_line skel_w160 skel_h16"></span>
+                                <div class="dashboard_cards skeleton_cards">
+                                    <?php for ($i = 0; $i < 3; $i++): ?>
+                                        <div class="report_card skeleton_card">
+                                            <span class="skel_line skel_w110 skel_h12"></span>
+                                            <span class="skel_line skel_w90 skel_h30"></span>
+                                        </div>
+                                    <?php endfor; ?>
+                                </div>
+                            </div>
+                            <div class="report_section">
+                                <span class="skel_line skel_w190 skel_h16"></span>
+                                <div class="table_card_container skeleton_table">
+                                    <div class="table_toolbar">
+                                        <span class="skel_line skel_w280 skel_h38"></span>
+                                        <span class="skel_line skel_w160 skel_h38"></span>
+                                    </div>
+                                    <div class="skeleton_table_body">
+                                        <div class="skeleton_table_head">
+                                            <?php for ($i = 0; $i < 6; $i++): ?>
+                                                <span class="skel_line skel_w70 skel_h11"></span>
+                                            <?php endfor; ?>
+                                        </div>
+                                        <?php for ($row = 0; $row < 5; $row++): ?>
+                                            <div class="skeleton_table_row">
+                                                <span class="skel_line skel_w90 skel_h12"></span>
+                                                <span class="skel_line skel_w120 skel_h12"></span>
+                                                <span class="skel_line skel_w40 skel_h12"></span>
+                                                <span class="skel_line skel_w100 skel_h12"></span>
+                                                <span class="skel_line skel_w80 skel_h22 skel_round"></span>
+                                                <span class="skel_line skel_w44 skel_h26"></span>
+                                            </div>
+                                        <?php endfor; ?>
+                                    </div>
+                                    <div class="table_footer">
+                                        <span class="skel_line skel_w180 skel_h12"></span>
+                                        <span class="skel_line skel_w90 skel_h30 skel_round"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skeleton_content" data-skeleton-content>
+                        <div class="studentwelcome">
+                            <h3>EVSU Campus Director Approval Queue</h3>
                     <p>Review petition requests requiring your approval or action.</p>
                 </div>
                 <div class="reports_container">
@@ -231,7 +284,7 @@ foreach ($rawGroups as $row) {
                                                         </span>
                                                     </td>
                                                     <td class="text_center">
-                                                        <button type="button" class="btn_open">Open</button>
+                                                        <a href="<?= e(url('/campusdirector/view_petition.php?id=' . (int)$row['group_id'])) ?>" class="btn_open">Open</a>
                                                     </td>
                                                 </tr>
                                             <?php endforeach; ?>
@@ -260,6 +313,8 @@ foreach ($rawGroups as $row) {
                                 </div>
                             <?php endif; ?>
                         </div>
+                    </div>
+                    </div>
                     </div>
                 </div>
             </main>

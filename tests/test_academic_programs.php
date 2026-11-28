@@ -21,7 +21,7 @@ function migrate_catalog(bool $success = true): void {
 }
 try {
     $pdo->exec('CREATE DATABASE `' . $name . '`'); $created = true;
-    $schema = str_replace('evsu_petition_system', $name, file_get_contents(dirname(__DIR__) . '/assets/database/schema.sql'));
+    $schema = str_replace('evsu_petition_system', $name, file_get_contents(dirname(__DIR__) . '/assets/database/schema/current_schema.sql'));
     $pdo->exec($schema);
     foreach (['DB_DATABASE'=>$name,'DB_USERNAME'=>$user,'DB_PASSWORD'=>$pass,'MIGRATE_DB_USERNAME'=>$user,'MIGRATE_DB_PASSWORD'=>$pass] as $key=>$value) putenv($key . '=' . $value);
     migrate_catalog();

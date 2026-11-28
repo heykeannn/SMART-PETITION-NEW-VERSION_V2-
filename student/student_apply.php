@@ -65,10 +65,11 @@ require dirname(__DIR__) . '/app/apply_petition.php';
                     <button onclick="paymentAssessment()">Payment Assessment</button>
                 </nav>
             </aside>
-            <main class="content"><?php messages($error); if (!$subjects): ?><p class="auth_message"><?= e($subjectAvailabilityMessage) ?></p><?php endif; ?>
+            <main class="content"><?php messages($error); if (!$subjects): ?><p class="auth_message"><?= e($subjectAvailabilityMessage) ?> <a href="<?= e(url('/student/student_settings.php')) ?>">Open Student Settings</a></p><?php endif; ?>
                 <div class="content_title">
                     <h3>Apply for Petition</h3>
-                    <p>Upload your grade proof. Staff will review your document and eligibility.</p>
+                    <p>Choose from subjects matched to your saved academic preferences, then upload your grade proof for staff review.</p>
+                    <?php if (($academicResolution['state'] ?? '') === 'ready'): ?><p class="academic_readonly">Target: <?= e($targetYearLabels[(int)$academicProfile['target_petition_year_level']] . ' · ' . $academicProfile['target_petition_semester']) ?> · Curriculum: <?= e($academicProfile['curriculum_name']) ?> · <a href="<?= e(url('/student/student_settings.php')) ?>">Change in Student Settings</a></p><?php endif; ?>
                 </div>
                 <form action="<?= e(url('/student/student_apply.php')) ?>" method="post" enctype="multipart/form-data">
 <?= csrf_field() ?>
@@ -83,7 +84,7 @@ require dirname(__DIR__) . '/app/apply_petition.php';
                                     <select name="subject" id="subject" required disabled>
                                         <option value="">Choose a subject</option>
                                         <?php foreach($subjects as $subject): ?>
-                                            <option value="<?= $subject['subject_id'] ?>" data-semester="<?= (int)$subject['semester_id'] ?>" data-subject-code="<?= e($subject['subject_code']) ?>" data-subject-name="<?= e($subject['subject_name']) ?>">
+                                            <option value="<?= (int)$subject['subject_id'] ?>" data-semester="<?= (int)$subject['semester_id'] ?>" data-subject-code="<?= e($subject['subject_code']) ?>" data-subject-name="<?= e($subject['subject_name']) ?>" data-prerequisite-status="<?= e($subject['prerequisite_status']) ?>">
                                                 <?= htmlspecialchars($subject['subject_code']) ?> - <?= htmlspecialchars($subject['subject_name']) ?>
                                             </option>
                                         <?php endforeach; ?>
@@ -174,7 +175,8 @@ require dirname(__DIR__) . '/app/apply_petition.php';
                                 <div class="readme2">
                                     <h4>Eligibility Requirements</h4>
                                     <ul>
-                                        <li>Subject must have been previously failed, dropped, or incomplete.</li>
+                                        <li>Subject must match your saved program, curriculum, target year level, and target semester.</li>
+                                        <li>Subject must be within the First–Third Year, First or Second Semester petition scope.</li>
                                         <li>Subject is not offered in the current term's regular block.</li>
                                         <li>Uploaded proof must match the encoded grade.</li>
                                         <li>Student must be officially enrolled for the term.</li>

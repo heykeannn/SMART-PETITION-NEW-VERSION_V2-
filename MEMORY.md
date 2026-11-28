@@ -1,0 +1,5 @@
+- paos-implementation-progress — PAOS implementation progress checkpoint and defect recovery log
+- acounting-certification-gap — Fix: publication = authorized financial snapshot for PAOS v2
+- pdf-footer-page-totals — Fix: Added AliasNbPages() to TCPDF for correct multipage totals
+- paos-can-view-accounting-scope — Fix: Restricted accounting role to groups with issued assessment only
+- paos-mark-closed-actor-reason — Fix: paos_mark_closed() now records actor_user_id, closure_reason, closed_at

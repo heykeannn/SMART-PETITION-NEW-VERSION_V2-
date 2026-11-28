@@ -43,7 +43,7 @@ try {
     $server = new PDO('mysql:host=' . env('DB_HOST', '127.0.0.1') . ';port=' . env('DB_PORT', '3306') . ';charset=utf8mb4', $username, $password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     $server->exec('CREATE DATABASE ' . $database);
     putenv('DB_DATABASE=' . $database); putenv('DB_USERNAME=' . $username); putenv('DB_PASSWORD=' . $password);
-    $schema = str_replace('evsu_petition_system', $database, (string)file_get_contents(dirname(__DIR__) . '/assets/database/schema.sql'));
+    $schema = str_replace('evsu_petition_system', $database, (string)file_get_contents(dirname(__DIR__) . '/assets/database/schema/current_schema.sql'));
     foreach (explode(';', preg_replace('/^\s*--.*$/m', '', $schema)) as $statement) if (trim($statement) !== '') $server->exec($statement);
 
     require_once dirname(__DIR__) . '/app/bootstrap.php';

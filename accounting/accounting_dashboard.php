@@ -45,6 +45,8 @@ foreach ($obligations as $obligation) {
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/accounting_workflow.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/skeleton_loading.css')) ?>">
+    <script src="<?= e(asset_url('/assets/js/skeleton_loading.js')) ?>"></script>
 </head>
 <body>
     <div class="main">
@@ -89,37 +91,118 @@ foreach ($obligations as $obligation) {
                     <button type="button" onclick="document.getElementById('instructor-rates').scrollIntoView()">Instructor Rates</button>
                     <button type="button" onclick="accountingAssessments()">Assessments</button>
                     <button type="button" onclick="accountingPayment()">Payment Verification</button>
+                    <button type="button" onclick="paosDocuments()">PAOS Documents</button>
                 </nav>
             </aside>
             <main class="content">
-                <div class="studentwelcome">
-                    <h3>Accounting Dashboard</h3>
-                    <p>Automatic fee computation and payment verification</p>
-                </div>
-                <div class="reports_container">
-                    <div class="report_section">
-                        <h4 class="section_title">Petition Overview</h4>
-                        <div class="dashboard_cards">
-                            <div id="card2" class="report_card">
-                                <span>FOR ASSESSMENT</span>
-                                <h2><?= $forAssessment ?></h2>
+                <div class="skeleton_scope" data-skeleton="accounting">
+                    <div class="skeleton_overlay skeleton_accounting" aria-hidden="true">
+                        <div class="studentwelcome skeleton_welcome">
+                            <span class="skel_line skel_w260 skel_h34"></span>
+                            <span class="skel_line skel_w320 skel_h14"></span>
+                        </div>
+                        <div class="reports_container">
+                            <div class="report_section">
+                                <span class="skel_line skel_w160 skel_h16"></span>
+                                <div class="dashboard_cards skeleton_cards">
+                                    <?php for ($i = 0; $i < 4; $i++): ?>
+                                        <div class="report_card skeleton_card">
+                                            <span class="skel_line skel_w110 skel_h12"></span>
+                                            <span class="skel_line skel_w140 skel_h30"></span>
+                                        </div>
+                                    <?php endfor; ?>
+                                </div>
                             </div>
-                            <div id="card3" class="report_card">
-                                <span>AWAITING PAYMENT</span>
-                                <h2><?= $awaitingPayment ?></h2>
+                            <div class="report_section">
+                                <span class="skel_line skel_w260 skel_h16"></span>
+                                <div class="table_card_container skeleton_table">
+                                    <div class="table_toolbar">
+                                        <span class="skel_line skel_w280 skel_h38"></span>
+                                        <span class="skel_line skel_w160 skel_h38"></span>
+                                    </div>
+                                    <div class="skeleton_table_body">
+                                        <div class="skeleton_table_head">
+                                            <?php for ($i = 0; $i < 8; $i++): ?>
+                                                <span class="skel_line skel_w70 skel_h11"></span>
+                                            <?php endfor; ?>
+                                        </div>
+                                        <?php for ($row = 0; $row < 5; $row++): ?>
+                                            <div class="skeleton_table_row">
+                                                <span class="skel_line skel_w80 skel_h12"></span>
+                                                <span class="skel_line skel_w120 skel_h12"></span>
+                                                <span class="skel_line skel_w100 skel_h12"></span>
+                                                <span class="skel_line skel_w40 skel_h12"></span>
+                                                <span class="skel_line skel_w70 skel_h12"></span>
+                                                <span class="skel_line skel_w80 skel_h12"></span>
+                                                <span class="skel_line skel_w70 skel_h22 skel_round"></span>
+                                                <span class="skel_line skel_w44 skel_h26"></span>
+                                            </div>
+                                        <?php endfor; ?>
+                                    </div>
+                                    <div class="table_footer">
+                                        <span class="skel_line skel_w160 skel_h12"></span>
+                                    </div>
+                                </div>
                             </div>
-                            <div id="card4" class="report_card">
-                                <span>TOTAL ASSESSED</span>
-                                <h2>₱<?= e(cents_decimal($assessedCents)) ?></h2>
-                            </div>
-                            <div id="card5" class="report_card">
-                                <span>TOTAL COLLECTED</span>
-                                <h2>₱<?= e(cents_decimal($collectedCents)) ?></h2>
+                            <div class="report_section">
+                                <span class="skel_line skel_w240 skel_h16"></span>
+                                <span class="skel_line skel_w420 skel_h13"></span>
+                                <div class="assessment_form">
+                                    <span class="skel_line skel_w280 skel_h38"></span>
+                                    <span class="skel_line skel_w90 skel_h34"></span>
+                                </div>
+                                <div class="table_responsive skeleton_table skeleton_table_five skeleton_table_plain" data-skeleton-mirror="#instructor-rates .table_responsive">
+                                    <div class="skeleton_table_body">
+                                        <div class="skeleton_table_head">
+                                            <?php for ($i = 0; $i < 5; $i++): ?>
+                                                <span class="skel_line skel_w70 skel_h11"></span>
+                                            <?php endfor; ?>
+                                        </div>
+                                        <?php for ($row = 0; $row < 4; $row++): ?>
+                                            <div class="skeleton_table_row">
+                                                <span class="skel_line skel_w120 skel_h12"></span>
+                                                <span class="skel_line skel_w110 skel_h12"></span>
+                                                <span class="skel_line skel_w80 skel_h12"></span>
+                                                <span class="skel_line skel_w70 skel_h12"></span>
+                                                <span class="skel_line skel_w140 skel_h30"></span>
+                                            </div>
+                                        <?php endfor; ?>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <?php require dirname(__DIR__) . '/app/accounting_table.php'; ?>
-                    <?php require dirname(__DIR__) . '/app/accounting_instructor_rates_view.php'; ?>
+                    <div class="skeleton_content" data-skeleton-content>
+                        <div class="studentwelcome">
+                            <h3>Accounting Dashboard</h3>
+                            <p>Automatic fee computation and payment verification</p>
+                        </div>
+                        <div class="reports_container">
+                            <div class="report_section">
+                                <h4 class="section_title">Petition Overview</h4>
+                                <div class="dashboard_cards">
+                                    <div id="card2" class="report_card">
+                                        <span>FOR ASSESSMENT</span>
+                                        <h2><?= $forAssessment ?></h2>
+                                    </div>
+                                    <div id="card3" class="report_card">
+                                        <span>AWAITING PAYMENT</span>
+                                        <h2><?= $awaitingPayment ?></h2>
+                                    </div>
+                                    <div id="card4" class="report_card">
+                                        <span>TOTAL ASSESSED</span>
+                                        <h2><?= e('₱' . number_format((float) cents_decimal($assessedCents), 2, '.', ',')) ?></h2>
+                                    </div>
+                                    <div id="card5" class="report_card">
+                                        <span>TOTAL COLLECTED</span>
+                                        <h2><?= e('₱' . number_format((float) cents_decimal($collectedCents), 2, '.', ',')) ?></h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php require dirname(__DIR__) . '/app/accounting_table.php'; ?>
+                            <?php require dirname(__DIR__) . '/app/accounting_instructor_rates_view.php'; ?>
+                        </div>
+                    </div>
                 </div>
             </main>
         </div>

@@ -1,5 +1,12 @@
 # Project scan - 26 October 2026
 
+> **Historical-record note (2026-11-26):** this dated report is preserved as
+> written, including pre-reorganization SQL filenames and line numbers. The
+> current locations are `assets/database/schema/current_schema.sql`,
+> `assets/database/legacy/v2_schema_proposal.sql`, and
+> `assets/database/legacy/legacy_schema.sql`. See
+> `assets/database/documentation/MIGRATION_HISTORY.md`.
+
 The project has an authentication and petition-submission foundation, but the end-to-end petition workflow remains incomplete. The normal submission form is blocked by a missing CSRF token. The principal findings in [the 18 October audit](SYSTEM_AUDIT_2026-10-18.md) remain applicable to the inspected source.
 
 This scan changes no application code, configuration, or database records. This report is the only added project file.

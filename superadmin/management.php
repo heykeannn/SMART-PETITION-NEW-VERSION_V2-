@@ -2,8 +2,9 @@
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 require_once dirname(__DIR__) . '/app/academic_setup.php';
+require_once dirname(__DIR__) . '/app/student_records.php';
 $pageRole = 'superadmin'; require dirname(__DIR__) . '/app/page.php';
-$section = in_array($_GET['section'] ?? 'users', ['users','subjects','instructors','academic','academic_setup'], true) ? ($_GET['section'] ?? 'users') : 'users';
+$section = in_array($_GET['section'] ?? 'users', ['users','students','subjects','instructors','academic','academic_setup'], true) ? ($_GET['section'] ?? 'users') : 'users';
 $departments = query('SELECT * FROM departments ORDER BY department_code')->fetchAll();
 $programs = query('SELECT p.*, d.department_code FROM programs p JOIN departments d ON d.department_id=p.department_id ORDER BY p.program_code')->fetchAll();
 $subjects = $section === 'subjects' ? query('SELECT s.*, d.department_code FROM subjects s JOIN departments d ON d.department_id=s.department_id ORDER BY s.subject_code')->fetchAll() : [];
@@ -13,7 +14,10 @@ $semesters = $section === 'academic_setup' ? query('SELECT * FROM semesters ORDE
 $selectedSemesterId = $section === 'academic_setup' ? filter_var($_GET['semester_id'] ?? null, FILTER_VALIDATE_INT) : false;
 if ($section === 'academic_setup' && !$selectedSemesterId && $semesters) $selectedSemesterId = (int)$semesters[0]['semester_id'];
 $offeringSubjects = $section === 'academic_setup' && $selectedSemesterId ? query('SELECT s.subject_id,s.subject_code,s.subject_name,o.accepts_petitions,o.is_regular_offered FROM subjects s LEFT JOIN subject_offerings o ON o.subject_id=s.subject_id AND o.semester_id=? WHERE s.is_active=1 ORDER BY s.subject_code', [$selectedSemesterId])->fetchAll() : [];
-$students = $section === 'academic_setup' ? query('SELECT s.student_id,s.student_number,s.first_name,s.last_name,p.program_code FROM students s JOIN programs p ON p.program_id=s.program_id ORDER BY s.student_number')->fetchAll() : [];
+$students = $section === 'academic_setup' ? query('SELECT s.student_id,s.student_number,s.first_name,s.last_name,p.program_code FROM students s JOIN programs p ON p.program_id=s.program_id WHERE s.is_deleted=0 ORDER BY s.student_number')->fetchAll() : [];
+$studentRows = $section === 'students' ? query("SELECT s.student_id,s.student_number,s.first_name,s.last_name,s.year_level,s.is_deleted,p.program_code,
+  (SELECT COUNT(*) FROM petition_group_members pgm WHERE pgm.student_id=s.student_id) AS petition_count
+  FROM students s JOIN programs p ON p.program_id=s.program_id WHERE s.is_deleted=0 ORDER BY s.student_number")->fetchAll() : [];
 $enrollments = $section === 'academic_setup' ? query("SELECT en.student_id,en.semester_id,en.status,en.verified_at,s.student_number,CONCAT(s.first_name,' ',s.last_name) name,p.program_code,t.academic_year,t.semester FROM student_term_enrollments en JOIN students s ON s.student_id=en.student_id JOIN programs p ON p.program_id=s.program_id JOIN semesters t ON t.semester_id=en.semester_id ORDER BY t.academic_year DESC,t.semester_id DESC,s.student_number LIMIT 200")->fetchAll() : [];
 $pendingEnrollments = $section === 'academic_setup' ? pending_enrollment_students() : [];
 $rosterAvailable = $section === 'academic_setup' ? official_roster_table_exists() : false;
@@ -115,7 +119,7 @@ function input(string $name, string $label, string $value = '', bool $required =
 
                 <!-- Section Tabs -->
                 <nav class="section_tabs">
-                    <?php foreach(['users' => 'Users', 'subjects' => 'Subjects', 'instructors' => 'Instructors', 'academic' => 'Departments &amp; Programs', 'academic_setup' => 'Academic Setup'] as $key => $label): ?>
+                    <?php foreach(['users' => 'Users', 'students' => 'Students', 'subjects' => 'Subjects', 'instructors' => 'Instructors', 'academic' => 'Departments &amp; Programs', 'academic_setup' => 'Academic Setup'] as $key => $label): ?>
                     <a class="section_tab<?= $section === $key ? ' active' : '' ?>" href="<?= e(url('/superadmin/management.php?section='.$key)) ?>">
                         <?= $label ?>
                     </a>
@@ -286,6 +290,255 @@ function input(string $name, string $label, string $value = '', bool $required =
                     </div>
                 </div>
 
+                <?php elseif($section === 'students'): ?>
+                <div class="mgt_card">
+                    <h2><i class="fa-solid fa-user-graduate"></i>Student Records</h2>
+                    <div class="table_wrapper">
+                    <table class="mgt_table">
+                        <thead><tr><th>Student No.</th><th>Name</th><th>Program</th><th>Year</th><th>Petitions</th><th>Action</th></tr></thead>
+                        <tbody>
+                        <?php foreach($studentRows as $row): $impact = student_deletion_impact((int)$row['student_id']) ?? []; ?>
+                        <tr>
+                            <td><?= e($row['student_number']) ?></td>
+                            <td><?= e($row['first_name'] . ' ' . $row['last_name']) ?></td>
+                            <td><?= e($row['program_code']) ?></td>
+                            <td><?= (int)$row['year_level'] ?></td>
+                            <td><?= (int)$row['petition_count'] ?></td>
+                            <td>
+                                <button type="button" class="btn_danger js_delete_student"
+                                    data-student-id="<?= (int)$row['student_id'] ?>"
+                                    data-student-name="<?= e($row['first_name'] . ' ' . $row['last_name']) ?>"
+                                    data-student-number="<?= e($row['student_number']) ?>"
+                                    data-program="<?= e($row['program_code']) ?>"
+                                    data-year="<?= (int)$row['year_level'] ?>"
+                                    data-petitions="<?= (int)($impact['petitions'] ?? $row['petition_count']) ?>"
+                                    data-active-petitions="<?= (int)($impact['active_petitions'] ?? 0) ?>"
+                                    data-shared-groups="<?= (int)($impact['shared_groups'] ?? 0) ?>"
+                                    data-payments="<?= (int)($impact['payments'] ?? 0) ?>"
+                                    data-paos="<?= (int)($impact['paos_documents'] ?? 0) ?>"
+                                    data-proofs="<?= (int)($impact['academic_proofs'] ?? 0) ?>"
+                                    data-petition-documents="<?= (int)($impact['petition_documents'] ?? 0) ?>"
+                                    data-enrollments="<?= (int)($impact['enrollments'] ?? 0) ?>"
+                                    data-subject-records="<?= (int)($impact['subject_records'] ?? 0) ?>"
+                                    data-notifications="<?= (int)($impact['notifications'] ?? 0) ?>">
+                                    <i class="fa-solid fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                        <?php if(empty($studentRows)): ?>
+                        <tr><td colspan="6"><div class="empty_state"><p>No active student records found.</p></div></td></tr>
+                        <?php endif; ?>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+
+                <!-- First confirmation: identity and impact summary -->
+                <div class="reset_modal" id="deleteStudentIntroModal" role="dialog" aria-modal="true" aria-labelledby="deleteStudentIntroTitle" hidden>
+                    <div class="reset_modal_content">
+                        <div class="reset_modal_header">
+                            <h2 id="deleteStudentIntroTitle">Delete Student Record</h2>
+                            <button type="button" class="reset_modal_close js_delete_student_cancel" aria-label="Close delete student dialog">&times;</button>
+                        </div>
+                        <div class="reset_modal_body">
+                            <div class="reset_identity">
+                                <div class="reset_identity_row"><span>Student Number:</span><strong id="ds_number"></strong></div>
+                                <div class="reset_identity_row"><span>Student Name:</span><strong id="ds_name"></strong></div>
+                                <div class="reset_identity_row"><span>Program:</span><strong id="ds_program"></strong></div>
+                                <div class="reset_identity_row"><span>Year Level:</span><strong id="ds_year"></strong></div>
+                                <div class="reset_identity_row"><span>Number of Petitions:</span><strong id="ds_petitions"></strong></div>
+                                <div class="reset_identity_row"><span>Affected Records:</span><strong id="ds_impact"></strong></div>
+                            </div>
+                            <p class="auth_message">Are you sure you want to delete this student account? This action may affect associated student records and petition data.</p>
+                            <div class="reset_modal_footer">
+                                <button type="button" class="btn_reset_cancel js_delete_student_cancel">Cancel</button>
+                                <button type="button" class="btn_primary" id="ds_continue">Continue</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second confirmation: exact DELETE text and administrator password -->
+                <div class="reset_modal" id="deleteStudentConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteStudentConfirmTitle" hidden>
+                    <div class="reset_modal_content">
+                        <div class="reset_modal_header">
+                            <h2 id="deleteStudentConfirmTitle">Confirm Student Deletion</h2>
+                            <button type="button" class="reset_modal_close js_delete_student_cancel" aria-label="Close delete student dialog">&times;</button>
+                        </div>
+                        <form method="post" action="<?= e(url('/superadmin/management_action.php')) ?>" id="deleteStudentForm" class="reset_modal_body">
+                            <?= csrf_field() ?>
+                            <input type="hidden" name="action" value="delete_student">
+                            <input type="hidden" name="section" value="students">
+                            <input type="hidden" name="student_id" id="ds_student_id">
+                            <p class="auth_message">Please confirm this action. Deleting this student account will remove access to the system and may affect associated records. This action may not be reversible.</p>
+                            <label class="reset_password_label">Reason for deletion (required)
+                                <textarea name="deletion_reason" id="ds_reason" class="delete_modal_textarea" required maxlength="255" rows="3"></textarea>
+                            </label>
+                            <p><strong>Second confirmation:</strong> Type <code>DELETE</code> exactly.</p>
+                            <label class="reset_password_label">Confirmation text
+                                <input type="text" name="confirm_text" id="ds_confirm" autocomplete="off" required>
+                            </label>
+                            <label class="reset_password_label">Administrator password
+                                <span class="employee_password_field">
+                                    <input type="password" name="admin_password" id="ds_password" autocomplete="current-password" required>
+                                    <button type="button" class="employee_password_toggle" aria-label="Show password" aria-pressed="false"><img src="<?= e(url('/assets/icons/showpass.png')) ?>" alt="" aria-hidden="true"></button>
+                                </span>
+                            </label>
+                            <p class="reset_password_error" id="ds_error" role="alert" hidden></p>
+                            <div class="reset_modal_footer">
+                                <button type="button" class="btn_reset_cancel js_delete_student_cancel">Cancel</button>
+                                <button type="submit" class="btn_danger" id="ds_submit" disabled><span id="ds_submit_label">Confirm Deletion</span></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <script>
+                (function(){
+                    const introModal = document.getElementById('deleteStudentIntroModal');
+                    const confirmModal = document.getElementById('deleteStudentConfirmModal');
+                    const form = document.getElementById('deleteStudentForm');
+                    if (!introModal || !confirmModal || !form) return;
+
+                    const studentId = document.getElementById('ds_student_id');
+                    const number = document.getElementById('ds_number');
+                    const name = document.getElementById('ds_name');
+                    const program = document.getElementById('ds_program');
+                    const year = document.getElementById('ds_year');
+                    const petitions = document.getElementById('ds_petitions');
+                    const impact = document.getElementById('ds_impact');
+                    const reason = document.getElementById('ds_reason');
+                    const confirmation = document.getElementById('ds_confirm');
+                    const password = document.getElementById('ds_password');
+                    const submit = document.getElementById('ds_submit');
+                    const submitLabel = document.getElementById('ds_submit_label');
+                    const errorMessage = document.getElementById('ds_error');
+                    let opener = null;
+                    let isSubmitting = false;
+
+                    function openModal(modal) {
+                        modal.hidden = false;
+                        modal.classList.add('show');
+                        document.body.classList.add('reset_modal_open');
+                    }
+
+                    function closeModal(modal) {
+                        modal.classList.remove('show');
+                        modal.hidden = true;
+                        if (!document.querySelector('.reset_modal.show')) {
+                            document.body.classList.remove('reset_modal_open');
+                        }
+                    }
+
+                    function resetForm() {
+                        form.reset();
+                        isSubmitting = false;
+                        submit.disabled = true;
+                        submit.classList.remove('is_loading');
+                        submitLabel.textContent = 'Confirm Deletion';
+                        confirmation.setCustomValidity('');
+                        errorMessage.hidden = true;
+                        errorMessage.textContent = '';
+                        form.querySelectorAll('.employee_password_field input').forEach(function (field) {
+                            field.type = 'password';
+                        });
+                    }
+
+                    function closeAll() {
+                        closeModal(confirmModal);
+                        closeModal(introModal);
+                        resetForm();
+                        if (opener) opener.focus();
+                    }
+
+                    function updateSummary(button) {
+                        number.textContent = button.dataset.studentNumber || '';
+                        name.textContent = button.dataset.studentName || '';
+                        program.textContent = button.dataset.program || '';
+                        year.textContent = button.dataset.year ? 'Year ' + button.dataset.year : '';
+                        petitions.textContent = button.dataset.petitions || '0';
+                        const uploaded = Number(button.dataset.proofs || 0) + Number(button.dataset.petitionDocuments || 0);
+                        impact.textContent =
+                            'Petitions: ' + (button.dataset.petitions || 0) +
+                            ' (' + (button.dataset.activePetitions || 0) + ' active); ' +
+                            'shared groups: ' + (button.dataset.sharedGroups || 0) + '; ' +
+                            'payments: ' + (button.dataset.payments || 0) + '; ' +
+                            'PAOS documents: ' + (button.dataset.paos || 0) + '; ' +
+                            'uploaded requirements: ' + uploaded + '; ' +
+                            'enrollments: ' + (button.dataset.enrollments || 0) + '; ' +
+                            'subject records: ' + (button.dataset.subjectRecords || 0) + '; ' +
+                            'notifications: ' + (button.dataset.notifications || 0) + '.';
+                    }
+
+                    document.querySelectorAll('.js_delete_student').forEach(function (button) {
+                        button.addEventListener('click', function () {
+                            opener = button;
+                            resetForm();
+                            studentId.value = button.dataset.studentId || '';
+                            updateSummary(button);
+                            openModal(introModal);
+                            document.getElementById('ds_continue').focus();
+                        });
+                    });
+
+                    document.getElementById('ds_continue').addEventListener('click', function () {
+                        closeModal(introModal);
+                        openModal(confirmModal);
+                        confirmation.focus();
+                    });
+
+                    document.querySelectorAll('.js_delete_student_cancel').forEach(function (button) {
+                        button.addEventListener('click', closeAll);
+                    });
+
+                    introModal.addEventListener('click', function (event) {
+                        if (event.target === introModal) closeAll();
+                    });
+                    confirmModal.addEventListener('click', function (event) {
+                        if (event.target === confirmModal) closeAll();
+                    });
+                    document.addEventListener('keydown', function (event) {
+                        if (event.key === 'Escape' && (introModal.classList.contains('show') || confirmModal.classList.contains('show'))) {
+                            closeAll();
+                        }
+                    });
+
+                    function validate() {
+                        const valid = confirmation.value === 'DELETE'
+                            && reason.value.trim().length > 0
+                            && password.value.length > 0;
+                        submit.disabled = !valid || isSubmitting;
+                    }
+
+                    [confirmation, reason, password].forEach(function (field) {
+                        field.addEventListener('input', function () {
+                            if (field === confirmation) confirmation.setCustomValidity('');
+                            validate();
+                        });
+                    });
+
+                    form.addEventListener('submit', function (event) {
+                        if (isSubmitting) {
+                            event.preventDefault();
+                            return;
+                        }
+                        validate();
+                        if (confirmation.value !== 'DELETE') {
+                            confirmation.setCustomValidity('Type DELETE exactly to confirm.');
+                        }
+                        if (!form.checkValidity() || confirmation.value !== 'DELETE' || reason.value.trim() === '' || password.value === '') {
+                            event.preventDefault();
+                            form.reportValidity();
+                            return;
+                        }
+                        confirmation.setCustomValidity('');
+                        isSubmitting = true;
+                        submit.disabled = true;
+                        submit.classList.add('is_loading');
+                        submitLabel.textContent = 'Deleting…';
+                    });
+                })();
+                </script>
                 <?php elseif($section === 'subjects'): ?>
                 <!-- ===================== SUBJECTS SECTION ===================== -->
                 <div class="mgt_card">
@@ -595,7 +848,7 @@ function input(string $name, string $label, string $value = '', bool $required =
                 <div class="mgt_card">
                     <h2><i class="fa-solid fa-clipboard-list"></i>Official Registration Roster</h2>
                     <?php if(!$rosterAvailable): ?>
-                    <p class="auth_message">Roster storage is not installed. Review and apply <code>assets/database/migration_009_official_student_roster.sql</code> before using this optional control. Registration continues with its existing email-domain and OTP checks while the table is absent.</p>
+                    <p class="auth_message">Roster storage is not installed. Review and apply <code>assets/database/migrations/009_official_student_roster.sql</code> before using this optional control. Registration continues with its existing email-domain and OTP checks while the table is absent.</p>
                     <?php else: ?>
                     <form method="post" action="<?= e(url('/superadmin/management_action.php')) ?>"><?= csrf_field() ?><input type="hidden" name="action" value="save_roster_student"><input type="hidden" name="section" value="academic_setup"><div class="formgrid"><?= input('student_number','Official Student Number') ?><?= input('email','Official Email','',true,'email') ?></div><button type="submit" class="btn_primary">Save Roster Entry</button></form>
                     <div class="table_wrapper"><table class="mgt_table"><thead><tr><th>Student Number</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody>

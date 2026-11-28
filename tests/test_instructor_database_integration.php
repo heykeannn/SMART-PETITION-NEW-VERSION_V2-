@@ -11,7 +11,7 @@ try {
     $server=new PDO('mysql:host='.env('DB_HOST','127.0.0.1').';port='.env('DB_PORT','3306').';charset=utf8mb4',$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
     $server->exec('CREATE DATABASE '.$db);
     putenv('DB_DATABASE='.$db); putenv('DB_USERNAME='.$user); putenv('DB_PASSWORD='.$pass);
-    $sql=str_replace('evsu_petition_system',$db,file_get_contents(dirname(__DIR__).'/assets/database/schema.sql'));
+    $sql=str_replace('evsu_petition_system',$db,file_get_contents(dirname(__DIR__).'/assets/database/schema/current_schema.sql'));
     foreach(explode(';',preg_replace('/^\s*--.*$/m','',$sql)) as $statement) if(trim($statement)!=='') $server->exec($statement);
     // Full canonical schema already includes migration 15; the migration must be safe to re-run.
     require_once dirname(__DIR__).'/app/bootstrap.php';
@@ -20,14 +20,14 @@ try {
 
     // Migration is idempotent and preserves original instructor values.
     query("INSERT INTO departments VALUES (1,'COMP-DEPT','Computer Department')");
-    $migration=file_get_contents(dirname(__DIR__).'/assets/database/migration_015_faculty_subjects.sql');
+    $migration=file_get_contents(dirname(__DIR__).'/assets/database/migrations/015_faculty_subject_assignments.sql');
     foreach(explode(';',preg_replace('/^\s*--.*$/m','',$migration)) as $statement) if(trim($statement)!=='') query($statement);
     foreach(explode(';',preg_replace('/^\s*--.*$/m','',$migration)) as $statement) if(trim($statement)!=='') query($statement);
     // Simulate rates Accounting configured before migration 016; the migration must preserve them.
     foreach ([['Morpos',480.0],['Aseo',620.0],['Perante',420.0],['Pol',740.0],['Bertulfo',450.0]] as [$last,$rate]) {
         query('UPDATE faculty_profiles f JOIN employees e ON e.employee_id=f.faculty_id SET f.hourly_rate=? WHERE e.last_name=?', [$rate,$last]);
     }
-    $rateMigration=file_get_contents(dirname(__DIR__).'/assets/database/migration_016_accounting_instructor_rates.sql');
+    $rateMigration=file_get_contents(dirname(__DIR__).'/assets/database/migrations/016_accounting_instructor_rates.sql');
     foreach([1,2] as $run) foreach(explode(';',preg_replace('/^\s*--.*$/m','',$rateMigration)) as $statement) if(trim($statement)!=='') query($statement);
     $column=query("SELECT IS_NULLABLE,COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='faculty_profiles' AND COLUMN_NAME='hourly_rate'")->fetch();
     check($column && $column['IS_NULLABLE']==='YES' && in_array($column['COLUMN_DEFAULT'],[null,'NULL'],true),'Migration 016 permits NULL hourly rates');

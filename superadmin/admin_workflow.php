@@ -62,6 +62,7 @@ require dirname(__DIR__) . '/app/page.php';
                     <button type="button" onclick="adminReports()">Reports & Analytics</button>
                     <button type="button" onclick="adminLogs()">System Logs</button>
                     <button type="button" onclick="adminSettings()">Settings</button>
+                    <button type="button" onclick="paosDocuments()">PAOS Documents</button>
                 </nav>
             </aside>
             <main class="content">

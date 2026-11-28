@@ -1,0 +1,23 @@
+-- ============================================================
+-- PROJECT: Smart Petitioned Subject Management System (EVSU)
+-- TITLE: Student Middle Name Support
+-- MIGRATION ID: 014
+-- DATABASE: evsu_petition_system
+-- SOURCE FILE: migration_014_student_middle_name.sql (pre-reorganization)
+-- ============================================================
+-- PURPOSE:
+-- Adds the optional students.middle_name name component.
+--
+-- AFFECTED TABLES:
+-- students, schema_versions
+--
+-- DEPENDENCIES:
+-- Canonical students table.
+--
+-- EXECUTION NOTES:
+-- Additive and idempotent. Existing identities, enrollments, and petitions
+-- are unchanged. Records version 14.
+-- ============================================================
+-- Optional name component; existing identities, enrollments and petitions are unchanged.
+ALTER TABLE students ADD COLUMN IF NOT EXISTS middle_name VARCHAR(100) NULL AFTER first_name;
+INSERT IGNORE INTO schema_versions (version) VALUES (14);

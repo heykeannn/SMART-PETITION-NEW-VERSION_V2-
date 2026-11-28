@@ -31,7 +31,7 @@ try {
     $admin->exec('CREATE DATABASE `' . $testDatabase . '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
     $databaseCreated = true;
     foreach (['DB_DATABASE'=>$testDatabase, 'DB_USERNAME'=>$testUsername, 'DB_PASSWORD'=>$testPassword, 'APP_KEY'=>bin2hex(random_bytes(32)), 'APP_ENV'=>'test', 'STUDENT_EMAIL_DOMAINS'=>'example.test', 'SMTP_HOST'=>'127.0.0.1', 'SMTP_USERNAME'=>'', 'SMTP_PASSWORD'=>'', 'SMTP_ENCRYPTION'=>'', 'SMTP_FROM_EMAIL'=>'noreply@example.test'] as $key=>$value) putenv($key . '=' . $value);
-    $sql = str_replace('evsu_petition_system', $testDatabase, file_get_contents(dirname(__DIR__) . '/assets/database/schema.sql'));
+    $sql = str_replace('evsu_petition_system', $testDatabase, file_get_contents(dirname(__DIR__) . '/assets/database/schema/current_schema.sql'));
     $sql = preg_replace('/^--.*$/m', '', $sql);
     foreach (explode(';', $sql) as $statement) if (trim($statement) !== '') $admin->exec($statement);
     require_once dirname(__DIR__) . '/app/auth.php';

@@ -64,6 +64,7 @@ $students = $departmentGroups;
                     <button onclick="departSubjects()">Subjects</button>
                     <button onclick="departStudents()">Students</button>
                     <button onclick="departReports()">Reports</button>
+                    <button onclick="paosDocuments()">PAOS Documents</button>
                 </nav>
             </aside>
             <main class="content">

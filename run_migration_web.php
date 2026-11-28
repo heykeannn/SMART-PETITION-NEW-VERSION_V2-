@@ -1,5 +1,9 @@
 <?php
 declare(strict_types=1);
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 require_once __DIR__ . '/app/config.php';
 require_once __DIR__ . '/app/database_schema.php';
 
@@ -166,7 +170,7 @@ foreach ($programs as $prog) {
 
 echo "\nStep 4: Summary\n";
 echo "  Programs inserted: {$inserted}\n";
-echo "  Programs already existed (skipped): {$skippedCode + $skippedName}\n";
+echo '  Programs already existed (skipped): ' . ($skippedCode + $skippedName) . "\n";
 
 // Step 5: Update sort_order and category for existing programs that match
 echo "\nStep 5: Normalizing metadata for all programs...\n";

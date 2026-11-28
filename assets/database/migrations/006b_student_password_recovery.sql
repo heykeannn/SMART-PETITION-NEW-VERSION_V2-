@@ -1,0 +1,26 @@
+-- ============================================================
+-- PROJECT: Smart Petitioned Subject Management System (EVSU)
+-- TITLE: Student Password Recovery
+-- MIGRATION ID: 006b
+-- DATABASE: evsu_petition_system
+-- SOURCE FILE: migration_006_student_password_reset.sql (pre-reorganization)
+-- DUPLICATE-NUMBER RESOLUTION: suffix 006b; depends on 005
+-- ============================================================
+-- PURPOSE:
+-- Adds password_reset to the student_otps.purpose enum so password recovery
+-- is separated from login and registration challenges.
+--
+-- AFFECTED TABLES:
+-- student_otps
+--
+-- DEPENDENCIES:
+-- 005_student_account_registration.sql (email and purpose columns).
+--
+-- EXECUTION NOTES:
+-- ALTER only; no new tables and no data loss. Safe to repeat. No
+-- schema_versions row is written, so application status is Unverified in
+-- MIGRATION_HISTORY.md.
+-- ============================================================
+-- Separate password recovery from login/registration without new tables or data loss.
+ALTER TABLE student_otps
+    MODIFY purpose ENUM('login','registration','password_reset') NOT NULL DEFAULT 'login';

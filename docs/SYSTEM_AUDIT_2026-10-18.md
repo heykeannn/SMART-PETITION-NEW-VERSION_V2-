@@ -1,5 +1,12 @@
 # System audit — EVSU Petition System
 
+> **Historical-record note (2026-11-26):** this dated report is preserved as
+> written, including pre-reorganization SQL filenames and line numbers. The
+> current locations are `assets/database/schema/current_schema.sql`,
+> `assets/database/legacy/v2_schema_proposal.sql`, and
+> `assets/database/legacy/legacy_schema.sql`. See
+> `assets/database/documentation/MIGRATION_HISTORY.md`.
+
 Date: 18 October 2026. Scope: kasalukuyang workspace; review lamang, walang binagong application code o database.
 
 **Resulta: partial implementation pa ang system. May authentication at petition-submission backend, pero hindi pa kumpleto ang proseso mula submission hanggang approval, assessment, payment, at class activation. May confirmed bug na humaharang sa normal student submission.**

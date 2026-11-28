@@ -69,6 +69,7 @@ unset($student);
                     <button type="button" onclick="accountingInstructorRates()">Instructor Rates</button>
                     <button onclick="accountingAssessments()">Assessments</button>
                     <button type="button" class="dashboard">Payment Verification</button>
+                    <button type="button" onclick="paosDocuments()">PAOS Documents</button>
                 </nav>
             </aside>
             <main class="content">
@@ -85,7 +86,7 @@ unset($student);
                             </div>
                             <div class="amount_info">
                                 <span class="amount_label">PER STUDENT</span>
-                                <h3 class="amount_val">₱<?php echo htmlspecialchars($subject_info['per_student'] ?? '0.00'); ?></h3>
+                                <h3 class="amount_val"><?= e('₱' . number_format((float)($subject_info['per_student'] ?? 0), 2, '.', ',')) ?></h3>
                                 <span class="paid_status_badge">
                                     <?php echo htmlspecialchars($subject_info['paid_count'] ?? 0); ?>/<?php echo htmlspecialchars($subject_info['total_count'] ?? 0); ?> paid
                                 </span>
@@ -108,7 +109,7 @@ unset($student);
                                         <tr>
                                             <td class="student_name"><?php echo htmlspecialchars($student['name'] ?? ''); ?></td>
                                             <td class="student_id"><?php echo htmlspecialchars($student['student_number'] ?? ''); ?></td><td><?= e($student['reference_no'].' / '.$student['subject_code']) ?></td>
-<td>₱<?= e($student['amount']) ?></td><td>₱<?= e($student['paid_amount']) ?></td><td>₱<?= e($student['balance']) ?></td>
+<td><?= e('₱' . number_format((float)$student['amount'], 2, '.', ',')) ?></td><td><?= e('₱' . number_format((float)$student['paid_amount'], 2, '.', ',')) ?></td><td><?= e('₱' . number_format((float)$student['balance'], 2, '.', ',')) ?></td>
                                             <td>
                                                 <?php if (strtolower($student['status']) === 'paid'): ?>
                                                     <span class="badge_paid">Paid · OR <?php echo htmlspecialchars($student['or_number']); ?></span>
@@ -122,7 +123,7 @@ unset($student);
                                                 <?php else: ?>
                                                     <form method="POST" action="process_payment.php" class="or_form">
 <?= csrf_field() ?>
-                                                        <input type="hidden" name="assessment_id" value="<?= (int)$student['assessment_id'] ?>"><input type="number" name="amount" min="0.01" step="0.01" max="<?= e($student['balance']) ?>" value="<?= e($student['balance']) ?>" aria-label="Verified payment amount" required>
+                                                        <input type="hidden" name="assessment_id" value="<?= (int)$student['assessment_id'] ?>"><input type="hidden" name="amount" value="<?= e($student['balance']) ?>" class="amount_raw"><input type="text" inputmode="decimal" class="or_amount_display" value="<?= e(number_format((float)$student['balance'], 2, '.', ',')) ?>" data-max="<?= e($student['balance']) ?>" aria-label="Verified payment amount" required>
                                                         <input type="text" name="or_number" placeholder="OR number" class="or_input" required>
                                                         <button type="submit" class="btn_verify">Verify</button>
                                                     </form>
@@ -151,5 +152,30 @@ unset($student);
 
     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/student_dropdown.js')) ?>"></script>
+    <script>
+    (function () {
+        function normalize(value) { return String(value == null ? '' : value).replace(/,/g, '').trim(); }
+        document.querySelectorAll('.or_form').forEach(function (form) {
+            var raw = form.querySelector('.amount_raw');
+            var display = form.querySelector('.or_amount_display');
+            if (!raw || !display) return;
+            display.addEventListener('input', function () { raw.value = normalize(display.value); });
+            display.addEventListener('blur', function () {
+                var n = parseFloat(normalize(display.value));
+                if (isFinite(n)) {
+                    display.value = n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    raw.value = n.toFixed(2);
+                }
+            });
+            form.addEventListener('submit', function (event) {
+                var n = parseFloat(normalize(display.value));
+                var max = parseFloat(display.getAttribute('data-max'));
+                if (!isFinite(n) || n <= 0) { event.preventDefault(); window.alert('Enter a valid payment amount.'); return; }
+                if (isFinite(max) && n > max) { event.preventDefault(); window.alert('Payment exceeds the outstanding balance.'); return; }
+                raw.value = n.toFixed(2);
+            });
+        });
+    })();
+    </script>
 </body>
 </html>

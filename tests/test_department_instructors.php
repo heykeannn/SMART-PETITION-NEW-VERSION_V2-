@@ -31,7 +31,7 @@ try {
     $server=new PDO('mysql:host='.env('DB_HOST','127.0.0.1').';port='.env('DB_PORT','3306').';charset=utf8mb4',$user,$password,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
     $server->exec('CREATE DATABASE '.$testDatabase); $created=true;
     putenv('DB_DATABASE='.$testDatabase); putenv('DB_USERNAME='.$user); putenv('DB_PASSWORD='.$password);
-    $sql=str_replace('evsu_petition_system',$testDatabase,file_get_contents(dirname(__DIR__).'/assets/database/schema.sql'));
+    $sql=str_replace('evsu_petition_system',$testDatabase,file_get_contents(dirname(__DIR__).'/assets/database/schema/current_schema.sql'));
     foreach(explode(';',preg_replace('/^\s*--.*$/m','',$sql)) as $statement) if(trim($statement)!=='') $server->exec($statement);
     query("INSERT INTO departments VALUES (1,'ONE','Department One'),(2,'TWO','Department Two')");
     foreach ([1,2] as $id) {

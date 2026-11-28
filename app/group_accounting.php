@@ -65,9 +65,10 @@ function assign_group_instructor(int $groupId, int $facultyId): void {
     } catch (Throwable $e) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $e; }
 }
 function accounting_group(int $groupId, bool $lock = false): array {
-    $g = query("SELECT g.*,s.subject_code,s.subject_name,s.department_id,t.academic_year,t.semester,
+    $identity = academic_identity_sql('s', 'd', 'g');
+    $g = query("SELECT g.*,{$identity['code']} AS subject_code,{$identity['title']} AS subject_name,{$identity['units']} AS units,s.department_id,t.academic_year,t.semester,
         CONCAT(e.first_name,' ',e.last_name) AS instructor,f.hourly_rate
-        FROM petition_groups g JOIN subjects s ON s.subject_id=g.subject_id JOIN semesters t ON t.semester_id=g.semester_id
+        FROM petition_groups g JOIN subjects s ON s.subject_id=g.subject_id {$identity['join']} JOIN semesters t ON t.semester_id=g.semester_id
         LEFT JOIN employees e ON e.employee_id=g.assigned_faculty_id LEFT JOIN faculty_profiles f ON f.faculty_id=g.assigned_faculty_id
         WHERE g.group_id=?" . ($lock ? ' FOR UPDATE' : ''), [$groupId])->fetch();
     if (!$g || in_array($g['status'], ['rejected','cancelled'], true)
@@ -128,27 +129,55 @@ function publish_group_assessment(int $groupId): void {
         }
         query("UPDATE group_assessments SET status='issued',published_by=?,published_at=UTC_TIMESTAMP() WHERE group_assessment_id=?", [$employee['employee_id'],$a['group_assessment_id']]);
         audit('group_assessment_published', (int)$actor['user_id'], $groupId); $pdo->commit();
+        // The current Accounting lifecycle has one committed authorization action:
+        // publishing the issued assessment. There is no separate certification
+        // record, so this committed publication is the authoritative financial
+        // snapshot used for PAOS version 2. Draft saves never reach this point.
+        try {
+            require_once __DIR__ . '/paos.php';
+            paos_after_stage($groupId,2);
+        } catch (Throwable $paosError) {
+            error_log('PAOS version 2 trigger failed for group ' . $groupId . ': ' . get_class($paosError));
+        }
     } catch (Throwable $e) { if ($pdo->inTransaction()) $pdo->rollBack(); throw $e; }
 }
 function accounting_groups(): array {
-    return query("SELECT g.group_id,g.reference_no AS reference,s.subject_code,s.subject_name AS subject_title,
+    $identity = academic_identity_sql('s', 'd', 'g');
+    return query("SELECT g.group_id,g.reference_no AS reference,{$identity['code']} AS subject_code,{$identity['title']} AS subject_title,
         CONCAT(e.first_name,' ',e.last_name) AS instructor,f.hourly_rate,a.rate_basis,a.rate_amount,a.total_amount,
         COALESCE(a.student_count,(SELECT COUNT(*) FROM petition_group_members gm JOIN petitions p ON p.petition_id=gm.petition_id WHERE gm.group_id=g.group_id AND p.status IN ('pending','under_review','approved'))) AS petitioners,
         CASE WHEN a.status='issued' THEN 'PUBLISHED' WHEN a.status='draft' THEN 'DRAFT' ELSE 'FOR ASSESSMENT' END AS status
-        FROM petition_groups g JOIN subjects s ON s.subject_id=g.subject_id
+        FROM petition_groups g JOIN subjects s ON s.subject_id=g.subject_id {$identity['join']}
         JOIN petition_approvals ap ON ap.group_id=g.group_id AND ap.sequence_no=1 AND ap.approval_role='department_head' AND ap.status='approved'
         LEFT JOIN employees e ON e.employee_id=g.assigned_faculty_id LEFT JOIN faculty_profiles f ON f.faculty_id=g.assigned_faculty_id
         LEFT JOIN group_assessments a ON a.group_id=g.group_id WHERE g.status NOT IN ('rejected','cancelled') ORDER BY ap.acted_at DESC")->fetchAll();
 }
 function payment_obligations(?int $groupId = null): array {
-    $sql = "SELECT a.*,p.group_id,g.reference_no,s.subject_code,st.student_number,CONCAT(st.first_name,' ',st.last_name) AS name,
+    $identity = academic_identity_sql('s', 'd', 'p');
+    $sql = "SELECT a.*,p.group_id,g.reference_no,{$identity['code']} AS subject_code,st.student_number,CONCAT(st.first_name,' ',st.last_name) AS name,
         COALESCE((SELECT SUM(pay.amount) FROM payments pay WHERE pay.assessment_id=a.assessment_id AND pay.status='paid' AND pay.verified_at IS NOT NULL),0) AS paid_amount
         FROM fee_assessments a JOIN petitions p ON p.petition_id=a.petition_id JOIN petition_groups g ON g.group_id=p.group_id
-        JOIN subjects s ON s.subject_id=p.subject_id JOIN students st ON st.student_id=p.student_id WHERE a.status='issued'";
+        JOIN subjects s ON s.subject_id=p.subject_id {$identity['join']} JOIN students st ON st.student_id=p.student_id WHERE a.status='issued'";
     return query($sql . ($groupId ? ' AND p.group_id=?' : '') . ' ORDER BY a.assessment_id', $groupId ? [$groupId] : [])->fetchAll();
 }
+function group_fully_paid(int $groupId): bool {
+    $members = eligible_group_members($groupId);
+    if (!$members) return false;
+    $obligations = [];
+    foreach (payment_obligations($groupId) as $row) {
+        $petitionId = (int)$row['petition_id'];
+        if (isset($obligations[$petitionId])) return false;
+        $obligations[$petitionId] = $row;
+    }
+    foreach ($members as $member) {
+        $obligation = $obligations[(int)$member['petition_id']] ?? null;
+        if (!$obligation || money_cents((string)$obligation['amount']) < 1
+            || money_cents((string)$obligation['paid_amount']) < money_cents((string)$obligation['amount'])) return false;
+    }
+    return true;
+}
 function record_assessment_payment(int $assessmentId, string $amount, string $receipt): void {
-    [$actor] = workflow_actor('accounting');
+    [$actor, $employee] = workflow_actor('accounting');
     $cents = money_cents($amount);
     if ($cents < 1 || !preg_match('/^[A-Za-z0-9][A-Za-z0-9._\/-]{2,99}$/D',$receipt)) throw new DomainException('Enter a positive amount and a valid official receipt number.');
     $pdo = db(); $pdo->beginTransaction();
@@ -161,20 +190,11 @@ function record_assessment_payment(int $assessmentId, string $amount, string $re
         query("INSERT INTO payments (assessment_id,amount,currency,provider,provider_transaction_id,idempotency_key,status,paid_at,receipt_reference,verified_at)
             VALUES (?,?,'PHP','manual_or',?,?,'paid',UTC_TIMESTAMP(),?,UTC_TIMESTAMP())",
             [$assessmentId,cents_decimal($cents),$receipt,'manual-or-'.hash('sha256',$receipt),$receipt]);
-    $groupId = (int)query("SELECT group_id FROM fee_assessments WHERE assessment_id = ?", [$assessmentId])->fetchColumn();
+    $groupId = (int)query("SELECT p.group_id FROM fee_assessments a JOIN petitions p ON p.petition_id = a.petition_id WHERE a.assessment_id = ?", [$assessmentId])->fetchColumn();
 
-    $paidTotal = query("SELECT SUM(pay.amount) FROM payments pay
-                         JOIN fee_assessments a ON pay.assessment_id = a.assessment_id
-                         JOIN petitions p ON a.petition_id = p.petition_id
-                         WHERE p.group_id = ? AND pay.status = 'paid' AND pay.verified_at IS NOT NULL", [$groupId])->fetchColumn();
-    $dueTotal = query("SELECT SUM(a.amount) FROM fee_assessments a
-                        JOIN petitions p ON a.petition_id = p.petition_id
-                        WHERE p.group_id = ? AND a.status = 'issued'", [$groupId])->fetchColumn();
-
-    if ($paidTotal !== null && money_cents((string)$paidTotal) >= money_cents((string)$dueTotal)) {
+    if (group_fully_paid($groupId)) {
         // All paid, advance workflow
-        $employeeProfile = profile($actor[0]);
-        $empId = (int)$employeeProfile['employee_id'];
+        $empId = (int)$employee['employee_id'];
 
         $existing = query('SELECT approval_id FROM petition_approvals WHERE group_id = ? AND sequence_no = 2', [$groupId])->fetch();
         if (!$existing) {

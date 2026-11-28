@@ -1,0 +1,30 @@
+.approval_suggestions { margin-bottom: 16px; }
+.approval_suggestions_label {
+    display: block;
+    margin-bottom: 9px;
+    color: #333;
+    font-size: 14px;
+    font-weight: 700;
+}
+.approval_suggestions_chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.approval_suggestion {
+    padding: 7px 12px;
+    border: 1px solid #d8b8b5;
+    border-radius: 20px;
+    background: #fff;
+    color: #8b1210;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.approval_suggestion:hover { background: #f8eded; border-color: #8b1210; }
+.approval_suggestion[aria-pressed="true"] { background: #8b1210; border-color: #8b1210; color: #fff; }
+.approval_suggestion:focus-visible { outline: 2px solid #8b1210; outline-offset: 2px; }
+.approval_remarks_help { margin: 7px 0 12px; color: #666; font-size: 12px; line-height: 1.4; }
+@media (max-width: 480px) {
+    .approval_suggestions_chips { gap: 6px; }
+    .approval_suggestion { padding: 7px 10px; }
+}

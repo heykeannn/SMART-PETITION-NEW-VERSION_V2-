@@ -17,8 +17,8 @@ try {
     if (query('SELECT 1 FROM schema_versions WHERE version=12')->fetchColumn()) {
         echo "Migration 012 is already installed.\n";
     } else {
-        $migrationFile = dirname(__DIR__) . '/assets/database/migration_012_admin_cancellation_notifications.sql';
-        $baselineFile = dirname(__DIR__) . '/assets/database/schema.sql';
+        $migrationFile = dirname(__DIR__) . '/assets/database/migrations/012_admin_cancellation_notifications.sql';
+        $baselineFile = dirname(__DIR__) . '/assets/database/schema/current_schema.sql';
         if (!is_file($migrationFile) || !is_file($baselineFile)) throw new RuntimeException('Migration definition files are missing.');
         $migrationSql = (string)file_get_contents($migrationFile);
         $baselineSql = (string)file_get_contents($baselineFile);
