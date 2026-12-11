@@ -1,0 +1,445 @@
+- generic [ref=f16e2]:
+  - banner [ref=f16e4]:
+    - generic [ref=f16e5]:
+      - img "EVSU logo" [ref=f16e6]
+      - paragraph [ref=f16e7]: Smart Petitioned Subject Management System
+    - generic [ref=f16e11] [cursor=pointer]:
+      - paragraph [ref=f16e12]: Demo Accounting
+      - generic [aria-hidden] [ref=f16e13]: ▾
+  - generic [ref=f16e14]:
+    - complementary [ref=f16e15]:
+      - navigation "Accounting navigation" [ref=f16e16]:
+        - button "Dashboard" [ref=f16e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f16e20] [cursor=pointer]
+        - button "Assessments" [ref=f16e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f16e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f16e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f16e32] [cursor=pointer]
+    - main [ref=f16e35]:
+      - generic [ref=f16e36]:
+        - generic [ref=f16e37]:
+          - heading "Accounting Approval Queue" [level=3] [ref=f16e38]
+          - paragraph [ref=f16e39]: Review petition requests requiring your approval or action.
+        - search [ref=f16e40]:
+          - generic [ref=f16e41]: Search by PAOS Control Number
+          - searchbox "Search by PAOS Control Number" [ref=f16e44]
+        - region "CCNA 223 - Routing and Switching Essentials" [ref=f16e45]:
+          - generic [ref=f16e46]:
+            - generic [ref=f16e47]:
+              - paragraph [ref=f16e48]: PETITION GROUP
+              - heading "CCNA 223 - Routing and Switching Essentials" [level=4] [ref=f16e49]
+            - generic [ref=f16e50]: Under Review
+          - generic [ref=f16e52]:
+            - generic [ref=f16e53]:
+              - generic [ref=f16e54]:
+                - generic [ref=f16e55]: Reference
+                - strong [ref=f16e56]: PET-2026-0006
+              - generic [ref=f16e57]:
+                - generic [ref=f16e58]: Subject Code
+                - strong [ref=f16e59]: CCNA 223
+              - generic [ref=f16e60]:
+                - generic [ref=f16e61]: Subject Description
+                - strong [ref=f16e62]: Routing and Switching Essentials
+              - generic [ref=f16e63]:
+                - generic [ref=f16e64]: Department
+                - strong [ref=f16e65]: Computer Department
+              - generic [ref=f16e66]:
+                - generic [ref=f16e67]: Petitioners
+                - strong [ref=f16e68]: "1"
+              - generic [ref=f16e69]:
+                - generic [ref=f16e70]: Current Approval Stage
+                - strong [ref=f16e71]: Accounting
+              - generic [ref=f16e72]:
+                - generic [ref=f16e73]: Current Status
+                - strong [ref=f16e74]: Under Review
+            - generic [ref=f16e75]: "Your approval stage: 2 of 5 - Accounting"
+            - generic [ref=f16e77]:
+              - generic [ref=f16e78]:
+                - generic [ref=f16e79]:
+                  - paragraph [ref=f16e80]: PAOS DOCUMENT
+                  - heading "Review the latest available version" [level=3] [ref=f16e81]
+                - generic [ref=f16e82]: Registered - Incomplete
+              - generic [ref=f16e84]:
+                - generic [ref=f16e85]:
+                  - generic [ref=f16e86]:
+                    - term [ref=f16e87]: Control number
+                    - definition [ref=f16e88]: EVSU-PAOS-2026-000003
+                  - generic [ref=f16e89]:
+                    - term [ref=f16e90]: Current version
+                    - definition [ref=f16e91]: Version 2
+                  - generic [ref=f16e92]:
+                    - term [ref=f16e93]: Document status
+                    - definition [ref=f16e94]: Registered - Incomplete
+                - generic [ref=f16e95]:
+                  - link "View PAOS" [ref=f16e96] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=28&mode=view
+                  - link "Download PDF" [ref=f16e98] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=28&mode=download
+                  - link "Version history" [ref=f16e100] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=28
+            - generic [ref=f16e102]:
+              - group "Suggested Remarks" [ref=f16e103]:
+                - generic [ref=f16e105]:
+                  - button "Approved" [ref=f16e106] [cursor=pointer]
+                  - button "Reviewed and approved" [ref=f16e107] [cursor=pointer]
+                  - button "Verified and approved" [ref=f16e108] [cursor=pointer]
+                  - button "Requirements are complete" [ref=f16e109] [cursor=pointer]
+                  - button "Recommended for approval" [ref=f16e110] [cursor=pointer]
+                  - button "No further concerns" [ref=f16e111] [cursor=pointer]
+              - generic [ref=f16e112]: Remarks
+              - textbox "Remarks" [ref=f16e113]:
+                - /placeholder: Enter your evaluation or reason for rejection...
+              - paragraph [ref=f16e114]: Remarks are optional for approval but required for rejection.
+              - generic [ref=f16e115]:
+                - button "Approve" [ref=f16e116] [cursor=pointer]
+                - button "Reject" [ref=f16e118] [cursor=pointer]
+        - region "IT 313 - Advanced Database Systems" [ref=f16e120]:
+          - generic [ref=f16e121]:
+            - generic [ref=f16e122]:
+              - paragraph [ref=f16e123]: PETITION GROUP
+              - heading "IT 313 - Advanced Database Systems" [level=4] [ref=f16e124]
+            - generic [ref=f16e125]: Under Review
+          - generic [ref=f16e127]:
+            - generic [ref=f16e128]:
+              - generic [ref=f16e129]:
+                - generic [ref=f16e130]: Reference
+                - strong [ref=f16e131]: PET-2026-0007
+              - generic [ref=f16e132]:
+                - generic [ref=f16e133]: Subject Code
+                - strong [ref=f16e134]: IT 313
+              - generic [ref=f16e135]:
+                - generic [ref=f16e136]: Subject Description
+                - strong [ref=f16e137]: Advanced Database Systems
+              - generic [ref=f16e138]:
+                - generic [ref=f16e139]: Department
+                - strong [ref=f16e140]: Computer Department
+              - generic [ref=f16e141]:
+                - generic [ref=f16e142]: Petitioners
+                - strong [ref=f16e143]: "1"
+              - generic [ref=f16e144]:
+                - generic [ref=f16e145]: Current Approval Stage
+                - strong [ref=f16e146]: Accounting
+              - generic [ref=f16e147]:
+                - generic [ref=f16e148]: Current Status
+                - strong [ref=f16e149]: Under Review
+            - generic [ref=f16e150]: "Your approval stage: 2 of 5 - Accounting"
+            - generic [ref=f16e152]:
+              - generic [ref=f16e153]:
+                - generic [ref=f16e154]:
+                  - paragraph [ref=f16e155]: PAOS DOCUMENT
+                  - heading "Review the latest available version" [level=3] [ref=f16e156]
+                - generic [ref=f16e157]: Registered - Incomplete
+              - generic [ref=f16e159]:
+                - generic [ref=f16e160]:
+                  - generic [ref=f16e161]:
+                    - term [ref=f16e162]: Control number
+                    - definition [ref=f16e163]: EVSU-PAOS-2026-000004
+                  - generic [ref=f16e164]:
+                    - term [ref=f16e165]: Current version
+                    - definition [ref=f16e166]: Version 2
+                  - generic [ref=f16e167]:
+                    - term [ref=f16e168]: Document status
+                    - definition [ref=f16e169]: Registered - Incomplete
+                - generic [ref=f16e170]:
+                  - link "View PAOS" [ref=f16e171] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=29&mode=view
+                  - link "Download PDF" [ref=f16e173] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=29&mode=download
+                  - link "Version history" [ref=f16e175] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=29
+            - generic [ref=f16e177]:
+              - group "Suggested Remarks" [ref=f16e178]:
+                - generic [ref=f16e180]:
+                  - button "Approved" [ref=f16e181] [cursor=pointer]
+                  - button "Reviewed and approved" [ref=f16e182] [cursor=pointer]
+                  - button "Verified and approved" [ref=f16e183] [cursor=pointer]
+                  - button "Requirements are complete" [ref=f16e184] [cursor=pointer]
+                  - button "Recommended for approval" [ref=f16e185] [cursor=pointer]
+                  - button "No further concerns" [ref=f16e186] [cursor=pointer]
+              - generic [ref=f16e187]: Remarks
+              - textbox "Remarks" [ref=f16e188]:
+                - /placeholder: Enter your evaluation or reason for rejection...
+              - paragraph [ref=f16e189]: Remarks are optional for approval but required for rejection.
+              - generic [ref=f16e190]:
+                - button "Approve" [ref=f16e191] [cursor=pointer]
+                - button "Reject" [ref=f16e193] [cursor=pointer]
+        - region "IT 313 - Advanced Database Systems" [ref=f16e195]:
+          - generic [ref=f16e196]:
+            - generic [ref=f16e197]:
+              - paragraph [ref=f16e198]: PETITION GROUP
+              - heading "IT 313 - Advanced Database Systems" [level=4] [ref=f16e199]
+            - generic [ref=f16e200]: Under Review
+          - generic [ref=f16e202]:
+            - generic [ref=f16e203]:
+              - generic [ref=f16e204]:
+                - generic [ref=f16e205]: Reference
+                - strong [ref=f16e206]: PET-2026-0008
+              - generic [ref=f16e207]:
+                - generic [ref=f16e208]: Subject Code
+                - strong [ref=f16e209]: IT 313
+              - generic [ref=f16e210]:
+                - generic [ref=f16e211]: Subject Description
+                - strong [ref=f16e212]: Advanced Database Systems
+              - generic [ref=f16e213]:
+                - generic [ref=f16e214]: Department
+                - strong [ref=f16e215]: Computer Department
+              - generic [ref=f16e216]:
+                - generic [ref=f16e217]: Petitioners
+                - strong [ref=f16e218]: "1"
+              - generic [ref=f16e219]:
+                - generic [ref=f16e220]: Current Approval Stage
+                - strong [ref=f16e221]: Accounting
+              - generic [ref=f16e222]:
+                - generic [ref=f16e223]: Current Status
+                - strong [ref=f16e224]: Under Review
+            - generic [ref=f16e225]: "Your approval stage: 2 of 5 - Accounting"
+            - generic [ref=f16e227]:
+              - generic [ref=f16e228]:
+                - generic [ref=f16e229]:
+                  - paragraph [ref=f16e230]: PAOS DOCUMENT
+                  - heading "Review the latest available version" [level=3] [ref=f16e231]
+                - generic [ref=f16e232]: Registered - Incomplete
+              - generic [ref=f16e234]:
+                - generic [ref=f16e235]:
+                  - generic [ref=f16e236]:
+                    - term [ref=f16e237]: Control number
+                    - definition [ref=f16e238]: EVSU-PAOS-2026-000005
+                  - generic [ref=f16e239]:
+                    - term [ref=f16e240]: Current version
+                    - definition [ref=f16e241]: Version 2
+                  - generic [ref=f16e242]:
+                    - term [ref=f16e243]: Document status
+                    - definition [ref=f16e244]: Registered - Incomplete
+                - generic [ref=f16e245]:
+                  - link "View PAOS" [ref=f16e246] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=30&mode=view
+                  - link "Download PDF" [ref=f16e248] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=30&mode=download
+                  - link "Version history" [ref=f16e250] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=30
+            - generic [ref=f16e252]:
+              - group "Suggested Remarks" [ref=f16e253]:
+                - generic [ref=f16e255]:
+                  - button "Approved" [ref=f16e256] [cursor=pointer]
+                  - button "Reviewed and approved" [ref=f16e257] [cursor=pointer]
+                  - button "Verified and approved" [ref=f16e258] [cursor=pointer]
+                  - button "Requirements are complete" [ref=f16e259] [cursor=pointer]
+                  - button "Recommended for approval" [ref=f16e260] [cursor=pointer]
+                  - button "No further concerns" [ref=f16e261] [cursor=pointer]
+              - generic [ref=f16e262]: Remarks
+              - textbox "Remarks" [ref=f16e263]:
+                - /placeholder: Enter your evaluation or reason for rejection...
+              - paragraph [ref=f16e264]: Remarks are optional for approval but required for rejection.
+              - generic [ref=f16e265]:
+                - button "Approve" [ref=f16e266] [cursor=pointer]
+                - button "Reject" [ref=f16e268] [cursor=pointer]
+        - region "CCNA 223 - Routing and Switching Essentials" [ref=f16e270]:
+          - generic [ref=f16e271]:
+            - generic [ref=f16e272]:
+              - paragraph [ref=f16e273]: PETITION GROUP
+              - heading "CCNA 223 - Routing and Switching Essentials" [level=4] [ref=f16e274]
+            - generic [ref=f16e275]: Under Review
+          - generic [ref=f16e277]:
+            - generic [ref=f16e278]:
+              - generic [ref=f16e279]:
+                - generic [ref=f16e280]: Reference
+                - strong [ref=f16e281]: PET-2026-0010
+              - generic [ref=f16e282]:
+                - generic [ref=f16e283]: Subject Code
+                - strong [ref=f16e284]: CCNA 223
+              - generic [ref=f16e285]:
+                - generic [ref=f16e286]: Subject Description
+                - strong [ref=f16e287]: Routing and Switching Essentials
+              - generic [ref=f16e288]:
+                - generic [ref=f16e289]: Department
+                - strong [ref=f16e290]: Computer Department
+              - generic [ref=f16e291]:
+                - generic [ref=f16e292]: Petitioners
+                - strong [ref=f16e293]: "1"
+              - generic [ref=f16e294]:
+                - generic [ref=f16e295]: Current Approval Stage
+                - strong [ref=f16e296]: Accounting
+              - generic [ref=f16e297]:
+                - generic [ref=f16e298]: Current Status
+                - strong [ref=f16e299]: Under Review
+            - generic [ref=f16e300]: "Your approval stage: 2 of 5 - Accounting"
+            - generic [ref=f16e302]:
+              - generic [ref=f16e303]:
+                - generic [ref=f16e304]:
+                  - paragraph [ref=f16e305]: PAOS DOCUMENT
+                  - heading "Review the latest available version" [level=3] [ref=f16e306]
+                - generic [ref=f16e307]: Registered - Incomplete
+              - generic [ref=f16e309]:
+                - generic [ref=f16e310]:
+                  - generic [ref=f16e311]:
+                    - term [ref=f16e312]: Control number
+                    - definition [ref=f16e313]: EVSU-PAOS-2026-000006
+                  - generic [ref=f16e314]:
+                    - term [ref=f16e315]: Current version
+                    - definition [ref=f16e316]: Version 2
+                  - generic [ref=f16e317]:
+                    - term [ref=f16e318]: Document status
+                    - definition [ref=f16e319]: Registered - Incomplete
+                - generic [ref=f16e320]:
+                  - link "View PAOS" [ref=f16e321] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=32&mode=view
+                  - link "Download PDF" [ref=f16e323] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=32&mode=download
+                  - link "Version history" [ref=f16e325] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=32
+            - generic [ref=f16e327]:
+              - group "Suggested Remarks" [ref=f16e328]:
+                - generic [ref=f16e330]:
+                  - button "Approved" [ref=f16e331] [cursor=pointer]
+                  - button "Reviewed and approved" [ref=f16e332] [cursor=pointer]
+                  - button "Verified and approved" [ref=f16e333] [cursor=pointer]
+                  - button "Requirements are complete" [ref=f16e334] [cursor=pointer]
+                  - button "Recommended for approval" [ref=f16e335] [cursor=pointer]
+                  - button "No further concerns" [ref=f16e336] [cursor=pointer]
+              - generic [ref=f16e337]: Remarks
+              - textbox "Remarks" [ref=f16e338]:
+                - /placeholder: Enter your evaluation or reason for rejection...
+              - paragraph [ref=f16e339]: Remarks are optional for approval but required for rejection.
+              - generic [ref=f16e340]:
+                - button "Approve" [ref=f16e341] [cursor=pointer]
+                - button "Reject" [ref=f16e343] [cursor=pointer]
+        - region "CCNA 223 - Routing and Switching Essentials" [ref=f16e345]:
+          - generic [ref=f16e346]:
+            - generic [ref=f16e347]:
+              - paragraph [ref=f16e348]: PETITION GROUP
+              - heading "CCNA 223 - Routing and Switching Essentials" [level=4] [ref=f16e349]
+            - generic [ref=f16e350]: Under Review
+          - generic [ref=f16e352]:
+            - generic [ref=f16e353]:
+              - generic [ref=f16e354]:
+                - generic [ref=f16e355]: Reference
+                - strong [ref=f16e356]: PET-2026-0011
+              - generic [ref=f16e357]:
+                - generic [ref=f16e358]: Subject Code
+                - strong [ref=f16e359]: CCNA 223
+              - generic [ref=f16e360]:
+                - generic [ref=f16e361]: Subject Description
+                - strong [ref=f16e362]: Routing and Switching Essentials
+              - generic [ref=f16e363]:
+                - generic [ref=f16e364]: Department
+                - strong [ref=f16e365]: Computer Department
+              - generic [ref=f16e366]:
+                - generic [ref=f16e367]: Petitioners
+                - strong [ref=f16e368]: "1"
+              - generic [ref=f16e369]:
+                - generic [ref=f16e370]: Current Approval Stage
+                - strong [ref=f16e371]: Accounting
+              - generic [ref=f16e372]:
+                - generic [ref=f16e373]: Current Status
+                - strong [ref=f16e374]: Under Review
+            - generic [ref=f16e375]: "Your approval stage: 2 of 5 - Accounting"
+            - generic [ref=f16e377]:
+              - generic [ref=f16e378]:
+                - generic [ref=f16e379]:
+                  - paragraph [ref=f16e380]: PAOS DOCUMENT
+                  - heading "Review the latest available version" [level=3] [ref=f16e381]
+                - generic [ref=f16e382]: Registered - Incomplete
+              - generic [ref=f16e384]:
+                - generic [ref=f16e385]:
+                  - generic [ref=f16e386]:
+                    - term [ref=f16e387]: Control number
+                    - definition [ref=f16e388]: EVSU-PAOS-2026-000007
+                  - generic [ref=f16e389]:
+                    - term [ref=f16e390]: Current version
+                    - definition [ref=f16e391]: Version 2
+                  - generic [ref=f16e392]:
+                    - term [ref=f16e393]: Document status
+                    - definition [ref=f16e394]: Registered - Incomplete
+                - generic [ref=f16e395]:
+                  - link "View PAOS" [ref=f16e396] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=33&mode=view
+                  - link "Download PDF" [ref=f16e398] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=33&mode=download
+                  - link "Version history" [ref=f16e400] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=33
+            - generic [ref=f16e402]:
+              - group "Suggested Remarks" [ref=f16e403]:
+                - generic [ref=f16e405]:
+                  - button "Approved" [ref=f16e406] [cursor=pointer]
+                  - button "Reviewed and approved" [ref=f16e407] [cursor=pointer]
+                  - button "Verified and approved" [ref=f16e408] [cursor=pointer]
+                  - button "Requirements are complete" [ref=f16e409] [cursor=pointer]
+                  - button "Recommended for approval" [ref=f16e410] [cursor=pointer]
+                  - button "No further concerns" [ref=f16e411] [cursor=pointer]
+              - generic [ref=f16e412]: Remarks
+              - textbox "Remarks" [ref=f16e413]:
+                - /placeholder: Enter your evaluation or reason for rejection...
+              - paragraph [ref=f16e414]: Remarks are optional for approval but required for rejection.
+              - generic [ref=f16e415]:
+                - button "Approve" [ref=f16e416] [cursor=pointer]
+                - button "Reject" [ref=f16e418] [cursor=pointer]
+        - region "CCNA 223 - Routing and Switching Essentials" [ref=f16e420]:
+          - generic [ref=f16e421]:
+            - generic [ref=f16e422]:
+              - paragraph [ref=f16e423]: PETITION GROUP
+              - heading "CCNA 223 - Routing and Switching Essentials" [level=4] [ref=f16e424]
+            - generic [ref=f16e425]: Under Review
+          - generic [ref=f16e427]:
+            - generic [ref=f16e428]:
+              - generic [ref=f16e429]:
+                - generic [ref=f16e430]: Reference
+                - strong [ref=f16e431]: PET-2026-0012
+              - generic [ref=f16e432]:
+                - generic [ref=f16e433]: Subject Code
+                - strong [ref=f16e434]: CCNA 223
+              - generic [ref=f16e435]:
+                - generic [ref=f16e436]: Subject Description
+                - strong [ref=f16e437]: Routing and Switching Essentials
+              - generic [ref=f16e438]:
+                - generic [ref=f16e439]: Department
+                - strong [ref=f16e440]: Computer Department
+              - generic [ref=f16e441]:
+                - generic [ref=f16e442]: Petitioners
+                - strong [ref=f16e443]: "1"
+              - generic [ref=f16e444]:
+                - generic [ref=f16e445]: Current Approval Stage
+                - strong [ref=f16e446]: Accounting
+              - generic [ref=f16e447]:
+                - generic [ref=f16e448]: Current Status
+                - strong [ref=f16e449]: Under Review
+            - generic [ref=f16e450]: "Your approval stage: 2 of 5 - Accounting"
+            - generic [ref=f16e452]:
+              - generic [ref=f16e453]:
+                - generic [ref=f16e454]:
+                  - paragraph [ref=f16e455]: PAOS DOCUMENT
+                  - heading "Review the latest available version" [level=3] [ref=f16e456]
+                - generic [ref=f16e457]: Registered - Incomplete
+              - generic [ref=f16e459]:
+                - generic [ref=f16e460]:
+                  - generic [ref=f16e461]:
+                    - term [ref=f16e462]: Control number
+                    - definition [ref=f16e463]: EVSU-PAOS-2026-000008
+                  - generic [ref=f16e464]:
+                    - term [ref=f16e465]: Current version
+                    - definition [ref=f16e466]: Version 1
+                  - generic [ref=f16e467]:
+                    - term [ref=f16e468]: Document status
+                    - definition [ref=f16e469]: Registered - Incomplete
+                - generic [ref=f16e470]:
+                  - link "View PAOS" [ref=f16e471] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=34&mode=view
+                  - link "Download PDF" [ref=f16e473] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=34&mode=download
+                  - link "Version history" [ref=f16e475] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=34
+            - generic [ref=f16e477]:
+              - group "Suggested Remarks" [ref=f16e478]:
+                - generic [ref=f16e480]:
+                  - button "Approved" [ref=f16e481] [cursor=pointer]
+                  - button "Reviewed and approved" [ref=f16e482] [cursor=pointer]
+                  - button "Verified and approved" [ref=f16e483] [cursor=pointer]
+                  - button "Requirements are complete" [ref=f16e484] [cursor=pointer]
+                  - button "Recommended for approval" [ref=f16e485] [cursor=pointer]
+                  - button "No further concerns" [ref=f16e486] [cursor=pointer]
+              - generic [ref=f16e487]: Remarks
+              - textbox "Remarks" [ref=f16e488]:
+                - /placeholder: Enter your evaluation or reason for rejection...
+              - paragraph [ref=f16e489]: Remarks are optional for approval but required for rejection.
+              - generic [ref=f16e490]:
+                - button "Approve" [ref=f16e491] [cursor=pointer]
+                - button "Reject" [ref=f16e493] [cursor=pointer]

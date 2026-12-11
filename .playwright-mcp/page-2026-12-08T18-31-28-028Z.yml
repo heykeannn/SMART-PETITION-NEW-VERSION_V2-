@@ -1,0 +1,32 @@
+- main [ref=f3e2]:
+  - paragraph [ref=f3e3]: TEST PAYMENT CONFIRMATION — NO REAL FUNDS COLLECTED. NOT AN OFFICIAL UNIVERSITY RECEIPT.
+  - heading "Eastern Visayas State University" [level=1] [ref=f3e4]
+  - heading "PayMongo GCash Test Confirmation" [level=2] [ref=f3e5]
+  - generic [ref=f3e6]:
+    - generic [ref=f3e7]: Confirmation reference
+    - text: PAYMONGO-TEST-20261208-2FC5265A11
+  - generic [ref=f3e8]:
+    - generic [ref=f3e9]: Student
+    - text: Devin Webhook
+  - generic [ref=f3e10]:
+    - generic [ref=f3e11]: Petition reference
+    - text: PM21-P-S004
+  - generic [ref=f3e12]:
+    - generic [ref=f3e13]: Subject
+    - text: PM21-PAY — Synthetic Petition Payment Subject
+  - generic [ref=f3e14]:
+    - generic [ref=f3e15]: Amount
+    - text: PHP 1,000.00
+  - generic [ref=f3e16]:
+    - generic [ref=f3e17]: Payment method
+    - text: GCash · PayMongo test mode
+  - generic [ref=f3e18]:
+    - generic [ref=f3e19]: Provider transaction
+    - text: pay_PM21SyntheticPayment
+  - generic [ref=f3e20]:
+    - generic [ref=f3e21]: Verified at
+    - text: 2026-12-08 18:27:58 UTC
+  - paragraph [ref=f3e22]: This confirmation reflects a verified synthetic test payment in the provider-neutral ledger. It does not approve a petition or replace the official Cashier receipt.
+  - button "Print" [ref=f3e23]
+  - link "Back to Payment Assessment" [ref=f3e24] [cursor=pointer]:
+    - /url: /student/student_payment.php

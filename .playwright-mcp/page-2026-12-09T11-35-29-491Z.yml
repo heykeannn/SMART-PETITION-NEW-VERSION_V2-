@@ -1,0 +1,64 @@
+- generic [ref=f7e2]:
+  - banner [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - img "EVSU" [ref=f7e6]
+      - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+    - generic [ref=f7e8] [cursor=pointer]:
+      - generic "Notifications" [ref=f7e9]: "0"
+      - generic [ref=f7e12]:
+        - paragraph [ref=f7e13]: Synthetic Cashier
+        - generic [aria-hidden] [ref=f7e14]: ⌄
+  - generic [ref=f7e15]:
+    - complementary [ref=f7e16]:
+      - navigation "Cashier navigation" [ref=f7e17]:
+        - link "Dashboard" [ref=f7e18] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=f7e22] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Payment Monitoring" [ref=f7e26] [cursor=pointer]:
+          - /url: /cashier/payment_monitor.php
+    - main [ref=f7e30]:
+      - generic [ref=f7e31]:
+        - heading "Assessment Queue" [level=3] [ref=f7e32]
+        - paragraph [ref=f7e33]: Review Accounting computations and publish unchanged assessments for student payment.
+      - status [ref=f7e34]: Petition Verified.
+      - article [ref=f7e35]:
+        - generic [ref=f7e36]:
+          - generic [ref=f7e37]:
+            - paragraph [ref=f7e38]: "Group reference: SYNTH-PH5-BROWSER-32FA3CFA"
+            - heading "—" [level=4] [ref=f7e39]
+          - generic [ref=f7e40]: Published
+        - generic [ref=f7e41]:
+          - generic [ref=f7e42]:
+            - term [ref=f7e43]: Assigned instructor
+            - definition [ref=f7e44]: Synthetic Instructor
+          - generic [ref=f7e45]:
+            - term [ref=f7e46]: Instructor rate snapshot
+            - definition [ref=f7e47]: ₱1,000.00
+          - generic [ref=f7e48]:
+            - term [ref=f7e49]: Subject units / weeks
+            - definition [ref=f7e50]: — / —
+          - generic [ref=f7e51]:
+            - term [ref=f7e52]: Subject type / multiplier
+            - definition [ref=f7e53]: — / —
+          - generic [ref=f7e54]:
+            - term [ref=f7e55]: Petitioners
+            - definition [ref=f7e56]: "1"
+          - generic [ref=f7e57]:
+            - term [ref=f7e58]: Total assessment
+            - definition [ref=f7e59]: ₱1,000.00
+        - heading "Existing issued assessments and verified payments" [level=5] [ref=f7e60]
+        - table [ref=f7e63]:
+          - rowgroup [ref=f7e64]:
+            - row [ref=f7e65]:
+              - columnheader "Student" [ref=f7e66]
+              - columnheader "Student Reference" [ref=f7e67]
+              - columnheader "Amount Due" [ref=f7e68]
+              - columnheader "Verified Paid" [ref=f7e69]
+          - rowgroup [ref=f7e70]:
+            - row [ref=f7e71]:
+              - cell "Synthetic Browser" [ref=f7e72]
+              - cell "SYNTH-PH5-BROWSER-32FA3CFA" [ref=f7e73]
+              - cell "₱1,000.00" [ref=f7e74]
+              - cell "₱1,000.00" [ref=f7e75]
+        - status [ref=f7e76]: Petition Verified. Certification EVSU-GPC-2026-000003.

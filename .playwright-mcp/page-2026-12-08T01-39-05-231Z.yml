@@ -1,0 +1,54 @@
+- generic [ref=f7e2]:
+  - banner [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - img "evsulogo" [ref=f7e163]
+      - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+    - generic [ref=f7e9]:
+      - strong [ref=f7e10]: Other Petitioner
+      - button "Student account menu" [ref=f7e164] [cursor=pointer]
+  - generic [ref=f7e12]:
+    - complementary [ref=f7e13]:
+      - navigation [ref=f7e14]:
+        - button "Dashboard" [ref=f7e165] [cursor=pointer]
+        - button "Apply for Petition" [ref=f7e166] [cursor=pointer]
+        - button "My Petition" [ref=f7e167] [cursor=pointer]
+        - button "Payment Assessment" [ref=f7e168] [cursor=pointer]
+    - main [ref=f7e27]:
+      - generic [ref=f7e28]:
+        - heading "My Petitions" [level=3] [ref=f7e169]
+        - paragraph [ref=f7e30]: Manage your active subject petitions.
+      - generic [ref=f7e31]:
+        - generic [ref=f7e32]:
+          - textbox "Search reference or subject" [ref=f7e170]
+          - combobox [ref=f7e37] [cursor=pointer]:
+            - option "All status" [selected]
+            - option "Under Review"
+            - option "Approved"
+            - option "Pending"
+        - table [ref=f7e39]:
+          - rowgroup [ref=f7e40]:
+            - row [ref=f7e171]:
+              - columnheader "Reference" [ref=f7e172]
+              - columnheader "Subject" [ref=f7e173]
+              - columnheader "Petitioners" [ref=f7e174]
+              - columnheader "Instructor" [ref=f7e175]
+              - columnheader "Status" [ref=f7e176]
+              - columnheader "Action" [ref=f7e177]
+          - rowgroup [ref=f7e48]:
+            - row [ref=f7e178]:
+              - 'cell "EVSU-P-9DDEE20D81D4 Group: PET-2026-0001" [ref=f7e179]': "EVSU-P-9DDEE20D81D4Group: PET-2026-0001"
+              - cell "SYN 106 Synthetic Sequence No Prerequisites" [ref=f7e180]:
+                - generic [ref=f7e52]: SYN 106
+                - generic [ref=f7e53]: Synthetic Sequence No Prerequisites
+              - cell "1" [ref=f7e181]
+              - cell "Synthetic Faculty" [ref=f7e182]
+              - cell "APPROVED (DEMO ONLY)" [ref=f7e183]
+              - cell [ref=f7e184]:
+                - link "Open" [active] [ref=f7e185] [cursor=pointer]:
+                  - /url: /student/view_petition.php?id=154
+        - generic [ref=f7e61]:
+          - generic [ref=f7e62]: Showing 1 of 1 petition group(s)
+          - generic [ref=f7e63]:
+            - button [disabled] [ref=f7e64]
+            - generic [ref=f7e66]: 1 / 1
+            - button [disabled] [ref=f7e67]

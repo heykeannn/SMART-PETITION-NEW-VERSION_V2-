@@ -1,0 +1,19 @@
+- main [ref=f3e2]:
+  - paragraph [ref=f3e3]: TEST PAYMENT CONFIRMATION — NO REAL FUNDS COLLECTED. NOT AN OFFICIAL UNIVERSITY RECEIPT.
+  - heading "Eastern Visayas State University" [level=1] [ref=f3e4]
+  - heading "PayMongo GCash Test Confirmation" [level=2] [ref=f3e5]
+  - generic [ref=f3e6]:
+    - generic [ref=f3e7]: Confirmation reference
+    - text: PAYMONGO-TEST-20261208-21231C4D95
+  - generic [ref=f3e8]:
+    - generic [ref=f3e9]: Student
+    - text: Devin Webhook
+  - generic [ref=f3e10]:
+    - generic [ref=f3e11]: Petition reference
+    - text: PM21-P-S004
+  - generic [ref=f3e12]:
+    - generic [ref=f3e13]: Subject
+    - text: PM21-PAY — Synthetic Petition Payment Subject
+  - generic [ref=f3e14]:
+    - generic [ref=f3e15]: Amount
+    - text: PHP The service is temporarily unavailable. Please contact the system administrator.

@@ -504,3 +504,29 @@ button:active{
     }
 
 }
+
+.forgotpass .password_change_notice{
+    color: #c0392b;
+    font-weight: 600;
+    background: #fdecea;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border-left: 4px solid #c0392b;
+}
+
+body.temporary_password_change .forgotpass{
+    margin-top: 55px;
+}
+
+body.temporary_password_change .password_requirements{
+    margin-top: -2px;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 768px){
+    body.temporary_password_change .forgotpass{margin-top:40px}
+}
+
+@media (max-width: 380px){
+    body.temporary_password_change .forgotpass{margin-top:30px}
+}

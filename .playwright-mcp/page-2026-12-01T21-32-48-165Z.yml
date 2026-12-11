@@ -1,0 +1,352 @@
+- generic [ref=f7e2]:
+  - banner [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - img "evsulogo" [ref=f7e6]
+      - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+    - generic [ref=f7e11] [cursor=pointer]:
+      - paragraph [ref=f7e12]: Synthetic Paddle Fixture Admin
+      - generic [ref=f7e13]: ⌄
+  - generic [ref=f7e14]:
+    - complementary [ref=f7e15]:
+      - navigation "Super Admin navigation" [ref=f7e16]:
+        - link "Dashboard" [ref=f7e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f7e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f7e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f7e26] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f7e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f7e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f7e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f7e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f7e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f7e44]:
+      - generic [ref=f7e45]:
+        - heading "Management" [level=3] [ref=f7e46]
+        - paragraph [ref=f7e47]: Manage users, subjects, instructors, departments, and programs.
+      - navigation [ref=f7e48]:
+        - link "Users" [ref=f7e49] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Students" [ref=f7e50] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=students
+        - link "Subjects" [ref=f7e51] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=subjects
+        - link "Instructors" [ref=f7e52] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=instructors
+        - link "Departments & Programs" [ref=f7e53] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic
+        - link "Academic Setup" [ref=f7e54] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic_setup
+      - status [ref=f7e55]: Management record saved successfully.
+      - generic [ref=f7e56]:
+        - generic [ref=f7e57]:
+          - generic [ref=f7e58]:
+            - heading "Add Department" [level=2] [ref=f7e59]
+            - generic [ref=f7e61]:
+              - generic [ref=f7e62]:
+                - generic [ref=f7e63]:
+                  - text: Code
+                  - textbox "Code" [ref=f7e64]
+                - generic [ref=f7e65]:
+                  - text: Department Name
+                  - textbox "Department Name" [ref=f7e66]
+              - button "Save Department" [ref=f7e67] [cursor=pointer]
+          - generic [ref=f7e69]:
+            - heading "Departments" [level=2] [ref=f7e70]
+            - table [ref=f7e73]:
+              - rowgroup [ref=f7e74]:
+                - row [ref=f7e75]:
+                  - columnheader "Code" [ref=f7e76]
+                  - columnheader "Department Name" [ref=f7e77]
+                  - columnheader "Action" [ref=f7e78]
+              - rowgroup [ref=f7e79]:
+                - row [ref=f7e80]:
+                  - cell "ARCH" [ref=f7e81]
+                  - cell "College of Architecture and Allied Disciplines" [ref=f7e82]
+                  - cell [ref=f7e83]:
+                    - button "Delete" [ref=f7e85] [cursor=pointer]
+                - row [ref=f7e87]:
+                  - cell "CAME" [ref=f7e88]
+                  - cell "College of Accountancy, Management and Entrepreneurship" [ref=f7e89]
+                  - cell [ref=f7e90]:
+                    - button "Delete" [ref=f7e92] [cursor=pointer]
+                - row [ref=f7e94]:
+                  - cell "CAS" [ref=f7e95]
+                  - cell "College of Arts and Sciences" [ref=f7e96]
+                  - cell [ref=f7e97]:
+                    - button "Delete" [ref=f7e99] [cursor=pointer]
+                - row [ref=f7e101]:
+                  - cell "COED" [ref=f7e102]
+                  - cell "College of Education" [ref=f7e103]
+                  - cell [ref=f7e104]:
+                    - button "Delete" [ref=f7e106] [cursor=pointer]
+                - row [ref=f7e108]:
+                  - cell "CTA" [ref=f7e109]
+                  - cell "College of Technology and Agriculture" [ref=f7e110]
+                  - cell [ref=f7e111]:
+                    - button "Delete" [ref=f7e113] [cursor=pointer]
+                - row [ref=f7e115]:
+                  - cell "DEMO-COMP" [ref=f7e116]
+                  - cell "Computer Department" [ref=f7e117]
+                  - cell [ref=f7e118]:
+                    - button "Delete" [ref=f7e120] [cursor=pointer]
+                - row [ref=f7e122]:
+                  - cell "ENG" [ref=f7e123]
+                  - cell "College of Engineering" [ref=f7e124]
+                  - cell [ref=f7e125]:
+                    - button "Delete" [ref=f7e127] [cursor=pointer]
+                - row [ref=f7e129]:
+                  - cell "PADDLE-E2E-8F90BDA3" [ref=f7e130]
+                  - cell "Synthetic PaddleOCR Acceptance 8f90bda3" [ref=f7e131]
+                  - cell [ref=f7e132]:
+                    - button "Delete" [ref=f7e134] [cursor=pointer]
+        - generic [ref=f7e136]:
+          - generic [ref=f7e137]:
+            - heading "Add Program" [level=2] [ref=f7e138]
+            - generic [ref=f7e140]:
+              - generic [ref=f7e141]:
+                - generic [ref=f7e142]:
+                  - text: Code
+                  - textbox "Code" [ref=f7e143]
+                - generic [ref=f7e144]:
+                  - text: Program Name
+                  - textbox "Program Name" [ref=f7e145]
+                - generic [ref=f7e146]:
+                  - text: Department
+                  - combobox "Department" [ref=f7e147] [cursor=pointer]:
+                    - option "ARCH" [selected]
+                    - option "CAME"
+                    - option "CAS"
+                    - option "COED"
+                    - option "CTA"
+                    - option "DEMO-COMP"
+                    - option "ENG"
+                    - option "PADDLE-E2E-8F90BDA3"
+              - button "Save Program" [ref=f7e148] [cursor=pointer]
+          - generic [ref=f7e150]:
+            - heading "Programs" [level=2] [ref=f7e151]
+            - table [ref=f7e154]:
+              - rowgroup [ref=f7e155]:
+                - row [ref=f7e156]:
+                  - columnheader "Code" [ref=f7e157]
+                  - columnheader "Program Name" [ref=f7e158]
+                  - columnheader "Department" [ref=f7e159]
+                  - columnheader "Action" [ref=f7e160]
+              - rowgroup [ref=f7e161]:
+                - row [ref=f7e162]:
+                  - cell "BAEL" [ref=f7e163]
+                  - cell "Bachelor of Arts in English Language" [ref=f7e164]
+                  - cell "CAS" [ref=f7e165]
+                  - cell [ref=f7e166]:
+                    - button "Delete" [ref=f7e168] [cursor=pointer]
+                - row [ref=f7e170]:
+                  - cell "BAFil" [ref=f7e171]
+                  - cell "Batsilyer ng Sining sa Filipino" [ref=f7e172]
+                  - cell "CAS" [ref=f7e173]
+                  - cell [ref=f7e174]:
+                    - button "Delete" [ref=f7e176] [cursor=pointer]
+                - row [ref=f7e178]:
+                  - cell "BCAEd" [ref=f7e179]
+                  - cell "Bachelor of Culture & Arts Education" [ref=f7e180]
+                  - cell "COED" [ref=f7e181]
+                  - cell [ref=f7e182]:
+                    - button "Delete" [ref=f7e184] [cursor=pointer]
+                - row [ref=f7e186]:
+                  - cell "BEED" [ref=f7e187]
+                  - cell "Bachelor in Elementary Education" [ref=f7e188]
+                  - cell "COED" [ref=f7e189]
+                  - cell [ref=f7e190]:
+                    - button "Delete" [ref=f7e192] [cursor=pointer]
+                - row [ref=f7e194]:
+                  - cell "BHumServ" [ref=f7e195]
+                  - cell "Bachelor in Human Services" [ref=f7e196]
+                  - cell "CAS" [ref=f7e197]
+                  - cell [ref=f7e198]:
+                    - button "Delete" [ref=f7e200] [cursor=pointer]
+                - row [ref=f7e202]:
+                  - cell "BIndTech" [ref=f7e203]
+                  - cell "Bachelor of Industrial Technology" [ref=f7e204]
+                  - cell "CTA" [ref=f7e205]
+                  - cell [ref=f7e206]:
+                    - button "Delete" [ref=f7e208] [cursor=pointer]
+                - row [ref=f7e210]:
+                  - cell "BPEd" [ref=f7e211]
+                  - cell "Bachelor of Physical Education" [ref=f7e212]
+                  - cell "COED" [ref=f7e213]
+                  - cell [ref=f7e214]:
+                    - button "Delete" [ref=f7e216] [cursor=pointer]
+                - row [ref=f7e218]:
+                  - cell "BSA-ACC" [ref=f7e219]
+                  - cell "Bachelor of Science in Accountancy" [ref=f7e220]
+                  - cell "CAME" [ref=f7e221]
+                  - cell [ref=f7e222]:
+                    - button "Delete" [ref=f7e224] [cursor=pointer]
+                - row [ref=f7e226]:
+                  - cell "BSA-AGR" [ref=f7e227]
+                  - cell "Bachelor of Science in Agriculture" [ref=f7e228]
+                  - cell "CTA" [ref=f7e229]
+                  - cell [ref=f7e230]:
+                    - button "Delete" [ref=f7e232] [cursor=pointer]
+                - row [ref=f7e234]:
+                  - cell "BSAr" [ref=f7e235]
+                  - cell "Bachelor of Science in Architecture" [ref=f7e236]
+                  - cell "ARCH" [ref=f7e237]
+                  - cell [ref=f7e238]:
+                    - button "Delete" [ref=f7e240] [cursor=pointer]
+                - row [ref=f7e242]:
+                  - cell "BSCE" [ref=f7e243]
+                  - cell "Bachelor of Science in Civil Engineering" [ref=f7e244]
+                  - cell "ENG" [ref=f7e245]
+                  - cell [ref=f7e246]:
+                    - button "Delete" [ref=f7e248] [cursor=pointer]
+                - row [ref=f7e250]:
+                  - cell "BSChE" [ref=f7e251]
+                  - cell "Bachelor of Science in Chemical Engineering" [ref=f7e252]
+                  - cell "ENG" [ref=f7e253]
+                  - cell [ref=f7e254]:
+                    - button "Delete" [ref=f7e256] [cursor=pointer]
+                - row [ref=f7e258]:
+                  - cell "BSChem" [ref=f7e259]
+                  - cell "Bachelor of Science in Chemistry" [ref=f7e260]
+                  - cell "CAS" [ref=f7e261]
+                  - cell [ref=f7e262]:
+                    - button "Delete" [ref=f7e264] [cursor=pointer]
+                - row [ref=f7e266]:
+                  - cell "BSE" [ref=f7e267]
+                  - cell "Bachelor of Science in Entrepreneurship" [ref=f7e268]
+                  - cell "CAME" [ref=f7e269]
+                  - cell [ref=f7e270]:
+                    - button "Delete" [ref=f7e272] [cursor=pointer]
+                - row [ref=f7e274]:
+                  - cell "BSECE" [ref=f7e275]
+                  - cell "Bachelor of Science in Electronics Engineering" [ref=f7e276]
+                  - cell "ENG" [ref=f7e277]
+                  - cell [ref=f7e278]:
+                    - button "Delete" [ref=f7e280] [cursor=pointer]
+                - row [ref=f7e282]:
+                  - cell "BSEcon" [ref=f7e283]
+                  - cell "Bachelor of Science in Economics" [ref=f7e284]
+                  - cell "CAS" [ref=f7e285]
+                  - cell [ref=f7e286]:
+                    - button "Delete" [ref=f7e288] [cursor=pointer]
+                - row [ref=f7e290]:
+                  - cell "BSEd" [ref=f7e291]
+                  - cell "Bachelor of Secondary Education" [ref=f7e292]
+                  - cell "COED" [ref=f7e293]
+                  - cell [ref=f7e294]:
+                    - button "Delete" [ref=f7e296] [cursor=pointer]
+                - row [ref=f7e298]:
+                  - cell "BSEE" [ref=f7e299]
+                  - cell "Bachelor of Science in Electrical Engineering" [ref=f7e300]
+                  - cell "ENG" [ref=f7e301]
+                  - cell [ref=f7e302]:
+                    - button "Delete" [ref=f7e304] [cursor=pointer]
+                - row [ref=f7e306]:
+                  - cell "BSES" [ref=f7e307]
+                  - cell "Bachelor of Science in Environmental Science" [ref=f7e308]
+                  - cell "CAS" [ref=f7e309]
+                  - cell [ref=f7e310]:
+                    - button "Delete" [ref=f7e312] [cursor=pointer]
+                - row [ref=f7e314]:
+                  - cell "BSGE" [ref=f7e315]
+                  - cell "Bachelor of Science in Geodetic Engineering" [ref=f7e316]
+                  - cell "ENG" [ref=f7e317]
+                  - cell [ref=f7e318]:
+                    - button "Delete" [ref=f7e320] [cursor=pointer]
+                - row [ref=f7e322]:
+                  - cell "BSHM" [ref=f7e323]
+                  - cell "Bachelor of Science in Hospitality Management" [ref=f7e324]
+                  - cell "CAME" [ref=f7e325]
+                  - cell [ref=f7e326]:
+                    - button "Delete" [ref=f7e328] [cursor=pointer]
+                - row [ref=f7e330]:
+                  - cell "BSHRT" [ref=f7e331]
+                  - cell "Bachelor of Science in Hotel and Restaurant Technology" [ref=f7e332]
+                  - cell "CTA" [ref=f7e333]
+                  - cell [ref=f7e334]:
+                    - button "Delete" [ref=f7e336] [cursor=pointer]
+                - row [ref=f7e338]:
+                  - cell "BSID" [ref=f7e339]
+                  - cell "Bachelor of Science in Interior Design" [ref=f7e340]
+                  - cell "ARCH" [ref=f7e341]
+                  - cell [ref=f7e342]:
+                    - button "Delete" [ref=f7e344] [cursor=pointer]
+                - row [ref=f7e346]:
+                  - cell "BSIE" [ref=f7e347]
+                  - cell "Bachelor of Science in Industrial Engineering" [ref=f7e348]
+                  - cell "ENG" [ref=f7e349]
+                  - cell [ref=f7e350]:
+                    - button "Delete" [ref=f7e352] [cursor=pointer]
+                - row [ref=f7e354]:
+                  - cell "BSIT" [ref=f7e355]
+                  - cell "Bachelor of Science in Information Technology" [ref=f7e356]
+                  - cell "DEMO-COMP" [ref=f7e357]
+                  - cell [ref=f7e358]:
+                    - button "Delete" [ref=f7e360] [cursor=pointer]
+                - row [ref=f7e362]:
+                  - cell "BSM" [ref=f7e363]
+                  - cell "Bachelor of Science in Marketing" [ref=f7e364]
+                  - cell "CAME" [ref=f7e365]
+                  - cell [ref=f7e366]:
+                    - button "Delete" [ref=f7e368] [cursor=pointer]
+                - row [ref=f7e370]:
+                  - cell "BSMath" [ref=f7e371]
+                  - cell "Bachelor of Science in Mathematics" [ref=f7e372]
+                  - cell "CAS" [ref=f7e373]
+                  - cell [ref=f7e374]:
+                    - button "Delete" [ref=f7e376] [cursor=pointer]
+                - row [ref=f7e378]:
+                  - cell "BSME" [ref=f7e379]
+                  - cell "Bachelor of Science in Mechanical Engineering" [ref=f7e380]
+                  - cell "ENG" [ref=f7e381]
+                  - cell [ref=f7e382]:
+                    - button "Delete" [ref=f7e384] [cursor=pointer]
+                - row [ref=f7e386]:
+                  - cell "BSMT" [ref=f7e387]
+                  - cell "Bachelor of Science in Mechanical Technology" [ref=f7e388]
+                  - cell "CTA" [ref=f7e389]
+                  - cell [ref=f7e390]:
+                    - button "Delete" [ref=f7e392] [cursor=pointer]
+                - row [ref=f7e394]:
+                  - cell "BSND" [ref=f7e395]
+                  - cell "Bachelor of Science in Nutrition & Dietetics" [ref=f7e396]
+                  - cell "CTA" [ref=f7e397]
+                  - cell [ref=f7e398]:
+                    - button "Delete" [ref=f7e400] [cursor=pointer]
+                - row [ref=f7e402]:
+                  - cell "BSOA" [ref=f7e403]
+                  - cell "Bachelor of Science in Office Administration" [ref=f7e404]
+                  - cell "CAME" [ref=f7e405]
+                  - cell [ref=f7e406]:
+                    - button "Delete" [ref=f7e408] [cursor=pointer]
+                - row [ref=f7e410]:
+                  - cell "BSStat" [ref=f7e411]
+                  - cell "Bachelor of Science in Statistics" [ref=f7e412]
+                  - cell "CAS" [ref=f7e413]
+                  - cell [ref=f7e414]:
+                    - button "Delete" [ref=f7e416] [cursor=pointer]
+                - row [ref=f7e418]:
+                  - cell "BTLEd" [ref=f7e419]
+                  - cell "Bachelor of Technology & Livelihood Education" [ref=f7e420]
+                  - cell "COED" [ref=f7e421]
+                  - cell [ref=f7e422]:
+                    - button "Delete" [ref=f7e424] [cursor=pointer]
+                - row [ref=f7e426]:
+                  - cell "BTVTEd" [ref=f7e427]
+                  - cell "Bachelor of Technical-Vocational Teacher Education" [ref=f7e428]
+                  - cell "COED" [ref=f7e429]
+                  - cell [ref=f7e430]:
+                    - button "Delete" [ref=f7e432] [cursor=pointer]
+                - row [ref=f7e434]:
+                  - cell "DTS" [ref=f7e435]
+                  - cell "Diploma in Teaching Secondary" [ref=f7e436]
+                  - cell "COED" [ref=f7e437]
+                  - cell [ref=f7e438]:
+                    - button "Delete" [ref=f7e440] [cursor=pointer]

@@ -311,7 +311,8 @@ body{
     padding: 25px;
 }
 
-.sidebar_nav button.dashboard{
+.sidebar_nav button.dashboard,
+.sidebar_nav button.active_page{
     border-left: 4px solid gold;
     background-color: rgb(162, 38, 36);
     color: white;
@@ -551,7 +552,8 @@ body{
         font-size: 15px;
     }
 
-    .sidebar_nav button.dashboard{
+    .sidebar_nav button.dashboard,
+    .sidebar_nav button.active_page{
         border-left: 4px solid gold;
         background-color: rgb(162, 38, 36);
         color: white;

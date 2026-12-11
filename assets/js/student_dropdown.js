@@ -6,6 +6,38 @@ const markAllRead = document.getElementById("markAllRead");
 const notificationBadge = document.getElementById("notificationBadge");
 const isStudentNotificationPage = /(^|\/)student\//.test(window.location.pathname + "/");
 
+const dismissButton = document.querySelector('.enrollment_dismiss');
+if (dismissButton) {
+    const notice = dismissButton.closest('.enrollment_status');
+    const key = dismissButton.dataset.dismissKey;
+    try { notice.hidden = sessionStorage.getItem(key) === '1'; } catch { /* Storage unavailable. */ }
+    dismissButton.addEventListener('click', () => {
+        notice.hidden = true;
+        try { sessionStorage.setItem(key, '1'); } catch { /* Still dismissed on this page. */ }
+    });
+}
+
+const accountMenu = document.querySelector('.account_menu');
+if (accountMenu) {
+    const toggle = accountMenu.querySelector('.account_toggle');
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    const setOpen = open => {
+        panel.hidden = !open;
+        panel.classList.toggle('show', open);
+        toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    document.addEventListener('click', event => {
+        if (!accountMenu.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.hidden) {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+}
+
 if (profileButton) {
     profileButton.addEventListener("click", function(event) {
         if (event.target.closest("#notificationButton")) {

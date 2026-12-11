@@ -1,0 +1,132 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - img "EVSU" [ref=f5e6]
+      - paragraph [ref=f5e7]: Smart Petitioned Subject Management System
+    - generic [ref=f5e8] [cursor=pointer]:
+      - generic "Notifications" [ref=f5e9]: "0"
+      - generic [ref=f5e12]:
+        - paragraph [ref=f5e13]: Synthetic Cashier
+        - generic [aria-hidden] [ref=f5e14]: ⌄
+  - generic [ref=f5e15]:
+    - complementary [ref=f5e16]:
+      - navigation "Cashier navigation" [ref=f5e17]:
+        - link "Dashboard" [ref=f5e18] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=f5e22] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Payment Monitoring" [ref=f5e26] [cursor=pointer]:
+          - /url: /cashier/payment_monitor.php
+    - main [ref=f5e30]:
+      - generic [ref=f5e31]:
+        - heading "Cashier Dashboard" [level=3] [ref=f5e32]
+        - paragraph [ref=f5e33]: Read-only preview of existing Accounting assessments and payment records.
+      - generic [ref=f5e34]:
+        - region "Assessment Overview" [ref=f5e35]:
+          - heading "Assessment Overview" [level=4] [ref=f5e36]
+          - generic [ref=f5e37]:
+            - article [ref=f5e38]:
+              - generic [ref=f5e39]: FORWARDED ASSESSMENTS
+              - heading "0" [level=2] [ref=f5e40]
+            - article [ref=f5e42]:
+              - generic [ref=f5e43]: EXISTING ISSUED ASSESSMENTS
+              - heading "8" [level=2] [ref=f5e44]
+            - article [ref=f5e46]:
+              - generic [ref=f5e47]: FULLY PAID GROUPS
+              - heading "3" [level=2] [ref=f5e48]
+            - article [ref=f5e50]:
+              - generic [ref=f5e51]: OUTSTANDING PAYMENTS
+              - heading "₱42,874.23" [level=2] [ref=f5e52]
+        - region "Existing Assessment Records" [ref=f5e54]:
+          - heading "Existing Assessment Records" [level=4] [ref=f5e55]
+          - table [ref=f5e58]:
+            - rowgroup [ref=f5e59]:
+              - row [ref=f5e60]:
+                - columnheader "Group Reference" [ref=f5e61]
+                - columnheader "Subject" [ref=f5e62]
+                - columnheader "Instructor" [ref=f5e63]
+                - columnheader "Petitioners" [ref=f5e64]
+                - columnheader "Assessment Total" [ref=f5e65]
+                - columnheader "Status" [ref=f5e66]
+                - columnheader "Action" [ref=f5e67]
+            - rowgroup [ref=f5e68]:
+              - row [ref=f5e69]:
+                - cell "EVSU-TEST-G-eafa90e433" [ref=f5e70]
+                - cell "TEST-PAOS-eafa90e433 — PAOS regression subject" [ref=f5e71]
+                - cell "Synthetic Faculty" [ref=f5e72]
+                - cell "8" [ref=f5e73]
+                - cell "₱4,149.11" [ref=f5e74]
+                - cell "Published" [ref=f5e75]
+                - cell [ref=f5e77]:
+                  - link "View" [ref=f5e78] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=52
+              - row [ref=f5e80]:
+                - cell "EVSU-TEST-G-dc77fe52e3" [ref=f5e81]
+                - cell "TEST-PAOS-dc77fe52e3 — PAOS regression subject" [ref=f5e82]
+                - cell "Synthetic Faculty" [ref=f5e83]
+                - cell "8" [ref=f5e84]
+                - cell "₱4,149.11" [ref=f5e85]
+                - cell "Published" [ref=f5e86]
+                - cell [ref=f5e88]:
+                  - link "View" [ref=f5e89] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=51
+              - row [ref=f5e91]:
+                - cell "EVSU-TEST-G-df282edab8" [ref=f5e92]
+                - cell "TEST-PAOS-df282edab8 — PAOS regression subject" [ref=f5e93]
+                - cell "Synthetic Faculty" [ref=f5e94]
+                - cell "8" [ref=f5e95]
+                - cell "₱4,149.11" [ref=f5e96]
+                - cell "Published" [ref=f5e97]
+                - cell [ref=f5e99]:
+                  - link "View" [ref=f5e100] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=49
+              - row [ref=f5e102]:
+                - cell "EVSU-TEST-G-02a12c724f" [ref=f5e103]
+                - cell "TEST-PAOS-02a12c724f — PAOS regression subject" [ref=f5e104]
+                - cell "Synthetic Faculty" [ref=f5e105]
+                - cell "8" [ref=f5e106]
+                - cell "₱4,149.11" [ref=f5e107]
+                - cell "Published" [ref=f5e108]
+                - cell [ref=f5e110]:
+                  - link "View" [ref=f5e111] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=48
+              - row [ref=f5e113]:
+                - cell "EVSU-TEST-G-a9939163eb" [ref=f5e114]
+                - cell "TEST-PAOS-a9939163eb — PAOS regression subject" [ref=f5e115]
+                - cell "Synthetic Faculty" [ref=f5e116]
+                - cell "8" [ref=f5e117]
+                - cell "₱4,149.11" [ref=f5e118]
+                - cell "Published" [ref=f5e119]
+                - cell [ref=f5e121]:
+                  - link "View" [ref=f5e122] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=47
+              - row [ref=f5e124]:
+                - cell "EVSU-TEST-G-fe38eff89c" [ref=f5e125]
+                - cell "TEST-PAOS-fe38eff89c — PAOS regression subject" [ref=f5e126]
+                - cell "Synthetic Faculty" [ref=f5e127]
+                - cell "8" [ref=f5e128]
+                - cell "₱4,149.11" [ref=f5e129]
+                - cell "Published" [ref=f5e130]
+                - cell [ref=f5e132]:
+                  - link "View" [ref=f5e133] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=46
+              - row [ref=f5e135]:
+                - cell "EVSU-G-212A40BBCB28" [ref=f5e136]
+                - cell "CCNA 223 — Routing and Switching Essentials" [ref=f5e137]
+                - cell "Synthetic Faculty" [ref=f5e138]
+                - cell "3" [ref=f5e139]
+                - cell "₱4,149.11" [ref=f5e140]
+                - cell "Published" [ref=f5e141]
+                - cell [ref=f5e143]:
+                  - link "View" [ref=f5e144] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=39
+              - row [ref=f5e146]:
+                - cell "EVSU-G-6558FC193C11" [ref=f5e147]
+                - cell "CCNA 223 — Routing and Switching Essentials" [ref=f5e148]
+                - cell "Synthetic Faculty" [ref=f5e149]
+                - cell "1" [ref=f5e150]
+                - cell "₱4,149.11" [ref=f5e151]
+                - cell "Published" [ref=f5e152]
+                - cell [ref=f5e154]:
+                  - link "View" [ref=f5e155] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=23

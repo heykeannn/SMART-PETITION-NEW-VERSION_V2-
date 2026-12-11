@@ -1,0 +1,136 @@
+- main [ref=f10e2]:
+  - heading "Academic Verification" [level=1] [ref=f10e3]
+  - paragraph [ref=f10e4]: Review source evidence before verifying student cohort, curriculum assignment, or standing. Do not apply unsupported university standing criteria.
+  - heading "Pending Student Evidence" [level=2] [ref=f10e5]
+  - table [ref=f10e6]:
+    - rowgroup [ref=f10e7]:
+      - row [ref=f10e8]:
+        - columnheader "Student" [ref=f10e9]
+        - columnheader "Type" [ref=f10e10]
+        - columnheader "Evidence" [ref=f10e11]
+        - columnheader "Submitted" [ref=f10e12]
+        - columnheader "Decision" [ref=f10e13]
+    - rowgroup [ref=f10e14]:
+      - row [ref=f10e15]:
+        - cell "Synthetic Student (ID 13)" [ref=f10e16]
+        - cell "subject record Unlinked subject — (curriculum subject ID 0)" [ref=f10e17]: subject recordUnlinked subject — (curriculum subject ID 0)
+        - cell [ref=f10e18]:
+          - link "View synthetic-cross.pdf" [ref=f10e19] [cursor=pointer]:
+            - /url: /employee/academic_evidence_file.php?proof_id=7
+        - cell "2026-11-30 18:51:59" [ref=f10e20]
+        - cell [ref=f10e21]:
+          - generic [ref=f10e22]:
+            - combobox [ref=f10e23]:
+              - option "Decision" [selected]
+              - option "Verify"
+              - option "Reject"
+            - generic [ref=f10e24]:
+              - text: Verified academic outcome
+              - combobox "Verified academic outcome" [ref=f10e25]:
+                - option "Select outcome" [selected]
+                - option "Passed"
+                - option "Failed"
+                - option "Incomplete / INC"
+            - textbox "Evidence review notes" [ref=f10e26]
+            - button "Record Decision" [ref=f10e27]
+      - row [ref=f10e28]:
+        - cell "Synthetic Student (ID 13)" [ref=f10e29]
+        - cell "subject record IT 107 — Synthetic rollback prerequisite (curriculum subject ID 59)" [ref=f10e30]: subject recordIT 107 — Synthetic rollback prerequisite (curriculum subject ID 59)
+        - cell [ref=f10e31]:
+          - link "View synthetic-rollback.pdf" [ref=f10e32] [cursor=pointer]:
+            - /url: /employee/academic_evidence_file.php?proof_id=8
+        - cell "2026-11-30 18:51:59" [ref=f10e33]
+        - cell [ref=f10e34]:
+          - generic [ref=f10e35]:
+            - combobox [ref=f10e36]:
+              - option "Decision" [selected]
+              - option "Verify"
+              - option "Reject"
+            - generic [ref=f10e37]:
+              - text: Verified academic outcome
+              - combobox "Verified academic outcome" [ref=f10e38]:
+                - option "Select outcome" [selected]
+                - option "Passed"
+                - option "Failed"
+                - option "Incomplete / INC"
+            - textbox "Evidence review notes" [ref=f10e39]
+            - button "Record Decision" [ref=f10e40]
+      - row [ref=f10e88]:
+        - cell "Synthetic Student (ID 13)" [ref=f10e42]
+        - cell "subject record IT 104 — Synthetic CACR prerequisite (curriculum subject ID 56)" [ref=f10e43]: subject recordIT 104 — Synthetic CACR prerequisite (curriculum subject ID 56)
+        - cell [ref=f10e44]:
+          - link "View phase55_synthetic.pdf" [ref=f10e45] [cursor=pointer]:
+            - /url: /employee/academic_evidence_file.php?proof_id=9
+        - cell "2026-11-30 19:05:12" [ref=f10e46]
+        - cell [ref=f10e89]:
+          - generic [ref=f10e48]:
+            - combobox [ref=f10e49]:
+              - option "Decision"
+              - option "Verify" [selected]
+              - option "Reject"
+            - generic [ref=f10e50]:
+              - text: Verified academic outcome
+              - combobox "Verified academic outcome" [ref=f10e51]:
+                - option "Select outcome" [selected]
+                - option "Passed"
+                - option "Failed"
+                - option "Incomplete / INC"
+            - textbox "Evidence review notes" [ref=f10e52]
+            - button "Record Decision" [ref=f10e53]
+  - heading "Verify Curriculum Applicability Cohort" [level=2] [ref=f10e54]
+  - generic [ref=f10e55]:
+    - generic [ref=f10e56]:
+      - text: Curriculum
+      - combobox "Curriculum" [ref=f10e57]:
+        - option "Select" [selected]
+        - option "Synthetic BSIT Curriculum — A (program 67)"
+        - option "Synthetic BSIT Curriculum — B (program 67)"
+    - generic [ref=f10e58]:
+      - text: Admission academic year
+      - textbox "Admission academic year" [ref=f10e59]:
+        - /placeholder: 2025-2026
+    - generic [ref=f10e60]:
+      - text: Official source reference
+      - textbox "Official source reference" [ref=f10e61]
+    - button "Verify Cohort Mapping" [ref=f10e62]
+  - heading "Verify Student Curriculum Assignment" [level=2] [ref=f10e63]
+  - generic [ref=f10e64]:
+    - generic [ref=f10e65]:
+      - text: Student ID
+      - spinbutton "Student ID" [ref=f10e66]
+    - generic [ref=f10e67]:
+      - text: Curriculum
+      - combobox "Curriculum" [ref=f10e68]:
+        - option "Select" [selected]
+        - option "Synthetic BSIT Curriculum — A (program 67)"
+        - option "Synthetic BSIT Curriculum — B (program 67)"
+    - generic [ref=f10e69]:
+      - text: Admission academic year
+      - textbox "Admission academic year" [ref=f10e70]:
+        - /placeholder: 2025-2026
+    - generic [ref=f10e71]:
+      - text: Verified source reference
+      - textbox "Verified source reference" [ref=f10e72]
+    - button "Verify Assignment" [ref=f10e73]
+  - heading "Verify Fourth Year Standing" [level=2] [ref=f10e74]
+  - paragraph [ref=f10e75]: Only use approved academic evidence and institution-approved standing criteria. This form records the reviewer’s explicit determination; it does not define policy.
+  - generic [ref=f10e76]:
+    - generic [ref=f10e77]:
+      - text: Student ID
+      - spinbutton "Student ID" [ref=f10e78]
+    - generic [ref=f10e79]:
+      - text: Verified standing
+      - combobox "Verified standing" [ref=f10e80]:
+        - option "Select" [selected]
+        - option "Meets approved criteria"
+        - option "Does not meet approved criteria"
+    - generic [ref=f10e81]:
+      - text: Verified Fourth Year Standing proof ID
+      - spinbutton "Verified Fourth Year Standing proof ID" [ref=f10e82]
+    - generic [ref=f10e83]:
+      - text: Policy/source reference
+      - textbox "Policy/source reference" [ref=f10e84]
+    - button "Record Standing Decision" [ref=f10e85]
+  - paragraph [ref=f10e86]:
+    - link "Return" [ref=f10e87] [cursor=pointer]:
+      - /url: /

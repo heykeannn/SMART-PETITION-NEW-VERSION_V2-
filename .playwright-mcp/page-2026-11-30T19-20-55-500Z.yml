@@ -1,0 +1,15 @@
+- generic [ref=e2]:
+  - banner [ref=e4]:
+    - img "evsuhead" [ref=e5]
+  - heading "Smart Petitioned Subject Management System" [level=1] [ref=e7]
+  - generic [ref=e8]:
+    - link [ref=e9] [cursor=pointer]:
+      - /url: /SMART-PETITION-BACKUP/student/student_login.php
+      - img "student" [ref=e10]
+      - heading "Student Login" [level=3] [ref=e11]
+    - generic [ref=e12] [cursor=pointer]:
+      - img "employee" [ref=e13]
+      - heading "Employee Login" [level=3] [ref=e14]
+  - contentinfo [ref=e15]:
+    - paragraph [ref=e16]: © 2026 Smart Petitioned Subject Management System
+    - paragraph [ref=e17]: Eastern Visayas State University

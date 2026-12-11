@@ -1,0 +1,50 @@
+- generic [ref=e4]:
+  - generic [ref=e6]:
+    - button "Back to Merchant" [ref=e7] [cursor=pointer]
+    - button "Pay with GPay" [ref=e15] [cursor=pointer]
+    - generic [ref=e17]:
+      - generic [ref=e18]: QR and e-Wallets
+      - button [ref=e20] [cursor=pointer]:
+        - img "Pay with Maya" [ref=e21]
+    - generic [ref=e22]: Or pay using your debit/credit card or wallet
+    - generic [ref=e28]:
+      - generic [ref=e29]: Debit/Credit Card
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]:
+            - generic: First Name
+            - textbox "First Name" [ref=e39]
+          - generic [ref=e40]:
+            - generic: Last Name
+            - textbox "Last Name" [ref=e42]
+        - generic [ref=e44]:
+          - generic: Card Number
+          - textbox "Card Number" [ref=e46]
+        - generic [ref=e49]:
+          - generic [ref=e50]:
+            - generic: Expiry Date
+            - textbox "Expiry Date" [ref=e52]:
+              - /placeholder: MM/YY
+          - generic [ref=e53]:
+            - generic: CVV
+            - generic [ref=e54]:
+              - textbox "CVV" [ref=e55]
+              - button [ref=e58] [cursor=pointer]
+        - generic [ref=e64]:
+          - button "Confirm and pay" [disabled]
+    - generic [ref=e67]:
+      - img "PCI DSS Compliant" [ref=e68]
+      - generic [ref=e69]:
+        - generic [ref=e70]: Maya Checkout is PCI-DSS Certified
+        - generic [ref=e71]: Your payment is secured.
+  - generic [ref=e76]:
+    - heading [level=5] [ref=e79]: Order Summary
+    - list [ref=e82]:
+      - listitem [ref=e83]:
+        - generic [ref=e84]:
+          - generic [ref=e85]: Petition assessment
+          - generic [ref=e86]: "Quantity: 1"
+        - generic [ref=e87]: PHP 1,383.04
+    - generic [ref=e91]:
+      - generic [ref=e92]: Total Amount
+      - generic [ref=e93]: PHP 1,383.04

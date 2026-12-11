@@ -3,7 +3,7 @@
     <div class="table_card_container">
         <div class="table_toolbar">
             <div class="search_box"><input type="search" id="searchInput" placeholder="Search reference or subject" aria-label="Search petitions"></div>
-            <div class="filter_box"><select id="statusFilter" aria-label="Assessment status"><option value="">All statuses</option><option>FOR ASSESSMENT</option><option>DRAFT</option><option>PUBLISHED</option></select></div>
+            <div class="filter_box"><select id="statusFilter" aria-label="Assessment status"><option value="">All statuses</option><option>FOR ASSESSMENT</option><option>DRAFT</option><option>FORWARDED</option><option>PUBLISHED</option></select></div>
         </div>
         <div class="table_responsive"><table class="reports_table">
             <thead><tr><th>Reference</th><th>Subject</th><th>Instructor</th><th>Petitioners</th><th>Instructor Rate</th><th>Total Assessment</th><th>Status</th><th>Action</th></tr></thead>

@@ -1,0 +1,33 @@
+- generic [ref=f17e3]:
+  - img "evsulogo" [ref=f17e4]
+  - heading "Change Password" [level=2] [ref=f17e5]
+  - paragraph [ref=f17e6]: Update your password to keep your account secure
+  - generic [ref=f17e7]:
+    - status [ref=f17e8]: Assessment published to eligible students.
+    - generic [ref=f17e9]:
+      - generic [ref=f17e10]:
+        - generic [ref=f17e11]:
+          - textbox "Current Password" [ref=f17e12]
+          - img "Toggle password" [ref=f17e13] [cursor=pointer]
+        - paragraph
+      - generic [ref=f17e14]:
+        - generic [ref=f17e15]:
+          - textbox "New Password" [ref=f17e16]
+          - img "Toggle password" [ref=f17e17] [cursor=pointer]
+        - paragraph
+      - generic [ref=f17e18]:
+        - paragraph [ref=f17e19]: "Password must contain:"
+        - list [ref=f17e20]:
+          - listitem [ref=f17e21]: ✓ 12+ characters
+          - listitem [ref=f17e22]: ✓ One uppercase
+          - listitem [ref=f17e23]: ✓ One lowercase
+          - listitem [ref=f17e24]: ✓ One number
+          - listitem [ref=f17e25]: ✓ One special character
+        - generic [ref=f17e26]: Password strength
+      - generic [ref=f17e29]:
+        - generic [ref=f17e30]:
+          - textbox "Confirm New Password" [ref=f17e31]
+          - img "Toggle password" [ref=f17e32] [cursor=pointer]
+        - paragraph
+      - button "Change Password" [ref=f17e34] [cursor=pointer]
+    - button "Cancel" [ref=f17e36] [cursor=pointer]

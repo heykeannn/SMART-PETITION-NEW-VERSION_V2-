@@ -3,3 +3,55 @@
 .assessment_form input, .assessment_form select { width:100%; padding:10px; border:1px solid #ccc; border-radius:5px; font:inherit; }
 .table_card_container > p, .table_card_container > form, .table_card_container > h4 { margin-bottom:16px; }
 a.btn_open { display:inline-block; text-decoration:none; }
+
+/* Accounting queue heading aligns with the other Accounting content pages. */
+.accounting_workflow_container {
+    width: 100%;
+    margin: 0;
+}
+
+/* Keep the approval queue aligned with the Accounting employee theme without
+   changing status colors or decision button semantics. */
+body.accounting_approval_page .review_card_header {
+    background-color: var(--theme-surface);
+    border-bottom-color: var(--theme-border);
+}
+body.accounting_approval_page .review_card_header h4,
+body.accounting_approval_page .info_item strong,
+body.accounting_approval_page .field_label {
+    color: var(--theme-text-primary);
+}
+body.accounting_approval_page .workflow_decision,
+body.accounting_approval_page .workflow_empty {
+    color: var(--theme-text-secondary);
+}
+body.accounting_approval_page .workflow_form,
+body.accounting_approval_page .workflow_decision {
+    border-color: var(--theme-border);
+}
+body.accounting_approval_page .workflow_form textarea {
+    border-color: var(--theme-border);
+    background-color: var(--theme-surface);
+    color: var(--theme-text-primary);
+}
+body.accounting_approval_page .workflow_form textarea:focus {
+    outline-color: rgba(128, 0, 32, .18);
+    border-color: var(--theme-primary);
+}
+
+.accounting_approval_search { display: grid; gap: 7px; width: min(100%, 560px); margin: 0 0 18px; }
+.accounting_approval_search > label { color: var(--theme-text-primary, #334155); font-size: 13px; font-weight: 700; }
+.accounting_approval_search_field { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px 0 13px; border: 1px solid var(--theme-border, #d8dce2); border-radius: 8px; background: var(--theme-surface, #fff); color: var(--theme-text-secondary, #64748b); }
+.accounting_approval_search_field:focus-within { border-color: var(--theme-primary, #800020); box-shadow: 0 0 0 3px rgba(128, 0, 32, .1); }
+.accounting_approval_search_field input { flex: 1; width: 100%; min-width: 0; padding: 10px 0; border: 0; outline: 0; background: transparent; color: var(--theme-text-primary, #1e293b); font: inherit; font-size: 14px; }
+.accounting_approval_search_field input::placeholder { color: #94a3b8; }
+.accounting_approval_search_field button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; flex: 0 0 auto; border: 0; border-radius: 6px; background: transparent; color: #64748b; cursor: pointer; }
+.accounting_approval_search_field button:hover { background: #f1f5f9; color: var(--theme-primary, #800020); }
+.accounting_approval_search_field button[hidden] { display: none !important; }
+.accounting_approval_no_match { margin: 4px 0 18px; padding: 16px; border: 1px solid var(--theme-border, #e2e8f0); border-radius: 8px; background: #fff; color: var(--theme-text-secondary, #64748b); text-align: center; }
+.review_card[data-paos-control][hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+    .accounting_approval_search { margin-bottom: 14px; }
+    .accounting_approval_search_field { min-height: 42px; }
+}

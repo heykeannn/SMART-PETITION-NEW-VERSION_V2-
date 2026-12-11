@@ -1,0 +1,11 @@
+# PAOS form, registry and revision consistency — 2026-12-01
+
+**Status: Partial.** Objective: prevent mutable academic records from changing the displayed identity of an issued document. Registry and detail queries previously joined live subject, instructor and member records even for a committed revision.
+
+**Changes:** `app/paos.php` selects the snapshot for the exact current version for both views. Subject, term, petition reference, instructor and roster count now come from that snapshot. Missing information renders as unavailable rather than a guessed live value. Live department checks still control access. `paos_documents.php` handles an unknown count and suppresses out-of-scope verification results. `paos_document.php` handles unavailable registry tables after the role gate; availability checks require both registry tables. No schema, revision, PDF or membership rewrites. New file: this report.
+
+**Checks:** read-only registry and detail lookup returned one record, two snapshot petitioners and the same instructor. An initial registry query test caught a missing revision join; it was corrected and the query rerun successfully. Existing version history addresses the specific version/file; individual amounts and petitioner names remain in the revision PDF. Publication matches stored petitioner numbers to issued shares before snapshotting amounts. This does not introduce a new roster policy.
+
+**Form inventory:** V1 snapshot keys include control, subject/code, units, school year/semester, petitioners/count, signatories, stage actor and timestamp. Finance is supplied only after issue; subsequent versions use the stored rate, weeks, classification, multiplier, total and individual allocations. Renderer retains the institutional signatory blocks and petitioner continuation pages. There is no committed program/department field in Group 21 V1. No authoritative meeting time, days or room source was established (schema column search for schedule/meeting/room returned none). Leave these blank. No change to the paper layout or signatures.
+
+**Readiness/next:** safe for existing v24 records; seek an approved group-level schedule source and program/department provenance for future snapshots. Do not retrofit historical PDFs. Browser layout and large-roster visual acceptance remain open.

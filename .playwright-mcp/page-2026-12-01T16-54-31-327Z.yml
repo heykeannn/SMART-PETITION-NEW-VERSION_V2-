@@ -1,0 +1,135 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - img "EVSU" [ref=f3e6]
+      - paragraph [ref=f3e7]: Smart Petitioned Subject Management System
+    - generic [ref=f3e9] [cursor=pointer]:
+      - paragraph [ref=f3e10]: Demo Super Admin
+      - generic [ref=f3e11]: Superadmin
+  - generic [ref=f3e12]:
+    - complementary [ref=f3e13]:
+      - navigation "Super Admin navigation" [ref=f3e14]:
+        - link "Dashboard" [ref=f3e15] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin.php
+        - link "Petition Management" [ref=f3e19] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin_petition_management.php
+        - link "User Management" [ref=f3e22] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f3e25] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f3e28] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f3e31] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin_report.php
+        - link "System Logs" [ref=f3e34] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin_logs.php
+        - link "Settings" [ref=f3e37] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/settings.php
+        - link "PAOS Documents" [ref=f3e40] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/paos_documents.php
+    - main [ref=f3e43]:
+      - generic [ref=f3e44]:
+        - generic [ref=f3e45]:
+          - generic [ref=f3e46]:
+            - paragraph [ref=f3e47]: ACADEMIC SETUP
+            - heading "Subject & Prerequisite Management" [level=1] [ref=f3e48]
+            - paragraph [ref=f3e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+          - link "＋ Add Subject" [ref=f3e50] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=subjects
+        - generic [ref=f3e51]:
+          - generic [ref=f3e52]:
+            - text: Academic program
+            - combobox "Academic program" [ref=f3e53]:
+              - option "BAEL — Bachelor of Arts in English Language"
+              - option "BAFil — Batsilyer ng Sining sa Filipino"
+              - option "BCAEd — Bachelor of Culture & Arts Education"
+              - option "BEED — Bachelor in Elementary Education"
+              - option "BHumServ — Bachelor in Human Services"
+              - option "BIndTech — Bachelor of Industrial Technology"
+              - option "BPEd — Bachelor of Physical Education"
+              - option "BSA-ACC — Bachelor of Science in Accountancy"
+              - option "BSA-AGR — Bachelor of Science in Agriculture"
+              - option "BSAr — Bachelor of Science in Architecture"
+              - option "BSCE — Bachelor of Science in Civil Engineering"
+              - option "BSChE — Bachelor of Science in Chemical Engineering"
+              - option "BSChem — Bachelor of Science in Chemistry"
+              - option "BSE — Bachelor of Science in Entrepreneurship"
+              - option "BSECE — Bachelor of Science in Electronics Engineering"
+              - option "BSEcon — Bachelor of Science in Economics"
+              - option "BSEd — Bachelor of Secondary Education"
+              - option "BSEE — Bachelor of Science in Electrical Engineering"
+              - option "BSES — Bachelor of Science in Environmental Science"
+              - option "BSGE — Bachelor of Science in Geodetic Engineering"
+              - option "BSHM — Bachelor of Science in Hospitality Management"
+              - option "BSHRT — Bachelor of Science in Hotel and Restaurant Technology"
+              - option "BSID — Bachelor of Science in Interior Design"
+              - option "BSIE — Bachelor of Science in Industrial Engineering"
+              - option "BSIT — Bachelor of Science in Information Technology" [selected]
+              - option "BSM — Bachelor of Science in Marketing"
+              - option "BSMath — Bachelor of Science in Mathematics"
+              - option "BSME — Bachelor of Science in Mechanical Engineering"
+              - option "BSMT — Bachelor of Science in Mechanical Technology"
+              - option "BSND — Bachelor of Science in Nutrition & Dietetics"
+              - option "BSOA — Bachelor of Science in Office Administration"
+              - option "BSStat — Bachelor of Science in Statistics"
+              - option "BTLEd — Bachelor of Technology & Livelihood Education"
+              - option "BTVTEd — Bachelor of Technical-Vocational Teacher Education"
+              - option "DTS — Diploma in Teaching Secondary"
+          - generic [ref=f3e54]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f3e55]: CCNA
+          - button "Search" [ref=f3e56] [cursor=pointer]
+        - table [ref=f3e58]:
+          - rowgroup [ref=f3e59]:
+            - row [ref=f3e60]:
+              - columnheader "Subject Code" [ref=f3e61]
+              - columnheader "Subject Title / Identity" [ref=f3e62]
+              - columnheader "Units" [ref=f3e63]
+              - columnheader "Prerequisites" [ref=f3e64]
+              - columnheader "Status" [ref=f3e65]
+              - columnheader "Actions" [ref=f3e66]
+          - rowgroup [ref=f3e67]:
+            - row [ref=f3e68]:
+              - cell [ref=f3e69]:
+                - strong [ref=f3e70]: CCNA 213
+              - cell "Introduction to Networks Existing program subject association" [ref=f3e71]:
+                - text: Introduction to Networks
+                - generic [ref=f3e72]: Existing program subject association
+              - cell "3.0" [ref=f3e73]
+              - cell "Prerequisite decision pending" [ref=f3e74]
+              - cell "Pending Confirmation" [ref=f3e75]
+              - cell [ref=f3e77]:
+                - button "Edit Prerequisites" [ref=f3e78] [cursor=pointer]
+            - row [ref=f3e79]:
+              - cell [ref=f3e80]:
+                - strong [ref=f3e81]: CCNA 223
+              - cell "Routing and Switching Essentials Existing program subject association" [ref=f3e82]:
+                - text: Routing and Switching Essentials
+                - generic [ref=f3e83]: Existing program subject association
+              - cell "3.0" [ref=f3e84]
+              - cell "CCNA 213 — Introduction to Networks" [ref=f3e85]
+              - cell "Proposed · Pending Confirmation" [ref=f3e87]
+              - cell [ref=f3e89]:
+                - button "Edit Prerequisites" [ref=f3e90] [cursor=pointer]
+            - row [ref=f3e91]:
+              - cell [ref=f3e92]:
+                - strong [ref=f3e93]: CCNA 313
+              - cell "Scaling Networks Existing program subject association" [ref=f3e94]:
+                - text: Scaling Networks
+                - generic [ref=f3e95]: Existing program subject association
+              - cell "3.0" [ref=f3e96]
+              - cell "CCNA 223 — Routing and Switching Essentials" [ref=f3e97]
+              - cell "Proposed · Pending Confirmation" [ref=f3e99]
+              - cell [ref=f3e101]:
+                - button "Edit Prerequisites" [ref=f3e102] [cursor=pointer]
+            - row [ref=f3e103]:
+              - cell [ref=f3e104]:
+                - strong [ref=f3e105]: CCNA 323
+              - cell "Connecting Networks Existing program subject association" [ref=f3e106]:
+                - text: Connecting Networks
+                - generic [ref=f3e107]: Existing program subject association
+              - cell "3.0" [ref=f3e108]
+              - cell "CCNA 313 — Scaling Networks" [ref=f3e109]
+              - cell "Proposed · Pending Confirmation" [ref=f3e111]
+              - cell [ref=f3e113]:
+                - button "Edit Prerequisites" [ref=f3e114] [cursor=pointer]

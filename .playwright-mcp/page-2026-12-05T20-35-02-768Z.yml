@@ -1,0 +1,9 @@
+- generic [ref=f7e2]:
+  - heading "Submitted documents" [level=3] [ref=f7e3]
+  - list [ref=f7e4]:
+    - listitem [ref=f7e5]:
+      - generic [ref=f7e6]:
+        - strong [ref=f7e7]: synthetic-grade-record.pdf
+        - generic [ref=f7e8]: Pending
+      - link "View Document" [ref=f7e9] [cursor=pointer]:
+        - /url: http://127.0.0.1:8130/serve.php

@@ -1,0 +1,140 @@
+- generic [ref=f12e2]:
+  - banner [ref=f12e4]:
+    - generic [ref=f12e5]:
+      - img "evsulogo" [ref=f12e6]
+      - paragraph [ref=f12e7]: Smart Petitioned Subject Management System
+    - generic [ref=f12e11] [cursor=pointer]:
+      - paragraph [ref=f12e12]: Demo Accounting
+      - generic [ref=f12e13]: ⌄
+  - generic [ref=f12e14]:
+    - complementary [ref=f12e15]:
+      - navigation "Accounting navigation" [ref=f12e16]:
+        - button "Dashboard" [ref=f12e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f12e20] [cursor=pointer]
+        - button "Assessments" [ref=f12e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f12e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f12e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f12e32] [cursor=pointer]
+    - main [ref=f12e35]:
+      - generic [ref=f12e36]:
+        - heading "Fee Assessments" [level=3] [ref=f12e37]
+        - paragraph [ref=f12e38]: Endorsed petitions requiring computation and confirmation
+      - status [ref=f12e40]:
+        - generic [ref=f12e41]:
+          - generic [ref=f12e42]:
+            - paragraph [ref=f12e43]: PAOS DOCUMENT
+            - heading "PAOS document for this petition group" [level=3] [ref=f12e44]
+          - generic [ref=f12e45]: Registered - Incomplete
+        - generic [ref=f12e47]:
+          - generic [ref=f12e48]:
+            - term [ref=f12e49]: Control number
+            - definition [ref=f12e50]: EVSU-PAOS-2026-000004
+          - generic [ref=f12e51]:
+            - term [ref=f12e52]: Document version
+            - definition [ref=f12e53]: Version 1
+          - generic [ref=f12e54]:
+            - term [ref=f12e55]: Current stage
+            - definition [ref=f12e56]: Department Head
+          - generic [ref=f12e57]:
+            - term [ref=f12e58]: Document status
+            - definition [ref=f12e59]: Registered - Incomplete
+          - generic [ref=f12e60]:
+            - term [ref=f12e61]: Last updated
+            - definition [ref=f12e62]: Dec 7, 2026 2:27 AM UTC
+        - generic [ref=f12e63]:
+          - link "View PAOS" [ref=f12e64] [cursor=pointer]:
+            - /url: /paos_document.php?group_id=30&mode=view
+          - link "Download PDF" [ref=f12e66] [cursor=pointer]:
+            - /url: /paos_document.php?group_id=30&mode=download
+          - link "Version history" [ref=f12e68] [cursor=pointer]:
+            - /url: /paos_documents.php?group_id=30
+        - button "Close PAOS notice" [ref=f12e70] [cursor=pointer]: Close
+      - article [ref=f12e72]:
+        - region "Petition Information" [ref=f12e73]:
+          - generic [ref=f12e74]:
+            - heading "Petition Information" [level=4] [ref=f12e75]
+            - generic [ref=f12e76]: Department Head approved
+          - status [ref=f12e77]: Formula-based assessment draft saved.
+          - generic [ref=f12e78]:
+            - generic [ref=f12e79]:
+              - term [ref=f12e80]: Petition reference
+              - definition [ref=f12e81]: PET-2026-0008
+            - generic [ref=f12e82]:
+              - term [ref=f12e83]: Subject
+              - definition [ref=f12e84]:
+                - text: IT 313
+                - generic [ref=f12e85]: Advanced Database Systems
+            - generic [ref=f12e86]:
+              - term [ref=f12e87]: Academic year & semester
+              - definition [ref=f12e88]:
+                - text: 2025-2026
+                - generic [ref=f12e89]: Summer
+            - generic [ref=f12e90]:
+              - term [ref=f12e91]: Assigned instructor
+              - definition [ref=f12e92]: Joseph Jaymel S. Morpos
+            - generic [ref=f12e93]:
+              - term [ref=f12e94]: Instructor hourly rate
+              - definition [ref=f12e95]: ₱480.00 / hour
+            - generic [ref=f12e96]:
+              - term [ref=f12e97]: Subject type
+              - definition [ref=f12e98]: LEC
+            - generic [ref=f12e99]:
+              - term [ref=f12e100]: Subject units
+              - definition [ref=f12e101]: "3.0"
+            - generic [ref=f12e102]:
+              - term [ref=f12e103]: Eligible petitioners
+              - definition [ref=f12e104]: "1"
+            - generic [ref=f12e105]:
+              - term [ref=f12e106]: Current petition status
+              - definition [ref=f12e107]:
+                - generic [ref=f12e108]: Under Review
+        - region "Financial Computation" [ref=f12e109]:
+          - heading "Financial Computation" [level=4] [ref=f12e111]
+          - generic [ref=f12e112]:
+            - generic [ref=f12e113]:
+              - generic [ref=f12e114]:
+                - term [ref=f12e115]: Assigned instructor
+                - definition [ref=f12e116]: Joseph Jaymel S. Morpos
+              - generic [ref=f12e117]:
+                - term [ref=f12e118]: Instructor hourly rate
+                - definition [ref=f12e119]: ₱480.00
+              - generic [ref=f12e120]:
+                - term [ref=f12e121]: Confirmed subject type
+                - definition [ref=f12e122]: LEC
+              - generic [ref=f12e123]:
+                - term [ref=f12e124]: Subject units
+                - definition [ref=f12e125]: "3.0"
+              - generic [ref=f12e126]:
+                - term [ref=f12e127]: Subject type multiplier
+                - definition [ref=f12e128]: "1.15"
+              - generic [ref=f12e129]:
+                - term [ref=f12e130]: Eligible petitioners
+                - definition [ref=f12e131]: "1"
+            - generic [ref=f12e132]:
+              - text: Subject Type (Accounting confirmation)
+              - combobox "Subject Type (Accounting confirmation)" [ref=f12e133]:
+                - option "Select actual subject type"
+                - option "Lecture" [selected]
+                - option "Laboratory"
+            - generic [ref=f12e134]:
+              - text: Number of weeks (Accounting input)
+              - spinbutton "Number of weeks (Accounting input)" [ref=f12e135]: "6"
+            - generic [ref=f12e136]:
+              - generic [ref=f12e137]:
+                - text: Computation
+                - strong [ref=f12e138]: LEC. ₱480.00 × 3 units × 6 weeks × 1.15 = ₱9,936.00
+              - generic [ref=f12e139]:
+                - text: Before rounding
+                - strong [ref=f12e140]: ₱9,936.00000
+              - generic [ref=f12e141]:
+                - text: Total assessment
+                - strong [ref=f12e142]: ₱9,936.00
+              - generic [ref=f12e143]:
+                - text: Individual payable allocation
+                - strong [ref=f12e144]: ₱9,936.00 × 1
+            - button "Calculate & Save Draft" [ref=f12e145] [cursor=pointer]
+          - status [ref=f12e146]: Financial inputs are valid. Calculate & Save Draft to persist the server-validated assessment.
+        - generic "Assessment actions" [ref=f12e147]:
+          - link "← Back to assessments" [ref=f12e148] [cursor=pointer]:
+            - /url: /accounting/accounting_assessments.php
+          - button "Forward Assessment to Cashier" [ref=f12e150] [cursor=pointer]

@@ -1,0 +1,204 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - img "evsulogo" [ref=f1e6]
+      - paragraph [ref=f1e7]: Smart Petitioned Subject Management System
+    - generic [ref=f1e11] [cursor=pointer]:
+      - paragraph [ref=f1e12]: Synthetic Accounting
+      - generic [ref=f1e13]: ⌄
+  - generic [ref=f1e14]:
+    - complementary [ref=f1e15]:
+      - navigation "Accounting navigation" [ref=f1e16]:
+        - button "Dashboard" [ref=f1e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f1e20] [cursor=pointer]
+        - button "Assessments" [ref=f1e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f1e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f1e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f1e32] [cursor=pointer]
+    - main [ref=f1e35]:
+      - generic [ref=f1e37]:
+        - generic [ref=f1e38]:
+          - heading "Accounting Dashboard" [level=3] [ref=f1e39]
+          - paragraph [ref=f1e40]: Automatic fee computation and payment verification
+        - generic [ref=f1e41]:
+          - generic [ref=f1e42]:
+            - heading "Petition Overview" [level=4] [ref=f1e43]
+            - generic [ref=f1e44]:
+              - generic [ref=f1e45]:
+                - generic [ref=f1e46]: FOR ASSESSMENT
+                - heading "0" [level=2] [ref=f1e47]
+              - generic [ref=f1e48]:
+                - generic [ref=f1e49]: AWAITING PAYMENT
+                - heading "31" [level=2] [ref=f1e50]
+              - generic [ref=f1e51]:
+                - generic [ref=f1e52]: TOTAL ASSESSED
+                - heading "₱100,961.82" [level=2] [ref=f1e53]
+              - generic [ref=f1e54]:
+                - generic [ref=f1e55]: TOTAL COLLECTED
+                - heading "₱58,087.59" [level=2] [ref=f1e56]
+          - generic [ref=f1e57]:
+            - heading "Department Head Approved Petitions" [level=4] [ref=f1e58]
+            - generic [ref=f1e59]:
+              - generic [ref=f1e60]:
+                - searchbox "Search petitions" [ref=f1e62]
+                - combobox "Assessment status" [ref=f1e64] [cursor=pointer]:
+                  - option "All statuses" [selected]
+                  - option "FOR ASSESSMENT"
+                  - option "DRAFT"
+                  - option "FORWARDED"
+                  - option "PUBLISHED"
+              - table [ref=f1e66]:
+                - rowgroup [ref=f1e67]:
+                  - row [ref=f1e68]:
+                    - columnheader "Reference" [ref=f1e69]
+                    - columnheader "Subject" [ref=f1e70]
+                    - columnheader "Instructor" [ref=f1e71]
+                    - columnheader "Petitioners" [ref=f1e72]
+                    - columnheader "Instructor Rate" [ref=f1e73]
+                    - columnheader "Total Assessment" [ref=f1e74]
+                    - columnheader "Status" [ref=f1e75]
+                    - columnheader "Action" [ref=f1e76]
+                - rowgroup [ref=f1e77]:
+                  - row [ref=f1e78]:
+                    - cell "EVSU-TEST-G-5b05710c7f" [ref=f1e79]
+                    - cell "TEST-PAOS-5b05710c7f PAOS regression subject" [ref=f1e80]:
+                      - generic [ref=f1e81]:
+                        - generic [ref=f1e82]: TEST-PAOS-5b05710c7f
+                        - generic [ref=f1e83]: PAOS regression subject
+                    - cell "Synthetic Faculty" [ref=f1e84]
+                    - cell "8" [ref=f1e85]
+                    - cell "₱200.44 / hour" [ref=f1e86]
+                    - cell "₱4,149.11" [ref=f1e87]
+                    - cell "PUBLISHED" [ref=f1e88]
+                    - cell [ref=f1e90]
+                  - row [ref=f1e91]:
+                    - cell "EVSU-TEST-G-f0514f6363" [ref=f1e92]
+                    - cell "TEST-PAOS-f0514f6363 PAOS regression subject" [ref=f1e93]:
+                      - generic [ref=f1e94]:
+                        - generic [ref=f1e95]: TEST-PAOS-f0514f6363
+                        - generic [ref=f1e96]: PAOS regression subject
+                    - cell "Synthetic Faculty" [ref=f1e97]
+                    - cell "8" [ref=f1e98]
+                    - cell "₱200.44 / hour" [ref=f1e99]
+                    - cell "₱4,149.11" [ref=f1e100]
+                    - cell "PUBLISHED" [ref=f1e101]
+                    - cell [ref=f1e103]
+                  - row [ref=f1e104]:
+                    - cell "EVSU-TEST-G-eafa90e433" [ref=f1e105]
+                    - cell "TEST-PAOS-eafa90e433 PAOS regression subject" [ref=f1e106]:
+                      - generic [ref=f1e107]:
+                        - generic [ref=f1e108]: TEST-PAOS-eafa90e433
+                        - generic [ref=f1e109]: PAOS regression subject
+                    - cell "Synthetic Faculty" [ref=f1e110]
+                    - cell "8" [ref=f1e111]
+                    - cell "₱200.44 / hour" [ref=f1e112]
+                    - cell "₱4,149.11" [ref=f1e113]
+                    - cell "PUBLISHED" [ref=f1e114]
+                    - cell [ref=f1e116]
+                  - row [ref=f1e117]:
+                    - cell "EVSU-TEST-G-dc77fe52e3" [ref=f1e118]
+                    - cell "TEST-PAOS-dc77fe52e3 PAOS regression subject" [ref=f1e119]:
+                      - generic [ref=f1e120]:
+                        - generic [ref=f1e121]: TEST-PAOS-dc77fe52e3
+                        - generic [ref=f1e122]: PAOS regression subject
+                    - cell "Synthetic Faculty" [ref=f1e123]
+                    - cell "8" [ref=f1e124]
+                    - cell "₱200.44 / hour" [ref=f1e125]
+                    - cell "₱4,149.11" [ref=f1e126]
+                    - cell "PUBLISHED" [ref=f1e127]
+                    - cell [ref=f1e129]
+                  - row [ref=f1e130]:
+                    - cell "EVSU-TEST-G-df282edab8" [ref=f1e131]
+                    - cell "TEST-PAOS-df282edab8 PAOS regression subject" [ref=f1e132]:
+                      - generic [ref=f1e133]:
+                        - generic [ref=f1e134]: TEST-PAOS-df282edab8
+                        - generic [ref=f1e135]: PAOS regression subject
+                    - cell "Synthetic Faculty" [ref=f1e136]
+                    - cell "8" [ref=f1e137]
+                    - cell "₱200.44 / hour" [ref=f1e138]
+                    - cell "₱4,149.11" [ref=f1e139]
+                    - cell "PUBLISHED" [ref=f1e140]
+                    - cell [ref=f1e142]
+                  - row [ref=f1e143]:
+                    - cell "EVSU-TEST-G-02a12c724f" [ref=f1e144]
+                    - cell "TEST-PAOS-02a12c724f PAOS regression subject" [ref=f1e145]:
+                      - generic [ref=f1e146]:
+                        - generic [ref=f1e147]: TEST-PAOS-02a12c724f
+                        - generic [ref=f1e148]: PAOS regression subject
+                    - cell "Synthetic Faculty" [ref=f1e149]
+                    - cell "8" [ref=f1e150]
+                    - cell "₱200.44 / hour" [ref=f1e151]
+                    - cell "₱4,149.11" [ref=f1e152]
+                    - cell "PUBLISHED" [ref=f1e153]
+                    - cell [ref=f1e155]
+                  - row [ref=f1e156]:
+                    - cell "EVSU-TEST-G-a9939163eb" [ref=f1e157]
+                    - cell "TEST-PAOS-a9939163eb PAOS regression subject" [ref=f1e158]:
+                      - generic [ref=f1e159]:
+                        - generic [ref=f1e160]: TEST-PAOS-a9939163eb
+                        - generic [ref=f1e161]: PAOS regression subject
+                    - cell "Synthetic Faculty" [ref=f1e162]
+                    - cell "8" [ref=f1e163]
+                    - cell "₱200.44 / hour" [ref=f1e164]
+                    - cell "₱4,149.11" [ref=f1e165]
+                    - cell "PUBLISHED" [ref=f1e166]
+                    - cell [ref=f1e168]
+                  - row [ref=f1e169]:
+                    - cell "EVSU-TEST-G-fe38eff89c" [ref=f1e170]
+                    - cell "TEST-PAOS-fe38eff89c PAOS regression subject" [ref=f1e171]:
+                      - generic [ref=f1e172]:
+                        - generic [ref=f1e173]: TEST-PAOS-fe38eff89c
+                        - generic [ref=f1e174]: PAOS regression subject
+                    - cell "Synthetic Faculty" [ref=f1e175]
+                    - cell "8" [ref=f1e176]
+                    - cell "₱200.44 / hour" [ref=f1e177]
+                    - cell "₱4,149.11" [ref=f1e178]
+                    - cell "PUBLISHED" [ref=f1e179]
+                    - cell [ref=f1e181]
+                  - row [ref=f1e182]:
+                    - cell "EVSU-G-212A40BBCB28" [ref=f1e183]
+                    - cell "CCNA 223 Routing and Switching Essentials" [ref=f1e184]:
+                      - generic [ref=f1e185]:
+                        - generic [ref=f1e186]: CCNA 223
+                        - generic [ref=f1e187]: Routing and Switching Essentials
+                    - cell "Synthetic Faculty" [ref=f1e188]
+                    - cell "3" [ref=f1e189]
+                    - cell "₱200.44 / hour" [ref=f1e190]
+                    - cell "₱4,149.11" [ref=f1e191]
+                    - cell "PUBLISHED" [ref=f1e192]
+                    - cell [ref=f1e194]
+                  - row [ref=f1e195]:
+                    - cell "EVSU-G-6558FC193C11" [ref=f1e196]
+                    - cell "CCNA 223 Routing and Switching Essentials" [ref=f1e197]:
+                      - generic [ref=f1e198]:
+                        - generic [ref=f1e199]: CCNA 223
+                        - generic [ref=f1e200]: Routing and Switching Essentials
+                    - cell "Synthetic Faculty" [ref=f1e201]
+                    - cell "1" [ref=f1e202]
+                    - cell "₱200.44 / hour" [ref=f1e203]
+                    - cell "₱4,149.11" [ref=f1e204]
+                    - cell "PUBLISHED" [ref=f1e205]
+                    - cell [ref=f1e207]
+              - generic [ref=f1e208]: Showing 10 petition group(s)
+          - region "Instructor Rate Management" [ref=f1e209]:
+            - heading "Instructor Rate Management" [level=4] [ref=f1e210]
+            - paragraph [ref=f1e211]: Hourly rates are maintained by Super Admin. Accounting access is read-only; changes apply only to new calculations and never modify published assessments.
+            - generic [ref=f1e213]:
+              - text: Search instructor or employee number
+              - textbox "Search instructor or employee number" [ref=f1e214]:
+                - /placeholder: Name or employee number
+            - table [ref=f1e216]:
+              - rowgroup [ref=f1e217]:
+                - row [ref=f1e218]:
+                  - columnheader "Instructor" [ref=f1e219]
+                  - columnheader "Department" [ref=f1e220]
+                  - columnheader "Rank" [ref=f1e221]
+                  - columnheader "Rate / hr" [ref=f1e222]
+                  - columnheader "Authority" [ref=f1e223]
+              - rowgroup [ref=f1e224]:
+                - row [ref=f1e225]:
+                  - cell "Synthetic Faculty SYN-E-6" [ref=f1e226]: Synthetic FacultySYN-E-6
+                  - cell "Synthetic Information Technology" [ref=f1e227]
+                  - cell "Synthetic Lecturer" [ref=f1e228]
+                  - cell "₱201.00" [ref=f1e229]
+                  - cell "Read-only — Super Admin" [ref=f1e230]

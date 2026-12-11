@@ -1,0 +1,250 @@
+- generic [ref=f17e2]:
+  - banner [ref=f17e4]:
+    - generic [ref=f17e5]:
+      - img "EVSU" [ref=f17e6]
+      - paragraph [ref=f17e7]: Smart Petitioned Subject Management System
+    - generic [ref=f17e9] [cursor=pointer]:
+      - paragraph [ref=f17e10]: Synthetic Paddle Fixture Admin
+      - generic [ref=f17e11]: Superadmin
+  - generic [ref=f17e12]:
+    - complementary [ref=f17e13]:
+      - navigation "Super Admin navigation" [ref=f17e14]:
+        - link "Dashboard" [ref=f17e15] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f17e19] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f17e22] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f17e25] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f17e28] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f17e31] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f17e34] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f17e37] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f17e40] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f17e43]:
+      - generic [ref=f17e44]:
+        - generic [ref=f17e45]:
+          - generic [ref=f17e46]:
+            - paragraph [ref=f17e47]: ACADEMIC SETUP
+            - heading "Subject & Prerequisite Management" [level=1] [ref=f17e48]
+            - paragraph [ref=f17e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+          - link "＋ Add Subject" [ref=f17e50] [cursor=pointer]:
+            - /url: /superadmin/management.php?section=subjects
+        - status [ref=f17e51]: Exact program identity added as unverified. It is not petition-eligible until authorized academic review.
+        - generic [ref=f17e52]:
+          - generic [ref=f17e53]:
+            - text: Academic program
+            - combobox "Academic program" [ref=f17e54]:
+              - option "BAEL — Bachelor of Arts in English Language"
+              - option "BAFil — Batsilyer ng Sining sa Filipino"
+              - option "BCAEd — Bachelor of Culture & Arts Education"
+              - option "BEED — Bachelor in Elementary Education"
+              - option "BHumServ — Bachelor in Human Services"
+              - option "BIndTech — Bachelor of Industrial Technology"
+              - option "BPEd — Bachelor of Physical Education"
+              - option "BSA-ACC — Bachelor of Science in Accountancy"
+              - option "BSA-AGR — Bachelor of Science in Agriculture"
+              - option "BSAr — Bachelor of Science in Architecture"
+              - option "BSCE — Bachelor of Science in Civil Engineering"
+              - option "BSChE — Bachelor of Science in Chemical Engineering"
+              - option "BSChem — Bachelor of Science in Chemistry"
+              - option "BSE — Bachelor of Science in Entrepreneurship"
+              - option "BSECE — Bachelor of Science in Electronics Engineering"
+              - option "BSEcon — Bachelor of Science in Economics"
+              - option "BSEd — Bachelor of Secondary Education"
+              - option "BSEE — Bachelor of Science in Electrical Engineering"
+              - option "BSES — Bachelor of Science in Environmental Science"
+              - option "BSGE — Bachelor of Science in Geodetic Engineering"
+              - option "BSHM — Bachelor of Science in Hospitality Management"
+              - option "BSHRT — Bachelor of Science in Hotel and Restaurant Technology"
+              - option "BSID — Bachelor of Science in Interior Design"
+              - option "BSIE — Bachelor of Science in Industrial Engineering"
+              - option "BSIT — Bachelor of Science in Information Technology"
+              - option "BSM — Bachelor of Science in Marketing"
+              - option "BSMath — Bachelor of Science in Mathematics"
+              - option "BSME — Bachelor of Science in Mechanical Engineering"
+              - option "BSMT — Bachelor of Science in Mechanical Technology"
+              - option "BSND — Bachelor of Science in Nutrition & Dietetics"
+              - option "BSOA — Bachelor of Science in Office Administration"
+              - option "BSStat — Bachelor of Science in Statistics"
+              - option "BTLEd — Bachelor of Technology & Livelihood Education"
+              - option "BTVTEd — Bachelor of Technical-Vocational Teacher Education"
+              - option "DTS — Diploma in Teaching Secondary"
+              - option "PADDLE-8F90BDA3 — Synthetic PaddleOCR Academic Test 8f90bda3" [selected]
+          - generic [ref=f17e55]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f17e56]
+          - button "Search" [ref=f17e57] [cursor=pointer]
+        - group [ref=f17e58]:
+          - generic "Add exact standalone program identity" [ref=f17e59]
+          - option "Select subject" [selected]
+          - option "SYN-OCR100 — Synthetic prerequisite subject"
+          - option "SYN-OCR200 — Synthetic target petition subject"
+        - table [ref=f17e61]:
+          - rowgroup [ref=f17e62]:
+            - row [ref=f17e63]:
+              - columnheader "Subject Code" [ref=f17e64]
+              - columnheader "Subject Title / Identity" [ref=f17e65]
+              - columnheader "Units" [ref=f17e66]
+              - columnheader "Prerequisites" [ref=f17e67]
+              - columnheader "Status" [ref=f17e68]
+              - columnheader "Actions" [ref=f17e69]
+          - rowgroup [ref=f17e70]:
+            - row [ref=f17e71]:
+              - cell [ref=f17e72]:
+                - strong [ref=f17e73]: SYN-OCR100
+              - cell "Synthetic prerequisite subject Existing program subject association" [ref=f17e74]:
+                - text: Synthetic prerequisite subject
+                - generic [ref=f17e75]: Existing program subject association
+              - cell "3.0" [ref=f17e76]
+              - cell "Not yet reviewed" [ref=f17e77]
+              - cell "Pending Review" [ref=f17e78]
+              - cell [ref=f17e80]:
+                - button "Edit Prerequisites" [ref=f17e81] [cursor=pointer]
+            - row [ref=f17e82]:
+              - cell [ref=f17e83]:
+                - strong [ref=f17e84]: SYN-OCR100
+              - 'cell "Synthetic prerequisite subject Exact identity #128 · lecture 3.0h / lab 0.0h" [ref=f17e85]':
+                - text: Synthetic prerequisite subject
+                - generic [ref=f17e86]: "Exact identity #128 · lecture 3.0h / lab 0.0h"
+              - cell "3.0" [ref=f17e87]
+              - cell "Not yet reviewed" [ref=f17e88]
+              - cell "Identity Unverified" [ref=f17e89]
+              - cell [ref=f17e91]:
+                - group [ref=f17e92]:
+                  - generic "Manage exact identity" [ref=f17e93]
+                  - option "DEMO-2026-2027 — 1st Semester" [selected]
+                  - option "2025-2026 — 2nd Semester"
+                  - option "2025-2026 — Summer"
+                  - option "2024-2025 — 1st Semester"
+                  - option "2024-2025 — 2nd Semester"
+                  - option "2024-2025 — Summer"
+                  - option "2023-2024 — 1st Semester"
+                  - option "2023-2024 — 2nd Semester"
+                  - option "2022-2023 — 1st Semester"
+                  - option "2022-2023 — 2nd Semester"
+                  - option "Not available for petitions" [selected]
+                  - option "Accept petitions"
+                  - option "No" [selected]
+                  - option "Yes"
+                - button "Edit Prerequisites" [ref=f17e94] [cursor=pointer]
+            - row [ref=f17e95]:
+              - cell [ref=f17e96]:
+                - strong [ref=f17e97]: SYN-OCR100
+              - 'cell "Synthetic prerequisite subject Exact identity #130 · lecture 2.5h / lab 0.0h" [ref=f17e98]':
+                - text: Synthetic prerequisite subject
+                - generic [ref=f17e99]: "Exact identity #130 · lecture 2.5h / lab 0.0h"
+              - cell "3.0" [ref=f17e100]
+              - cell "Not yet reviewed" [ref=f17e101]
+              - cell "Identity Unverified" [ref=f17e102]
+              - cell [ref=f17e104]:
+                - group [ref=f17e105]:
+                  - generic "Manage exact identity" [ref=f17e106]
+                  - generic [ref=f17e145]:
+                    - generic [ref=f17e146]:
+                      - text: Official identity source
+                      - textbox "Official identity source" [ref=f17e147]: Synthetic fixture definition PADDLE-E2E-v1; test-only subject identity; not an EVSU curriculum source.
+                    - generic [ref=f17e148]:
+                      - checkbox "Code, title, units, and class hours match this source." [checked] [active] [ref=f17e149]
+                      - generic [ref=f17e150]: Code, title, units, and class hours match this source.
+                    - button "Verify Identity" [ref=f17e151] [cursor=pointer]
+                  - generic [ref=f17e152]:
+                    - generic [ref=f17e153]:
+                      - text: Term
+                      - combobox "Term" [ref=f17e154]:
+                        - option "DEMO-2026-2027 — 1st Semester" [selected]
+                        - option "2025-2026 — 2nd Semester"
+                        - option "2025-2026 — Summer"
+                        - option "2024-2025 — 1st Semester"
+                        - option "2024-2025 — 2nd Semester"
+                        - option "2024-2025 — Summer"
+                        - option "2023-2024 — 1st Semester"
+                        - option "2023-2024 — 2nd Semester"
+                        - option "2022-2023 — 1st Semester"
+                        - option "2022-2023 — 2nd Semester"
+                    - generic [ref=f17e155]:
+                      - text: Petition offering
+                      - combobox "Petition offering" [ref=f17e156]:
+                        - option "Not available for petitions" [selected]
+                        - option "Accept petitions"
+                    - generic [ref=f17e157]:
+                      - text: Regularly offered
+                      - combobox "Regularly offered" [ref=f17e158]:
+                        - option "No" [selected]
+                        - option "Yes"
+                    - generic [ref=f17e159]:
+                      - text: Minimum petitioners
+                      - spinbutton "Minimum petitioners" [ref=f17e160]: "1"
+                    - button "Save Offering" [ref=f17e161] [cursor=pointer]
+                - button "Edit Prerequisites" [ref=f17e107] [cursor=pointer]
+            - row [ref=f17e108]:
+              - cell [ref=f17e109]:
+                - strong [ref=f17e110]: SYN-OCR200
+              - cell "Synthetic target petition subject Existing program subject association" [ref=f17e111]:
+                - text: Synthetic target petition subject
+                - generic [ref=f17e112]: Existing program subject association
+              - cell "3.0" [ref=f17e113]
+              - cell "Not yet reviewed" [ref=f17e114]
+              - cell "Pending Review" [ref=f17e115]
+              - cell [ref=f17e117]:
+                - button "Edit Prerequisites" [ref=f17e118] [cursor=pointer]
+            - row [ref=f17e119]:
+              - cell [ref=f17e120]:
+                - strong [ref=f17e121]: SYN-OCR200
+              - 'cell "Synthetic target petition subject Exact identity #129 · lecture 3.0h / lab 0.0h" [ref=f17e122]':
+                - text: Synthetic target petition subject
+                - generic [ref=f17e123]: "Exact identity #129 · lecture 3.0h / lab 0.0h"
+              - cell "3.0" [ref=f17e124]
+              - cell "Not yet reviewed" [ref=f17e125]
+              - cell "Identity Unverified" [ref=f17e126]
+              - cell [ref=f17e128]:
+                - group [ref=f17e129]:
+                  - generic "Manage exact identity" [ref=f17e130]
+                  - option "DEMO-2026-2027 — 1st Semester" [selected]
+                  - option "2025-2026 — 2nd Semester"
+                  - option "2025-2026 — Summer"
+                  - option "2024-2025 — 1st Semester"
+                  - option "2024-2025 — 2nd Semester"
+                  - option "2024-2025 — Summer"
+                  - option "2023-2024 — 1st Semester"
+                  - option "2023-2024 — 2nd Semester"
+                  - option "2022-2023 — 1st Semester"
+                  - option "2022-2023 — 2nd Semester"
+                  - option "Not available for petitions" [selected]
+                  - option "Accept petitions"
+                  - option "No" [selected]
+                  - option "Yes"
+                - button "Edit Prerequisites" [ref=f17e131] [cursor=pointer]
+            - row [ref=f17e132]:
+              - cell [ref=f17e133]:
+                - strong [ref=f17e134]: SYN-OCR200
+              - 'cell "Synthetic target petition subject Exact identity #131 · lecture 2.5h / lab 0.0h" [ref=f17e135]':
+                - text: Synthetic target petition subject
+                - generic [ref=f17e136]: "Exact identity #131 · lecture 2.5h / lab 0.0h"
+              - cell "3.0" [ref=f17e137]
+              - cell "Not yet reviewed" [ref=f17e138]
+              - cell "Identity Unverified" [ref=f17e139]
+              - cell [ref=f17e141]:
+                - group [ref=f17e142]:
+                  - generic "Manage exact identity" [ref=f17e143]
+                  - option "DEMO-2026-2027 — 1st Semester" [selected]
+                  - option "2025-2026 — 2nd Semester"
+                  - option "2025-2026 — Summer"
+                  - option "2024-2025 — 1st Semester"
+                  - option "2024-2025 — 2nd Semester"
+                  - option "2024-2025 — Summer"
+                  - option "2023-2024 — 1st Semester"
+                  - option "2023-2024 — 2nd Semester"
+                  - option "2022-2023 — 1st Semester"
+                  - option "2022-2023 — 2nd Semester"
+                  - option "Not available for petitions" [selected]
+                  - option "Accept petitions"
+                  - option "No" [selected]
+                  - option "Yes"
+                - button "Edit Prerequisites" [ref=f17e144] [cursor=pointer]

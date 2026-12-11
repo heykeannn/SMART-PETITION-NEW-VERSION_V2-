@@ -1,0 +1,109 @@
+- generic [ref=f18e2]:
+  - banner [ref=f18e4]:
+    - generic [ref=f18e5]:
+      - img "evsulogo" [ref=f18e6]
+      - paragraph [ref=f18e7]: Smart Petitioned Subject Management System
+    - generic [ref=f18e11] [cursor=pointer]:
+      - paragraph [ref=f18e12]: Demo Accounting
+      - generic [ref=f18e13]: ⌄
+  - generic [ref=f18e14]:
+    - complementary [ref=f18e15]:
+      - navigation "Accounting navigation" [ref=f18e16]:
+        - button "Dashboard" [ref=f18e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f18e20] [cursor=pointer]
+        - button "Assessments" [ref=f18e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f18e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f18e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f18e32] [cursor=pointer]
+    - main [ref=f18e35]:
+      - generic [ref=f18e36]:
+        - heading "Fee Assessments" [level=3] [ref=f18e37]
+        - paragraph [ref=f18e38]: Endorsed petitions requiring computation and confirmation
+      - status [ref=f18e40]:
+        - generic [ref=f18e41]:
+          - generic [ref=f18e42]:
+            - paragraph [ref=f18e43]: PAOS DOCUMENT
+            - heading "PAOS document for this petition group" [level=3] [ref=f18e44]
+          - generic [ref=f18e45]: Registered - Incomplete
+        - generic [ref=f18e47]:
+          - generic [ref=f18e48]:
+            - term [ref=f18e49]: Control number
+            - definition [ref=f18e50]: EVSU-PAOS-2026-000004
+          - generic [ref=f18e51]:
+            - term [ref=f18e52]: Document version
+            - definition [ref=f18e53]: Version 1
+          - generic [ref=f18e54]:
+            - term [ref=f18e55]: Current stage
+            - definition [ref=f18e56]: Department Head
+          - generic [ref=f18e57]:
+            - term [ref=f18e58]: Document status
+            - definition [ref=f18e59]: Registered - Incomplete
+          - generic [ref=f18e60]:
+            - term [ref=f18e61]: Last updated
+            - definition [ref=f18e62]: Dec 7, 2026 2:27 AM UTC
+        - generic [ref=f18e63]:
+          - link "View PAOS" [ref=f18e64] [cursor=pointer]:
+            - /url: /paos_document.php?group_id=30&mode=view
+          - link "Download PDF" [ref=f18e66] [cursor=pointer]:
+            - /url: /paos_document.php?group_id=30&mode=download
+          - link "Version history" [ref=f18e68] [cursor=pointer]:
+            - /url: /paos_documents.php?group_id=30
+        - button "Close PAOS notice" [ref=f18e70] [cursor=pointer]: Close
+      - article [ref=f18e72]:
+        - region "Petition Information" [ref=f18e73]:
+          - generic [ref=f18e74]:
+            - heading "Petition Information" [level=4] [ref=f18e75]
+            - generic [ref=f18e76]: Department Head approved
+          - status [ref=f18e77]: Assessment forwarded to Cashier for review.
+          - generic [ref=f18e78]:
+            - generic [ref=f18e79]:
+              - term [ref=f18e80]: Petition reference
+              - definition [ref=f18e81]: PET-2026-0008
+            - generic [ref=f18e82]:
+              - term [ref=f18e83]: Subject
+              - definition [ref=f18e84]:
+                - text: IT 313
+                - generic [ref=f18e85]: Advanced Database Systems
+            - generic [ref=f18e86]:
+              - term [ref=f18e87]: Academic year & semester
+              - definition [ref=f18e88]:
+                - text: 2025-2026
+                - generic [ref=f18e89]: Summer
+            - generic [ref=f18e90]:
+              - term [ref=f18e91]: Assigned instructor
+              - definition [ref=f18e92]: Joseph Jaymel S. Morpos
+            - generic [ref=f18e93]:
+              - term [ref=f18e94]: Instructor hourly rate
+              - definition [ref=f18e95]: ₱480.00 / hour
+            - generic [ref=f18e96]:
+              - term [ref=f18e97]: Subject type
+              - definition [ref=f18e98]: LAB
+            - generic [ref=f18e99]:
+              - term [ref=f18e100]: Subject units
+              - definition [ref=f18e101]: "3.0"
+            - generic [ref=f18e102]:
+              - term [ref=f18e103]: Eligible petitioners
+              - definition [ref=f18e104]: "1"
+            - generic [ref=f18e105]:
+              - term [ref=f18e106]: Current petition status
+              - definition [ref=f18e107]:
+                - generic [ref=f18e108]: Under Review
+        - region "Financial Computation" [ref=f18e109]:
+          - heading "Financial Computation" [level=4] [ref=f18e111]
+          - generic [ref=f18e112]:
+            - generic [ref=f18e113]:
+              - term [ref=f18e114]: Total assessment
+              - definition [ref=f18e115]: ₱10,368.00
+            - generic [ref=f18e116]:
+              - term [ref=f18e117]: Petitioner count at calculation
+              - definition [ref=f18e118]: "1"
+            - generic [ref=f18e119]:
+              - term [ref=f18e120]: Individual payable allocation
+              - definition [ref=f18e121]: ₱10,368.00 × 1
+            - generic [ref=f18e122]:
+              - term [ref=f18e123]: Calculation status
+              - definition [ref=f18e124]: Forwarded to Cashier
+        - generic "Assessment actions" [ref=f18e125]:
+          - link "← Back to assessments" [ref=f18e126] [cursor=pointer]:
+            - /url: /accounting/accounting_assessments.php
+          - status [ref=f18e127]: Forwarded to Cashier. The assessment is not payable by students until Cashier publishes it.

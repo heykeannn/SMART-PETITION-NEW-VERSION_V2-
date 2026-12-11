@@ -4,8 +4,7 @@ require_once __DIR__ . '/paos.php';
 
 function paos_format_datetime(?string $value): string {
     if ($value === null || $value === '') return '—';
-    $time = strtotime($value);
-    return $time === false ? e($value) : gmdate('M j, Y g:i A',$time) . ' UTC';
+    return e(app_display_datetime($value));
 }
 
 function paos_document_url(int $groupId, string $mode = 'view', ?int $version = null): string {

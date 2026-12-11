@@ -1,0 +1,141 @@
+- generic [ref=f15e2]:
+  - banner [ref=f15e4]:
+    - generic [ref=f15e5]:
+      - img "EVSU" [ref=f15e6]
+      - paragraph [ref=f15e7]: Smart Petitioned Subject Management System
+    - generic [ref=f15e9] [cursor=pointer]:
+      - paragraph [ref=f15e10]: Synthetic Paddle Fixture Admin
+      - generic [ref=f15e11]: Superadmin
+  - generic [ref=f15e12]:
+    - complementary [ref=f15e13]:
+      - navigation "Super Admin navigation" [ref=f15e14]:
+        - link "Dashboard" [ref=f15e15] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f15e19] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f15e22] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f15e25] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f15e28] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f15e31] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f15e34] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f15e37] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f15e40] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f15e43]:
+      - generic [ref=f15e44]:
+        - generic [ref=f15e45]:
+          - generic [ref=f15e46]:
+            - paragraph [ref=f15e47]: ACADEMIC SETUP
+            - heading "Subject & Prerequisite Management" [level=1] [ref=f15e48]
+            - paragraph [ref=f15e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+          - link "＋ Add Subject" [ref=f15e50] [cursor=pointer]:
+            - /url: /superadmin/management.php?section=subjects
+        - status [ref=f15e51]: Exact program identity added as unverified. It is not petition-eligible until authorized academic review.
+        - generic [ref=f15e52]:
+          - generic [ref=f15e53]:
+            - text: Academic program
+            - combobox "Academic program" [ref=f15e54]:
+              - option "BAEL — Bachelor of Arts in English Language"
+              - option "BAFil — Batsilyer ng Sining sa Filipino"
+              - option "BCAEd — Bachelor of Culture & Arts Education"
+              - option "BEED — Bachelor in Elementary Education"
+              - option "BHumServ — Bachelor in Human Services"
+              - option "BIndTech — Bachelor of Industrial Technology"
+              - option "BPEd — Bachelor of Physical Education"
+              - option "BSA-ACC — Bachelor of Science in Accountancy"
+              - option "BSA-AGR — Bachelor of Science in Agriculture"
+              - option "BSAr — Bachelor of Science in Architecture"
+              - option "BSCE — Bachelor of Science in Civil Engineering"
+              - option "BSChE — Bachelor of Science in Chemical Engineering"
+              - option "BSChem — Bachelor of Science in Chemistry"
+              - option "BSE — Bachelor of Science in Entrepreneurship"
+              - option "BSECE — Bachelor of Science in Electronics Engineering"
+              - option "BSEcon — Bachelor of Science in Economics"
+              - option "BSEd — Bachelor of Secondary Education"
+              - option "BSEE — Bachelor of Science in Electrical Engineering"
+              - option "BSES — Bachelor of Science in Environmental Science"
+              - option "BSGE — Bachelor of Science in Geodetic Engineering"
+              - option "BSHM — Bachelor of Science in Hospitality Management"
+              - option "BSHRT — Bachelor of Science in Hotel and Restaurant Technology"
+              - option "BSID — Bachelor of Science in Interior Design"
+              - option "BSIE — Bachelor of Science in Industrial Engineering"
+              - option "BSIT — Bachelor of Science in Information Technology"
+              - option "BSM — Bachelor of Science in Marketing"
+              - option "BSMath — Bachelor of Science in Mathematics"
+              - option "BSME — Bachelor of Science in Mechanical Engineering"
+              - option "BSMT — Bachelor of Science in Mechanical Technology"
+              - option "BSND — Bachelor of Science in Nutrition & Dietetics"
+              - option "BSOA — Bachelor of Science in Office Administration"
+              - option "BSStat — Bachelor of Science in Statistics"
+              - option "BTLEd — Bachelor of Technology & Livelihood Education"
+              - option "BTVTEd — Bachelor of Technical-Vocational Teacher Education"
+              - option "DTS — Diploma in Teaching Secondary"
+              - option "PADDLE-8F90BDA3 — Synthetic PaddleOCR Academic Test 8f90bda3" [selected]
+          - generic [ref=f15e55]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f15e56]
+          - button "Search" [ref=f15e57] [cursor=pointer]
+        - group [ref=f15e58]:
+          - generic "Add exact standalone program identity" [active] [ref=f15e59]
+          - generic [ref=f15e93]:
+            - generic [ref=f15e94]:
+              - text: Linked program subject
+              - combobox "Linked program subject" [ref=f15e95]:
+                - option "Select subject" [selected]
+                - option "SYN-OCR100 — Synthetic prerequisite subject"
+                - option "SYN-OCR200 — Synthetic target petition subject"
+            - generic [ref=f15e96]:
+              - text: Exact subject code
+              - textbox "Exact subject code" [ref=f15e97]
+            - generic [ref=f15e98]:
+              - text: Exact subject title
+              - textbox "Exact subject title" [ref=f15e99]
+            - generic [ref=f15e100]:
+              - text: Academic units
+              - spinbutton "Academic units" [ref=f15e101]
+            - generic [ref=f15e102]:
+              - text: Lecture hours
+              - spinbutton "Lecture hours" [ref=f15e103]: "0"
+            - generic [ref=f15e104]:
+              - text: Laboratory hours
+              - spinbutton "Laboratory hours" [ref=f15e105]: "0"
+            - button "Add as Unverified" [ref=f15e106] [cursor=pointer]
+            - paragraph [ref=f15e107]: New identities remain unavailable to student petitions until an authorized reviewer verifies the code, title, units, and class hours against an academic source.
+        - table [ref=f15e61]:
+          - rowgroup [ref=f15e62]:
+            - row [ref=f15e63]:
+              - columnheader "Subject Code" [ref=f15e64]
+              - columnheader "Subject Title / Identity" [ref=f15e65]
+              - columnheader "Units" [ref=f15e66]
+              - columnheader "Prerequisites" [ref=f15e67]
+              - columnheader "Status" [ref=f15e68]
+              - columnheader "Actions" [ref=f15e69]
+          - rowgroup [ref=f15e70]:
+            - row [ref=f15e71]:
+              - cell [ref=f15e72]:
+                - strong [ref=f15e73]: SYN-OCR100
+              - cell "Synthetic prerequisite subject Existing program subject association" [ref=f15e74]:
+                - text: Synthetic prerequisite subject
+                - generic [ref=f15e75]: Existing program subject association
+              - cell "3.0" [ref=f15e76]
+              - cell "Not yet reviewed" [ref=f15e77]
+              - cell "Pending Review" [ref=f15e78]
+              - cell [ref=f15e80]:
+                - button "Edit Prerequisites" [ref=f15e81] [cursor=pointer]
+            - row [ref=f15e82]:
+              - cell [ref=f15e83]:
+                - strong [ref=f15e84]: SYN-OCR200
+              - cell "Synthetic target petition subject Existing program subject association" [ref=f15e85]:
+                - text: Synthetic target petition subject
+                - generic [ref=f15e86]: Existing program subject association
+              - cell "3.0" [ref=f15e87]
+              - cell "Not yet reviewed" [ref=f15e88]
+              - cell "Pending Review" [ref=f15e89]
+              - cell [ref=f15e91]:
+                - button "Edit Prerequisites" [ref=f15e92] [cursor=pointer]

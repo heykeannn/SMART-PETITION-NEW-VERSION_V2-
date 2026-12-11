@@ -1,13 +1,14 @@
 <?php
 // Included by login_database.php: uses only its disposable database and SMTP sink.
 require_once dirname(__DIR__) . '/app/student_auth.php';
+require_once dirname(__DIR__) . '/app/student_records.php';
 function rejects_student(callable $action, string $description): void {
     try { $action(); } catch (DomainException $error) { expect_login(true, $description); return; }
     throw new RuntimeException($description);
 }
 function delivered_student_code(string $messageFile): string {
     $message = file_get_contents($messageFile);
-    if (!preg_match('/Your login code is: (\d{6})/', $message, $matches)) throw new RuntimeException('Registration mail missing');
+    if (!preg_match('/(?:Your (?:login|registration|password reset) code is:|Verification code:).*?(\d{6})/s', $message, $matches)) throw new RuntimeException('Registration mail missing');
     return $matches[1];
 }
 // Recreate the previous OTP layout in this disposable database to exercise migration.
@@ -53,9 +54,14 @@ rejects_student(fn()=>complete_student_registration('New', 'Student', $programId
 query('UPDATE programs SET is_active=1 WHERE program_id=?', [$programId]);
 $newUser = complete_student_registration('New', 'Student', $programId, 1);
 expect_login((int)profile($newUser)['program_id'] === (int)$programId, 'Registration saves the selected program ID');
-expect_login($newUser['is_active'] && $newUser['email_verified_at'] && password_verify($newPassword, $newUser['password_hash']), 'Completed account has verified email and password hash');
+expect_login(!$newUser['is_active'] && $newUser['email_verified_at'] && password_verify($newPassword, $newUser['password_hash']), 'Verified personal-email registration remains inactive with a secure password');
 expect_login(profile($newUser)['student_number'] === 'NEW-001', 'Registered student profile is dashboard compatible');
 rejects_student(fn()=>complete_student_registration('New', 'Student', $programId, 1), 'Registration completion cannot be replayed');
+expect_login(student_login('NEW-001', $newPassword) === null, 'Verified personal-email account cannot log in before approval');
+$adminUserId = (int)query("SELECT user_id FROM users WHERE role='superadmin' LIMIT 1")->fetchColumn();
+approve_new_personal_student((int)profile($newUser)['student_id'], $adminUserId);
+expect_login((bool)query('SELECT is_active FROM users WHERE user_id=?', [$newUser['user_id']])->fetchColumn(), 'Super Admin approval activates the verified personal-email account');
+expect_login((int)query('SELECT COUNT(*) FROM student_term_enrollments WHERE student_id=?', [profile($newUser)['student_id']])->fetchColumn() === 0, 'Account activation does not certify enrollment');
 expect_login(student_login('NEW-001', $newPassword)['user_id'] === $newUser['user_id'], 'Student ID and password login succeeds');
 expect_login(student_login('NEW-001', 'incorrect') === null, 'Incorrect student password rejected');
 expect_login(student_login("' OR 1=1 --", $newPassword) === null, 'SQL injection identity rejected');
@@ -111,3 +117,15 @@ rejects_student(fn()=>begin_student_registration('roster@example.test','WRONG-RO
 begin_student_registration('roster@example.test','ROSTER-001',$newPassword);
 expect_login(isset($_SESSION['student_pending']['challenge']),'Populated roster accepts the exact active student number and email pair');
 query('DELETE FROM official_student_roster');
+
+// EVSU registrations activate automatically only after the verified OTP flow.
+query('DELETE FROM auth_rate_limits'); $_SESSION=[];
+begin_student_registration('new@evsu.edu.ph', 'NEW-EVSU-001', $newPassword);
+$evsuChallenge = $_SESSION['otp_challenge'];
+expect_login(verify_registration_otp($evsuChallenge, delivered_student_code($messageFile)), 'EVSU registration ownership verified by delivered OTP');
+$evsuUser = complete_student_registration('Evsu', 'Student', $programId, 1);
+expect_login((bool)$evsuUser['is_active'] && !empty($evsuUser['email_verified_at']), 'Verified EVSU account activates automatically');
+expect_login((int)query('SELECT COUNT(*) FROM student_term_enrollments WHERE student_id=?', [profile($evsuUser)['student_id']])->fetchColumn() === 0, 'EVSU account activation leaves enrollment unverified');
+rejects_student(fn()=>approve_new_personal_student((int)profile($evsuUser)['student_id'], $adminUserId), 'Manual personal-email approval cannot act on an already active EVSU account');
+query("UPDATE system_settings SET setting_value='1' WHERE setting_key='require_evsu_email'");
+rejects_student(fn()=>begin_student_registration('blocked@example.test', 'BLOCKED-001', $newPassword), 'Non-EVSU registration rejected while personal email is disabled');

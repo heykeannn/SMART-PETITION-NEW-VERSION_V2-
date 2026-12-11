@@ -1,0 +1,114 @@
+- generic [ref=f4e2]:
+  - banner [ref=f4e4]:
+    - generic [ref=f4e5]:
+      - img "EVSU" [ref=f4e6]
+      - paragraph [ref=f4e7]: Smart Petitioned Subject Management System
+    - generic [ref=f4e9] [cursor=pointer]:
+      - paragraph [ref=f4e10]: Test Admin
+      - generic [ref=f4e11]: Superadmin
+  - generic [ref=f4e12]:
+    - complementary [ref=f4e13]:
+      - navigation "Super Admin navigation" [ref=f4e14]:
+        - link "Dashboard" [ref=f4e15] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f4e19] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f4e22] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f4e25] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f4e28] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f4e31] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f4e34] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f4e37] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f4e40] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f4e43]:
+      - generic [ref=f4e44]:
+        - generic [ref=f4e45]:
+          - generic [ref=f4e46]:
+            - paragraph [ref=f4e47]: ACADEMIC SETUP
+            - heading "Subject & Prerequisite Management" [level=1] [ref=f4e48]
+            - paragraph [ref=f4e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+          - link "＋ Add Subject" [ref=f4e50] [cursor=pointer]:
+            - /url: /superadmin/management.php?section=subjects
+        - generic [ref=f4e51]:
+          - generic [ref=f4e52]:
+            - text: Academic program
+            - combobox "Academic program" [ref=f4e53]:
+              - option "BSIT — Bachelor of Science in Information Technology" [selected]
+          - generic [ref=f4e54]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f4e55]: CCNA
+          - button "Search" [ref=f4e56] [cursor=pointer]
+        - table [ref=f4e58]:
+          - rowgroup [ref=f4e59]:
+            - row [ref=f4e60]:
+              - columnheader "Subject Code" [ref=f4e61]
+              - columnheader "Subject Title / Identity" [ref=f4e62]
+              - columnheader "Units" [ref=f4e63]
+              - columnheader "Prerequisites" [ref=f4e64]
+              - columnheader "Status" [ref=f4e65]
+              - columnheader "Availability" [ref=f4e66]
+              - columnheader "Actions" [ref=f4e67]
+          - rowgroup [ref=f4e68]:
+            - row [ref=f4e69]:
+              - cell [ref=f4e70]:
+                - strong [ref=f4e71]: CCNA 213
+              - cell "Introduction to Networks Existing catalog identity · subject ID 101" [ref=f4e72]:
+                - text: Introduction to Networks
+                - generic [ref=f4e73]: Existing catalog identity · subject ID 101
+              - cell "3.0" [ref=f4e74]
+              - cell "Prerequisite decision pending" [ref=f4e75]
+              - cell "Pending Confirmation" [ref=f4e76]
+              - cell "Unavailable No active-term offering" [ref=f4e78]:
+                - generic [ref=f4e79]: Unavailable
+                - generic [ref=f4e80]: No active-term offering
+              - cell [ref=f4e81]:
+                - button "Edit Prerequisites" [ref=f4e82] [cursor=pointer]
+            - row [ref=f4e83]:
+              - cell [ref=f4e84]:
+                - strong [ref=f4e85]: CCNA 223
+              - cell "Routing and Switching Essentials Existing catalog identity · subject ID 102" [ref=f4e86]:
+                - text: Routing and Switching Essentials
+                - generic [ref=f4e87]: Existing catalog identity · subject ID 102
+              - cell "3.0" [ref=f4e88]
+              - cell "CCNA 213 — Introduction to Networks" [ref=f4e89]
+              - cell "Proposed · Pending Confirmation" [ref=f4e91]
+              - cell "Unavailable No active-term offering" [ref=f4e93]:
+                - generic [ref=f4e94]: Unavailable
+                - generic [ref=f4e95]: No active-term offering
+              - cell [ref=f4e96]:
+                - button "Edit Prerequisites" [ref=f4e97] [cursor=pointer]
+            - row [ref=f4e98]:
+              - cell [ref=f4e99]:
+                - strong [ref=f4e100]: CCNA 313
+              - cell "Scaling Networks Existing catalog identity · subject ID 103" [ref=f4e101]:
+                - text: Scaling Networks
+                - generic [ref=f4e102]: Existing catalog identity · subject ID 103
+              - cell "3.0" [ref=f4e103]
+              - cell "CCNA 223 — Routing and Switching Essentials" [ref=f4e104]
+              - cell "Proposed · Pending Confirmation" [ref=f4e106]
+              - cell "Unavailable No active-term offering" [ref=f4e108]:
+                - generic [ref=f4e109]: Unavailable
+                - generic [ref=f4e110]: No active-term offering
+              - cell [ref=f4e111]:
+                - button "Edit Prerequisites" [ref=f4e112] [cursor=pointer]
+            - row [ref=f4e113]:
+              - cell [ref=f4e114]:
+                - strong [ref=f4e115]: CCNA 323
+              - cell "Connecting Networks Existing catalog identity · subject ID 104" [ref=f4e116]:
+                - text: Connecting Networks
+                - generic [ref=f4e117]: Existing catalog identity · subject ID 104
+              - cell "3.0" [ref=f4e118]
+              - cell "CCNA 313 — Scaling Networks" [ref=f4e119]
+              - cell "Proposed · Pending Confirmation" [ref=f4e121]
+              - cell "Unavailable No active-term offering" [ref=f4e123]:
+                - generic [ref=f4e124]: Unavailable
+                - generic [ref=f4e125]: No active-term offering
+              - cell [ref=f4e126]:
+                - button "Edit Prerequisites" [ref=f4e127] [cursor=pointer]

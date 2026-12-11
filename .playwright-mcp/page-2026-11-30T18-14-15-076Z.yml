@@ -1,0 +1,55 @@
+- generic [ref=f4e2]:
+  - banner [ref=f4e4]:
+    - generic [ref=f4e5]:
+      - img "evsulogo" [ref=f4e6]
+      - paragraph [ref=f4e7]: Smart Petitioned Subject Management System
+    - generic [ref=f4e11] [cursor=pointer]:
+      - paragraph [ref=f4e12]: Synthetic Curriculum Admin
+      - generic [ref=f4e13]: ⌄
+  - generic [ref=f4e14]:
+    - complementary [ref=f4e15]:
+      - navigation "Super Admin navigation" [ref=f4e16]:
+        - link "Dashboard" [ref=f4e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f4e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f4e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Curriculum & Prerequisites" [ref=f4e26] [cursor=pointer]:
+          - /url: /superadmin/curriculum_management.php
+        - link "Workflow Monitoring" [ref=f4e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f4e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f4e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f4e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f4e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f4e44]:
+      - generic [ref=f4e45]:
+        - generic [ref=f4e46]:
+          - heading "Curriculum & Prerequisites" [level=3] [ref=f4e47]
+          - paragraph [ref=f4e48]: Review subject prerequisites first. Curriculum setup, document import, and advanced controls remain available below.
+        - navigation "Curriculum sections" [ref=f4e49]:
+          - link "Prerequisite Subjects" [ref=f4e50] [cursor=pointer]:
+            - /url: "?tab=prerequisites"
+          - link "Curriculums" [ref=f4e51] [cursor=pointer]:
+            - /url: "?tab=curriculums"
+          - link "Subject Mappings" [ref=f4e52] [cursor=pointer]:
+            - /url: "?tab=subjects"
+          - link "Document Import" [ref=f4e53] [cursor=pointer]:
+            - /url: "?tab=import"
+        - generic [ref=f4e55]:
+          - heading "Subject Prerequisite Review" [level=3] [ref=f4e56]
+          - paragraph [ref=f4e57]: Prerequisites are tied to the selected curriculum version. Unreviewed relationships remain unverified until an authorized Super Admin confirms the source.
+        - generic [ref=f4e58]:
+          - generic [ref=f4e59]:
+            - text: Academic Program
+            - combobox "Academic Program" [ref=f4e60]:
+              - option "All programs" [selected]
+              - option "P5411 — Synthetic BSIT Validation"
+          - generic [ref=f4e61]:
+            - text: Curriculum
+            - combobox "Curriculum" [ref=f4e62]

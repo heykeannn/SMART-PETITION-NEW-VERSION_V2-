@@ -1,0 +1,37 @@
+- main [ref=f10e2]:
+  - paragraph [ref=f10e3]: SANDBOX — TEST PAYMENT — NOT AN OFFICIAL RECEIPT. NO REAL MONEY WAS COLLECTED.
+  - heading "Eastern Visayas State University" [level=1] [ref=f10e4]
+  - heading "Maya Sandbox Test Payment Confirmation" [level=2] [ref=f10e5]
+  - generic [ref=f10e6]:
+    - generic [ref=f10e7]: Control / reference
+    - text: MAYA-TEST-332
+  - generic [ref=f10e8]:
+    - generic [ref=f10e9]: Student
+    - text: Other Petitioner
+  - generic [ref=f10e10]:
+    - generic [ref=f10e11]: Petition reference
+    - text: EVSU-P-4DDE950C605A
+  - generic [ref=f10e12]:
+    - generic [ref=f10e13]: Subject
+    - text: SYN 2046 — Synthetic Networking Target
+  - generic [ref=f10e14]:
+    - generic [ref=f10e15]: Assessment
+    - text: PHP 1383.04
+  - generic [ref=f10e16]:
+    - generic [ref=f10e17]: Amount paid
+    - text: PHP 1383.04
+  - generic [ref=f10e18]:
+    - generic [ref=f10e19]: Payment method
+    - text: Maya Checkout Sandbox
+  - generic [ref=f10e20]:
+    - generic [ref=f10e21]: Transaction reference
+    - text: 09cf1676-80ab-4d90-98ee-da82ba667d4d
+  - generic [ref=f10e22]:
+    - generic [ref=f10e23]: Payment date
+    - text: 2026-12-07 04:33:08
+  - generic [ref=f10e24]:
+    - generic [ref=f10e25]: Verification
+    - text: Maya transaction retrieved and verified · sandbox only
+  - button "Print" [ref=f10e26]
+  - link "Back to Payment Assessment" [ref=f10e27] [cursor=pointer]:
+    - /url: /student/student_payment.php

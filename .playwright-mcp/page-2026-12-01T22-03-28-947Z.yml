@@ -1,0 +1,144 @@
+- generic [ref=f54e2]:
+  - banner [ref=f54e4]:
+    - generic [ref=f54e5]:
+      - img "evsulogo" [ref=f54e6]
+      - paragraph [ref=f54e7]: Smart Petitioned Subject Management System
+    - generic [ref=f54e8] [cursor=pointer]:
+      - generic [ref=f54e9]:
+        - strong [ref=f54e10]: Synthetic Paddle Student Test
+        - button "Student account menu" [expanded] [active] [ref=f54e11]
+      - generic [ref=f54e147]:
+        - generic [ref=f54e148]:
+          - paragraph [ref=f54e149]: paddle.student.caf8d904@evsu.edu.ph
+          - generic [ref=f54e150]: PADDLE-CAF8D904
+        - link "My Profile" [ref=f54e152]:
+          - /url: /student/student_profile.php
+        - group [ref=f54e155]:
+          - generic "Notifications 1" [ref=f54e156]:
+            - text: Notifications
+            - generic [ref=f54e159]: "1"
+        - link "Settings" [ref=f54e160]:
+          - /url: /student/student_settings.php
+        - button "Logout" [ref=f54e164]
+  - generic [ref=f54e12]:
+    - complementary [ref=f54e13]:
+      - navigation [ref=f54e14]:
+        - button "Dashboard" [ref=f54e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f54e18] [cursor=pointer]
+        - button "My Petition" [ref=f54e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f54e24] [cursor=pointer]
+    - main [ref=f54e27]:
+      - status [ref=f54e28]: Prerequisite evidence was submitted for authorized review. Your application details are saved in this session; submission remains unavailable until eligibility is verified.
+      - generic [ref=f54e29]:
+        - heading "Apply for Petition" [level=3] [ref=f54e30]
+        - paragraph [ref=f54e31]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+      - generic [ref=f54e34]:
+        - generic [ref=f54e35]:
+          - generic [ref=f54e36]:
+            - heading "Petition Information" [level=4] [ref=f54e37]
+            - generic [ref=f54e38]: Academic Year
+            - combobox "Academic Year" [ref=f54e39]:
+              - option "Choose an academic year"
+              - option "2025-2026" [selected]
+            - paragraph [ref=f54e40]: Semester
+            - generic [ref=f54e42] [cursor=pointer]:
+              - radio "2nd Semester" [checked] [ref=f54e43]
+              - generic [ref=f54e44]: 2nd Semester
+            - generic [ref=f54e45]: Subject to Petition
+            - combobox "Subject to Petition" [ref=f54e47]: SYN-OCR200 — Synthetic target petition subject
+            - paragraph [ref=f54e48]: Search subjects available to your registered program and selected academic year and semester.
+            - combobox [aria-hidden] [ref=f54e49]
+            - generic [ref=f54e50]:
+              - heading "Prerequisite check" [level=5] [ref=f54e51]
+              - paragraph [ref=f54e52]: "Verified: Prerequisites Present"
+          - generic [ref=f54e53]:
+            - heading "Academic Grade Evidence" [level=4] [ref=f54e54]
+            - generic [ref=f54e55] [cursor=pointer]:
+              - generic [ref=f54e59]: Upload your official grade record or screenshot
+              - generic [ref=f54e60]: PDF, JPG or PNG · up to 5 MB
+          - generic [ref=f54e61]:
+            - heading "Detected Academic Information" [level=4] [ref=f54e62]
+            - generic [ref=f54e63]:
+              - generic [ref=f54e64]:
+                - term [ref=f54e65]: Subject code
+                - definition [ref=f54e66]: —
+              - generic [ref=f54e67]:
+                - term [ref=f54e68]: Subject title
+                - definition [ref=f54e69]: —
+              - generic [ref=f54e70]:
+                - term [ref=f54e71]: Grade
+                - definition [ref=f54e72]: —
+              - generic [ref=f54e73]:
+                - term [ref=f54e74]: Grade interpretation
+                - definition [ref=f54e75]: —
+              - generic [ref=f54e76]:
+                - term [ref=f54e77]: Historical record term
+                - definition [ref=f54e78]: —
+              - generic [ref=f54e79]:
+                - term [ref=f54e80]: Subject match
+                - definition [ref=f54e81]: —
+              - generic [ref=f54e82]:
+                - term [ref=f54e83]: Attempts
+                - definition [ref=f54e84]: —
+              - generic [ref=f54e85]:
+                - term [ref=f54e86]: Historical section
+                - definition [ref=f54e87]: —
+              - generic [ref=f54e88]:
+                - term [ref=f54e89]: Detected account name
+                - definition [ref=f54e90]: —
+              - generic [ref=f54e91]:
+                - term [ref=f54e92]: Name consistency
+                - definition [ref=f54e93]: —
+              - generic [ref=f54e94]:
+                - term [ref=f54e95]: Academic program
+                - definition [ref=f54e96]: —
+              - generic [ref=f54e97]:
+                - term [ref=f54e98]: Profile picture
+                - definition [ref=f54e99]: —
+              - generic [ref=f54e100]:
+                - term [ref=f54e101]: OCR confidence
+                - definition [ref=f54e102]: —
+              - generic [ref=f54e103]:
+                - term [ref=f54e104]: Review status
+                - definition [ref=f54e105]: —
+            - table [ref=f54e107]:
+              - rowgroup [ref=f54e108]:
+                - row [ref=f54e109]:
+                  - columnheader "Academic year" [ref=f54e110]
+                  - columnheader "Semester" [ref=f54e111]
+                  - columnheader "Grade" [ref=f54e112]
+                  - columnheader "Completion grade" [ref=f54e113]
+                  - columnheader "Code" [ref=f54e114]
+                  - columnheader "Section" [ref=f54e115]
+                  - columnheader "Description" [ref=f54e116]
+                  - columnheader "Confidence" [ref=f54e117]
+                  - columnheader "Review status" [ref=f54e118]
+              - rowgroup
+          - generic [ref=f54e119]:
+            - heading "Prerequisite Requirements" [level=4] [ref=f54e120]
+            - paragraph [ref=f54e121]: "Verified prerequisites for the selected subject:"
+            - list [ref=f54e122]:
+              - listitem [ref=f54e123]: SYN-0CR100 — Synthetic prerequisite subject — Evidence or outcome awaiting verification — Academic record is not verified as passed.
+          - generic [ref=f54e124]:
+            - heading "Final Submission" [level=4] [ref=f54e125]
+            - paragraph [ref=f54e126]: A required prerequisite or academic requirement is not yet verified. Review the subject guidance and submit official proof if needed.
+            - button "Submit Petition" [disabled] [ref=f54e127]
+        - complementary "Petition application guidance" [ref=f54e128]:
+          - generic [ref=f54e129]:
+            - heading "Individual Petitions" [level=4] [ref=f54e130]
+            - paragraph [ref=f54e131]: You may submit an individual petition. Petitions are grouped by subject and term, then reviewed through the existing staff and approval process.
+          - generic [ref=f54e132]:
+            - heading "Eligibility Requirements" [level=4] [ref=f54e133]
+            - list [ref=f54e134]:
+              - listitem [ref=f54e135]: Your selected subject must belong to your program and be available for petition in the selected term.
+              - listitem [ref=f54e136]: You must be enrolled for the term and submit while the petition window is open.
+              - listitem [ref=f54e137]: Applicable prerequisites and academic requirements must be satisfied and verified.
+              - listitem [ref=f54e138]: Eligibility is checked again when you submit.
+          - generic [ref=f54e139]:
+            - heading "Grade Evidence Upload" [level=4] [ref=f54e140]
+            - list [ref=f54e141]:
+              - listitem [ref=f54e142]: Open the official EVSU Student Portal, choose Grades, and capture the account name, profile area, academic program, term, and complete subject row.
+              - listitem [ref=f54e143]: On mobile, use the browser menu to enable Desktop site before opening Grades. Normal mobile view may hide descriptions behind horizontal scrolling.
+              - listitem [ref=f54e144]: Upload a full-screen or scrolling screenshot. Keep the selected subject code, description, and grade readable; do not crop the row manually.
+              - listitem [ref=f54e145]: "Accepted files: PDF, JPG, JPEG or PNG, up to 5 MB."
+              - listitem [ref=f54e146]: OCR is preliminary. A reviewer checks identity context and academic evidence; OCR does not verify a grade or approve a petition.

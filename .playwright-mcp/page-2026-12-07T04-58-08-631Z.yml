@@ -1,0 +1,25 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - img "EVSU logo" [ref=f5e6]
+      - paragraph [ref=f5e7]: Smart Petitioned Subject Management System
+    - generic [ref=f5e8] [cursor=pointer]:
+      - generic [ref=f5e9]: "25"
+      - generic [ref=f5e12]:
+        - paragraph [ref=f5e13]: Synthetic Accounting
+        - generic [aria-hidden] [ref=f5e14]: ▾
+  - generic [ref=f5e15]:
+    - complementary [ref=f5e16]:
+      - navigation "Accounting navigation" [ref=f5e17]:
+        - button "Dashboard" [ref=f5e18] [cursor=pointer]
+        - button "Instructor Rates" [ref=f5e21] [cursor=pointer]
+        - button "Assessments" [ref=f5e24] [cursor=pointer]
+        - button "Payment Verification" [ref=f5e27] [cursor=pointer]
+        - button "PAOS Documents" [ref=f5e30] [cursor=pointer]
+        - button "Approval Queue" [ref=f5e33] [cursor=pointer]
+    - main [ref=f5e36]:
+      - generic [ref=f5e37]:
+        - generic [ref=f5e38]:
+          - heading "Accounting Approval Queue" [level=3] [ref=f5e39]
+          - paragraph [ref=f5e40]: Review petition requests requiring your approval or action.
+        - generic [ref=f5e41]: No petition groups are currently available for your approval.

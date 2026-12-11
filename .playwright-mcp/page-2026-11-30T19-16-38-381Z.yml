@@ -1,0 +1,91 @@
+- generic [ref=f18e2]:
+  - banner [ref=f18e4]:
+    - generic [ref=f18e5]:
+      - img "evsulogo" [ref=f18e6]
+      - paragraph [ref=f18e7]: Smart Petitioned Subject Management System
+    - generic [ref=f18e9]:
+      - strong [ref=f18e10]: Synthetic Student
+      - button "Student account menu" [ref=f18e11] [cursor=pointer]
+  - generic [ref=f18e12]:
+    - complementary [ref=f18e13]:
+      - navigation [ref=f18e14]:
+        - button "Dashboard" [ref=f18e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f18e18] [cursor=pointer]
+        - button "My Petition" [ref=f18e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f18e24] [cursor=pointer]
+    - main [ref=f18e27]:
+      - generic [ref=f18e28]:
+        - heading "Apply for Petition" [level=3] [ref=f18e29]
+        - paragraph [ref=f18e30]: Choose from subjects matched to your saved academic preferences, then upload your grade proof for staff review.
+        - paragraph [ref=f18e31]:
+          - text: "Target: Second Year · 1st Semester · Curriculum: Synthetic BSIT Curriculum · A · S.Y. 2025-2026 ·"
+          - link "Change in Student Settings" [ref=f18e32] [cursor=pointer]:
+            - /url: /student/student_settings.php
+        - paragraph [ref=f18e33]: "Eligible to petition: the subjects listed below passed curriculum-specific identity, prerequisite, and applicable requirement checks."
+        - region "Academic eligibility review" [ref=f18e34]:
+          - strong [ref=f18e35]: Subjects needing academic review
+          - list [ref=f18e36]:
+            - listitem [ref=f18e37]:
+              - strong [ref=f18e38]: IT 202
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 102: A verified academic record reports failure.."
+            - listitem [ref=f18e39]:
+              - strong [ref=f18e40]: IT 203
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 102: A verified academic record reports failure.."
+            - listitem [ref=f18e41]:
+              - strong [ref=f18e42]: IT 204
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 103: The subject is incomplete (including INC) and does not count as completed.."
+            - listitem [ref=f18e43]:
+              - strong [ref=f18e44]: IT 208
+              - text: ": Prerequisite information for this subject has not been academically verified."
+          - paragraph [ref=f18e45]: Upload official academic proof for the exact prerequisite subject when evidence is missing. Pending or rejected evidence does not make a subject eligible; an authorized reviewer must verify the academic outcome.
+      - generic [ref=f18e48]:
+        - generic [ref=f18e49]:
+          - generic [ref=f18e50]:
+            - heading "Step 1" [level=4] [ref=f18e51]
+            - paragraph [ref=f18e52]: Select Semester
+            - generic [ref=f18e54] [cursor=pointer]:
+              - radio "2098-2099 — 1st Semester" [ref=f18e55]
+              - generic [ref=f18e56]: 2098-2099 — 1st Semester
+            - generic [ref=f18e57]: Select Subject to Petition
+            - combobox "Select Subject to Petition" [disabled] [ref=f18e58] [cursor=pointer]:
+              - option "Choose a subject" [selected]
+              - option "IT 200 - Synthetic no-prerequisite target"
+              - option "IT 205 - Synthetic missing target"
+            - paragraph [ref=f18e59]: No subjects available for this semester.
+          - generic [ref=f18e60]:
+            - heading "Step 2" [level=4] [ref=f18e61]
+            - paragraph [ref=f18e62]: Your Grade for this Subject
+            - generic [ref=f18e63]:
+              - generic [ref=f18e64] [cursor=pointer]:
+                - radio "5.00" [ref=f18e65]
+                - generic [ref=f18e66]: "5.00"
+              - generic [ref=f18e67] [cursor=pointer]:
+                - radio "4.00" [ref=f18e68]
+                - generic [ref=f18e69]: "4.00"
+              - generic [ref=f18e70] [cursor=pointer]:
+                - radio "INC" [ref=f18e71]
+                - generic [ref=f18e72]: INC
+              - generic [ref=f18e73] [cursor=pointer]:
+                - radio "DRP" [ref=f18e74]
+                - generic [ref=f18e75]: DRP
+          - generic [ref=f18e77] [cursor=pointer]:
+            - generic [ref=f18e81]: Click to upload grade slip / certification
+            - generic [ref=f18e82]: PDF, JPG or PNG · max 5MB
+          - generic [ref=f18e83]:
+            - heading "Grade Document Review" [level=4] [ref=f18e84]
+            - generic [ref=f18e90]:
+              - strong [ref=f18e91]: Awaiting Upload
+              - generic [ref=f18e92]: Awaiting document upload.
+            - button "Submit Petition" [disabled] [ref=f18e93]
+        - generic [ref=f18e94]:
+          - generic [ref=f18e95]:
+            - heading "Individual Petitions" [level=4] [ref=f18e96]
+            - paragraph [ref=f18e97]: Eligible students may submit a petition individually. There is no minimum group size for review or approval. Petitions are grouped by subject and academic term and remain subject to staff eligibility review and the normal approval process.
+          - generic [ref=f18e98]:
+            - heading "Eligibility Requirements" [level=4] [ref=f18e99]
+            - list [ref=f18e100]:
+              - listitem [ref=f18e101]: Subject must match your saved program, curriculum, target year level, and target semester.
+              - listitem [ref=f18e102]: Subject must be within the First–Third Year, First or Second Semester petition scope.
+              - listitem [ref=f18e103]: Subject is not offered in the current term's regular block.
+              - listitem [ref=f18e104]: Uploaded proof must match the encoded grade.
+              - listitem [ref=f18e105]: Student must be officially enrolled for the term.

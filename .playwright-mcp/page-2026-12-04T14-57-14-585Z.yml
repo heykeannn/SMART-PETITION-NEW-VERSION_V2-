@@ -1,0 +1,102 @@
+- generic [ref=f7e2]:
+  - banner [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - img "EVSU" [ref=f7e6]
+      - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+    - generic [ref=f7e8] [cursor=pointer]:
+      - generic "Notifications" [ref=f7e9]: "0"
+      - generic [ref=f7e12]:
+        - paragraph [ref=f7e15]: Synthetic Cashier
+        - generic [aria-hidden] [ref=f7e16]: ⌄
+  - generic [ref=f7e17]:
+    - complementary [ref=f7e18]:
+      - navigation "Cashier navigation" [ref=f7e19]:
+        - link "Dashboard" [ref=f7e20] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=f7e24] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Account Settings" [ref=f7e28] [cursor=pointer]:
+          - /url: /employee/employee_changepass.php
+    - main [ref=f7e32]:
+      - generic [ref=f7e33]:
+        - heading "Cashier Dashboard" [level=3] [ref=f7e34]
+        - paragraph [ref=f7e35]: Read-only preview of existing Accounting assessments and payment records.
+      - generic [ref=f7e36]:
+        - region "Assessment Overview" [ref=f7e37]:
+          - heading "Assessment Overview" [level=4] [ref=f7e38]
+          - generic [ref=f7e39]:
+            - article [ref=f7e40]:
+              - generic [ref=f7e41]: FORWARDED ASSESSMENTS
+              - heading "0" [level=2] [ref=f7e42]
+            - article [ref=f7e44]:
+              - generic [ref=f7e45]: EXISTING ISSUED ASSESSMENTS
+              - heading "5" [level=2] [ref=f7e46]
+            - article [ref=f7e48]:
+              - generic [ref=f7e49]: FULLY PAID GROUPS
+              - heading "2" [level=2] [ref=f7e50]
+            - article [ref=f7e52]:
+              - generic [ref=f7e53]: OUTSTANDING PAYMENTS
+              - heading "₱13,138.85" [level=2] [ref=f7e54]
+        - region "Existing Assessment Records" [ref=f7e56]:
+          - heading "Existing Assessment Records" [level=4] [ref=f7e57]
+          - table [ref=f7e60]:
+            - rowgroup [ref=f7e61]:
+              - row [ref=f7e62]:
+                - columnheader "Group Reference" [ref=f7e63]
+                - columnheader "Subject" [ref=f7e64]
+                - columnheader "Instructor" [ref=f7e65]
+                - columnheader "Petitioners" [ref=f7e66]
+                - columnheader "Assessment Total" [ref=f7e67]
+                - columnheader "Status" [ref=f7e68]
+                - columnheader "Action" [ref=f7e69]
+            - rowgroup [ref=f7e70]:
+              - row [ref=f7e71]:
+                - cell "PET-2026-0004" [ref=f7e72]
+                - cell "SYN 111 — SYNTHETIC Phase 1.1 Test Only" [ref=f7e73]
+                - cell "Synthetic Faculty" [ref=f7e74]
+                - cell "8" [ref=f7e75]
+                - cell "₱4,149.11" [ref=f7e76]
+                - cell "Published" [ref=f7e77]
+                - cell [ref=f7e79]:
+                  - link "View" [ref=f7e80] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=49
+              - row [ref=f7e82]:
+                - cell "PET-2026-0003" [ref=f7e83]
+                - cell "SYN 111 — SYNTHETIC Phase 1.1 Test Only" [ref=f7e84]
+                - cell "Synthetic Faculty" [ref=f7e85]
+                - cell "8" [ref=f7e86]
+                - cell "₱4,149.11" [ref=f7e87]
+                - cell "Published" [ref=f7e88]
+                - cell [ref=f7e90]:
+                  - link "View" [ref=f7e91] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=48
+              - row [ref=f7e93]:
+                - cell "PET-2026-0002" [ref=f7e94]
+                - cell "SYN 111 — SYNTHETIC Phase 1.1 Test Only" [ref=f7e95]
+                - cell "Synthetic Faculty" [ref=f7e96]
+                - cell "8" [ref=f7e97]
+                - cell "₱4,840.63" [ref=f7e98]
+                - cell "Published" [ref=f7e99]
+                - cell [ref=f7e101]:
+                  - link "View" [ref=f7e102] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=46
+              - row [ref=f7e104]:
+                - cell "EVSU-G-212A40BBCB28" [ref=f7e105]
+                - cell "CCNA 223 — Routing and Switching Essentials" [ref=f7e106]
+                - cell "Synthetic Faculty" [ref=f7e107]
+                - cell "3" [ref=f7e108]
+                - cell "₱4,149.11" [ref=f7e109]
+                - cell "Published" [ref=f7e110]
+                - cell [ref=f7e112]:
+                  - link "View" [ref=f7e113] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=39
+              - row [ref=f7e115]:
+                - cell "EVSU-G-6558FC193C11" [ref=f7e116]
+                - cell "CCNA 223 — Routing and Switching Essentials" [ref=f7e117]
+                - cell "Synthetic Faculty" [ref=f7e118]
+                - cell "1" [ref=f7e119]
+                - cell "₱4,149.11" [ref=f7e120]
+                - cell "Published" [ref=f7e121]
+                - cell [ref=f7e123]:
+                  - link "View" [ref=f7e124] [cursor=pointer]:
+                    - /url: /cashier/assessment_queue.php?id=23

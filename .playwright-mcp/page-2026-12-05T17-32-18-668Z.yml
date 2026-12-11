@@ -1,0 +1,260 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - banner [ref=f6e4]:
+      - generic [ref=f6e5]:
+        - img "evsulogo" [ref=f6e6]
+        - paragraph [ref=f6e7]: Smart Petitioned Subject Management System
+      - generic [ref=f6e9] [cursor=pointer]:
+        - paragraph [ref=f6e10]: Synthetic Campus Director
+        - generic [ref=f6e11]: ⌄
+    - generic [ref=f6e12]:
+      - complementary [ref=f6e13]:
+        - navigation [ref=f6e14]:
+          - link "Dashboard" [ref=f6e15] [cursor=pointer]:
+            - /url: /campusdirector/campusdirector_dashboard.php
+      - main [ref=f6e18]:
+        - generic [ref=f6e19]:
+          - link "Back to Dashboard" [ref=f6e20] [cursor=pointer]:
+            - /url: /campusdirector/campusdirector_dashboard.php
+          - status [ref=f6e22]:
+            - generic [ref=f6e23]:
+              - generic [ref=f6e24]:
+                - paragraph [ref=f6e25]: PAOS DOCUMENT
+                - heading "PAOS document updated after your Campus Director action" [level=3] [ref=f6e26]
+              - generic [ref=f6e27]: Registered - Incomplete
+            - generic [ref=f6e29]:
+              - generic [ref=f6e30]:
+                - term [ref=f6e31]: Control number
+                - definition [ref=f6e32]: EVSU-PAOS-2026-000018
+              - generic [ref=f6e33]:
+                - term [ref=f6e34]: Document version
+                - definition [ref=f6e35]: Version 3
+              - generic [ref=f6e36]:
+                - term [ref=f6e37]: Current stage
+                - definition [ref=f6e38]: Accounting
+              - generic [ref=f6e39]:
+                - term [ref=f6e40]: Document status
+                - definition [ref=f6e41]: Registered - Incomplete
+              - generic [ref=f6e42]:
+                - term [ref=f6e43]: Last updated
+                - definition [ref=f6e44]: Dec 5, 2026 5:31 PM UTC
+            - generic [ref=f6e45]:
+              - link "View PAOS" [ref=f6e46] [cursor=pointer]:
+                - /url: /paos_document.php?group_id=62&mode=view
+              - link "Download PDF" [ref=f6e48] [cursor=pointer]:
+                - /url: /paos_document.php?group_id=62&mode=download
+              - link "Version history" [ref=f6e50] [cursor=pointer]:
+                - /url: /paos_documents.php?group_id=62
+            - button "Close PAOS notice" [ref=f6e52] [cursor=pointer]: Close
+          - generic [ref=f6e53]:
+            - generic [ref=f6e54]:
+              - heading "TEST-PAOS-7049db2e50 — PAOS regression subject" [level=3] [ref=f6e55]
+              - generic [ref=f6e56]: UNDER REVIEW
+            - generic [ref=f6e58]:
+              - generic [ref=f6e59]:
+                - generic [ref=f6e60]: Reference
+                - strong [ref=f6e61]: EVSU-TEST-G-7049db2e50
+              - generic [ref=f6e62]:
+                - generic [ref=f6e63]: Department
+                - strong [ref=f6e64]: Synthetic Information Technology
+              - generic [ref=f6e65]:
+                - generic [ref=f6e66]: Academic Term
+                - strong [ref=f6e67]: 2022-2023 (1st Semester)
+              - generic [ref=f6e68]:
+                - generic [ref=f6e69]: Petitioners
+                - strong [ref=f6e70]: "8"
+              - generic [ref=f6e71]:
+                - generic [ref=f6e72]: Instructor
+                - strong [ref=f6e73]: Synthetic Faculty
+              - generic [ref=f6e74]:
+                - generic [ref=f6e75]: Status
+                - strong [ref=f6e76]: UNDER REVIEW
+          - generic [ref=f6e77]:
+            - heading "Petitioners" [level=3] [ref=f6e79]
+            - table [ref=f6e82]:
+              - rowgroup [ref=f6e83]:
+                - row [ref=f6e84]:
+                  - columnheader "Name" [ref=f6e85]
+                  - columnheader "Student ID" [ref=f6e86]
+                  - columnheader "Program" [ref=f6e87]
+                  - columnheader "Declared Grade" [ref=f6e88]
+              - rowgroup [ref=f6e89]:
+                - row [ref=f6e90]:
+                  - cell "Test Petitioner" [ref=f6e91]
+                  - cell "PAOS-7049db2e50-1" [ref=f6e92]
+                  - cell "BSIT" [ref=f6e93]
+                  - cell "5.00" [ref=f6e94]
+                - row [ref=f6e95]:
+                  - cell "Test Petitioner" [ref=f6e96]
+                  - cell "PAOS-7049db2e50-2" [ref=f6e97]
+                  - cell "BSIT" [ref=f6e98]
+                  - cell "5.00" [ref=f6e99]
+                - row [ref=f6e100]:
+                  - cell "Test Petitioner" [ref=f6e101]
+                  - cell "PAOS-7049db2e50-3" [ref=f6e102]
+                  - cell "BSIT" [ref=f6e103]
+                  - cell "5.00" [ref=f6e104]
+                - row [ref=f6e105]:
+                  - cell "Test Petitioner" [ref=f6e106]
+                  - cell "PAOS-7049db2e50-4" [ref=f6e107]
+                  - cell "BSIT" [ref=f6e108]
+                  - cell "5.00" [ref=f6e109]
+                - row [ref=f6e110]:
+                  - cell "Test Petitioner" [ref=f6e111]
+                  - cell "PAOS-7049db2e50-5" [ref=f6e112]
+                  - cell "BSIT" [ref=f6e113]
+                  - cell "5.00" [ref=f6e114]
+                - row [ref=f6e115]:
+                  - cell "Test Petitioner" [ref=f6e116]
+                  - cell "PAOS-7049db2e50-6" [ref=f6e117]
+                  - cell "BSIT" [ref=f6e118]
+                  - cell "5.00" [ref=f6e119]
+                - row [ref=f6e120]:
+                  - cell "Test Petitioner" [ref=f6e121]
+                  - cell "PAOS-7049db2e50-7" [ref=f6e122]
+                  - cell "BSIT" [ref=f6e123]
+                  - cell "5.00" [ref=f6e124]
+                - row [ref=f6e125]:
+                  - cell "Test Petitioner" [ref=f6e126]
+                  - cell "PAOS-7049db2e50-8" [ref=f6e127]
+                  - cell "BSIT" [ref=f6e128]
+                  - cell "5.00" [ref=f6e129]
+          - generic [ref=f6e130]:
+            - heading "Supporting Documents" [level=3] [ref=f6e132]
+            - generic [ref=f6e133]:
+              - paragraph [ref=f6e134]: Test Petitioner
+              - list [ref=f6e135]:
+                - listitem [ref=f6e136]:
+                  - link "synthetic-service-fixture.png" [ref=f6e137] [cursor=pointer]:
+                    - /url: /document.php?id=166
+                  - generic [ref=f6e138]: VERIFIED
+              - paragraph [ref=f6e139]: Test Petitioner
+              - list [ref=f6e140]:
+                - listitem [ref=f6e141]:
+                  - link "synthetic-service-fixture.png" [ref=f6e142] [cursor=pointer]:
+                    - /url: /document.php?id=167
+                  - generic [ref=f6e143]: VERIFIED
+              - paragraph [ref=f6e144]: Test Petitioner
+              - list [ref=f6e145]:
+                - listitem [ref=f6e146]:
+                  - link "synthetic-service-fixture.png" [ref=f6e147] [cursor=pointer]:
+                    - /url: /document.php?id=168
+                  - generic [ref=f6e148]: VERIFIED
+              - paragraph [ref=f6e149]: Test Petitioner
+              - list [ref=f6e150]:
+                - listitem [ref=f6e151]:
+                  - link "synthetic-service-fixture.png" [ref=f6e152] [cursor=pointer]:
+                    - /url: /document.php?id=169
+                  - generic [ref=f6e153]: VERIFIED
+              - paragraph [ref=f6e154]: Test Petitioner
+              - list [ref=f6e155]:
+                - listitem [ref=f6e156]:
+                  - link "synthetic-service-fixture.png" [ref=f6e157] [cursor=pointer]:
+                    - /url: /document.php?id=170
+                  - generic [ref=f6e158]: VERIFIED
+              - paragraph [ref=f6e159]: Test Petitioner
+              - list [ref=f6e160]:
+                - listitem [ref=f6e161]:
+                  - link "synthetic-service-fixture.png" [ref=f6e162] [cursor=pointer]:
+                    - /url: /document.php?id=171
+                  - generic [ref=f6e163]: VERIFIED
+              - paragraph [ref=f6e164]: Test Petitioner
+              - list [ref=f6e165]:
+                - listitem [ref=f6e166]:
+                  - link "synthetic-service-fixture.png" [ref=f6e167] [cursor=pointer]:
+                    - /url: /document.php?id=172
+                  - generic [ref=f6e168]: VERIFIED
+              - paragraph [ref=f6e169]: Test Petitioner
+              - list [ref=f6e170]:
+                - listitem [ref=f6e171]:
+                  - link "synthetic-service-fixture.png" [ref=f6e172] [cursor=pointer]:
+                    - /url: /document.php?id=173
+                  - generic [ref=f6e173]: VERIFIED
+          - generic [ref=f6e174]:
+            - heading "Approval History" [level=3] [ref=f6e176]
+            - list [ref=f6e178]:
+              - listitem [ref=f6e179]:
+                - text: "Stage 1 — Department Head:"
+                - generic [ref=f6e180]: APPROVED
+                - text: by Synthetic Department Head
+              - listitem [ref=f6e181]:
+                - text: "Stage 2 — Accounting:"
+                - generic [ref=f6e182]: APPROVED
+                - text: by Synthetic Accounting
+          - generic [ref=f6e183]:
+            - heading "Payment / Assessment Status" [level=3] [ref=f6e185]
+            - table [ref=f6e188]:
+              - rowgroup [ref=f6e189]:
+                - row [ref=f6e190]:
+                  - 'columnheader "Assessment #" [ref=f6e191]'
+                  - columnheader "Assessed Amount" [ref=f6e192]
+                  - columnheader "Paid Amount" [ref=f6e193]
+                  - columnheader "Remaining Balance" [ref=f6e194]
+                  - columnheader "Status" [ref=f6e195]
+              - rowgroup [ref=f6e196]:
+                - row [ref=f6e197]:
+                  - cell "#172" [ref=f6e198]
+                  - cell "₱518.64" [ref=f6e199]
+                  - cell "₱518.64" [ref=f6e200]
+                  - cell "₱0.00" [ref=f6e201]
+                  - cell "FULLY PAID" [ref=f6e202]
+                - row [ref=f6e204]:
+                  - cell "#173" [ref=f6e205]
+                  - cell "₱518.64" [ref=f6e206]
+                  - cell "₱518.64" [ref=f6e207]
+                  - cell "₱0.00" [ref=f6e208]
+                  - cell "FULLY PAID" [ref=f6e209]
+                - row [ref=f6e211]:
+                  - cell "#174" [ref=f6e212]
+                  - cell "₱518.64" [ref=f6e213]
+                  - cell "₱518.64" [ref=f6e214]
+                  - cell "₱0.00" [ref=f6e215]
+                  - cell "FULLY PAID" [ref=f6e216]
+                - row [ref=f6e218]:
+                  - cell "#175" [ref=f6e219]
+                  - cell "₱518.64" [ref=f6e220]
+                  - cell "₱518.64" [ref=f6e221]
+                  - cell "₱0.00" [ref=f6e222]
+                  - cell "FULLY PAID" [ref=f6e223]
+                - row [ref=f6e225]:
+                  - cell "#176" [ref=f6e226]
+                  - cell "₱518.64" [ref=f6e227]
+                  - cell "₱518.64" [ref=f6e228]
+                  - cell "₱0.00" [ref=f6e229]
+                  - cell "FULLY PAID" [ref=f6e230]
+                - row [ref=f6e232]:
+                  - cell "#177" [ref=f6e233]
+                  - cell "₱518.64" [ref=f6e234]
+                  - cell "₱518.64" [ref=f6e235]
+                  - cell "₱0.00" [ref=f6e236]
+                  - cell "FULLY PAID" [ref=f6e237]
+                - row [ref=f6e239]:
+                  - cell "#178" [ref=f6e240]
+                  - cell "₱518.64" [ref=f6e241]
+                  - cell "₱518.64" [ref=f6e242]
+                  - cell "₱0.00" [ref=f6e243]
+                  - cell "FULLY PAID" [ref=f6e244]
+                - row [ref=f6e246]:
+                  - cell "#179" [ref=f6e247]
+                  - cell "₱518.63" [ref=f6e248]
+                  - cell "₱518.63" [ref=f6e249]
+                  - cell "₱0.00" [ref=f6e250]
+                  - cell "FULLY PAID" [ref=f6e251]
+          - generic [ref=f6e253]:
+            - heading "Campus Director Decision" [level=3] [ref=f6e255]
+            - generic [ref=f6e257]:
+              - group "Suggested Remarks" [ref=f6e258]:
+                - generic [ref=f6e260]:
+                  - button "Approved" [ref=f6e261] [cursor=pointer]
+                  - button "Reviewed and approved" [ref=f6e262] [cursor=pointer]
+                  - button "Verified and approved" [ref=f6e263] [cursor=pointer]
+                  - button "Requirements are complete" [ref=f6e264] [cursor=pointer]
+                  - button "Recommended for approval" [ref=f6e265] [cursor=pointer]
+                  - button "No further concerns" [ref=f6e266] [cursor=pointer]
+              - text: Remarks
+              - textbox "Remarks" [ref=f6e267]
+              - paragraph [ref=f6e268]: Remarks are optional for approval but required for rejection.
+              - generic [ref=f6e269]:
+                - button "Approve" [ref=f6e270] [cursor=pointer]
+                - button "Reject" [ref=f6e271] [cursor=pointer]
+  - text: "?>"

@@ -1,0 +1,55 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "evsulogo" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e9]:
+      - strong [ref=f2e10]: Other Petitioner
+      - button "Student account menu" [ref=f2e11] [cursor=pointer]
+  - generic [ref=f2e12]:
+    - complementary [ref=f2e13]:
+      - navigation [ref=f2e14]:
+        - button "Dashboard" [ref=f2e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f2e18] [cursor=pointer]
+        - button "My Petition" [ref=f2e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f2e24] [cursor=pointer]
+    - main [ref=f2e27]:
+      - generic [ref=f2e28]:
+        - heading "Payment Assessment" [level=3] [ref=f2e29]
+        - paragraph [ref=f2e30]: Fees computed and confirmed by the Accounting Office.
+      - generic [ref=f2e31]:
+        - generic [ref=f2e32]:
+          - generic [ref=f2e33]:
+            - heading "Assessed Petitions" [level=4] [ref=f2e34]
+            - paragraph [ref=f2e35]: Issued assessments and verified payment balances
+          - generic [ref=f2e36]:
+            - generic [ref=f2e37]: OUTSTANDING
+            - generic [ref=f2e38]: ₱1,383.04
+        - status [ref=f2e39]: MAYA SANDBOX · Test mode only. No real money will be charged.
+        - table [ref=f2e41]:
+          - rowgroup [ref=f2e42]:
+            - row [ref=f2e43]:
+              - columnheader "Reference" [ref=f2e44]
+              - columnheader "Subject" [ref=f2e45]
+              - columnheader "Instructor / Term" [ref=f2e46]
+              - columnheader "Students Sharing" [ref=f2e47]
+              - columnheader "Total Compensation" [ref=f2e48]
+              - columnheader "My Share" [ref=f2e49]
+              - columnheader "Status" [ref=f2e50]
+              - columnheader "Actions" [ref=f2e51]
+          - rowgroup [ref=f2e52]:
+            - row [ref=f2e53]:
+              - cell "EVSU-G-06A8BB664653" [ref=f2e54]
+              - cell "CCNA 323 Connecting Networks" [ref=f2e55]:
+                - generic [ref=f2e56]: CCNA 323
+                - generic [ref=f2e57]: Connecting Networks
+              - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f2e58]: Not yet assigned2023-2024 2nd Semester
+              - cell "—" [ref=f2e59]
+              - cell "₱1,383.04" [ref=f2e60]
+              - cell "₱1,383.04" [ref=f2e61]
+              - cell "UNPAID" [ref=f2e62]
+              - cell [ref=f2e65]:
+                - generic [ref=f2e66]:
+                  - button "Pay Now" [ref=f2e67]
+                  - link "View Slip" [ref=f2e69] [cursor=pointer]:
+                    - /url: download_assessment.php?id=39

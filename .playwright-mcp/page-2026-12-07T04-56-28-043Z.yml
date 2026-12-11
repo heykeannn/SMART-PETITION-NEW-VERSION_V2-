@@ -1,0 +1,50 @@
+- generic [ref=f9e1]:
+  - generic [ref=f9e4]:
+    - generic [ref=f9e6]:
+      - button [ref=f9e86] [cursor=pointer]:
+        - generic [ref=f9e9]: Back to Merchant
+      - generic [ref=f9e10]: Or pay using your debit/credit card
+      - generic [ref=f9e16]:
+        - generic [ref=f9e17]: Debit/Credit Card
+        - generic [ref=f9e23]:
+          - generic [ref=f9e24]:
+            - generic [ref=f9e25]:
+              - generic: First Name
+              - textbox [ref=f9e87]: Synthetic
+            - generic [ref=f9e28]:
+              - generic: Last Name
+              - textbox [ref=f9e88]: Test
+          - generic [ref=f9e32]:
+            - generic: Card Number
+            - textbox [ref=f9e89]: 4917 6100 0000 0000
+          - generic [ref=f9e37]:
+            - generic [ref=f9e38]:
+              - generic: Expiry Date
+              - textbox [ref=f9e90]:
+                - /placeholder: MM/YY
+                - text: 12/30
+            - generic [ref=f9e41]:
+              - generic: CVV
+              - generic [ref=f9e42]:
+                - textbox [ref=f9e91]: "888"
+                - button [ref=f9e46] [cursor=pointer]
+          - button [ref=f9e92] [cursor=pointer]: Complete payment
+      - generic [ref=f9e57]:
+        - generic [ref=f9e58]: Maya Checkout is PCI-DSS Certified
+        - generic [ref=f9e59]: Your payment is secured.
+    - generic [ref=f9e64]:
+      - generic [ref=f9e65]: Maya Developers Portal
+      - heading [level=5] [ref=f9e68]: Order Summary
+      - list [ref=f9e71]:
+        - listitem [ref=f9e72]:
+          - generic [ref=f9e73]:
+            - generic [ref=f9e74]: Petition assessment
+            - generic [ref=f9e75]: "Quantity: 1"
+          - generic [ref=f9e76]: PHP 1,383.04
+      - generic [ref=f9e80]:
+        - generic [ref=f9e81]: Total Amount
+        - generic [ref=f9e82]: PHP 1,383.04
+  - dialog "Confirm Payment Modal" [active] [ref=f9e96]:
+    - generic [ref=f9e109]:
+      - heading "Payment Processing" [level=5] [ref=f9e110]
+      - generic [ref=f9e111]: Kindly wait while we process your payment.

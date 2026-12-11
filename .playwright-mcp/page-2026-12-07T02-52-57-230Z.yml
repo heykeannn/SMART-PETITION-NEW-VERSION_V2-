@@ -1,0 +1,102 @@
+- generic [ref=f16e2]:
+  - banner [ref=f16e4]:
+    - generic [ref=f16e5]:
+      - img "evsulogo" [ref=f16e6]
+      - paragraph [ref=f16e7]: Smart Petitioned Subject Management System
+    - generic [ref=f16e11] [cursor=pointer]:
+      - paragraph [ref=f16e12]: Demo Accounting
+      - generic [ref=f16e13]: ⌄
+  - generic [ref=f16e14]:
+    - complementary [ref=f16e15]:
+      - navigation "Accounting navigation" [ref=f16e16]:
+        - button "Dashboard" [ref=f16e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f16e20] [cursor=pointer]
+        - button "Assessments" [ref=f16e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f16e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f16e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f16e32] [cursor=pointer]
+    - main [ref=f16e35]:
+      - generic [ref=f16e36]:
+        - heading "Fee Assessments" [level=3] [ref=f16e37]
+        - paragraph [ref=f16e38]: Endorsed petitions requiring computation and confirmation
+      - article [ref=f16e40]:
+        - region "Petition Information" [ref=f16e41]:
+          - generic [ref=f16e42]:
+            - heading "Petition Information" [level=4] [ref=f16e43]
+            - generic [ref=f16e44]: Department Head approved
+          - generic [ref=f16e45]:
+            - generic [ref=f16e46]:
+              - term [ref=f16e47]: Petition reference
+              - definition [ref=f16e48]: SYN-ACC-LAB
+            - generic [ref=f16e49]:
+              - term [ref=f16e50]: Subject
+              - definition [ref=f16e51]:
+                - text: SYN LAB 113
+                - generic [ref=f16e52]: Synthetic Lab Only
+            - generic [ref=f16e53]:
+              - term [ref=f16e54]: Academic year & semester
+              - definition [ref=f16e55]:
+                - text: 2025-2026
+                - generic [ref=f16e56]: Summer
+            - generic [ref=f16e57]:
+              - term [ref=f16e58]: Assigned instructor
+              - definition [ref=f16e59]: Joseph Jaymel S. Morpos
+            - generic [ref=f16e60]:
+              - term [ref=f16e61]: Instructor hourly rate
+              - definition [ref=f16e62]: ₱480.00 / hour
+            - generic [ref=f16e63]:
+              - term [ref=f16e64]: Subject type
+              - definition [ref=f16e65]: LAB
+            - generic [ref=f16e66]:
+              - term [ref=f16e67]: Subject units
+              - definition [ref=f16e68]: "3.0"
+            - generic [ref=f16e69]:
+              - term [ref=f16e70]: Eligible petitioners
+              - definition [ref=f16e71]: "1"
+            - generic [ref=f16e72]:
+              - term [ref=f16e73]: Current petition status
+              - definition [ref=f16e74]:
+                - generic [ref=f16e75]: Under Review
+        - region "Financial Computation" [ref=f16e76]:
+          - heading "Financial Computation" [level=4] [ref=f16e78]
+          - generic [ref=f16e79]:
+            - generic [ref=f16e80]:
+              - generic [ref=f16e81]:
+                - term [ref=f16e82]: Assigned instructor
+                - definition [ref=f16e83]: Joseph Jaymel S. Morpos
+              - generic [ref=f16e84]:
+                - term [ref=f16e85]: Instructor hourly rate
+                - definition [ref=f16e86]: ₱480.00
+              - generic [ref=f16e87]:
+                - term [ref=f16e88]: Confirmed subject type
+                - definition [ref=f16e89]: LAB
+              - generic [ref=f16e90]:
+                - term [ref=f16e91]: Subject units
+                - definition [ref=f16e92]: "3.0"
+              - generic [ref=f16e93]:
+                - term [ref=f16e94]: Subject type multiplier
+                - definition [ref=f16e95]: "1.20"
+              - generic [ref=f16e96]:
+                - term [ref=f16e97]: Eligible petitioners
+                - definition [ref=f16e98]: "1"
+            - generic [ref=f16e99]:
+              - text: Number of weeks (Accounting input)
+              - spinbutton "Number of weeks (Accounting input)" [ref=f16e100]
+            - generic [ref=f16e101]:
+              - generic [ref=f16e102]:
+                - text: Computation
+                - strong [ref=f16e103]: —
+              - generic [ref=f16e104]:
+                - text: Before rounding
+                - strong [ref=f16e105]: —
+              - generic [ref=f16e106]:
+                - text: Total assessment
+                - strong [ref=f16e107]: —
+              - generic [ref=f16e108]:
+                - text: Individual payable allocation
+                - strong [ref=f16e109]: —
+            - button "Calculate & Save Draft" [disabled] [ref=f16e110]
+          - status [ref=f16e111]: Enter a positive whole number of weeks (1–65535).
+        - generic "Assessment actions" [ref=f16e112]:
+          - link "← Back to assessments" [ref=f16e113] [cursor=pointer]:
+            - /url: /accounting/accounting_assessments.php

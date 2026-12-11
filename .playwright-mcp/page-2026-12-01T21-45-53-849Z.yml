@@ -1,0 +1,278 @@
+- generic [ref=f32e2]:
+  - banner [ref=f32e4]:
+    - generic [ref=f32e5]:
+      - img "evsulogo" [ref=f32e6]
+      - paragraph [ref=f32e7]: Smart Petitioned Subject Management System
+    - generic [ref=f32e11] [cursor=pointer]:
+      - paragraph [ref=f32e12]: Synthetic Paddle Fixture Admin
+      - generic [ref=f32e13]: ⌄
+  - generic [ref=f32e14]:
+    - complementary [ref=f32e15]:
+      - navigation "Super Admin navigation" [ref=f32e16]:
+        - link "Dashboard" [ref=f32e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f32e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f32e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f32e26] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f32e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f32e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f32e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f32e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f32e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f32e44]:
+      - generic [ref=f32e45]:
+        - heading "Management" [level=3] [ref=f32e46]
+        - paragraph [ref=f32e47]: Manage users, subjects, instructors, departments, and programs.
+      - navigation [ref=f32e48]:
+        - link "Users" [ref=f32e49] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Students" [ref=f32e50] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=students
+        - link "Subjects" [ref=f32e51] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=subjects
+        - link "Instructors" [ref=f32e52] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=instructors
+        - link "Departments & Programs" [ref=f32e53] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic
+        - link "Academic Setup" [ref=f32e54] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic_setup
+      - generic [ref=f32e55]:
+        - heading "Add Employee Account" [level=2] [ref=f32e56]
+        - generic [ref=f32e58]:
+          - generic [ref=f32e59]:
+            - generic [ref=f32e60]:
+              - text: Employee No.
+              - textbox "Employee No." [ref=f32e61]
+            - generic [ref=f32e62]:
+              - text: First Name
+              - textbox "First Name" [ref=f32e63]
+            - generic [ref=f32e64]:
+              - text: Last Name
+              - textbox "Last Name" [ref=f32e65]
+            - generic [ref=f32e66]:
+              - text: Email
+              - textbox "Email" [ref=f32e67]
+            - generic [ref=f32e68]:
+              - text: Username
+              - textbox "Username" [ref=f32e69]
+            - generic [ref=f32e70]:
+              - text: Initial Password
+              - generic [ref=f32e71]:
+                - textbox "Initial Password Show password" [ref=f32e72]
+                - button "Show password" [ref=f32e73] [cursor=pointer]
+            - generic [ref=f32e75]:
+              - text: Role
+              - combobox "Role" [ref=f32e76] [cursor=pointer]:
+                - option "Department Head" [selected]
+                - option "Superadmin"
+                - option "Accounting"
+                - option "Campus Director"
+                - option "Vpaa"
+                - option "University President"
+            - generic [ref=f32e77]:
+              - text: Department
+              - combobox "Department" [ref=f32e78] [cursor=pointer]:
+                - option "None" [selected]
+                - option "ARCH — College of Architecture and Allied Disciplines"
+                - option "CAME — College of Accountancy, Management and Entrepreneurship"
+                - option "CAS — College of Arts and Sciences"
+                - option "COED — College of Education"
+                - option "CTA — College of Technology and Agriculture"
+                - option "DEMO-COMP — Computer Department"
+                - option "ENG — College of Engineering"
+                - option "PADDLE-E2E-8F90BDA3 — Synthetic PaddleOCR Acceptance 8f90bda3"
+          - button "Save User" [ref=f32e79] [cursor=pointer]
+      - generic [ref=f32e81]:
+        - heading "Employee Accounts" [level=2] [ref=f32e82]
+        - generic [ref=f32e84]:
+          - generic [ref=f32e85]: Search employee accounts
+          - searchbox "Search employee accounts" [ref=f32e86]
+        - table [ref=f32e88]:
+          - rowgroup [ref=f32e89]:
+            - row [ref=f32e90]:
+              - columnheader "Employee No." [ref=f32e91]
+              - columnheader "Name" [ref=f32e92]
+              - columnheader "Email" [ref=f32e93]
+              - columnheader "Role" [ref=f32e94]
+              - columnheader "Department" [ref=f32e95]
+              - columnheader "Status" [ref=f32e96]
+              - columnheader "Action" [ref=f32e97]
+          - rowgroup [ref=f32e98]:
+            - row [ref=f32e99]:
+              - cell "PA-REV-261202-7de93b" [ref=f32e100]
+              - cell "Synthetic Academic Reviewer" [ref=f32e101]
+              - cell "paddle.review.7de93b389f@example.test" [ref=f32e102]
+              - cell "Department Head" [ref=f32e103]
+              - cell "DEMO-COMP" [ref=f32e104]
+              - cell "Active" [ref=f32e105]
+              - cell [ref=f32e107]:
+                - generic [ref=f32e108]:
+                  - button "Reset Password" [ref=f32e109] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e112] [cursor=pointer]
+            - row [ref=f32e114]:
+              - cell "DEMO-EMP-003" [ref=f32e115]
+              - cell "Demo Accounting" [ref=f32e116]
+              - cell "demo.accounting@example.test" [ref=f32e117]
+              - cell "Accounting" [ref=f32e118]
+              - cell "—" [ref=f32e119]
+              - cell "Active" [ref=f32e120]
+              - cell [ref=f32e122]:
+                - generic [ref=f32e123]:
+                  - button "Reset Password" [ref=f32e124] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e127] [cursor=pointer]
+            - row [ref=f32e129]:
+              - cell "FAC-MIG-00020" [ref=f32e130]
+              - cell "Marc Fritz Y. Aseo" [ref=f32e131]
+              - cell "aseo.marcfritz@evsu.edu.ph" [ref=f32e132]
+              - cell "Faculty" [ref=f32e133]
+              - cell "DEMO-COMP" [ref=f32e134]
+              - cell "Active" [ref=f32e135]
+              - cell [ref=f32e137]:
+                - generic [ref=f32e138]:
+                  - button "Reset Password" [ref=f32e139] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e142] [cursor=pointer]
+            - row [ref=f32e144]:
+              - cell "FAC-MIG-00023" [ref=f32e145]
+              - cell "Edward Bertulfo" [ref=f32e146]
+              - cell "bertulfo.edward@evsu.edu.ph" [ref=f32e147]
+              - cell "Faculty" [ref=f32e148]
+              - cell "DEMO-COMP" [ref=f32e149]
+              - cell "Active" [ref=f32e150]
+              - cell [ref=f32e152]:
+                - generic [ref=f32e153]:
+                  - button "Reset Password" [ref=f32e154] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e157] [cursor=pointer]
+            - row [ref=f32e159]:
+              - cell "DEMO-EMP-001" [ref=f32e160]
+              - cell "Demo Department Head" [ref=f32e161]
+              - cell "demo.departmenthead@example.test" [ref=f32e162]
+              - cell "Department Head" [ref=f32e163]
+              - cell "DEMO-COMP" [ref=f32e164]
+              - cell "Active" [ref=f32e165]
+              - cell [ref=f32e167]:
+                - generic [ref=f32e168]:
+                  - button "Reset Password" [ref=f32e169] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e172] [cursor=pointer]
+            - row [ref=f32e174]:
+              - cell "PA-ADM-261202-b36384" [ref=f32e175]
+              - cell "Synthetic Enrollment Admin" [ref=f32e176]
+              - cell "paddle.enrollment.b36384b545@example.test" [ref=f32e177]
+              - cell "Superadmin" [ref=f32e178]
+              - cell "—" [ref=f32e179]
+              - cell "Active" [ref=f32e180]
+              - cell [ref=f32e182]:
+                - button "Deactivate" [ref=f32e185] [cursor=pointer]
+            - row [ref=f32e187]:
+              - cell "PFAD3D0AF58902" [ref=f32e188]
+              - cell "Synthetic Paddle Fixture Admin" [ref=f32e189]
+              - cell "paddle.fixture.admin.3d0af58902@example.test" [ref=f32e190]
+              - cell "Superadmin" [ref=f32e191]
+              - cell "—" [ref=f32e192]
+              - cell "Active" [ref=f32e193]
+              - cell [ref=f32e195]:
+                - button "Deactivate" [ref=f32e198] [cursor=pointer]
+            - row [ref=f32e200]:
+              - cell "EMP-2024" [ref=f32e201]
+              - cell "Kirk Mahusay" [ref=f32e202]
+              - cell "kirkmahusay@evsu.edu.ph" [ref=f32e203]
+              - cell "Department Head" [ref=f32e204]
+              - cell "DEMO-COMP" [ref=f32e205]
+              - cell "Active" [ref=f32e206]
+              - cell [ref=f32e208]:
+                - generic [ref=f32e209]:
+                  - button "Reset Password" [ref=f32e210] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e213] [cursor=pointer]
+            - row [ref=f32e215]:
+              - cell "EMP-2003" [ref=f32e216]
+              - cell "Diana Manzanes" [ref=f32e217]
+              - cell "dianamanzanes@evsu.edu.ph" [ref=f32e218]
+              - cell "Accounting" [ref=f32e219]
+              - cell "DEMO-COMP" [ref=f32e220]
+              - cell "Active" [ref=f32e221]
+              - cell [ref=f32e223]:
+                - generic [ref=f32e224]:
+                  - button "Reset Password" [ref=f32e225] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e228] [cursor=pointer]
+            - row [ref=f32e230]:
+              - cell "FAC-MIG-00019" [ref=f32e231]
+              - cell "Joseph Jaymel S. Morpos" [ref=f32e232]
+              - cell "morpos.josephjaymel@evsu.edu.ph" [ref=f32e233]
+              - cell "Faculty" [ref=f32e234]
+              - cell "DEMO-COMP" [ref=f32e235]
+              - cell "Active" [ref=f32e236]
+              - cell [ref=f32e238]:
+                - generic [ref=f32e239]:
+                  - button "Reset Password" [ref=f32e240] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e243] [cursor=pointer]
+            - row [ref=f32e245]:
+              - cell "DEMO-EMP-004" [ref=f32e246]
+              - cell "Demo Ormoc Campus Director" [ref=f32e247]
+              - cell "demo.director.ormoc@example.test" [ref=f32e248]
+              - cell "Campus Director" [ref=f32e249]
+              - cell "—" [ref=f32e250]
+              - cell "Active" [ref=f32e251]
+              - cell [ref=f32e253]:
+                - generic [ref=f32e254]:
+                  - button "Reset Password" [ref=f32e255] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e258] [cursor=pointer]
+            - row [ref=f32e260]:
+              - cell "FAC-MIG-00021" [ref=f32e261]
+              - cell "Wilferd Jude A. Perante" [ref=f32e262]
+              - cell "perante.wilferdjude@evsu.edu.ph" [ref=f32e263]
+              - cell "Faculty" [ref=f32e264]
+              - cell "DEMO-COMP" [ref=f32e265]
+              - cell "Active" [ref=f32e266]
+              - cell [ref=f32e268]:
+                - generic [ref=f32e269]:
+                  - button "Reset Password" [ref=f32e270] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e273] [cursor=pointer]
+            - row [ref=f32e275]:
+              - cell "FAC-MIG-00022" [ref=f32e276]
+              - cell "Apas Miro Pol" [ref=f32e277]
+              - cell "pol.apasmiro@evsu.edu.ph" [ref=f32e278]
+              - cell "Faculty" [ref=f32e279]
+              - cell "DEMO-COMP" [ref=f32e280]
+              - cell "Active" [ref=f32e281]
+              - cell [ref=f32e283]:
+                - generic [ref=f32e284]:
+                  - button "Reset Password" [ref=f32e285] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e288] [cursor=pointer]
+            - row [ref=f32e290]:
+              - cell "DEMO-EMP-002" [ref=f32e291]
+              - cell "Demo Super Admin" [ref=f32e292]
+              - cell "demo.superadmin@example.test" [ref=f32e293]
+              - cell "Superadmin" [ref=f32e294]
+              - cell "—" [ref=f32e295]
+              - cell "Active" [ref=f32e296]
+              - cell [ref=f32e298]:
+                - button "Deactivate" [ref=f32e301] [cursor=pointer]
+            - row [ref=f32e303]:
+              - cell "DEMO-EMP-006" [ref=f32e304]
+              - cell "Demo University President" [ref=f32e305]
+              - cell "demo.president@example.test" [ref=f32e306]
+              - cell "University President" [ref=f32e307]
+              - cell "—" [ref=f32e308]
+              - cell "Active" [ref=f32e309]
+              - cell [ref=f32e311]:
+                - generic [ref=f32e312]:
+                  - button "Reset Password" [ref=f32e313] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e316] [cursor=pointer]
+            - row [ref=f32e318]:
+              - cell "DEMO-EMP-005" [ref=f32e319]
+              - cell "Demo Vice President" [ref=f32e320]
+              - cell "demo.vicepresident@example.test" [ref=f32e321]
+              - cell "Vpaa" [ref=f32e322]
+              - cell "—" [ref=f32e323]
+              - cell "Active" [ref=f32e324]
+              - cell [ref=f32e326]:
+                - generic [ref=f32e327]:
+                  - button "Reset Password" [ref=f32e328] [cursor=pointer]
+                  - button "Deactivate" [ref=f32e331] [cursor=pointer]

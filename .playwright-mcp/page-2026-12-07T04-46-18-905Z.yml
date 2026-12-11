@@ -1,0 +1,46 @@
+- generic [ref=f3e4]:
+  - generic [ref=f3e6]:
+    - button "Back to Merchant" [ref=f3e7] [cursor=pointer]
+    - generic [ref=f3e10]: Or pay using your debit/credit card
+    - generic [ref=f3e16]:
+      - generic [ref=f3e17]: Debit/Credit Card
+      - generic [ref=f3e23]:
+        - generic [ref=f3e24]:
+          - generic [ref=f3e25]:
+            - generic: First Name
+            - textbox "First Name" [ref=f3e27]
+          - generic [ref=f3e28]:
+            - generic: Last Name
+            - textbox "Last Name" [ref=f3e30]
+        - generic [ref=f3e32]:
+          - generic: Card Number
+          - textbox "Card Number" [ref=f3e34]
+        - generic [ref=f3e37]:
+          - generic [ref=f3e38]:
+            - generic: Expiry Date
+            - textbox "Expiry Date" [ref=f3e40]:
+              - /placeholder: MM/YY
+          - generic [ref=f3e41]:
+            - generic: CVV
+            - generic [ref=f3e42]:
+              - textbox "CVV" [ref=f3e43]
+              - button [ref=f3e46] [cursor=pointer]
+        - generic [ref=f3e52]:
+          - button "Confirm and pay" [disabled]
+    - generic [ref=f3e55]:
+      - img "PCI DSS Compliant" [ref=f3e56]
+      - generic [ref=f3e57]:
+        - generic [ref=f3e58]: Maya Checkout is PCI-DSS Certified
+        - generic [ref=f3e59]: Your payment is secured.
+  - generic [ref=f3e63]:
+    - generic [ref=f3e64]: Maya Developers Portal
+    - heading [level=5] [ref=f3e66]: Order Summary
+    - list [ref=f3e69]:
+      - listitem [ref=f3e70]:
+        - generic [ref=f3e71]:
+          - generic [ref=f3e72]: Petition assessment
+          - generic [ref=f3e73]: "Quantity: 1"
+        - generic [ref=f3e74]: PHP 1,383.04
+    - generic [ref=f3e78]:
+      - generic [ref=f3e79]: Total Amount
+      - generic [ref=f3e80]: PHP 1,383.04

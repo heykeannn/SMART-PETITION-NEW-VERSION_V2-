@@ -1,0 +1,23 @@
+- main [ref=f3e2]:
+  - generic [ref=f3e3]: SIMULATED TEST PAYMENT CONFIRMATIONNOT AN OFFICIAL UNIVERSITY RECEIPT — NO FUNDS TRANSFERRED
+  - heading "Payment Confirmation" [level=1] [ref=f3e4]
+  - generic [ref=f3e5]:
+    - term [ref=f3e6]: Confirmation reference
+    - definition [ref=f3e7]: SIM-PAY-20261204-EC306B2FFD
+    - term [ref=f3e8]: Student
+    - definition [ref=f3e9]: Synthetic Petitioner (SYNTH-001)
+    - term [ref=f3e10]: Petition group
+    - definition [ref=f3e11]: EVSU-G-6558FC193C11
+    - term [ref=f3e12]: Subject
+    - definition [ref=f3e13]: CCNA 223 — Routing and Switching Essentials
+    - term [ref=f3e14]: Amount paid
+    - definition [ref=f3e15]: ₱4,149.11 PHP
+    - term [ref=f3e16]: Payment method
+    - definition [ref=f3e17]: Isolated mock provider (simulated)
+    - term [ref=f3e18]: Payment date (UTC)
+    - definition [ref=f3e19]: 2026-12-04 19:43:20
+    - term [ref=f3e20]: Status
+    - definition [ref=f3e21]: SIMULATED — VERIFIED IN TEST DATABASE
+  - button "Print test confirmation" [ref=f3e22] [cursor=pointer]
+  - link "Return to Payment Assessment" [ref=f3e23] [cursor=pointer]:
+    - /url: /student/student_payment.php

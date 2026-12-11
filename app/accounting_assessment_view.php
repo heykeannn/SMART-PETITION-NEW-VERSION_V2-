@@ -1,71 +1,114 @@
 <?php
-// Display formatting only; calculation and persistence remain in group_accounting.php.
-$formatAmount = static fn($value): string => number_format((float)$value, 2, '.', ',');
-$assessmentStatus = !$draft ? 'Not calculated' : ($draft['status'] === 'issued' ? 'Published' : ucfirst($draft['status']));
+// Display only; authoritative amounts are calculated and persisted by group_accounting.php.
+$formatAmount = static fn($value): string => cents_display(money_cents((string)$value));
+$workflowEnabled = cashier_financial_workflow_enabled();
+$workflowState = !$draft ? 'missing' : assessment_workflow_state((int)$draft['group_assessment_id']);
+$assessmentStatus = !$draft ? 'Not calculated' : match ($workflowState) { 'issued'=>'Published', 'forwarded'=>'Forwarded to Cashier', default=>'Draft' };
 $approvalStatus = ucwords(str_replace('_', ' ', $selectedGroup['status']));
+$subjectMultiplier = $subjectType === 'LEC' ? '1.15' : ($subjectType === 'LAB' ? '1.20' : '');
+$previewRateCents = $selectedGroup['hourly_rate'] !== null ? money_cents((string)$selectedGroup['hourly_rate']) : 0;
+$previewUnitsTenths = 0;
+try { if ($selectedGroup['subject_units'] !== null) $previewUnitsTenths = assessment_units_tenths((string)$selectedGroup['subject_units']); }
+catch (DomainException) { $subjectTypeError = $subjectTypeError ?: 'Verified subject units are required before calculation.'; }
+$hasFormulaSnapshot = $draft && isset($draft['subject_units'],$draft['number_of_weeks'],$draft['subject_type'],$draft['subject_multiplier'],$draft['unrounded_total']);
+$draftIsLegacyFixed = $draft && $draft['rate_basis'] === 'fixed';
+$editable = !$draft || ($draft['status'] === 'draft' && $workflowState !== 'forwarded');
+$allocationCents = $draft ? money_cents((string)$draft['total_amount']) : 0;
+$allocationCount = $draft ? (int)$draft['student_count'] : count($members);
+$allocationShares = $allocationCount > 0 && $allocationCents >= $allocationCount
+    ? assessment_allocate_shares($allocationCents,$allocationCount)
+    : [];
+$allocationSummary = [];
+foreach ($allocationShares as $share) $allocationSummary[$share] = ($allocationSummary[$share] ?? 0) + 1;
+$allocationLabels = [];
+foreach ($allocationSummary as $cents=>$number) $allocationLabels[] = '₱'.$formatAmount(cents_decimal((int)$cents)).' × '.(int)$number;
+$financialBlocker = !$assessmentSchemaReady ? 'The financial computation schema must be installed before calculation.'
+    : (!$selectedGroup['assigned_faculty_id'] || !group_instructor_valid($selectedGroup) ? 'An eligible assigned instructor is required.'
+    : ($previewRateCents < 1 ? 'Accounting must set a positive instructor hourly rate before calculation.'
+    : ($previewUnitsTenths < 1 ? 'Valid positive academic units are required before calculation.'
+    : (count($members) < 1 ? 'At least one eligible petitioner is required before calculation.'
+    : (!$classificationSelectable && $subjectTypeError !== '' ? $subjectTypeError : '')))));
+$initialMessage = $error ?: ($financialBlocker ?: ($subjectTypeError ?: 'Enter the authorized number of weeks to calculate the assessment.'));
 ?>
 <article class="assessment_card">
     <section class="assessment_section" aria-labelledby="petitionHeading">
         <div class="assessment_heading"><h4 id="petitionHeading">Petition Information</h4><span class="status_badge green">Department Head approved</span></div>
-        <?php messages($error); ?>
+        <?php messages(); ?>
         <dl class="assessment_details">
             <div><dt>Petition reference</dt><dd><?= e($selectedGroup['reference_no']) ?></dd></div>
             <div class="assessment_subject"><dt>Subject</dt><dd><?= e($selectedGroup['subject_code']) ?><span><?= e($selectedGroup['subject_name']) ?></span></dd></div>
             <div><dt>Academic year &amp; semester</dt><dd><?= e($selectedGroup['academic_year']) ?><span><?= e($selectedGroup['semester']) ?></span></dd></div>
             <div><dt>Assigned instructor</dt><dd><?= e($selectedGroup['instructor'] ?: 'Not yet assigned') ?></dd></div>
             <div><dt>Instructor hourly rate</dt><dd><?= $selectedGroup['hourly_rate'] === null ? 'Not set' : '₱'.$formatAmount($selectedGroup['hourly_rate']).' / hour' ?></dd></div>
+            <div><dt>Subject type</dt><dd id="petitionSubjectType"><?= $subjectType ? e($subjectType) : 'Needs Accounting clarification' ?></dd></div>
+            <div><dt>Subject units</dt><dd><?= $selectedGroup['subject_units'] === null ? 'Unavailable' : e($selectedGroup['subject_units']) ?></dd></div>
             <div><dt>Eligible petitioners</dt><dd><?= count($members) ?></dd></div>
             <div><dt>Current petition status</dt><dd><span class="status_badge <?= $selectedGroup['status'] === 'approved' ? 'green' : 'yellow' ?>"><?= e($approvalStatus) ?></span></dd></div>
         </dl>
     </section>
     <section class="assessment_section" aria-labelledby="configurationHeading">
-        <div class="assessment_heading"><h4 id="configurationHeading">Compensation Configuration</h4></div>
-        <?php if (!$draft || $draft['status'] === 'draft'): ?>
-        <form method="post" class="assessment_config" id="assessmentForm" aria-describedby="calculationHelp">
+        <div class="assessment_heading"><h4 id="configurationHeading">Financial Computation</h4></div>
+        <?php if (!$editable && $error !== ''): ?><div class="assessment_info assessment_warning" role="alert"><?= e($error) ?></div><?php endif; ?>
+        <?php if ($draftIsLegacyFixed): ?>
+            <div class="assessment_info assessment_warning">This legacy draft uses a fixed group total. Saving a new calculated draft will replace this draft only. Published payment obligations are never recalculated.</div>
+        <?php endif; ?>
+        <?php if ($editable): ?>
+        <form method="post" class="assessment_config" id="assessmentForm" aria-describedby="calculationHelp"
+            data-blocker="<?= e($financialBlocker) ?>" data-server-error="<?= e($error) ?>"
+            data-rate-cents="<?= $previewRateCents ?>"
+            data-units-tenths="<?= $previewUnitsTenths ?>"
+            data-subject-type="<?= e((string)$subjectType) ?>"
+            data-multiplier-hundredths="<?= $subjectType === 'LEC' ? 115 : ($subjectType === 'LAB' ? 120 : 0) ?>"
+            data-petitioner-count="<?= count($members) ?>">
             <?= csrf_field() ?><input type="hidden" name="action" value="save">
-            <label for="basisSelect">Compensation basis<select name="basis" id="basisSelect" required><option value="hourly" <?= ($draft['rate_basis']??'hourly')==='hourly'?'selected':'' ?>>Hourly rate &#215; teaching hours</option><option value="fixed" <?= ($draft['rate_basis']??'')==='fixed'?'selected':'' ?>>Fixed total for this group</option></select></label>
-            <div id="fixedField"><label for="rateInput">Fixed total (₱)<input type="number" name="rate" id="rateInput" min="0.01" step="0.01" max="9999999999.99" value="<?= e(($draft['rate_basis'] ?? '') === 'fixed' ? $draft['rate_amount'] : '') ?>"></label></div>
-            <div id="hourlyField"><label for="hoursInput">Teaching hours<input type="number" name="hours" id="hoursInput" min="0.01" step="0.01" max="99999.99" value="<?= e($draft['teaching_hours']??'') ?>"></label></div>
-            <div class="assessment_rate"><span>Instructor profile rate</span><strong><?= $selectedGroup['hourly_rate'] === null ? 'Not set' : '₱'.$formatAmount($selectedGroup['hourly_rate']).' / hour' ?></strong></div>
-            <button class="assessment_button" type="submit">Calculate &amp; Save Draft</button>
+            <dl class="assessment_details assessment_formula_inputs">
+                <div><dt>Assigned instructor</dt><dd><?= e($selectedGroup['instructor'] ?: 'Not yet assigned') ?></dd></div>
+                <div><dt>Instructor hourly rate</dt><dd><?= $selectedGroup['hourly_rate'] === null ? 'Not set' : '₱'.$formatAmount($selectedGroup['hourly_rate']) ?></dd></div>
+                <div><dt>Confirmed subject type</dt><dd id="confirmedSubjectType"><?= $subjectType ? e($subjectType) : 'Awaiting Accounting selection' ?></dd></div>
+                <div><dt>Subject units</dt><dd><?= $selectedGroup['subject_units'] === null ? 'Unavailable' : e($selectedGroup['subject_units']) ?></dd></div>
+                <div><dt>Subject type multiplier</dt><dd id="subjectMultiplier"><?= $subjectMultiplier !== '' ? e($subjectMultiplier) : 'Select subject type' ?></dd></div>
+                <div><dt>Eligible petitioners</dt><dd><?= count($members) ?></dd></div>
+            </dl>
+            <?php if ($classificationSelectable): ?>
+            <label for="subjectTypeInput">Subject Type (Accounting confirmation)
+                <select name="subject_type" id="subjectTypeInput" required>
+                    <option value="">Select actual subject type</option>
+                    <option value="LEC" <?= $subjectType === 'LEC' ? 'selected' : '' ?>>Lecture</option>
+                    <option value="LAB" <?= $subjectType === 'LAB' ? 'selected' : '' ?>>Laboratory</option>
+                </select>
+            </label>
+            <?php endif; ?>
+            <label for="weeksInput">Number of weeks (Accounting input)
+                <input type="number" name="weeks" id="weeksInput" min="1" max="65535" step="1" required value="<?= e(($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && post('action') === 'save' ? post('weeks') : ($draft['number_of_weeks'] ?? '')) ?>" <?= $financialBlocker !== '' ? 'disabled' : '' ?>>
+            </label>
+            <div class="assessment_summary" id="calculationPreview" aria-live="polite">
+                <div class="assessment_metric assessment_preview_formula"><span>Computation</span><strong id="formulaPreview">—</strong></div>
+                <div class="assessment_metric"><span>Before rounding</span><strong id="rawTotalPreview">—</strong></div>
+                <div class="assessment_metric"><span>Total assessment</span><strong id="totalPreview">—</strong></div>
+                <div class="assessment_metric assessment_payable"><span>Individual payable allocation</span><strong id="allocationPreview">—</strong></div>
+            </div>
+            <button class="assessment_button" type="submit" disabled>Calculate &amp; Save Draft</button>
         </form>
-        <div class="assessment_info" id="calculationHelp">Hourly calculations use the current instructor profile rate. Manage rates in <a href="<?= e(url('/accounting/accounting_dashboard.php#instructor-rates')) ?>">Instructor Rate Management</a>. Fixed totals ignore teaching hours and the hourly rate. No additional fees are added.</div>
+        <div class="assessment_info" id="calculationHelp" role="status"><?= e($initialMessage) ?></div>
         <?php else: ?>
         <dl class="assessment_details">
-            <div><dt>Compensation basis</dt><dd><?= $draft['rate_basis'] === 'hourly' ? 'Hourly rate × teaching hours' : 'Fixed total for this group' ?></dd></div>
-            <div><dt><?= $draft['rate_basis'] === 'hourly' ? 'Applied hourly rate' : 'Fixed total' ?></dt><dd>₱<?= $formatAmount($draft['rate_amount']) ?></dd></div>
-            <?php if ($draft['rate_basis'] === 'hourly'): ?><div><dt>Teaching hours</dt><dd><?= e($draft['teaching_hours']) ?></dd></div><?php endif; ?>
+            <div><dt>Total assessment</dt><dd>₱<?= $formatAmount($draft['total_amount']) ?></dd></div>
+            <div><dt>Petitioner count at calculation</dt><dd><?= (int)$draft['student_count'] ?></dd></div>
+            <div><dt>Individual payable allocation</dt><dd><?= $allocationLabels ? e(implode('; ',$allocationLabels)) : '—' ?></dd></div>
+            <div><dt>Calculation status</dt><dd><?= e($assessmentStatus) ?></dd></div>
         </dl>
-        <div class="assessment_info">Published assessments cannot be changed. Publication is the committed Accounting authorization used for PAOS version 2; saving a draft never updates the PAOS.</div>
         <?php endif; ?>
-    </section>
-    <section class="assessment_section" aria-labelledby="summaryHeading">
-        <div class="assessment_heading"><h4 id="summaryHeading">Assessment Summary</h4><span class="status_badge <?= $draft && $draft['status'] === 'issued' ? 'green' : 'yellow' ?>"><?= e($assessmentStatus) ?></span></div>
-        <?php
-        $count = $draft ? (int)$draft['student_count'] : 0;
-        $totalCents = $draft ? money_cents($draft['total_amount']) : 0;
-        ?>
-        <div class="assessment_summary">
-            <div class="assessment_metric"><span>Total Instructor Compensation</span><strong><?= $draft ? '₱'.$formatAmount($draft['total_amount']) : '&mdash;' ?></strong></div>
-            <div class="assessment_metric"><span>Total Eligible Students</span><strong><?= $draft ? $count : count($members) ?></strong><small><?= $draft ? 'At time of calculation' : 'Currently eligible' ?></small></div>
-            <div class="assessment_metric assessment_payable"><span>Amount Payable per Student</span><strong><?= $draft && $count > 0 ? '₱'.$formatAmount(cents_decimal(intdiv($totalCents,$count))) : '&mdash;' ?></strong><?php if ($draft && $count > 0 && $totalCents % $count): ?><small>or ₱<?= $formatAmount(cents_decimal(intdiv($totalCents,$count)+1)) ?> to distribute remaining centavos exactly</small><?php endif; ?></div>
-        </div>
-        <?php if (!$draft): ?><p class="assessment_note">Calculate and save a draft to review the assessment amounts.</p><?php elseif ($draft['status'] !== 'draft'): ?><p class="assessment_note">Published <?= e($draft['published_at']) ?> UTC. Publication does not record a payment.</p><?php endif; ?>
-        <details class="assessment_members"><summary>Eligible petitioners (<?= count($members) ?>)</summary>
-            <div class="table_responsive"><table class="reports_table"><thead><tr><th scope="col">Student ID</th><th scope="col">Student</th></tr></thead><tbody>
-            <?php foreach ($members as $member): ?><tr><td><?= e($member['student_number']) ?></td><td><?= e($member['name']) ?></td></tr><?php endforeach; ?>
-            <?php if (!$members): ?><tr><td colspan="2">No eligible petitioners.</td></tr><?php endif; ?>
-            </tbody></table></div>
-        </details>
     </section>
     <footer class="assessment_section assessment_actions" aria-label="Assessment actions">
         <a class="assessment_back" href="<?= e(url('/accounting/accounting_assessments.php')) ?>">&larr; Back to assessments</a>
-        <?php if ($draft && $draft['status'] === 'draft'): ?>
+        <?php if ($draft && $workflowEnabled && $workflowState === 'draft' && $assessmentSchemaReady && $hasFormulaSnapshot): ?>
+        <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="forward"><button class="assessment_button assessment_publish" type="submit">Forward Assessment to Cashier</button></form>
+        <?php elseif ($draft && $workflowEnabled && $workflowState === 'forwarded'): ?>
+        <div class="assessment_info" role="status">Forwarded to Cashier. The assessment is not payable by students until Cashier publishes it.</div>
+        <?php elseif ($draft && !$workflowEnabled && $workflowState === 'draft' && $assessmentSchemaReady && $hasFormulaSnapshot): ?>
         <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="publish"><button class="assessment_button assessment_publish" type="submit">Publish Assessment to Students</button></form>
-        <?php elseif ($draft): ?>
+        <?php elseif ($draft && $workflowState === 'issued'): ?>
         <a class="assessment_button" href="<?= e(url('/accounting/accounting_payment.php?group_id='.$id)) ?>">Record / Verify Payments</a>
         <?php endif; ?>
     </footer>
 </article>
-<script src="<?= e(url('/assets/js/accounting_assessment.js')) ?>?v=<?= (int) @filemtime(dirname(__DIR__) . '/assets/js/accounting_assessment.js') ?>"></script>
-

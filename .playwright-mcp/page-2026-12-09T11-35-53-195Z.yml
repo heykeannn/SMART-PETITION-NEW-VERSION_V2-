@@ -1,0 +1,44 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - img "evsulogo" [ref=f9e6]
+      - paragraph [ref=f9e7]: Smart Petitioned Subject Management System
+    - generic [ref=f9e8] [cursor=pointer]:
+      - generic [ref=f9e9]: 
+      - generic [ref=f9e11]:
+        - paragraph [ref=f9e12]: Synthetic Accounting
+        - generic [ref=f9e13]: ⌄
+  - generic [ref=f9e14]:
+    - complementary [ref=f9e15]:
+      - navigation "Accounting navigation" [ref=f9e16]:
+        - button "Dashboard" [ref=f9e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f9e20] [cursor=pointer]
+        - button "Assessments" [ref=f9e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f9e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f9e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f9e32] [cursor=pointer]
+    - main [ref=f9e35]:
+      - generic [ref=f9e36]:
+        - heading "Payment Verification" [level=3] [ref=f9e37]
+        - paragraph [ref=f9e38]: Confirmed payment records and Cashier petition verification
+      - table [ref=f9e41]:
+        - rowgroup [ref=f9e42]:
+          - row [ref=f9e43]:
+            - columnheader "Student" [ref=f9e44]
+            - columnheader "Student ID" [ref=f9e45]
+            - columnheader "Petition / Subject" [ref=f9e46]
+            - columnheader "Assessed" [ref=f9e47]
+            - columnheader "Paid" [ref=f9e48]
+            - columnheader "Balance" [ref=f9e49]
+            - columnheader "Status" [ref=f9e50]
+            - columnheader "Payment records / Record payment" [ref=f9e51]
+        - rowgroup [ref=f9e52]:
+          - row [ref=f9e53]:
+            - cell "Eli Pending" [ref=f9e54]
+            - cell "PM21-S005" [ref=f9e55]
+            - cell "PM21-G-PENDING /" [ref=f9e56]
+            - cell "₱800.00" [ref=f9e57]
+            - cell "₱0.00" [ref=f9e58]
+            - cell "₱800.00" [ref=f9e59]
+            - cell "Unpaid" [ref=f9e60]
+            - cell "— Resolve the pending PayMongo checkout before recording a manual payment." [ref=f9e62]

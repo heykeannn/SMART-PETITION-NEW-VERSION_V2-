@@ -2,93 +2,13 @@
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 $pageRole = 'campus_director';
 require dirname(__DIR__) . '/app/page.php';
+require_once dirname(__DIR__).'/app/petitions.php';
 
-// Fetch petition groups that are relevant to Campus Director for the director's campus.
-// A group belongs to the director's campus if its subject's department matches the employee's department_id.
-$directorProfile = profile($user);
-$directorDeptId = (int)($directorProfile['department_id'] ?? 0);
-
-$where = '';
-$params = [];
-if ($directorDeptId > 0) {
-    $where = ' AND s.department_id = ?';
-    $params[] = $directorDeptId;
-}
-
-// Fetch all petition groups that are in workflow or completed/rejected
-$rawGroups = query("
-    SELECT
-        g.group_id,
-        g.reference_no,
-        g.status AS group_status,
-        s.subject_code,
-        s.subject_name AS subject_title,
-        CONCAT(e.first_name, ' ', e.last_name) AS instructor,
-        (SELECT COUNT(*) FROM petition_group_members gm JOIN petitions p2 ON p2.petition_id = gm.petition_id WHERE gm.group_id = g.group_id AND p2.status IN ('pending','under_review','approved')) AS petitioners,
-        COALESCE(ap.completed_step, 0) AS completed_step,
-        ap_cd.status AS cd_approval_status
-    FROM petition_groups g
-    JOIN subjects s ON s.subject_id = g.subject_id
-    LEFT JOIN employees e ON e.employee_id = g.assigned_faculty_id
-    LEFT JOIN (
-        SELECT group_id, MAX(CASE WHEN status = 'approved' THEN sequence_no ELSE 0 END) AS completed_step
-        FROM petition_approvals
-        GROUP BY group_id
-    ) ap ON ap.group_id = g.group_id
-    LEFT JOIN petition_approvals ap_cd ON ap_cd.group_id = g.group_id AND ap_cd.sequence_no = 3 AND ap_cd.approval_role = 'campus_director'
-    WHERE g.status NOT IN ('cancelled')
-      $where
-    ORDER BY g.created_at DESC
-", $params)->fetchAll();
-
-// Process overview counts and formatted rows
-$awaitingCount = 0;
-$actedCount = 0;
-$affectedStudents = 0;
-$subject_summary = [];
-
-foreach ($rawGroups as $row) {
-    $completedStep = (int)$row['completed_step'];
-    $groupStatus = $row['group_status'];
-    $cdStatus = $row['cd_approval_status'];
-
-    // Determine status string for Campus Director view
-    // Sequence 1: department_head, Sequence 2: accounting, Sequence 3: campus_director
-    if ($groupStatus === 'rejected') {
-        $displayStatus = 'REJECTED';
-    } elseif ($groupStatus === 'approved' || $groupStatus === 'completed') {
-        $displayStatus = 'APPROVED';
-    } elseif ($completedStep >= 3) {
-        $displayStatus = 'APPROVED';
-    } elseif ($completedStep === 2 && $groupStatus === 'under_review') {
-        $displayStatus = 'AWAITING MY APPROVAL';
-    } elseif ($completedStep === 1) {
-        $displayStatus = 'AWAITING PAYMENT';
-    } else {
-        $displayStatus = 'PENDING';
-    }
-
-    // Card counts logic:
-    // AWAITING MY APPROVAL: sequence 2 approved, sequence 3 not acted on, group is under_review
-    if ($completedStep === 2 && $groupStatus === 'under_review') {
-        $awaitingCount++;
-        $affectedStudents += (int)$row['petitioners'];
-    }
-    // ACTED ON: campus director has a record in petition_approvals (sequence 3)
-    if (!empty($cdStatus)) {
-        $actedCount++;
-    }
-
-    $subject_summary[] = [
-        'group_id' => $row['group_id'],
-        'reference' => $row['reference_no'],
-        'subject_code' => $row['subject_code'],
-        'subject_title' => $row['subject_title'],
-        'petitioners' => $row['petitioners'],
-        'instructor' => $row['instructor'] ?: 'Not yet assigned',
-        'status' => $displayStatus,
-    ];
-}
+$approvalDashboard = executive_approval_dashboard('campus_director');
+$subject_summary = $approvalDashboard['rows'];
+$awaitingCount = $approvalDashboard['awaiting'];
+$actedCount = $approvalDashboard['acted'];
+$affectedStudents = $approvalDashboard['affected'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -96,13 +16,16 @@ foreach ($rawGroups as $row) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= e(url('/assets/css/campusdirector_dashboard.css')) ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Campus Director | Dashboard</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('/assets/css/skeleton_loading.css')) ?>">
     <script src="<?= e(asset_url('/assets/js/skeleton_loading.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 
@@ -133,6 +56,7 @@ foreach ($rawGroups as $row) {
                             <p><?= e($user["email"]) ?></p><span><?= e($profileLabel) ?></span>
                         </div>
                         <div class="profile_divider"></div>
+                        <?php require dirname(__DIR__).'/app/campus_director_profile_link.php'; ?>
                         <form class="logout_form" method="post" action="<?= e(url("/logout.php")) ?>"><?= csrf_field() ?><button type="submit" class="logout_button">Logout</button></form>
                     </div>
                 </div>
@@ -201,6 +125,7 @@ foreach ($rawGroups as $row) {
                     <div class="skeleton_content" data-skeleton-content>
                         <div class="studentwelcome">
                             <h3>EVSU Campus Director Approval Queue</h3>
+                            <?php if($approvalDashboard['error']): ?><p class="auth_message" role="alert"><?= e($approvalDashboard['error']) ?></p><?php endif; ?>
                     <p>Review petition requests requiring your approval or action.</p>
                 </div>
                 <div class="reports_container">
@@ -233,7 +158,8 @@ foreach ($rawGroups as $row) {
                                     <select name="status_filter" id="statusFilter">
                                         <option value="">All statuses</option>
                                         <option value="AWAITING MY APPROVAL">Awaiting My Approval</option>
-                                        <option value="APPROVED">Approved</option>
+                                        <option value="FULLY APPROVED">Fully Approved</option>
+                                        <option value="ACTED ON">Acted On</option>
                                         <option value="REJECTED">Rejected</option>
                                         <option value="CLASS ACTIVATED">Class Activated</option>
                                     </select>
@@ -304,11 +230,11 @@ foreach ($rawGroups as $row) {
                             </div>
                             <?php if (!empty($subject_summary)): ?>
                                 <div class="table_footer">
-                                    <span class="footer_info">Showing <?php echo count($subject_summary); ?> of 10 petition group(s)</span>
+                                    <span class="footer_info">Showing <?php echo count($subject_summary); ?> of <?php echo count($subject_summary); ?> petition group(s)</span>
                                     <div class="pagination">
                                         <button type="button" class="page_btn" disabled><i class="fa-solid fa-chevron-left"></i></button>
-                                        <span class="page_num">1 / 2</span>
-                                        <button type="button" class="page_btn"><i class="fa-solid fa-chevron-right"></i></button>
+                                        <span class="page_num">1 / 1</span>
+                                        <button type="button" class="page_btn" disabled><i class="fa-solid fa-chevron-right"></i></button>
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -323,6 +249,7 @@ foreach ($rawGroups as $row) {
     
     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/student_dropdown.js')) ?>"></script>
+    <script src="<?= e(asset_url('/assets/js/stakeholder_dashboard.js')) ?>"></script>
     
 </body>
 </html>

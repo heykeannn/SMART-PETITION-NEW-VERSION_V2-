@@ -1,0 +1,77 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - img "evsulogo" [ref=f3e6]
+      - paragraph [ref=f3e7]: Smart Petitioned Subject Management System
+    - generic [ref=f3e9]:
+      - strong [ref=f3e10]: Synthetic Student
+      - button "Student account menu" [ref=f3e11] [cursor=pointer]
+  - generic [ref=f3e12]:
+    - complementary [ref=f3e13]:
+      - heading "STUDENT" [level=3] [ref=f3e15]
+      - navigation [ref=f3e16]:
+        - button "Dashboard" [ref=f3e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f3e20] [cursor=pointer]
+        - button "My Petition" [ref=f3e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f3e26] [cursor=pointer]
+    - main [ref=f3e29]:
+      - generic [ref=f3e31]:
+        - generic [ref=f3e32]:
+          - heading "Welcome, Synthetic Student" [level=3] [ref=f3e33]
+          - paragraph [ref=f3e34]: Synthetic BSIT Validation / Year 3
+          - paragraph [ref=f3e35]: "Student ID: SYN5411-001"
+        - region "Academic Petition Profile" [ref=f3e36]:
+          - generic [ref=f3e37]:
+            - generic [ref=f3e38]:
+              - heading "Academic Petition Profile" [level=3] [ref=f3e39]
+              - paragraph [ref=f3e40]: Your program, current year level, and petition target.
+            - link "Edit Academic Preferences" [ref=f3e41] [cursor=pointer]:
+              - /url: /SMART-PETITION-BACKUP/student/student_settings.php
+          - generic [ref=f3e42]:
+            - generic [ref=f3e43]:
+              - generic [ref=f3e44]: Academic Program
+              - strong [ref=f3e45]: Synthetic BSIT Validation
+            - generic [ref=f3e46]:
+              - generic [ref=f3e47]: Current Year Level
+              - strong [ref=f3e48]: Third Year
+            - generic [ref=f3e49]:
+              - generic [ref=f3e50]: Target Academic Year Level
+              - strong [ref=f3e51]: Second Year
+            - generic [ref=f3e52]:
+              - generic [ref=f3e53]: Target Semester
+              - strong [ref=f3e54]: 1st Semester
+        - region "Available Petition Subjects" [ref=f3e55]:
+          - generic [ref=f3e57]:
+            - heading "Available Petition Subjects" [level=3] [ref=f3e58]
+            - paragraph [ref=f3e59]: Current petition availability for your saved target.
+          - table [ref=f3e61]:
+            - rowgroup [ref=f3e62]:
+              - row [ref=f3e63]:
+                - columnheader "Subject" [ref=f3e64]
+                - columnheader "Year / Semester" [ref=f3e65]
+                - columnheader "Units" [ref=f3e66]
+                - columnheader "Prerequisite Information" [ref=f3e67]
+            - rowgroup [ref=f3e68]:
+              - row [ref=f3e69]:
+                - cell [ref=f3e70]:
+                  - strong [ref=f3e71]: IT 200
+                  - text: Synthetic no-prerequisite target
+                - cell "2 Year · 1st Semester" [ref=f3e72]
+                - cell "3.0" [ref=f3e73]
+                - 'cell "Verified: No Prerequisites" [ref=f3e74]'
+        - region "Enrollment verification status" [ref=f3e76]:
+          - generic [ref=f3e79]:
+            - strong [ref=f3e80]: "Enrollment Verification: Verified"
+            - paragraph [ref=f3e81]: Your academic enrollment is verified. You can now apply for eligible petition subjects in Apply for Petition.
+            - paragraph [ref=f3e82]: "Verified term: 2098-2099 — 1st Semester"
+          - button "Dismiss enrollment verification notification" [ref=f3e83] [cursor=pointer]
+        - generic [ref=f3e86]:
+          - generic [ref=f3e88]:
+            - paragraph [ref=f3e89]: MY PETITIONS
+            - heading "1" [level=3] [ref=f3e90]
+          - generic [ref=f3e95]:
+            - paragraph [ref=f3e96]: APPROVED
+            - heading "0" [level=3] [ref=f3e97]
+          - generic [ref=f3e102]:
+            - paragraph [ref=f3e103]: AMOUNT PAYABLE
+            - heading "₱0.00" [level=3] [ref=f3e104]

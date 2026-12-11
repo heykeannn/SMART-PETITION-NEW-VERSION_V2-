@@ -1,0 +1,66 @@
+- generic [ref=e1]:
+  - main [ref=e3]:
+    - heading [level=1] [ref=e30]: My Petitions
+    - textbox [ref=e31]: preserve-me
+    - table [ref=e6]:
+      - rowgroup [ref=e7]:
+        - row [ref=e32]:
+          - columnheader [ref=e33]: Reference
+          - columnheader [ref=e34]: Subject
+          - columnheader [ref=e35]: Action
+      - rowgroup [ref=e12]:
+        - row [ref=e36]:
+          - cell [ref=e37]: TEST-PENDING
+          - cell [ref=e38]: IT 210 — Synthetic Pending Display
+          - cell [ref=e39]:
+            - link [ref=e40] [cursor=pointer]:
+              - /url: /fallback.php?id=pending
+              - text: Open
+        - row [ref=e41]:
+          - cell [ref=e42]: TEST-APPROVED
+          - cell [ref=e43]: IT 220 — Synthetic Approved Display
+          - cell [ref=e44]:
+            - link [ref=e45] [cursor=pointer]:
+              - /url: /fallback.php?id=approved
+              - text: Open
+        - row [ref=e46]:
+          - cell [ref=e47]: TEST-CANCELLED
+          - cell [ref=e48]: IT 230 — Synthetic Cancelled Display
+          - cell [ref=e49]:
+            - link [ref=e50] [cursor=pointer]:
+              - /url: /fallback.php?id=cancelled
+              - text: Open
+    - paragraph [ref=e28]: Search and page state fixture
+  - dialog "Petition Details" [ref=e53]:
+    - banner [ref=e54]:
+      - heading "Petition Details" [level=2] [ref=e55]
+      - button "Close petition details" [active] [ref=e56] [cursor=pointer]: X
+    - generic [ref=e86]:
+      - generic [ref=e87]:
+        - generic [ref=e88]:
+          - paragraph [ref=e89]: Petition reference TEST-APPROVED
+          - heading "Petition Details" [level=2] [ref=e90]
+        - generic [ref=e91]: Approved
+      - generic [ref=e93]:
+        - generic [ref=e94]:
+          - generic [ref=e95]: IT 210
+          - heading "Synthetic Layout Fixture" [level=3] [ref=e96]
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - term [ref=e99]: Group reference
+            - definition [ref=e100]: TEST-GROUP-001
+          - generic [ref=e101]:
+            - term [ref=e102]: Declared grade
+            - definition [ref=e103]: "2.00"
+        - generic [ref=e104]:
+          - heading "Submitted documents" [level=3] [ref=e105]
+          - list [ref=e106]:
+            - listitem [ref=e107]:
+              - generic [ref=e108]:
+                - strong [ref=e109]: grade-record.pdf
+                - generic [ref=e110]: Pending
+              - link "Download" [ref=e111] [cursor=pointer]:
+                - /url: "#"
+    - contentinfo [ref=e84]:
+      - button "Close" [ref=e85] [cursor=pointer]
+  - paragraph [ref=e29]: Synthetic layout fixture only

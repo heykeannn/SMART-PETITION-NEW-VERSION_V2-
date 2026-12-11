@@ -29,11 +29,14 @@ $field = static fn(string $key): string => e((string)($form[$key] ?? ''));
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= e(url('/assets/css/department_instructors.css')) ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Department Head | Instructors</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 
@@ -70,25 +73,13 @@ $field = static fn(string $key): string => e((string)($form[$key] ?? ''));
             </header>
         </div>
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>DEPARTMENT HEAD</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button onclick="departDashboard()">Dashboard</button>
-                    <button onclick="departGroups()">Petition Groups</button>
-                    <button class="dashboard">Instructors</button>
-                    <button onclick="departSubjects()">Subjects</button>
-                    <button onclick="departStudents()">Students</button>
-                    <button onclick="departReports()">Reports</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/department_head_sidebar.php'; ?>
             <main class="content">
                 <?php messages(); ?>
                 <div class="instructor_header_container">
                     <div class="studentwelcome">
                         <h3>Instructor Management</h3>
-                        <p>Manage instructor accounts, ranks and external loads for your department. Hourly rates are set by Accounting.</p>
+                        <p>Manage instructor accounts, ranks and external loads for your department. Hourly rates are set by Super Admin.</p>
                     </div>
                     <?php if ($editing): ?>
                     <a class="btn_add_instructor" href="<?= e(url('/department_head/departHead_instructors.php')) ?>">Add Instructor</a>

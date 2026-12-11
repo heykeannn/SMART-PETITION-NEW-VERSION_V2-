@@ -1,0 +1,270 @@
+[
+  {
+    "status": "PASS",
+    "name": "Browser runtime database identity"
+  },
+  {
+    "status": "PASS",
+    "name": "superadmin authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Cashier appears immediately after Accounting in the existing role dropdown"
+  },
+  {
+    "status": "PASS",
+    "name": "Super Admin creates a Cashier account through management UI with forced temporary-password change"
+  },
+  {
+    "status": "PASS",
+    "name": "Super Admin edit form preserves Cashier role as immutable assignment"
+  },
+  {
+    "status": "PASS",
+    "name": "Super Admin edits Cashier account through management UI without role escalation"
+  },
+  {
+    "status": "PASS",
+    "name": "Super Admin can deactivate synthetic Cashier through the account controls"
+  },
+  {
+    "status": "PASS",
+    "name": "Deactivated Cashier credentials are rejected by normal authentication"
+  },
+  {
+    "status": "PASS",
+    "name": "Super Admin reactivates isolated Cashier account"
+  },
+  {
+    "status": "PASS",
+    "name": "cashier authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "New Cashier completes required temporary-password change and reaches dashboard"
+  },
+  {
+    "status": "PASS",
+    "name": "Cashier dashboard is served to authenticated Cashier"
+  },
+  {
+    "status": "PASS",
+    "name": "student2 authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Actual browser evidence check and petition submission persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "Student denied before final approval"
+  },
+  {
+    "status": "PASS",
+    "name": "department_head authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Department Head evidence review, instructor assignment and approval UI"
+  },
+  {
+    "status": "PASS",
+    "name": "Browser group has PAOS V1"
+  },
+  {
+    "status": "PASS",
+    "name": "accounting authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Legacy Accounting publication remains available and issues the assessment"
+  },
+  {
+    "status": "PASS",
+    "name": "Legacy Accounting publication creates only the existing eligible student obligations"
+  },
+  {
+    "status": "PASS",
+    "name": "Preview deployment does not create new Accounting-to-Cashier forwarding or publication events"
+  },
+  {
+    "status": "PASS",
+    "name": "Cashier queue renders in read-only mode"
+  },
+  {
+    "status": "PASS",
+    "name": "Cashier queue has no financial action controls"
+  },
+  {
+    "status": "PASS",
+    "name": "Authenticated direct Cashier financial POST is rejected server-side"
+  },
+  {
+    "status": "PASS",
+    "name": "Rejected Cashier POST leaves financial and handoff records unchanged"
+  },
+  {
+    "status": "PASS",
+    "name": "Published per-student obligations match eligible group membership"
+  },
+  {
+    "status": "PASS",
+    "name": "Published individual centavo obligations sum exactly to group assessment"
+  },
+  {
+    "status": "PASS",
+    "name": "Student Payment page shows published assessment to authorized member"
+  },
+  {
+    "status": "PASS",
+    "name": "Accounting cannot access Cashier dashboard"
+  },
+  {
+    "status": "PASS",
+    "name": "Student cannot access Cashier assessment queue"
+  },
+  {
+    "status": "PASS",
+    "name": "Cashier cannot access Accounting payment verification"
+  },
+  {
+    "status": "PASS",
+    "name": "Cashier cannot access Accounting assessment editing or forwarding endpoints"
+  },
+  {
+    "status": "PASS",
+    "name": "Cashier cannot access Super Admin instructor-rate authority"
+  },
+  {
+    "status": "PASS",
+    "name": "Cashier is not an official petition approval stakeholder"
+  },
+  {
+    "status": "PASS",
+    "name": "Accounting-issued assessment remains available to existing workflow"
+  },
+  {
+    "status": "PASS",
+    "name": "Existing manual payment verified through Accounting UI"
+  },
+  {
+    "status": "PASS",
+    "name": "accounting manual browser approval persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "campus_director authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "campus_director manual browser approval persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "vpaa authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "vpaa manual browser approval persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "university_president authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "university_president manual browser approval persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "Browser approvals generated V6"
+  },
+  {
+    "status": "PASS",
+    "name": "Final approval automatically creates one notification before any student recovery visit"
+  },
+  {
+    "status": "PASS",
+    "name": "Automatic notification belongs to the correct petitioner"
+  },
+  {
+    "status": "PASS",
+    "name": "Final notification visible in authenticated student inbox"
+  },
+  {
+    "status": "PASS",
+    "name": "Notification link opens correct authenticated petition details"
+  },
+  {
+    "status": "PASS",
+    "name": "Repeated student recovery visits do not duplicate final notification"
+  },
+  {
+    "status": "PASS",
+    "name": "Actual student PAOS preview link opens"
+  },
+  {
+    "status": "PASS",
+    "name": "Authorized member downloads final PDF"
+  },
+  {
+    "status": "PASS",
+    "name": "HTTP PDF SHA-256 equals stored response hash"
+  },
+  {
+    "status": "PASS",
+    "name": "Student rejects stale/invalid version 1"
+  },
+  {
+    "status": "PASS",
+    "name": "Student rejects stale/invalid version 5"
+  },
+  {
+    "status": "PASS",
+    "name": "Student rejects stale/invalid version 7"
+  },
+  {
+    "status": "PASS",
+    "name": "Student rejects stale/invalid version -1"
+  },
+  {
+    "status": "PASS",
+    "name": "Member cannot access another finalized group"
+  },
+  {
+    "status": "PASS",
+    "name": "student authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Nonmember student cannot access final group"
+  },
+  {
+    "status": "PASS",
+    "name": "Unrelated student inbox excludes final notification"
+  },
+  {
+    "status": "PASS",
+    "name": "student2 authenticated through normal login on 8112"
+  },
+  {
+    "status": "PASS",
+    "name": "Distribution-disabled server denies authorized member"
+  },
+  {
+    "status": "PASS",
+    "name": "faculty authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Faculty document access denied"
+  },
+  {
+    "status": "PASS",
+    "name": "Student cannot enter Accounting"
+  },
+  {
+    "status": "PASS",
+    "name": "Anonymous request requires authentication"
+  }
+]

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/config.php';
+// Keep PHP's implicit timezone UTC for internal expiry and database logic.
+// User-visible conversion is centralized in the app_display_* helpers.
 date_default_timezone_set('UTC');
 ini_set('display_errors', '0');
 set_exception_handler(function (Throwable $error): void {

@@ -1,0 +1,250 @@
+- generic [ref=f23e2]:
+  - banner [ref=f23e4]:
+    - generic [ref=f23e5]:
+      - img "evsulogo" [ref=f23e6]
+      - paragraph [ref=f23e7]: Smart Petitioned Subject Management System
+    - generic [ref=f23e11] [cursor=pointer]:
+      - paragraph [ref=f23e12]: Demo Accounting
+      - generic [aria-hidden] [ref=f23e13]: ⌄
+  - generic [ref=f23e14]:
+    - complementary [ref=f23e15]:
+      - navigation "Accounting navigation" [ref=f23e16]:
+        - button "Dashboard" [ref=f23e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f23e20] [cursor=pointer]
+        - button "Assessments" [ref=f23e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f23e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f23e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f23e32] [cursor=pointer]
+    - main [ref=f23e35]:
+      - generic [ref=f23e36]:
+        - generic [ref=f23e37]:
+          - heading "PAOS Documents" [level=3] [ref=f23e38]
+          - paragraph [ref=f23e39]: Registered Petition and Agreement to Offer A Course or Subject documents for your authorized scope.
+        - search [ref=f23e40]:
+          - generic [ref=f23e41]:
+            - generic [ref=f23e42]: Exact PAOS control number
+            - textbox "Exact PAOS control number" [ref=f23e43]:
+              - /placeholder: EVSU-PAOS-2026-000001
+          - button "Verify / Search" [ref=f23e44] [cursor=pointer]
+        - generic [ref=f23e46]:
+          - generic [ref=f23e47]:
+            - generic [ref=f23e48]:
+              - paragraph [ref=f23e49]: REGISTRY
+              - heading "All registered PAOS documents" [level=3] [ref=f23e50]
+            - generic [ref=f23e51]: 8 records
+          - table [ref=f23e54]:
+            - rowgroup [ref=f23e55]:
+              - row [ref=f23e56]:
+                - columnheader "Control No." [ref=f23e57]
+                - columnheader "Petition reference" [ref=f23e58]
+                - columnheader "Subject" [ref=f23e59]
+                - columnheader "AY / Semester" [ref=f23e60]
+                - columnheader "Petitioners" [ref=f23e61]
+                - columnheader "Instructor" [ref=f23e62]
+                - columnheader "Stage" [ref=f23e63]
+                - columnheader "Status" [ref=f23e64]
+                - columnheader "Version" [ref=f23e65]
+                - columnheader "Generated" [ref=f23e66]
+                - columnheader "Last updated" [ref=f23e67]
+                - columnheader "Actions" [ref=f23e68]
+            - rowgroup [ref=f23e69]:
+              - row [ref=f23e70]:
+                - cell [ref=f23e71]:
+                  - strong [ref=f23e72]: EVSU-PAOS-2026-000008
+                - cell "PET-2026-0012" [ref=f23e73]
+                - cell "CCNA 223 Routing and Switching Essentials" [ref=f23e74]:
+                  - strong [ref=f23e75]: CCNA 223
+                  - generic [ref=f23e76]: Routing and Switching Essentials
+                - cell "2025-2026 Summer" [ref=f23e77]:
+                  - text: 2025-2026
+                  - generic [ref=f23e78]: Summer
+                - cell "1" [ref=f23e79]
+                - cell "Marc Fritz Y. Aseo" [ref=f23e80]
+                - cell "Department Head" [ref=f23e81]
+                - cell "Registered - Incomplete" [ref=f23e82]
+                - cell "v1" [ref=f23e85]
+                - cell "Dec 9, 2026 9:06 AM UTC" [ref=f23e86]
+                - cell "Dec 9, 2026 9:06 AM UTC" [ref=f23e87]
+                - cell [ref=f23e88]:
+                  - generic [ref=f23e89]:
+                    - link "Version History" [ref=f23e90] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=34
+                    - link "View PAOS" [ref=f23e92] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=34&mode=view
+                    - link "Download PAOS" [ref=f23e94] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=34&mode=download
+              - row [ref=f23e96]:
+                - cell [ref=f23e97]:
+                  - strong [ref=f23e98]: EVSU-PAOS-2026-000007
+                - cell "PET-2026-0011" [ref=f23e99]
+                - cell "CCNA 223 Routing and Switching Essentials" [ref=f23e100]:
+                  - strong [ref=f23e101]: CCNA 223
+                  - generic [ref=f23e102]: Routing and Switching Essentials
+                - cell "2025-2026 Summer" [ref=f23e103]:
+                  - text: 2025-2026
+                  - generic [ref=f23e104]: Summer
+                - cell "1" [ref=f23e105]
+                - cell "Wilferd Jude A. Perante" [ref=f23e106]
+                - cell "Accounting" [ref=f23e107]
+                - cell "Registered - Incomplete" [ref=f23e108]
+                - cell "v2" [ref=f23e111]
+                - cell "Dec 9, 2026 8:35 AM UTC" [ref=f23e112]
+                - cell "Dec 9, 2026 8:38 AM UTC" [ref=f23e113]
+                - cell [ref=f23e114]:
+                  - generic [ref=f23e115]:
+                    - link "Version History" [ref=f23e116] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=33
+                    - link "View PAOS" [ref=f23e118] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=33&mode=view
+                    - link "Download PAOS" [ref=f23e120] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=33&mode=download
+              - row [ref=f23e122]:
+                - cell [ref=f23e123]:
+                  - strong [ref=f23e124]: EVSU-PAOS-2026-000006
+                - cell "PET-2026-0010" [ref=f23e125]
+                - cell "CCNA 223 Routing and Switching Essentials" [ref=f23e126]:
+                  - strong [ref=f23e127]: CCNA 223
+                  - generic [ref=f23e128]: Routing and Switching Essentials
+                - cell "2025-2026 Summer" [ref=f23e129]:
+                  - text: 2025-2026
+                  - generic [ref=f23e130]: Summer
+                - cell "1" [ref=f23e131]
+                - cell "Edward Bertulfo" [ref=f23e132]
+                - cell "Accounting" [ref=f23e133]
+                - cell "Registered - Incomplete" [ref=f23e134]
+                - cell "v2" [ref=f23e137]
+                - cell "Dec 9, 2026 8:05 AM UTC" [ref=f23e138]
+                - cell "Dec 9, 2026 8:08 AM UTC" [ref=f23e139]
+                - cell [ref=f23e140]:
+                  - generic [ref=f23e141]:
+                    - link "Version History" [ref=f23e142] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=32
+                    - link "View PAOS" [ref=f23e144] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=32&mode=view
+                    - link "Download PAOS" [ref=f23e146] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=32&mode=download
+              - row [ref=f23e148]:
+                - cell [ref=f23e149]:
+                  - strong [ref=f23e150]: EVSU-PAOS-2026-000005
+                - cell "PET-2026-0008" [ref=f23e151]
+                - cell "IT 313 Advanced Database Systems" [ref=f23e152]:
+                  - strong [ref=f23e153]: IT 313
+                  - generic [ref=f23e154]: Advanced Database Systems
+                - cell "2024-2025 1st Semester" [ref=f23e155]:
+                  - text: 2024-2025
+                  - generic [ref=f23e156]: 1st Semester
+                - cell "1" [ref=f23e157]
+                - cell "Marc Fritz Y. Aseo" [ref=f23e158]
+                - cell "Accounting" [ref=f23e159]
+                - cell "Registered - Incomplete" [ref=f23e160]
+                - cell "v2" [ref=f23e163]
+                - cell "Dec 7, 2026 7:14 AM UTC" [ref=f23e164]
+                - cell "Dec 7, 2026 7:22 AM UTC" [ref=f23e165]
+                - cell [ref=f23e166]:
+                  - generic [ref=f23e167]:
+                    - link "Version History" [ref=f23e168] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=30
+                    - link "View PAOS" [ref=f23e170] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=30&mode=view
+                    - link "Download PAOS" [ref=f23e172] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=30&mode=download
+              - row [ref=f23e174]:
+                - cell [ref=f23e175]:
+                  - strong [ref=f23e176]: EVSU-PAOS-2026-000004
+                - cell "PET-2026-0007" [ref=f23e177]
+                - cell "IT 313 Advanced Database Systems" [ref=f23e178]:
+                  - strong [ref=f23e179]: IT 313
+                  - generic [ref=f23e180]: Advanced Database Systems
+                - cell "2024-2025 1st Semester" [ref=f23e181]:
+                  - text: 2024-2025
+                  - generic [ref=f23e182]: 1st Semester
+                - cell "1" [ref=f23e183]
+                - cell "Joseph Jaymel S. Morpos" [ref=f23e184]
+                - cell "Accounting" [ref=f23e185]
+                - cell "Registered - Incomplete" [ref=f23e186]
+                - cell "v2" [ref=f23e189]
+                - cell "Dec 7, 2026 3:33 AM UTC" [ref=f23e190]
+                - cell "Dec 7, 2026 3:36 AM UTC" [ref=f23e191]
+                - cell [ref=f23e192]:
+                  - generic [ref=f23e193]:
+                    - link "Version History" [ref=f23e194] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=29
+                    - link "View PAOS" [ref=f23e196] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=29&mode=view
+                    - link "Download PAOS" [ref=f23e198] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=29&mode=download
+              - row [ref=f23e200]:
+                - cell [ref=f23e201]:
+                  - strong [ref=f23e202]: EVSU-PAOS-2026-000003
+                - cell "PET-2026-0006" [ref=f23e203]
+                - cell "CCNA 223 Routing and Switching Essentials" [ref=f23e204]:
+                  - strong [ref=f23e205]: CCNA 223
+                  - generic [ref=f23e206]: Routing and Switching Essentials
+                - cell "2023-2024 2nd Semester" [ref=f23e207]:
+                  - text: 2023-2024
+                  - generic [ref=f23e208]: 2nd Semester
+                - cell "1" [ref=f23e209]
+                - cell "Wilferd Jude A. Perante" [ref=f23e210]
+                - cell "Accounting" [ref=f23e211]
+                - cell "Registered - Incomplete" [ref=f23e212]
+                - cell "v2" [ref=f23e215]
+                - cell "Dec 6, 2026 5:24 PM UTC" [ref=f23e216]
+                - cell "Dec 6, 2026 5:26 PM UTC" [ref=f23e217]
+                - cell [ref=f23e218]:
+                  - generic [ref=f23e219]:
+                    - link "Version History" [ref=f23e220] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=28
+                    - link "View PAOS" [ref=f23e222] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=28&mode=view
+                    - link "Download PAOS" [ref=f23e224] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=28&mode=download
+              - row [ref=f23e226]:
+                - cell [ref=f23e227]:
+                  - strong [ref=f23e228]: EVSU-PAOS-2026-000002
+                - cell "EVSU-G-658A8BA09A08" [ref=f23e229]
+                - cell "CCNA 323 Connecting Networks" [ref=f23e230]:
+                  - strong [ref=f23e231]: CCNA 323
+                  - generic [ref=f23e232]: Connecting Networks
+                - cell "2024-2025 2nd Semester" [ref=f23e233]:
+                  - text: 2024-2025
+                  - generic [ref=f23e234]: 2nd Semester
+                - cell "1" [ref=f23e235]
+                - cell "Marc Fritz Y. Aseo" [ref=f23e236]
+                - cell "University President" [ref=f23e237]
+                - cell "Registered - Fully Approved" [ref=f23e238]
+                - cell "v6" [ref=f23e241]
+                - cell "Dec 2, 2026 11:53 PM UTC" [ref=f23e242]
+                - cell "Dec 3, 2026 1:32 AM UTC" [ref=f23e243]
+                - cell [ref=f23e244]:
+                  - generic [ref=f23e245]:
+                    - link "Version History" [ref=f23e246] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=22
+                    - link "View PAOS" [ref=f23e248] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=22&mode=view
+                    - link "Download PAOS" [ref=f23e250] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=22&mode=download
+              - row [ref=f23e252]:
+                - cell [ref=f23e253]:
+                  - strong [ref=f23e254]: EVSU-PAOS-2026-000001
+                - cell "EVSU-G-07F6604187CF" [ref=f23e255]
+                - cell "IT 383A Systems Integration and Architecture 2" [ref=f23e256]:
+                  - strong [ref=f23e257]: IT 383A
+                  - generic [ref=f23e258]: Systems Integration and Architecture 2
+                - cell "2024-2025 2nd Semester" [ref=f23e259]:
+                  - text: 2024-2025
+                  - generic [ref=f23e260]: 2nd Semester
+                - cell "2" [ref=f23e261]
+                - cell "Apas Miro Pol" [ref=f23e262]
+                - cell "Department Head" [ref=f23e263]
+                - cell "Cancelled" [ref=f23e264]
+                - cell "v1" [ref=f23e267]
+                - cell "Nov 27, 2026 7:38 AM UTC" [ref=f23e268]
+                - cell "Dec 1, 2026 4:10 PM UTC" [ref=f23e269]
+                - cell [ref=f23e270]:
+                  - generic [ref=f23e271]:
+                    - link "Version History" [ref=f23e272] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=21
+                    - link "View PAOS" [ref=f23e274] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=21&mode=view
+                    - link "Download PAOS" [ref=f23e276] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=21&mode=download

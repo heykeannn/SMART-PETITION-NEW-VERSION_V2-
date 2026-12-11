@@ -1,0 +1,446 @@
+--- a/department_head/view_petition.php
++++ b/department_head/view_petition.php
+@@ -143,51 +143,6 @@
+         break;
+     }
+ }
+-
+-/**
+- * Presentation-only summary derived from existing evidence records.
+- * OCR claims are deliberately ignored here: only authorized verification
+- * outcomes (petition_documents.status / academic_proofs + academic records)
+- * can produce a verified state.
+- */
+-$evidenceSummary = static function (array $petition): array {
+-    $states = [];
+-    foreach (($petition['documents'] ?? []) as $document) {
+-        $status = (string)($document['status'] ?? 'pending');
+-        $states[] = in_array($status, ['verified', 'rejected'], true) ? $status : 'pending';
+-    }
+-    foreach (($petition['prerequisite_documents'] ?? []) as $proof) {
+-        $evidenceState = (string)($proof['verification_status'] ?? 'pending');
+-        $recordState = (string)($proof['record_status'] ?? '');
+-        $completion = (string)($proof['completion_status'] ?? '');
+-        if ($evidenceState === 'rejected' || $recordState === 'rejected') {
+-            $states[] = 'rejected';
+-        } elseif ($evidenceState === 'verified' && $recordState === 'verified' && $completion === 'passed') {
+-            $states[] = 'verified';
+-        } elseif ($evidenceState === 'verified' && $recordState === 'verified' && in_array($completion, ['failed', 'incomplete'], true)) {
+-            $states[] = 'rejected';
+-        } else {
+-            $states[] = 'pending';
+-        }
+-    }
+-    $total = count($states);
+-    $verified = count(array_filter($states, static fn (string $state): bool => $state === 'verified'));
+-    $rejected = count(array_filter($states, static fn (string $state): bool => $state === 'rejected'));
+-    $pending = $total - $verified - $rejected;
+-    if ($total === 0) {
+-        return ['key' => 'none', 'label' => 'No Evidence', 'icon' => 'fa-circle-minus', 'total' => 0, 'verified' => 0, 'rejected' => 0, 'pending' => 0];
+-    }
+-    if ($rejected > 0) {
+-        return ['key' => 'rejected', 'label' => 'Rejected', 'icon' => 'fa-circle-xmark', 'total' => $total, 'verified' => $verified, 'rejected' => $rejected, 'pending' => $pending];
+-    }
+-    if ($verified === $total) {
+-        return ['key' => 'verified', 'label' => 'Verified', 'icon' => 'fa-circle-check', 'total' => $total, 'verified' => $verified, 'rejected' => 0, 'pending' => 0];
+-    }
+-    if ($verified > 0) {
+-        return ['key' => 'partial', 'label' => 'Partially Verified', 'icon' => 'fa-circle-half-stroke', 'total' => $total, 'verified' => $verified, 'rejected' => 0, 'pending' => $pending];
+-    }
+-    return ['key' => 'pending', 'label' => 'Pending Verification', 'icon' => 'fa-clock', 'total' => $total, 'verified' => 0, 'rejected' => 0, 'pending' => $pending];
+-};
+ ?>
+ <!DOCTYPE html>
+ <html lang="en">
+@@ -422,7 +377,6 @@
+         }
+     </style>
+     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+-    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/department_evidence_review.css')) ?>">
+     <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+ </head>
+ <body>
+@@ -544,7 +498,7 @@
+                 <?php endif; ?>
+             </div>
+             <!-- Student Petitioners List -->
+-            <div class="students_card ev_page">
++            <div class="students_card">
+                 <div class="card_title_bar">
+                     <h3>Student Applicants (<?= count($petitionsWithDocs) ?>)</h3>
+                 </div>
+@@ -554,10 +508,10 @@
+                             <tr>
+                                 <th>Student</th>
+                                 <th>Program</th>
+-                                <th>Academic Evidence</th>
+-                                <th>Verification Status</th>
++                                <th>Declared Grade</th>
++                                <th>Reason</th>
++                                <th>Submitted Documents</th>
+                                 <th>Petition Status</th>
+-                                <th>Actions</th>
+                             </tr>
+                         </thead>
+                         <tbody>
+@@ -569,83 +523,90 @@
+                                 </tr>
+                             <?php else: ?>
+                                 <?php foreach ($petitionsWithDocs as $p): ?>
+-                                    <?php
+-                                    $summary = $evidenceSummary($p);
+-                                    $targetDocs = $p['documents'] ?? [];
+-                                    $prereqDocs = $p['prerequisite_documents'] ?? [];
+-                                    $primaryDoc = $targetDocs[0] ?? null;
+-                                    $primaryClaim = is_array($primaryDoc['target_claim'] ?? null) ? $primaryDoc['target_claim'] : [];
+-                                    $primaryTranscription = is_array($primaryDoc['manual_transcription'] ?? null) ? $primaryDoc['manual_transcription'] : [];
+-                                    $evidenceCode = trim((string)($primaryClaim['code'] ?? $primaryTranscription['code'] ?? ''));
+-                                    $evidenceGrade = trim((string)($primaryClaim['grade'] ?? $primaryTranscription['grade'] ?? ''));
+-                                    $prereqVerified = 0;
+-                                    foreach ($prereqDocs as $prereqProof) {
+-                                        if (($prereqProof['verification_status'] ?? '') === 'verified'
+-                                            && ($prereqProof['record_status'] ?? '') === 'verified'
+-                                            && ($prereqProof['completion_status'] ?? '') === 'passed') {
+-                                            $prereqVerified++;
+-                                        }
+-                                    }
+-                                    ?>
+                                     <tr>
+                                         <td>
+-                                            <span class="ev_student_name"><?= e($p['first_name'] . ' ' . $p['last_name']) ?></span>
+-                                            <span class="ev_student_no"><?= e($p['student_number']) ?></span>
++                                            <strong><?= e($p['first_name'] . ' ' . $p['last_name']) ?></strong><br>
++                                            <small style="color:#666;"><?= e($p['student_number']) ?></small>
+                                         </td>
+-                                        <td><span class="ev_program"><?= e($p['program_code'] ?? 'N/A') ?></span></td>
++                                        <td><?= e($p['program_code'] ?? 'N/A') ?></td>
+                                         <td>
+-                                            <div class="ev_cell_lines">
+-                                                <div class="ev_cell_line">
+-                                                    <span class="ev_cell_label">Target</span>
+-                                                    <span class="ev_cell_value">
+-                                                        <?php if ($primaryDoc): ?>
+-                                                            <strong><?= e($evidenceCode ?: $group['subject_code']) ?></strong>
+-                                                            <?php if ($evidenceGrade !== ''): ?> · Grade <?= e($evidenceGrade) ?><?php endif; ?>
+-                                                            <?php if (count($targetDocs) > 1): ?>
+-                                                                <span class="ev_cell_note">(+<?= count($targetDocs) - 1 ?> more)</span>
+-                                                            <?php endif; ?>
+-                                                        <?php else: ?>
+-                                                            <span class="ev_cell_note">No target evidence uploaded</span>
+-                                                        <?php endif; ?>
+-                                                    </span>
+-                                                </div>
+-                                                <div class="ev_cell_line">
+-                                                    <span class="ev_cell_label">Prereq</span>
+-                                                    <span class="ev_cell_value">
+-                                                        <?php if ($prereqDocs): ?>
+-                                                            <?= count($prereqDocs) ?> record<?= count($prereqDocs) === 1 ? '' : 's' ?> · <?= (int)$prereqVerified ?> verified
+-                                                        <?php else: ?>
+-                                                            <span class="ev_cell_note">None required</span>
+-                                                        <?php endif; ?>
+-                                                    </span>
+-                                                </div>
+-                                            </div>
++                                            <span style="font-weight:bold; color:#8b1210;"><?= e($p['declared_grade'] ?? 'Not applicable to this petition reason') ?></span>
++                                        </td>
++                                        <td class="reason_cell">
++                                            <?= e($p['reason'] ?: 'No remarks provided') ?>
+                                         </td>
+                                         <td>
+-                                            <span class="ev_status is-<?= e($summary['key']) ?>">
+-                                                <i class="fa-solid <?= e($summary['icon']) ?>" aria-hidden="true"></i>
+-                                                <?= e($summary['label']) ?>
+-                                            </span>
+-                                            <?php if ($summary['total'] > 0): ?>
+-                                                <span class="ev_status_meta"><?= (int)$summary['verified'] ?> of <?= (int)$summary['total'] ?> officially verified</span>
++                                            <?php if (empty($p['documents'])): ?>
++                                                <small style="color:#999;">No files</small>
+                                             <?php else: ?>
+-                                                <span class="ev_status_meta">No evidence records yet</span>
++                                                <?php foreach ($p['documents'] as $doc): ?>
++                                                    <div style="margin-bottom:8px;">
++                                                        <a href="<?= e(url('/document.php?id=' . $doc['document_id'])) ?>" target="_blank" style="color:#0056b3; font-weight:600; text-decoration:none;">
++                                                            <i class="fa-solid fa-file-pdf"></i> <?= e($doc['original_filename']) ?>
++                                                        </a>
++                                                        <br>
++                                                        <span class="doc_badge doc_<?= e($doc['status']) ?>">
++                                                            <?= strtoupper(e($doc['status'])) ?>
++                                                        </span>
++                                                        <?php if (is_array($doc['target_claim'] ?? null)): $targetClaim=$doc['target_claim']; ?>
++                                                            <p>OCR claim (preliminary): <?= e((string)($targetClaim['code'] ?? 'Not read')) ?> — <?= e((string)($targetClaim['title'] ?? 'Not read')) ?>; grade <?= e((string)($targetClaim['grade'] ?? 'Not read')) ?>; <?= e(trim((string)($targetClaim['semester'] ?? '').' '.(string)($targetClaim['year'] ?? '')) ?: 'term not identified') ?>; program <?= e((string)($targetClaim['program'] ?? 'not identified')) ?>; section <?= e((string)($targetClaim['section'] ?? 'not identified')) ?>; confidence <?= e(isset($targetClaim['confidence'])?(string)$targetClaim['confidence'].'%':'not available') ?>; <?= !empty($targetClaim['ambiguous'])?'ambiguous record — review required':'record needs original-document review' ?>. Verify against the original file.</p>
++                                                        <?php endif; ?>
++                                                        <?php if (is_array($doc['manual_transcription'] ?? null)): $transcription=$doc['manual_transcription']; ?>
++                                                            <div class="manual_grade_transcription"><strong>Student transcription — unverified</strong><br>
++                                                                <?= e((string)($transcription['code'] ?? '')) ?> — <?= e((string)($transcription['title'] ?? '')) ?> | Grade: <?= e((string)($transcription['grade'] ?? '')) ?><br>
++                                                                <small>Shown term: <?= e(trim((string)($transcription['semester'] ?? '') . ' ' . (string)($transcription['academic_year'] ?? '')) ?: 'Not provided') ?>. Verify against the original document. This entry does not establish eligibility.</small>
++                                                            </div>
++                                                        <?php endif; ?>
++                                                        
++                                                        <!-- Document verification controls -->
++                                                        <?php if ($doc['status'] !== 'verified'): ?>
++                                                            <form method="post" action="view_petition.php?id=<?= $id ?>" style="display:inline; margin-left:6px;">
++                                                                <?= csrf_field() ?>
++                                                                <input type="hidden" name="action" value="verify_document">
++                                                                <input type="hidden" name="document_id" value="<?= (int)$doc['document_id'] ?>">
++                                                                <input type="hidden" name="doc_status" value="verified">
++                                                                <button type="submit" class="btn_verify_doc" title="Mark as Verified">
++                                                                    <i class="fa-solid fa-check"></i> Verify
++                                                                </button>
++                                                            </form>
++                                                        <?php endif; ?>
++
++                                                        <?php if ($doc['status'] !== 'rejected'): ?>
++                                                            <form method="post" action="view_petition.php?id=<?= $id ?>" style="display:inline; margin-left:4px;">
++                                                                <?= csrf_field() ?>
++                                                                <input type="hidden" name="action" value="verify_document">
++                                                                <input type="hidden" name="document_id" value="<?= (int)$doc['document_id'] ?>">
++                                                                <input type="hidden" name="doc_status" value="rejected">
++                                                                <button type="submit" class="btn_reject_doc" title="Mark as Rejected">
++                                                                    <i class="fa-solid fa-xmark"></i> Reject
++                                                                </button>
++                                                            </form>
++                                                        <?php endif; ?>
++                                                    </div>
++                                                <?php endforeach; ?>
+                                             <?php endif; ?>
++                                            <?php foreach (($p['prerequisite_documents'] ?? []) as $proof): $claim=$proof['claim'] ?? []; ?>
++                                                <div class="prerequisite_review_card" style="margin:10px 0;padding:12px;border:1px solid #eadede;border-radius:7px;">
++                                                    <strong>Prerequisite evidence: <?= e(($proof['prerequisite_code'] ?? 'Subject'). ' — '.($proof['prerequisite_title'] ?? '')) ?></strong><br>
++                                                    <a href="<?= e(url('/department_head/prerequisite_evidence_file.php?proof_id='.(int)$proof['proof_id'])) ?>" target="_blank" rel="noopener">Open original evidence: <?= e($proof['original_filename']) ?></a>
++                                                    <p>OCR claim (preliminary): <?= e((string)($claim['code'] ?? 'Not read')) ?> — <?= e((string)($claim['title'] ?? 'Not read')) ?>; grade <?= e((string)($claim['grade'] ?? 'Not read')) ?>; <?= e(trim((string)($claim['semester'] ?? '').' '.(string)($claim['year'] ?? '')) ?: 'term not identified') ?>; program <?= e((string)($claim['program'] ?? 'not identified')) ?>; section <?= e((string)($claim['section'] ?? 'not identified')) ?>; confidence <?= e(isset($claim['confidence'])?(string)$claim['confidence'].'%':'not available') ?>; <?= !empty($claim['ambiguous'])?'ambiguous record — review required':'record needs original-document review' ?>. Evidence: <?= e((string)$proof['verification_status']) ?>. Academic record: <?= e((string)($proof['record_status'] ?? 'missing')) ?> / <?= e((string)($proof['completion_status'] ?? 'not determined')) ?>.</p>
++                                                    <?php if (($proof['verification_status'] ?? '') === 'pending'): ?>
++                                                        <form method="post" action="view_petition.php?id=<?= $id ?>" class="prerequisite_review_form">
++                                                            <?= csrf_field() ?><input type="hidden" name="action" value="review_prerequisite_evidence"><input type="hidden" name="proof_id" value="<?= (int)$proof['proof_id'] ?>">
++                                                            <label>Decision <select name="decision" required><option value="">Select</option><option value="verified">Verify evidence</option><option value="rejected">Reject evidence</option></select></label>
++                                                            <label>Verified outcome <select name="completion_status"><option value="">Select for verification</option><option value="passed">Passed</option><option value="failed">Failed</option><option value="incomplete">Incomplete / INC</option></select></label>
++                                                            <label>Review notes <input name="remarks" maxlength="2000" required></label>
++                                                            <button type="submit">Record Academic Review</button>
++                                                        </form>
++                                                    <?php endif; ?>
++                                                </div>
++                                            <?php endforeach; ?>
+                                         </td>
+                                         <td>
+-                                            <span class="ev_petition_status is-<?= e($p['status']) ?>">
+-                                                <?= e(strtoupper(str_replace('_', ' ', $p['status']))) ?>
++                                            <span class="petition_status">
++                                                <?= strtoupper(e($p['status'])) ?>
+                                             </span>
+                                         </td>
+-                                        <td>
+-                                            <div class="ev_table_actions">
+-                                                <button type="button"
+-                                                        class="ev_btn ev_btn_primary ev_btn_small"
+-                                                        data-evidence-modal-open="evidence-modal-<?= (int)$p['petition_id'] ?>">
+-                                                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Review Evidence
+-                                                </button>
+-                                            </div>
+-                                        </td>
+                                     </tr>
+                                 <?php endforeach; ?>
+                             <?php endif; ?>
+@@ -654,196 +615,6 @@
+                 </div>
+             </div>
+ 
+-            <!-- Evidence review modals -->
+-            <?php foreach ($petitionsWithDocs as $p): ?>
+-                <?php
+-                $targetDocs = $p['documents'] ?? [];
+-                $prereqDocs = $p['prerequisite_documents'] ?? [];
+-                $modalId = 'evidence-modal-' . (int)$p['petition_id'];
+-                $modalTitleId = 'evidence-modal-title-' . (int)$p['petition_id'];
+-                ?>
+-                <div class="ev_modal ev_page" id="<?= e($modalId) ?>" data-evidence-modal hidden>
+-                    <div class="ev_modal_overlay" data-evidence-close></div>
+-                    <div class="ev_modal_dialog" role="dialog" aria-modal="true" aria-labelledby="<?= e($modalTitleId) ?>">
+-                        <div class="ev_modal_header">
+-                            <div class="ev_modal_heading">
+-                                <span class="ev_modal_eyebrow">Academic Evidence Review</span>
+-                                <h3 id="<?= e($modalTitleId) ?>"><?= e($p['first_name'] . ' ' . $p['last_name']) ?></h3>
+-                                <p><?= e($p['student_number']) ?> · <?= e($p['program_code'] ?? 'N/A') ?> · <?= e($group['subject_code']) ?> — <?= e($group['subject_name']) ?></p>
+-                            </div>
+-                            <button type="button" class="ev_modal_close" data-evidence-close aria-label="Close evidence review">
+-                                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+-                            </button>
+-                        </div>
+-                        <div class="ev_modal_body">
+-                            <section class="ev_section">
+-                                <div class="ev_section_head">
+-                                    <h4>Academic Grade Evidence</h4>
+-                                    <span class="ev_section_hint">OCR values are preliminary and are not official verification.</span>
+-                                </div>
+-                                <?php if (empty($targetDocs)): ?>
+-                                    <div class="ev_empty">No target-subject evidence has been uploaded for this applicant.</div>
+-                                <?php else: ?>
+-                                    <?php foreach ($targetDocs as $doc): ?>
+-                                        <?php
+-                                        $claim = is_array($doc['target_claim'] ?? null) ? $doc['target_claim'] : [];
+-                                        $transcription = is_array($doc['manual_transcription'] ?? null) ? $doc['manual_transcription'] : [];
+-                                        $docCode = trim((string)($claim['code'] ?? $transcription['code'] ?? ''));
+-                                        $docTitle = trim((string)($claim['title'] ?? $transcription['title'] ?? ''));
+-                                        $docGrade = trim((string)($claim['grade'] ?? $transcription['grade'] ?? ''));
+-                                        $docYear = trim((string)($claim['year'] ?? $transcription['academic_year'] ?? ''));
+-                                        $docSemester = trim((string)($claim['semester'] ?? $transcription['semester'] ?? ''));
+-                                        $docConfidence = $claim['confidence'] ?? null;
+-                                        $docStatus = (string)($doc['status'] ?? 'pending');
+-                                        $docBadge = in_array($docStatus, ['verified', 'rejected'], true) ? $docStatus : 'pending';
+-                                        $docLabel = $docStatus === 'verified' ? 'Verified' : ($docStatus === 'rejected' ? 'Rejected' : 'Pending verification');
+-                                        $transcriptionTerm = trim((string)($transcription['semester'] ?? '') . ' ' . (string)($transcription['academic_year'] ?? ''));
+-                                        ?>
+-                                        <article class="ev_card">
+-                                            <div class="ev_card_head">
+-                                                <div class="ev_card_title">
+-                                                    <span class="ev_card_eyebrow">Target subject evidence</span>
+-                                                    <h5><?= e($docCode ?: $group['subject_code']) ?><?= ($docTitle ?: $group['subject_name']) !== '' ? ' — ' . e($docTitle ?: $group['subject_name']) : '' ?></h5>
+-                                                    <small><?= e($doc['original_filename'] ?? 'Evidence document') ?></small>
+-                                                </div>
+-                                                <span class="ev_badge is-<?= e($docBadge) ?>"><?= e($docLabel) ?></span>
+-                                            </div>
+-                                            <dl class="ev_facts">
+-                                                <div class="ev_fact"><dt>Detected grade</dt><dd><?= e($docGrade !== '' ? $docGrade : 'Not detected') ?></dd></div>
+-                                                <div class="ev_fact"><dt>Academic year</dt><dd><?= e($docYear !== '' ? $docYear : 'Not detected') ?></dd></div>
+-                                                <div class="ev_fact"><dt>Semester</dt><dd><?= e($docSemester !== '' ? $docSemester : 'Not detected') ?></dd></div>
+-                                                <div class="ev_fact"><dt>OCR confidence</dt><dd><?= $docConfidence !== null && $docConfidence !== '' ? e((string)$docConfidence . '%') : 'Not available' ?></dd></div>
+-                                                <div class="ev_fact"><dt>Evidence status</dt><dd><?= e($docLabel) ?></dd></div>
+-                                            </dl>
+-                                            <?php if (!empty($claim['ambiguous'])): ?>
+-                                                <div class="ev_note is-warning"><strong>Ambiguous OCR record.</strong> Review the original document before recording a decision.</div>
+-                                            <?php endif; ?>
+-                                            <?php if ($transcription): ?>
+-                                                <div class="ev_note"><strong>Student transcription (unverified):</strong> <?= e((string)($transcription['code'] ?? '')) ?> — <?= e((string)($transcription['title'] ?? '')) ?> · Grade <?= e((string)($transcription['grade'] ?? '')) ?> · <?= e($transcriptionTerm !== '' ? $transcriptionTerm : 'Term not provided') ?>. This entry does not establish eligibility.</div>
+-                                            <?php endif; ?>
+-                                            <div class="ev_actions">
+-                                                <a class="ev_btn ev_btn_secondary" href="<?= e(url('/document.php?id=' . (int)$doc['document_id'])) ?>" target="_blank" rel="noopener">
+-                                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Original Document
+-                                                </a>
+-                                                <?php if ($docStatus !== 'verified'): ?>
+-                                                    <form method="post" action="view_petition.php?id=<?= (int)$id ?>">
+-                                                        <?= csrf_field() ?>
+-                                                        <input type="hidden" name="action" value="verify_document">
+-                                                        <input type="hidden" name="document_id" value="<?= (int)$doc['document_id'] ?>">
+-                                                        <input type="hidden" name="doc_status" value="verified">
+-                                                        <button type="submit" class="ev_btn ev_btn_success" title="Mark as Verified">
+-                                                            <i class="fa-solid fa-check" aria-hidden="true"></i> Verify
+-                                                        </button>
+-                                                    </form>
+-                                                <?php endif; ?>
+-                                                <?php if ($docStatus !== 'rejected'): ?>
+-                                                    <form method="post" action="view_petition.php?id=<?= (int)$id ?>">
+-                                                        <?= csrf_field() ?>
+-                                                        <input type="hidden" name="action" value="verify_document">
+-                                                        <input type="hidden" name="document_id" value="<?= (int)$doc['document_id'] ?>">
+-                                                        <input type="hidden" name="doc_status" value="rejected">
+-                                                        <button type="submit" class="ev_btn ev_btn_danger" title="Mark as Rejected">
+-                                                            <i class="fa-solid fa-xmark" aria-hidden="true"></i> Reject
+-                                                        </button>
+-                                                    </form>
+-                                                <?php endif; ?>
+-                                            </div>
+-                                        </article>
+-                                    <?php endforeach; ?>
+-                                <?php endif; ?>
+-                            </section>
+-
+-                            <?php if ($prereqDocs): ?>
+-                                <section class="ev_section">
+-                                    <div class="ev_section_head">
+-                                        <h4>Prerequisite Grade Evidence</h4>
+-                                        <span class="ev_section_hint"><?= count($prereqDocs) ?> required record<?= count($prereqDocs) === 1 ? '' : 's' ?></span>
+-                                    </div>
+-                                    <?php foreach ($prereqDocs as $proof): ?>
+-                                        <?php
+-                                        $claim = is_array($proof['claim'] ?? null) ? $proof['claim'] : [];
+-                                        $proofStatus = (string)($proof['verification_status'] ?? 'pending');
+-                                        $recordStatus = (string)($proof['record_status'] ?? '');
+-                                        $completion = (string)($proof['completion_status'] ?? '');
+-                                        $prereqBadge = in_array($proofStatus, ['verified', 'rejected'], true) ? $proofStatus : 'pending';
+-                                        $prereqLabel = $proofStatus === 'verified' ? 'Verified' : ($proofStatus === 'rejected' ? 'Rejected' : 'Pending verification');
+-                                        $prereqCode = trim((string)($proof['prerequisite_code'] ?? ''));
+-                                        $prereqTitle = trim((string)($proof['prerequisite_title'] ?? ''));
+-                                        $prereqGrade = trim((string)($claim['grade'] ?? ''));
+-                                        $prereqYear = trim((string)($claim['year'] ?? ''));
+-                                        $prereqSemester = trim((string)($claim['semester'] ?? ''));
+-                                        $prereqConfidence = $claim['confidence'] ?? null;
+-                                        $prereqFieldId = (int)$proof['proof_id'];
+-                                        ?>
+-                                        <article class="ev_card">
+-                                            <div class="ev_card_head">
+-                                                <div class="ev_card_title">
+-                                                    <span class="ev_card_eyebrow">Prerequisite evidence</span>
+-                                                    <h5><?= e($prereqCode !== '' ? $prereqCode : 'Prerequisite subject') ?><?= $prereqTitle !== '' ? ' — ' . e($prereqTitle) : '' ?></h5>
+-                                                    <small><?= e($proof['original_filename'] ?? 'Evidence document') ?></small>
+-                                                </div>
+-                                                <span class="ev_badge is-<?= e($prereqBadge) ?>"><?= e($prereqLabel) ?></span>
+-                                            </div>
+-                                            <dl class="ev_facts">
+-                                                <div class="ev_fact"><dt>Detected grade</dt><dd><?= e($prereqGrade !== '' ? $prereqGrade : 'Not detected') ?></dd></div>
+-                                                <div class="ev_fact"><dt>Academic year</dt><dd><?= e($prereqYear !== '' ? $prereqYear : 'Not detected') ?></dd></div>
+-                                                <div class="ev_fact"><dt>Semester</dt><dd><?= e($prereqSemester !== '' ? $prereqSemester : 'Not detected') ?></dd></div>
+-                                                <div class="ev_fact"><dt>OCR confidence</dt><dd><?= $prereqConfidence !== null && $prereqConfidence !== '' ? e((string)$prereqConfidence . '%') : 'Not available' ?></dd></div>
+-                                                <div class="ev_fact"><dt>Evidence status</dt><dd><?= e($prereqLabel) ?></dd></div>
+-                                                <div class="ev_fact"><dt>Academic outcome</dt><dd><?= e($recordStatus !== '' ? $recordStatus : 'Not linked') ?><?= $completion !== '' ? ' / ' . e($completion) : '' ?></dd></div>
+-                                            </dl>
+-                                            <div class="ev_actions">
+-                                                <a class="ev_btn ev_btn_secondary" href="<?= e(url('/department_head/prerequisite_evidence_file.php?proof_id=' . (int)$proof['proof_id'])) ?>" target="_blank" rel="noopener">
+-                                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> View Original Document
+-                                                </a>
+-                                            </div>
+-                                            <?php if ($proofStatus === 'pending'): ?>
+-                                                <form method="post" action="view_petition.php?id=<?= (int)$id ?>" class="ev_review_form" data-prereq-form>
+-                                                    <?= csrf_field() ?>
+-                                                    <input type="hidden" name="action" value="review_prerequisite_evidence">
+-                                                    <input type="hidden" name="proof_id" value="<?= (int)$proof['proof_id'] ?>">
+-                                                    <div class="ev_form_grid">
+-                                                        <div class="ev_field">
+-                                                            <label for="prereq-decision-<?= $prereqFieldId ?>">Decision</label>
+-                                                            <select id="prereq-decision-<?= $prereqFieldId ?>" name="decision" data-prereq-decision required>
+-                                                                <option value="">Select decision</option>
+-                                                                <option value="verified">Verify evidence</option>
+-                                                                <option value="rejected">Reject evidence</option>
+-                                                            </select>
+-                                                        </div>
+-                                                        <div class="ev_field">
+-                                                            <label for="prereq-outcome-<?= $prereqFieldId ?>">Verified outcome</label>
+-                                                            <select id="prereq-outcome-<?= $prereqFieldId ?>" name="completion_status" data-prereq-outcome disabled>
+-                                                                <option value="">Select for verification</option>
+-                                                                <option value="passed">Passed</option>
+-                                                                <option value="failed">Failed</option>
+-                                                                <option value="incomplete">Incomplete / INC</option>
+-                                                            </select>
+-                                                            <p class="ev_field_hint">Required when verifying the evidence.</p>
+-                                                        </div>
+-                                                    </div>
+-                                                    <div class="ev_field">
+-                                                        <label for="prereq-remarks-<?= $prereqFieldId ?>">Review notes</label>
+-                                                        <textarea id="prereq-remarks-<?= $prereqFieldId ?>" name="remarks" maxlength="2000" required placeholder="Record what the original document shows..."></textarea>
+-                                                    </div>
+-                                                    <div class="ev_form_actions">
+-                                                        <button type="submit" class="ev_btn ev_btn_primary">
+-                                                            <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Record Academic Review
+-                                                        </button>
+-                                                    </div>
+-                                                </form>
+-                                            <?php else: ?>
+-                                                <div class="ev_note"><strong>Academic review recorded.</strong> Evidence: <?= e($proofStatus) ?> · Academic record: <?= e($recordStatus !== '' ? $recordStatus : 'not linked') ?><?= $completion !== '' ? ' / ' . e($completion) : '' ?>.</div>
+-                                            <?php endif; ?>
+-                                        </article>
+-                                    <?php endforeach; ?>
+-                                </section>
+-                            <?php endif; ?>
+-                        </div>
+-                    </div>
+-                </div>
+-            <?php endforeach; ?>
+-
+             <!-- Department Head Decision Card -->
+             <div class="decision_card">
+                 <h3>Department Head Evaluation</h3>
+@@ -903,7 +674,6 @@
+     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
+     <script src="<?= e(url('/assets/js/student_dropdown.js')) ?>"></script>
+     <script src="<?= e(asset_url('/assets/js/approval_remarks.js')) ?>"></script>
+-    <script src="<?= e(asset_url('/assets/js/department_evidence_review.js')) ?>"></script>
+     <script src="<?= e(asset_url('/assets/js/paos.js')) ?>"></script>
+     <script>
+         (function () {

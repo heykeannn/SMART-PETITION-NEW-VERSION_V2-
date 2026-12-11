@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
-require_once __DIR__ . '/curriculum_management.php';
 
 function student_middle_name_supported(): bool {
     return (bool)query("SELECT 1 FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='students' AND COLUMN_NAME='middle_name'")->fetchColumn();
@@ -36,24 +35,7 @@ function update_student_settings(array $fields): void {
         $params[] = $actor['user_id'];
         query($sql . ' WHERE user_id=?', $params);
 
-        // Academic profile (curriculum/target preferences)
-        $curriculumId = isset($fields['curriculum_id']) && $fields['curriculum_id'] !== '' ? (int)$fields['curriculum_id'] : null;
-        $targetYear = isset($fields['target_year_level']) && $fields['target_year_level'] !== '' ? (int)$fields['target_year_level'] : null;
-        $targetSemester = isset($fields['target_semester']) && $fields['target_semester'] !== '' ? (string)$fields['target_semester'] : null;
-        if ($curriculumId !== null) {
-            $ok = query('SELECT 1 FROM curriculums WHERE curriculum_id=? AND program_id=? AND is_active=1', [$curriculumId, (int)$before['program_id']])->fetchColumn();
-            if (!$ok) throw new DomainException('Selected curriculum is not available for your program.');
-        }
-        if ($targetYear !== null && ($targetYear < 1 || $targetYear > 3)) throw new DomainException('Target petition year level must be First through Third Year.');
-        if ($targetSemester !== null && !in_array($targetSemester, ['1st Semester','2nd Semester'], true)) throw new DomainException('Target petition semester must be First or Second Semester.');
-        $existingProfile = query('SELECT profile_id FROM student_academic_profiles WHERE student_id=? FOR UPDATE', [(int)$before['student_id']])->fetch();
-        if ($existingProfile) {
-            query('UPDATE student_academic_profiles SET curriculum_id=?, target_petition_year_level=?, target_petition_semester=? WHERE student_id=?',
-                [$curriculumId, $targetYear, $targetSemester, (int)$before['student_id']]);
-        } else {
-            query('INSERT INTO student_academic_profiles (student_id, curriculum_id, target_petition_year_level, target_petition_semester) VALUES (?,?,?,?)',
-                [(int)$before['student_id'], $curriculumId, $targetYear, $targetSemester]);
-        }
+        // Student account edits leave academic profile preferences and assignments untouched.
         $changes = [];
         foreach (['first_name', 'last_name', 'year_level', ...($hasMiddle ? ['middle_name'] : [])] as $key) {
             $after = $key === 'year_level' ? $year : $names[$key];

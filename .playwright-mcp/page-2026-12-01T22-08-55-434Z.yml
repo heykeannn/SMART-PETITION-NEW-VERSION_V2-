@@ -1,0 +1,25 @@
+- generic [ref=f74e3]:
+  - img "evsulogo" [ref=f74e4]
+  - heading "Student Petition Portal" [level=2] [ref=f74e5]
+  - heading "Eastern Visayas State University" [level=4] [ref=f74e6]
+  - generic [ref=f74e7]:
+    - navigation "Student authentication" [ref=f74e8]:
+      - link "LOGIN" [ref=f74e9] [cursor=pointer]:
+        - /url: "?mode=login"
+      - link "SIGN UP" [ref=f74e10] [cursor=pointer]:
+        - /url: "?mode=signup"
+    - heading "Login" [level=2] [ref=f74e11]
+    - generic [ref=f74e12]:
+      - generic [ref=f74e13]: Student ID Number or Email
+      - textbox "Student ID Number or Email" [ref=f74e14]:
+        - /placeholder: Enter Student ID Number or Email
+      - generic [ref=f74e15]: Password
+      - generic [ref=f74e16]:
+        - textbox "Password" [ref=f74e17]:
+          - /placeholder: Enter Password
+        - button "Show password" [ref=f74e18] [cursor=pointer]
+      - link "Forgot Password?" [ref=f74e21] [cursor=pointer]:
+        - /url: /student/student_forgotpass.php
+      - button "LOGIN" [ref=f74e23] [cursor=pointer]
+  - link "⬅ Back to Homepage" [ref=f74e25] [cursor=pointer]:
+    - /url: /index.php

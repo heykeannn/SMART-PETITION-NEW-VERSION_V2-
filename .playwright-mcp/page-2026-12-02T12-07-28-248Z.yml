@@ -1,0 +1,161 @@
+- generic [ref=f11e2]:
+  - banner [ref=f11e4]:
+    - generic [ref=f11e5]:
+      - img "evsulogo" [ref=f11e6]
+      - paragraph [ref=f11e7]: Smart Petitioned Subject Management System
+    - generic [ref=f11e9]:
+      - strong [ref=f11e10]: Synthetic UI Tester
+      - button "Student account menu" [ref=f11e11] [cursor=pointer]
+  - generic [ref=f11e12]:
+    - complementary [ref=f11e13]:
+      - heading "STUDENT" [level=3] [ref=f11e15]
+      - navigation [ref=f11e16]:
+        - button "Dashboard" [ref=f11e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f11e20] [cursor=pointer]
+        - button "My Petition" [ref=f11e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f11e26] [cursor=pointer]
+    - main [ref=f11e29]:
+      - generic [ref=f11e30]:
+        - heading "Apply for Petition" [level=3] [ref=f11e31]
+        - paragraph [ref=f11e32]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+      - generic [ref=f11e35]:
+        - generic [ref=f11e36]:
+          - generic [ref=f11e37]:
+            - heading "Petition Information" [level=4] [ref=f11e38]
+            - generic [ref=f11e39]: Academic Year
+            - combobox "Academic Year" [ref=f11e40]:
+              - option "Choose an academic year"
+              - option "2025-2026" [selected]
+            - paragraph [ref=f11e41]: Semester
+            - generic [ref=f11e43] [cursor=pointer]:
+              - radio "2nd Semester" [checked] [ref=f11e44]
+              - generic [ref=f11e45]: 2nd Semester
+            - generic [ref=f11e46]: Subject to Petition
+            - combobox "Subject to Petition" [ref=f11e48]: SYN-UI-T200 — Synthetic Prerequisite Target
+            - paragraph [ref=f11e49]: Search subjects available to your registered program and selected academic year and semester.
+            - combobox [disabled] [aria-hidden] [ref=f11e50]
+          - generic [ref=f11e51]:
+            - heading "Academic Grade Evidence" [level=4] [ref=f11e52]
+            - generic [ref=f11e53] [cursor=pointer]:
+              - generic [ref=f11e57]: Upload your official grade record or screenshot
+              - generic [ref=f11e58]: PDF, JPG or PNG · up to 5 MB
+              - button "Upload your official grade record or screenshot PDF, JPG or PNG · up to 5 MB" [ref=f11e59]
+          - generic [ref=f11e60]:
+            - heading "Detected Academic Information" [level=4] [ref=f11e61]
+            - generic [ref=f11e62]:
+              - generic [ref=f11e63]:
+                - generic [ref=f11e64]:
+                  - term [ref=f11e65]: Subject code
+                  - definition [ref=f11e66]: SYN-UI-T200
+                - generic [ref=f11e67]:
+                  - term [ref=f11e68]: Subject title
+                  - definition [ref=f11e69]: Synthetic Prerequisite Target
+                - generic [ref=f11e70]:
+                  - term [ref=f11e71]: Grade
+                  - definition [ref=f11e72]: "2.00"
+                - generic [ref=f11e73]:
+                  - term [ref=f11e74]: Academic year
+                  - definition [ref=f11e75]: 2025-2026
+                - generic [ref=f11e76]:
+                  - term [ref=f11e77]: Semester
+                  - definition [ref=f11e78]: Second Semester
+                - generic [ref=f11e79]:
+                  - term [ref=f11e80]: Section
+                  - definition [ref=f11e81]: SYN-UI-A
+                - generic [ref=f11e82]:
+                  - term [ref=f11e83]: Academic program
+                  - definition [ref=f11e84]: Not available in this document
+                - generic [ref=f11e85]:
+                  - term [ref=f11e86]: OCR confidence
+                  - definition [ref=f11e87]: 94.3% (estimate)
+                - generic [ref=f11e88]:
+                  - term [ref=f11e89]: Academic review status
+                  - definition [ref=f11e90]: Awaiting authorized academic review
+              - paragraph [ref=f11e91]: OCR is a preliminary reading. It does not verify grades, completion, or equivalency.
+          - region "Prerequisite Grade Evidence" [ref=f11e92]:
+            - heading "Prerequisite Grade Evidence" [level=4] [ref=f11e93]
+            - generic [ref=f11e94]:
+              - article [ref=f11e95]:
+                - heading "SYN-UI-PR101 — Synthetic Prerequisite Alpha" [level=5] [ref=f11e96]
+                - paragraph [ref=f11e97]: Evidence submitted — pending academic verification.
+                - paragraph [ref=f11e98]: Detected prerequisite information
+                - generic [ref=f11e100]:
+                  - generic [ref=f11e101]:
+                    - term [ref=f11e102]: Subject code
+                    - definition [ref=f11e103]: SYN-UI-PR101
+                  - generic [ref=f11e104]:
+                    - term [ref=f11e105]: Subject title
+                    - definition [ref=f11e106]: Synthetic Prerequisite Alpha
+                  - generic [ref=f11e107]:
+                    - term [ref=f11e108]: Grade
+                    - definition [ref=f11e109]: "1.75"
+                  - generic [ref=f11e110]:
+                    - term [ref=f11e111]: Academic year
+                    - definition [ref=f11e112]: 2025-2026
+                  - generic [ref=f11e113]:
+                    - term [ref=f11e114]: Semester
+                    - definition [ref=f11e115]: Second Semester
+                  - generic [ref=f11e116]:
+                    - term [ref=f11e117]: Section
+                    - definition [ref=f11e118]: SYN-UI-A
+                  - generic [ref=f11e119]:
+                    - term [ref=f11e120]: Academic program
+                    - definition [ref=f11e121]: Not available in this document
+                  - generic [ref=f11e122]:
+                    - term [ref=f11e123]: OCR confidence
+                    - definition [ref=f11e124]: 94% (estimate)
+                - button "Submit Evidence for Review" [disabled] [ref=f11e125]
+              - article [ref=f11e126]:
+                - heading "SYN-UI-PR102 — Synthetic Prerequisite Beta" [level=5] [ref=f11e127]
+                - paragraph [ref=f11e128]: Evidence submitted — pending academic verification.
+                - paragraph [ref=f11e129]: Detected prerequisite information
+                - generic [ref=f11e131]:
+                  - generic [ref=f11e132]:
+                    - term [ref=f11e133]: Subject code
+                    - definition [ref=f11e134]: SYN-UI-PR102
+                  - generic [ref=f11e135]:
+                    - term [ref=f11e136]: Subject title
+                    - definition [ref=f11e137]: Synthetic Prerequisite Beta
+                  - generic [ref=f11e138]:
+                    - term [ref=f11e139]: Grade
+                    - definition [ref=f11e140]: "2.00"
+                  - generic [ref=f11e141]:
+                    - term [ref=f11e142]: Academic year
+                    - definition [ref=f11e143]: 2025-2026
+                  - generic [ref=f11e144]:
+                    - term [ref=f11e145]: Semester
+                    - definition [ref=f11e146]: Second Semester
+                  - generic [ref=f11e147]:
+                    - term [ref=f11e148]: Section
+                    - definition [ref=f11e149]: SYN-UI-A
+                  - generic [ref=f11e150]:
+                    - term [ref=f11e151]: Academic program
+                    - definition [ref=f11e152]: Not available in this document
+                  - generic [ref=f11e153]:
+                    - term [ref=f11e154]: OCR confidence
+                    - definition [ref=f11e155]: 94.4% (estimate)
+                - button "Submit Evidence for Review" [disabled] [ref=f11e156]
+            - button "Refresh status" [ref=f11e157] [cursor=pointer]
+          - generic [ref=f11e158]:
+            - heading "Final Submission" [level=4] [ref=f11e159]
+            - paragraph [ref=f11e160]: A required prerequisite or academic requirement is not yet verified. Review the subject guidance and submit official proof if needed.
+            - button "Submit Petition" [disabled] [ref=f11e161]
+        - complementary "Petition application guidance" [ref=f11e162]:
+          - generic [ref=f11e163]:
+            - heading "Individual Petitions" [level=4] [ref=f11e164]
+            - paragraph [ref=f11e165]: You may submit an individual petition. Petitions are grouped by subject and term, then reviewed through the existing staff and approval process.
+          - generic [ref=f11e166]:
+            - heading "Eligibility Requirements" [level=4] [ref=f11e167]
+            - list [ref=f11e168]:
+              - listitem [ref=f11e169]: Your selected subject must belong to your program and be available for petition in the selected term.
+              - listitem [ref=f11e170]: You must be enrolled for the term and submit while the petition window is open.
+              - listitem [ref=f11e171]: Applicable prerequisites and academic requirements must be satisfied and verified.
+              - listitem [ref=f11e172]: Eligibility is checked again when you submit.
+          - generic [ref=f11e173]:
+            - heading "Grade Evidence Upload" [level=4] [ref=f11e174]
+            - list [ref=f11e175]:
+              - listitem [ref=f11e176]: Open the official EVSU Student Portal, choose Grades, and capture the account name, profile area, academic program, term, and complete subject row.
+              - listitem [ref=f11e177]: On mobile, use the browser menu to enable Desktop site before opening Grades. Normal mobile view may hide descriptions behind horizontal scrolling.
+              - listitem [ref=f11e178]: Upload a full-screen or scrolling screenshot. Keep the selected subject code, description, and grade readable; do not crop the row manually.
+              - listitem [ref=f11e179]: "Accepted files: PDF, JPG, JPEG or PNG, up to 5 MB."
+              - listitem [ref=f11e180]: OCR is preliminary. A reviewer checks identity context and academic evidence; OCR does not verify a grade or approve a petition.

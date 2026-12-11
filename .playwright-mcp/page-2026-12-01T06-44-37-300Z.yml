@@ -1,0 +1,54 @@
+- generic [ref=f8e2]:
+  - banner [ref=f8e4]:
+    - generic [ref=f8e5]:
+      - img "evsulogo" [ref=f8e6]
+      - paragraph [ref=f8e7]: Smart Petitioned Subject Management System
+    - generic [ref=f8e9]:
+      - strong [ref=f8e10]: Synthetic Student
+      - button "Student account menu" [ref=f8e11] [cursor=pointer]
+  - generic [ref=f8e12]:
+    - complementary [ref=f8e13]:
+      - navigation [ref=f8e14]:
+        - button "Dashboard" [ref=f8e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f8e18] [cursor=pointer]
+        - button "My Petition" [ref=f8e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f8e24] [cursor=pointer]
+    - main [ref=f8e27]:
+      - generic [ref=f8e28]:
+        - heading "My Petitions" [level=3] [ref=f8e29]
+        - paragraph [ref=f8e30]: Manage your active subject petitions.
+      - generic [ref=f8e31]:
+        - generic [ref=f8e32]:
+          - textbox "Search reference or subject" [ref=f8e35]
+          - combobox [ref=f8e37] [cursor=pointer]:
+            - option "All status" [selected]
+            - option "Under Review"
+            - option "Approved"
+            - option "Pending"
+        - table [ref=f8e39]:
+          - rowgroup [ref=f8e40]:
+            - row [ref=f8e41]:
+              - columnheader "Reference" [ref=f8e42]
+              - columnheader "Subject" [ref=f8e43]
+              - columnheader "Petitioners" [ref=f8e44]
+              - columnheader "Instructor" [ref=f8e45]
+              - columnheader "Status" [ref=f8e46]
+              - columnheader "Action" [ref=f8e47]
+          - rowgroup [ref=f8e48]:
+            - row [ref=f8e49]:
+              - cell "EVSU-P-2FBF37FB183A" [ref=f8e50]
+              - cell "IT 200 Synthetic no-prerequisite target" [ref=f8e51]:
+                - generic [ref=f8e52]: IT 200
+                - generic [ref=f8e53]: Synthetic no-prerequisite target
+              - cell "1" [ref=f8e54]
+              - cell "Not yet assigned" [ref=f8e55]
+              - cell "PENDING" [ref=f8e56]
+              - cell [ref=f8e59]:
+                - link "Open" [ref=f8e60] [cursor=pointer]:
+                  - /url: view_petition.php?id=22
+        - generic [ref=f8e61]:
+          - generic [ref=f8e62]: Showing 1 of 1 petition group(s)
+          - generic [ref=f8e63]:
+            - button [disabled] [ref=f8e64]
+            - generic [ref=f8e66]: 1 / 1
+            - button [disabled] [ref=f8e67]

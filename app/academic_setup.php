@@ -70,12 +70,12 @@ function notify_pending_enrollment(int $studentId): void {
     $student = enrollment_student_context($studentId);
     if (!$student) return;
     $name = trim($student['first_name'] . ' ' . $student['last_name']);
-    $registeredAt = gmdate('M j, Y g:i A', strtotime((string)$student['created_at']));
+    $registeredAt = app_display_datetime((string)$student['created_at']);
     $message = "Student {$name} ({$student['student_number']}) has registered and requires enrollment verification.\n\n"
         . "Email: {$student['email']}\n"
         . "Program: {$student['program_code']} — {$student['program_name']}\n"
         . "Declared year level: {$student['year_level']}\n"
-        . "Registered: {$registeredAt} UTC\n\n"
+        . "Registered: {$registeredAt}\n\n"
         . "Review and verify this student's enrollment in Management > Academic Setup.";
     $eventKey = 'enrollment-pending-' . $studentId;
     foreach (query("SELECT user_id FROM users WHERE role='superadmin' AND is_active=1")->fetchAll() as $admin) {
@@ -110,13 +110,9 @@ function notify_enrollment_verified(int $studentId, int $semesterId): void {
 }
 
 function academic_datetime(string $value, string $label): string {
-    $date = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $value, new DateTimeZone('UTC'));
-    $errors = DateTimeImmutable::getLastErrors();
-    if (!$date || ($errors !== false && ($errors['warning_count'] || $errors['error_count']))
-        || $date->format('Y-m-d\TH:i') !== $value) {
-        throw new DomainException("Enter a valid {$label} date and time.");
-    }
-    return $date->format('Y-m-d H:i:s');
+    $utcValue = app_local_datetime_to_utc($value);
+    if ($utcValue === null) throw new DomainException("Enter a valid {$label} date and time.");
+    return $utcValue;
 }
 
 function enrollment_semester(string $value): array {

@@ -1,0 +1,155 @@
+- generic [ref=f4e1]:
+  - generic [ref=f4e2]:
+    - banner [ref=f4e4]:
+      - generic [ref=f4e5]:
+        - img "evsulogo" [ref=f4e6]
+        - paragraph [ref=f4e7]: Smart Petitioned Subject Management System
+      - generic [ref=f4e9]:
+        - strong [ref=f4e10]: Other Petitioner
+        - button "Student account menu" [ref=f4e11] [cursor=pointer]
+    - generic [ref=f4e12]:
+      - complementary [ref=f4e13]:
+        - navigation [ref=f4e14]:
+          - button "Dashboard" [ref=f4e15] [cursor=pointer]
+          - button "Apply for Petition" [ref=f4e18] [cursor=pointer]
+          - button "My Petition" [ref=f4e21] [cursor=pointer]
+          - button "Payment Assessment" [ref=f4e24] [cursor=pointer]
+      - main [ref=f4e27]:
+        - generic [ref=f4e28]:
+          - heading "Payment Assessment" [level=3] [ref=f4e29]
+          - paragraph [ref=f4e30]: Fees computed and confirmed by the Accounting Office.
+        - generic [ref=f4e31]:
+          - generic [ref=f4e32]:
+            - generic [ref=f4e33]:
+              - heading "Assessed Petitions" [level=4] [ref=f4e34]
+              - paragraph [ref=f4e35]: Issued assessments and verified payment balances
+            - generic [ref=f4e36]:
+              - generic [ref=f4e37]: OUTSTANDING
+              - generic [ref=f4e38]: ₱5,532.16
+          - status [ref=f4e39]: MAYA SANDBOX · Test mode only. No real money will be charged.
+          - table [ref=f4e41]:
+            - rowgroup [ref=f4e42]:
+              - row [ref=f4e43]:
+                - columnheader "Reference" [ref=f4e44]
+                - columnheader "Subject" [ref=f4e45]
+                - columnheader "Instructor / Term" [ref=f4e46]
+                - columnheader "Students Sharing" [ref=f4e47]
+                - columnheader "Total Compensation" [ref=f4e48]
+                - columnheader "My Share" [ref=f4e49]
+                - columnheader "Status" [ref=f4e50]
+                - columnheader "Actions" [ref=f4e51]
+            - rowgroup [ref=f4e52]:
+              - row [ref=f4e53]:
+                - cell "EVSU-G-5555FD34D666" [ref=f4e54]
+                - cell "SYN 2048 Synthetic Simplified No Prerequisites" [ref=f4e55]:
+                  - generic [ref=f4e56]: SYN 2048
+                  - generic [ref=f4e57]: Synthetic Simplified No Prerequisites
+                - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f4e58]: Not yet assigned2023-2024 2nd Semester
+                - cell "—" [ref=f4e59]
+                - cell "₱1,383.04" [ref=f4e60]
+                - cell "₱1,383.04" [ref=f4e61]
+                - cell "PAID" [ref=f4e62]
+                - cell [ref=f4e65]:
+                  - generic [ref=f4e66]:
+                    - link "View Receipt" [ref=f4e67] [cursor=pointer]:
+                      - /url: /student/payment_receipt.php?payment_id=65
+                    - link "View Slip" [ref=f4e69] [cursor=pointer]:
+                      - /url: download_assessment.php?id=38
+              - row [ref=f4e71]:
+                - cell "EVSU-G-06C26E46AFA9" [ref=f4e72]
+                - cell "SYN 2046 Synthetic Networking Target" [ref=f4e73]:
+                  - generic [ref=f4e74]: SYN 2046
+                  - generic [ref=f4e75]: Synthetic Networking Target
+                - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f4e76]: Not yet assigned2023-2024 2nd Semester
+                - cell "—" [ref=f4e77]
+                - cell "₱1,383.04" [ref=f4e78]
+                - cell "₱1,383.04" [ref=f4e79]
+                - cell "UNPAID" [ref=f4e80]
+                - cell [ref=f4e83]:
+                  - generic [ref=f4e84]:
+                    - button "Pay Now" [ref=f4e85]
+                    - link "View Slip" [ref=f4e87] [cursor=pointer]:
+                      - /url: download_assessment.php?id=29
+              - row [ref=f4e89]:
+                - cell "EVSU-G-E4F39BD4A943" [ref=f4e90]
+                - cell "SYN 207 Synthetic Networking Target" [ref=f4e91]:
+                  - generic [ref=f4e92]: SYN 207
+                  - generic [ref=f4e93]: Synthetic Networking Target
+                - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f4e94]: Not yet assigned2023-2024 2nd Semester
+                - cell "—" [ref=f4e95]
+                - cell "₱1,383.04" [ref=f4e96]
+                - cell "₱1,383.04" [ref=f4e97]
+                - cell "UNPAID" [ref=f4e98]
+                - cell [ref=f4e101]:
+                  - generic [ref=f4e102]:
+                    - button "Pay Now" [ref=f4e103]
+                    - link "View Slip" [ref=f4e105] [cursor=pointer]:
+                      - /url: download_assessment.php?id=28
+              - row [ref=f4e107]:
+                - cell "EVSU-G-06A8BB664653" [ref=f4e108]
+                - cell "CCNA 323 Connecting Networks" [ref=f4e109]:
+                  - generic [ref=f4e110]: CCNA 323
+                  - generic [ref=f4e111]: Connecting Networks
+                - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f4e112]: Not yet assigned2023-2024 2nd Semester
+                - cell "—" [ref=f4e113]
+                - cell "₱1,383.04" [ref=f4e114]
+                - cell "₱1,383.04" [ref=f4e115]
+                - cell "PAID" [ref=f4e116]
+                - cell [ref=f4e119]:
+                  - generic [ref=f4e120]:
+                    - link "View Receipt" [ref=f4e121] [cursor=pointer]:
+                      - /url: /student/payment_receipt.php?payment_id=48
+                    - link "View Slip" [ref=f4e123] [cursor=pointer]:
+                      - /url: download_assessment.php?id=27
+              - row [ref=f4e125]:
+                - cell "EVSU-G-84ED876FE688" [ref=f4e126]
+                - cell "SYN 105 Synthetic Sequence No Prerequisites" [ref=f4e127]:
+                  - generic [ref=f4e128]: SYN 105
+                  - generic [ref=f4e129]: Synthetic Sequence No Prerequisites
+                - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f4e130]: Not yet assigned2023-2024 2nd Semester
+                - cell "—" [ref=f4e131]
+                - cell "₱1,383.04" [ref=f4e132]
+                - cell "₱1,383.04" [ref=f4e133]
+                - cell "UNPAID" [ref=f4e134]
+                - cell [ref=f4e137]:
+                  - generic [ref=f4e138]:
+                    - button "Pay Now" [ref=f4e139]
+                    - link "View Slip" [ref=f4e141] [cursor=pointer]:
+                      - /url: download_assessment.php?id=26
+              - row [ref=f4e143]:
+                - cell "EVSU-G-587423D595BB" [ref=f4e144]
+                - cell "SYN 102 Synthetic No Prerequisites" [ref=f4e145]:
+                  - generic [ref=f4e146]: SYN 102
+                  - generic [ref=f4e147]: Synthetic No Prerequisites
+                - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f4e148]: Not yet assigned2023-2024 2nd Semester
+                - cell "—" [ref=f4e149]
+                - cell "₱1,383.04" [ref=f4e150]
+                - cell "₱1,383.04" [ref=f4e151]
+                - cell "UNPAID" [ref=f4e152]
+                - cell [ref=f4e155]:
+                  - generic [ref=f4e156]:
+                    - button "Pay Now" [ref=f4e157]
+                    - link "View Slip" [ref=f4e159] [cursor=pointer]:
+                      - /url: download_assessment.php?id=25
+  - dialog "Confirm Maya sandbox payment" [ref=f4e161]:
+    - generic [ref=f4e162]:
+      - heading "Confirm Maya sandbox payment" [level=2] [ref=f4e163]
+      - paragraph [ref=f4e164]: "TEST MODE: No real money will be charged."
+      - generic [ref=f4e165]:
+        - term [ref=f4e166]: Petition reference
+        - definition [ref=f4e167]: EVSU-G-06C26E46AFA9
+        - term [ref=f4e168]: Subject
+        - definition [ref=f4e169]: SYN 2046 — Synthetic Networking Target
+        - term [ref=f4e170]: Student's assessed share
+        - definition [ref=f4e171]: ₱1,383.04
+        - term [ref=f4e172]: Verified outstanding balance
+        - definition [ref=f4e173]: ₱1,383.04
+        - term [ref=f4e174]: Provider
+        - definition [ref=f4e175]: Maya Checkout Sandbox
+        - term [ref=f4e176]: Checkout
+        - definition [ref=f4e177]: Maya hosted sandbox checkout
+        - term [ref=f4e178]: Total amount payable
+        - definition [ref=f4e179]: ₱1,383.04
+      - generic [ref=f4e180]:
+        - button "Cancel" [active] [ref=f4e181] [cursor=pointer]
+        - button "Continue to Maya Sandbox" [ref=f4e182]

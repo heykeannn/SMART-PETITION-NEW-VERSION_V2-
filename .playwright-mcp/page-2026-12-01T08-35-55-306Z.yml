@@ -1,0 +1,67 @@
+- generic [ref=f11e2]:
+  - banner [ref=f11e4]:
+    - generic [ref=f11e5]:
+      - img "evsulogo" [ref=f11e6]
+      - paragraph [ref=f11e7]: Smart Petitioned Subject Management System
+    - generic [ref=f11e9]:
+      - strong [ref=f11e10]: Synthetic Student
+      - button "Student account menu" [ref=f11e11] [cursor=pointer]
+  - generic [ref=f11e12]:
+    - complementary [ref=f11e13]:
+      - navigation [ref=f11e14]:
+        - button "Dashboard" [ref=f11e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f11e18] [cursor=pointer]
+        - button "My Petition" [ref=f11e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f11e24] [cursor=pointer]
+    - main [ref=f11e27]:
+      - generic [ref=f11e28]:
+        - heading "Apply for Petition" [level=3] [ref=f11e29]
+        - paragraph [ref=f11e30]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+        - paragraph [ref=f11e31]:
+          - text: "Target: Second Year · 1st Semester ·"
+          - link "Change in Student Settings" [ref=f11e32] [cursor=pointer]:
+            - /url: /student/student_settings.php
+        - paragraph [ref=f11e33]: "Eligible to submit: 2 subject(s) have passed verified identity, prerequisite, and applicable requirement checks. Preparation-only subjects remain blocked from final submission."
+        - region "Academic eligibility review" [ref=f11e34]:
+          - strong [ref=f11e35]: Subjects needing academic review
+          - list [ref=f11e36]:
+            - listitem [ref=f11e37]:
+              - strong [ref=f11e38]: IT 203
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 209: A verified academic record reports failure.."
+            - listitem [ref=f11e39]:
+              - strong [ref=f11e40]: IT 205
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 104: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f11e41]:
+              - strong [ref=f11e42]: IT 208
+              - text: ": Prerequisite information for this subject has not been academically verified."
+          - paragraph [ref=f11e43]: Upload official academic proof for the exact prerequisite subject when evidence is missing. Pending or rejected evidence does not make a subject eligible; an authorized reviewer must verify the academic outcome.
+      - generic [ref=f11e46]:
+        - generic [ref=f11e47]:
+          - generic "Application progress" [ref=f11e48]: Step 1 of 5
+          - region "Step 1 — Petition Information" [ref=f11e51]:
+            - heading "Step 1 — Petition Information" [level=4] [ref=f11e52]
+            - paragraph [ref=f11e53]: Select the academic year, semester, and subject you want to petition.
+            - generic [ref=f11e54]: Academic Year
+            - combobox "Academic Year" [ref=f11e55]:
+              - option "Choose an academic year" [selected]
+              - option "2098-2099"
+            - paragraph [ref=f11e56]: Semester
+            - generic [ref=f11e57]: Subject to Petition
+            - combobox "Subject to Petition" [disabled] [ref=f11e58] [cursor=pointer]:
+              - option "Choose a subject" [selected]
+              - option "IT 200 - Synthetic no-prerequisite target — Eligible to submit"
+              - option "IT 202 - Synthetic multiple-prerequisite target — Eligible to submit"
+              - option "IT 208 - Synthetic unverified target — Preparation only; review required"
+          - button "Continue" [ref=f11e60] [cursor=pointer]
+        - generic [ref=f11e61]:
+          - generic [ref=f11e62]:
+            - heading "Individual Petitions" [level=4] [ref=f11e63]
+            - paragraph [ref=f11e64]: Eligible students may submit a petition individually. There is no minimum group size for review or approval. Petitions are grouped by subject and academic term and remain subject to staff eligibility review and the normal approval process.
+          - generic [ref=f11e65]:
+            - heading "Eligibility Requirements" [level=4] [ref=f11e66]
+            - list [ref=f11e67]:
+              - listitem [ref=f11e68]: Subject must match your verified program and saved target year level and semester.
+              - listitem [ref=f11e69]: Subject must be within the First–Third Year, First or Second Semester petition scope.
+              - listitem [ref=f11e70]: Subject is not offered in the current term's regular block.
+              - listitem [ref=f11e71]: Provide supporting records appropriate to your petition reason; prerequisite evidence is reviewed separately.
+              - listitem [ref=f11e72]: Student must be officially enrolled for the term.

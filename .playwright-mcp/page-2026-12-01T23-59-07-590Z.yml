@@ -1,0 +1,11 @@
+- generic [ref=f1e3]:
+  - img "EVSU logo" [ref=f1e4]
+  - heading "Forgot Password" [level=2] [ref=f1e5]
+  - heading "Student Password Recovery" [level=4] [ref=f1e6]
+  - generic [ref=f1e8]:
+    - paragraph [ref=f1e9]: Enter your registered student email to request a verification code.
+    - generic [ref=f1e10]: EVSU Email Address
+    - textbox "EVSU Email Address" [ref=f1e11]
+    - button "Send OTP" [ref=f1e13] [cursor=pointer]
+  - link "Back to Student Login" [ref=f1e15] [cursor=pointer]:
+    - /url: /student/student_login.php

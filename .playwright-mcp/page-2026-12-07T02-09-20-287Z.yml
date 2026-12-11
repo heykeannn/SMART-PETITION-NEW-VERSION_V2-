@@ -1,0 +1,38 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - img "evsulogo" [ref=f5e6]
+      - paragraph [ref=f5e7]: Smart Petitioned Subject Management System
+    - generic [ref=f5e9]:
+      - strong [ref=f5e10]: Kean Andre Maglasang
+      - button "Student account menu" [ref=f5e11] [cursor=pointer]
+  - generic [ref=f5e12]:
+    - complementary [ref=f5e13]:
+      - heading "STUDENT" [level=3] [ref=f5e15]
+      - navigation [ref=f5e16]:
+        - button "Dashboard" [ref=f5e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f5e20] [cursor=pointer]
+        - button "My Petition" [ref=f5e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f5e26] [cursor=pointer]
+    - main [ref=f5e29]:
+      - generic [ref=f5e31]:
+        - generic [ref=f5e32]:
+          - heading "Welcome, Kean Andre Maglasang" [level=3] [ref=f5e33]
+          - paragraph [ref=f5e34]: Bachelor of Science in Information Technology / Year 2
+          - paragraph [ref=f5e35]: "Student ID: DEMO-STU-001"
+        - generic [ref=f5e36]:
+          - generic [ref=f5e38]:
+            - paragraph [ref=f5e39]: MY PETITIONS
+            - heading "4" [level=3] [ref=f5e40]
+          - generic [ref=f5e45]:
+            - paragraph [ref=f5e46]: APPROVED
+            - heading "1" [level=3] [ref=f5e47]
+          - generic [ref=f5e52]:
+            - paragraph [ref=f5e53]: AMOUNT PAYABLE
+            - heading "₱0.00" [level=3] [ref=f5e54]
+        - region "Enrollment verification status" [ref=f5e57]:
+          - generic [ref=f5e60]:
+            - strong [ref=f5e61]: "Enrollment Verification: Verified"
+            - paragraph [ref=f5e62]: Your academic enrollment is verified. Browse available petition offerings across year levels and academic terms in Apply for Petition.
+            - paragraph [ref=f5e63]: "Verified terms: DEMO-2026-2027 — 1st Semester, 2025-2026 — 2nd Semester, 2025-2026 — Summer Class (S) and 7 more"
+          - button "Dismiss enrollment verification notification" [ref=f5e64] [cursor=pointer]

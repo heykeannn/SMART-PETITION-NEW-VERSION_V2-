@@ -1,0 +1,72 @@
+- generic [ref=f7e2]:
+  - banner [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - img "evsulogo" [ref=f7e6]
+      - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+    - generic [ref=f7e9]:
+      - strong [ref=f7e10]: Synthetic Student
+      - button "Student account menu" [ref=f7e11] [cursor=pointer]
+  - generic [ref=f7e12]:
+    - complementary [ref=f7e13]:
+      - navigation [ref=f7e14]:
+        - button "Dashboard" [ref=f7e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f7e18] [cursor=pointer]
+        - button "My Petition" [ref=f7e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f7e24] [cursor=pointer]
+    - main [ref=f7e27]:
+      - status [ref=f7e28]: Prerequisite evidence was submitted for authorized review. Your application details are saved in this session; submission remains unavailable until eligibility is verified.
+      - generic [ref=f7e29]:
+        - heading "Apply for Petition" [level=3] [ref=f7e30]
+        - paragraph [ref=f7e31]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+        - paragraph [ref=f7e32]:
+          - text: "Target: Second Year · 1st Semester ·"
+          - link "Change in Student Settings" [ref=f7e33] [cursor=pointer]:
+            - /url: /student/student_settings.php
+        - paragraph [ref=f7e34]: "Eligible to submit: 2 subject(s) have passed verified identity, prerequisite, and applicable requirement checks. Preparation-only subjects remain blocked from final submission."
+        - region "Academic eligibility review" [ref=f7e35]:
+          - strong [ref=f7e36]: Subjects needing academic review
+          - list [ref=f7e37]:
+            - listitem [ref=f7e38]:
+              - strong [ref=f7e39]: IT 201
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 143: This prerequisite code has multiple curriculum-specific identities in the program and requires administrator resolution.."
+            - listitem [ref=f7e40]:
+              - strong [ref=f7e41]: IT 202
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 143: This prerequisite code has multiple curriculum-specific identities in the program and requires administrator resolution.; IT 102: A verified academic record reports failure.."
+            - listitem [ref=f7e42]:
+              - strong [ref=f7e43]: IT 203
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 102: A verified academic record reports failure.."
+            - listitem [ref=f7e44]:
+              - strong [ref=f7e45]: IT 204
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 103: The subject is incomplete (including INC) and does not count as completed.."
+            - listitem [ref=f7e46]:
+              - strong [ref=f7e47]: IT 208
+              - text: ": Prerequisite information for this subject has not been academically verified."
+            - listitem [ref=f7e48]:
+              - strong [ref=f7e49]: TEST-T5
+              - text: ": The curriculum-specific subject identity has not been academically verified. A curriculum source note has unresolved academic meaning; an authorized reviewer must determine which subjects it applies to. Prerequisite information for this subject has not been academically verified."
+          - paragraph [ref=f7e50]: Upload official academic proof for the exact prerequisite subject when evidence is missing. Pending or rejected evidence does not make a subject eligible; an authorized reviewer must verify the academic outcome.
+      - generic [ref=f7e53]:
+        - generic [ref=f7e54]:
+          - generic "Application progress" [ref=f7e55]: Step 4 of 5
+          - region "Step 4 — Prerequisite Review & Evidence" [ref=f7e58]:
+            - heading "Step 4 — Prerequisite Review & Evidence" [level=4] [ref=f7e59]
+            - paragraph [ref=f7e60]: "Verified prerequisites for the selected subject:"
+            - list [ref=f7e61]:
+              - listitem [ref=f7e62]: IT 102 — Synthetic prerequisite 2 — Verified failed; does not satisfy this prerequisite — A verified academic record reports failure.
+            - paragraph [ref=f7e63]: Preparation only — final submission is blocked until reviewed requirements are resolved. One or more required prerequisites are not verified as passed.
+            - generic [ref=f7e64]: Provide EVSU Student Portal grade screenshots or official academic records for each listed prerequisite. Evidence is reviewed separately and does not count as passed until an authorized reviewer verifies the academic outcome.
+          - generic [ref=f7e65]:
+            - button "Back" [ref=f7e66] [cursor=pointer]
+            - button "Continue" [ref=f7e67] [cursor=pointer]
+        - generic [ref=f7e68]:
+          - generic [ref=f7e69]:
+            - heading "Individual Petitions" [level=4] [ref=f7e70]
+            - paragraph [ref=f7e71]: Eligible students may submit a petition individually. There is no minimum group size for review or approval. Petitions are grouped by subject and academic term and remain subject to staff eligibility review and the normal approval process.
+          - generic [ref=f7e72]:
+            - heading "Eligibility Requirements" [level=4] [ref=f7e73]
+            - list [ref=f7e74]:
+              - listitem [ref=f7e75]: Subject must match your verified program and saved target year level and semester.
+              - listitem [ref=f7e76]: Subject must be within the First–Third Year, First or Second Semester petition scope.
+              - listitem [ref=f7e77]: Subject is not offered in the current term's regular block.
+              - listitem [ref=f7e78]: Provide supporting records appropriate to your petition reason; prerequisite evidence is reviewed separately.
+              - listitem [ref=f7e79]: Student must be officially enrolled for the term.

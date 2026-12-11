@@ -1,0 +1,353 @@
+- generic [ref=f8e2]:
+  - banner [ref=f8e4]:
+    - generic [ref=f8e5]:
+      - img "evsulogo" [ref=f8e6]
+      - paragraph [ref=f8e7]: Smart Petitioned Subject Management System
+    - generic [ref=f8e11] [cursor=pointer]:
+      - paragraph [ref=f8e12]: Synthetic Curriculum Admin
+      - generic [ref=f8e13]: ⌄
+  - generic [ref=f8e14]:
+    - complementary [ref=f8e15]:
+      - heading "SUPER ADMIN" [level=3] [ref=f8e17]
+      - navigation "Super Admin navigation" [ref=f8e18]:
+        - link "Dashboard" [ref=f8e19] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f8e22] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f8e25] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Curriculum & Prerequisites" [ref=f8e28] [cursor=pointer]:
+          - /url: /superadmin/curriculum_management.php
+        - link "Workflow Monitoring" [ref=f8e31] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f8e34] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f8e37] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f8e40] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f8e43] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f8e46]:
+      - generic [ref=f8e47]:
+        - status [ref=f8e48]: Prerequisites saved.
+        - generic [ref=f8e49]:
+          - heading "Curriculum & Prerequisites" [level=3] [ref=f8e50]
+          - paragraph [ref=f8e51]: Review subject prerequisites first. Curriculum setup, document import, and advanced controls remain available below.
+        - navigation "Curriculum sections" [ref=f8e52]:
+          - link "Prerequisite Subjects" [ref=f8e53] [cursor=pointer]:
+            - /url: "?tab=prerequisites&curriculum_id=2"
+          - link "Curriculums" [ref=f8e54] [cursor=pointer]:
+            - /url: "?tab=curriculums"
+          - link "Subject Mappings" [ref=f8e55] [cursor=pointer]:
+            - /url: "?tab=subjects&curriculum_id=2"
+          - link "Document Import" [ref=f8e56] [cursor=pointer]:
+            - /url: "?tab=import"
+        - generic [ref=f8e58]:
+          - heading "Subject Prerequisite Review" [level=3] [ref=f8e59]
+          - paragraph [ref=f8e60]: Prerequisites are tied to the selected curriculum version. Unreviewed relationships remain unverified until an authorized Super Admin confirms the source.
+        - generic [ref=f8e61]:
+          - generic [ref=f8e62]:
+            - text: Academic Program
+            - combobox "Academic Program" [ref=f8e63]:
+              - option "All programs" [selected]
+              - option "P5411 — Synthetic BSIT Validation"
+          - generic [ref=f8e64]:
+            - text: Curriculum
+            - combobox "Curriculum" [ref=f8e65]:
+              - option "P5411 — Phase 5.4.2 Readiness Display · Synthetic · 2098-2099"
+              - option "P5411 — Synthetic BSIT Curriculum · A · 2025-2026" [selected]
+              - option "P5411 — Synthetic BSIT Curriculum · B · 2026-2027"
+          - generic [ref=f8e66]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f8e67]
+        - table [ref=f8e69]:
+          - rowgroup [ref=f8e70]:
+            - row [ref=f8e71]:
+              - columnheader "Subject Code" [ref=f8e72]
+              - columnheader "Subject Title" [ref=f8e73]
+              - columnheader "Required Prerequisites" [ref=f8e74]
+              - columnheader "Verification Status" [ref=f8e75]
+              - columnheader "Special Requirements" [ref=f8e76]
+              - columnheader "Actions" [ref=f8e77]
+          - rowgroup [ref=f8e78]:
+            - row [ref=f8e79]:
+              - cell [ref=f8e80]:
+                - strong [ref=f8e81]: IT 143
+              - cell "Synthetic prerequisite 1" [ref=f8e82]
+              - cell "No relationships recorded" [ref=f8e83]
+              - cell "Needs Review" [ref=f8e84]
+              - cell "None recorded" [ref=f8e86]
+              - cell [ref=f8e87]:
+                - link "Edit prerequisites" [ref=f8e88] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=53#prerequisite-editor"
+            - row [ref=f8e89]:
+              - cell [ref=f8e90]:
+                - strong [ref=f8e91]: IT 102
+              - cell "Synthetic prerequisite 2" [ref=f8e92]
+              - cell "None confirmed" [ref=f8e93]
+              - cell "Verified — No Prerequisites" [ref=f8e94]
+              - cell "None recorded" [ref=f8e96]
+              - cell [ref=f8e97]:
+                - link "Edit prerequisites" [ref=f8e98] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=54#prerequisite-editor"
+            - row [ref=f8e99]:
+              - cell [ref=f8e100]:
+                - strong [ref=f8e101]: IT 103
+              - cell "Synthetic prerequisite 3" [ref=f8e102]
+              - cell "None confirmed" [ref=f8e103]
+              - cell "Verified — No Prerequisites" [ref=f8e104]
+              - cell "None recorded" [ref=f8e106]
+              - cell [ref=f8e107]:
+                - link "Edit prerequisites" [ref=f8e108] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=55#prerequisite-editor"
+            - row [ref=f8e109]:
+              - cell [ref=f8e110]:
+                - strong [ref=f8e111]: IT 104
+              - cell "Synthetic CACR prerequisite" [ref=f8e112]
+              - cell "None confirmed" [ref=f8e113]
+              - cell "Verified — No Prerequisites" [ref=f8e114]
+              - cell "None recorded" [ref=f8e116]
+              - cell [ref=f8e117]:
+                - link "Edit prerequisites" [ref=f8e118] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=56#prerequisite-editor"
+            - row [ref=f8e119]:
+              - cell [ref=f8e120]:
+                - strong [ref=f8e121]: IT 200
+              - cell "Synthetic no-prerequisite target" [ref=f8e122]
+              - cell "None confirmed" [ref=f8e123]
+              - cell "Verified — No Prerequisites" [ref=f8e124]
+              - cell "None recorded" [ref=f8e126]
+              - cell [ref=f8e127]:
+                - link "Edit prerequisites" [ref=f8e128] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=60#prerequisite-editor"
+            - row [ref=f8e129]:
+              - cell [ref=f8e130]:
+                - strong [ref=f8e131]: IT 201
+              - cell "Synthetic single-prerequisite target" [ref=f8e132]
+              - cell [ref=f8e133]:
+                - list [ref=f8e134]:
+                  - listitem [ref=f8e135]: —
+              - cell "Verified — With Prerequisites" [ref=f8e136]
+              - cell "None recorded" [ref=f8e138]
+              - cell [ref=f8e139]:
+                - link "Edit prerequisites" [ref=f8e140] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=61#prerequisite-editor"
+            - row [ref=f8e141]:
+              - cell [ref=f8e142]:
+                - strong [ref=f8e143]: IT 202
+              - cell "Synthetic multiple-prerequisite target" [ref=f8e144]
+              - cell [ref=f8e145]:
+                - list [ref=f8e146]:
+                  - listitem [ref=f8e147]: —
+                  - listitem [ref=f8e148]: —
+              - cell "Verified — With Prerequisites" [ref=f8e149]
+              - cell "None recorded" [ref=f8e151]
+              - cell [ref=f8e152]:
+                - link "Edit prerequisites" [ref=f8e153] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=62#prerequisite-editor"
+            - row [ref=f8e154]:
+              - cell [ref=f8e155]:
+                - strong [ref=f8e156]: IT 203
+              - cell "Synthetic failed target" [ref=f8e157]
+              - cell [ref=f8e158]:
+                - list [ref=f8e159]:
+                  - listitem [ref=f8e160]: —
+              - cell "Verified — With Prerequisites" [ref=f8e161]
+              - cell "None recorded" [ref=f8e163]
+              - cell [ref=f8e164]:
+                - link "Edit prerequisites" [ref=f8e165] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=63#prerequisite-editor"
+            - row [ref=f8e166]:
+              - cell [ref=f8e167]:
+                - strong [ref=f8e168]: IT 204
+              - cell "Synthetic INC target" [ref=f8e169]
+              - cell [ref=f8e170]:
+                - list [ref=f8e171]:
+                  - listitem [ref=f8e172]: —
+              - cell "Verified — With Prerequisites" [ref=f8e173]
+              - cell "None recorded" [ref=f8e175]
+              - cell [ref=f8e176]:
+                - link "Edit prerequisites" [ref=f8e177] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=64#prerequisite-editor"
+            - row [ref=f8e178]:
+              - cell [ref=f8e179]:
+                - strong [ref=f8e180]: IT 205
+              - cell "Synthetic missing target" [ref=f8e181]
+              - cell [ref=f8e182]:
+                - list [ref=f8e183]:
+                  - listitem [ref=f8e184]: —
+              - cell "Verified — With Prerequisites" [ref=f8e185]
+              - cell "None recorded" [ref=f8e187]
+              - cell [ref=f8e188]:
+                - link "Edit prerequisites" [ref=f8e189] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=65#prerequisite-editor"
+            - row [ref=f8e190]:
+              - cell [ref=f8e191]:
+                - strong [ref=f8e192]: IT 206
+              - cell "Synthetic rejected/resubmission target" [ref=f8e193]
+              - cell [ref=f8e194]:
+                - list [ref=f8e195]:
+                  - listitem [ref=f8e196]: —
+              - cell "Verified — With Prerequisites" [ref=f8e197]
+              - cell "None recorded" [ref=f8e199]
+              - cell [ref=f8e200]:
+                - link "Edit prerequisites" [ref=f8e201] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=66#prerequisite-editor"
+            - row [ref=f8e202]:
+              - cell [ref=f8e203]:
+                - strong [ref=f8e204]: IT 207
+              - cell "Synthetic pending target" [ref=f8e205]
+              - cell [ref=f8e206]:
+                - list [ref=f8e207]:
+                  - listitem [ref=f8e208]: —
+              - cell "Verified — With Prerequisites" [ref=f8e209]
+              - cell "None recorded" [ref=f8e211]
+              - cell [ref=f8e212]:
+                - link "Edit prerequisites" [ref=f8e213] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=67#prerequisite-editor"
+            - row [ref=f8e214]:
+              - cell [ref=f8e215]:
+                - strong [ref=f8e216]: IT 208
+              - cell "Synthetic unverified target" [ref=f8e217]
+              - cell [ref=f8e218]:
+                - list [ref=f8e219]:
+                  - listitem [ref=f8e220]: —
+              - cell "Needs Review" [ref=f8e221]
+              - cell "None recorded" [ref=f8e223]
+              - cell [ref=f8e224]:
+                - link "Edit prerequisites" [ref=f8e225] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=68#prerequisite-editor"
+            - row [ref=f8e226]:
+              - cell [ref=f8e227]:
+                - strong [ref=f8e228]: IT 105
+              - cell "Synthetic resubmission prerequisite" [ref=f8e229]
+              - cell "None confirmed" [ref=f8e230]
+              - cell "Verified — No Prerequisites" [ref=f8e231]
+              - cell "None recorded" [ref=f8e233]
+              - cell [ref=f8e234]:
+                - link "Edit prerequisites" [ref=f8e235] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=57#prerequisite-editor"
+            - row [ref=f8e236]:
+              - cell [ref=f8e237]:
+                - strong [ref=f8e238]: IT 106
+              - cell "Synthetic pending prerequisite" [ref=f8e239]
+              - cell "None confirmed" [ref=f8e240]
+              - cell "Verified — No Prerequisites" [ref=f8e241]
+              - cell "None recorded" [ref=f8e243]
+              - cell [ref=f8e244]:
+                - link "Edit prerequisites" [ref=f8e245] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=58#prerequisite-editor"
+            - row [ref=f8e246]:
+              - cell [ref=f8e247]:
+                - strong [ref=f8e248]: IT 107
+              - cell "Synthetic rollback prerequisite" [ref=f8e249]
+              - cell "None confirmed" [ref=f8e250]
+              - cell "Verified — No Prerequisites" [ref=f8e251]
+              - cell "None recorded" [ref=f8e253]
+              - cell [ref=f8e254]:
+                - link "Edit prerequisites" [ref=f8e255] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=59#prerequisite-editor"
+            - row [ref=f8e256]:
+              - cell [ref=f8e257]:
+                - strong [ref=f8e258]: IT 409
+              - cell "Synthetic CACR target" [ref=f8e259]
+              - cell "None confirmed" [ref=f8e260]
+              - cell "Verified — No Prerequisites" [ref=f8e261]
+              - cell "Reviewed" [ref=f8e263]
+              - cell [ref=f8e264]:
+                - link "Edit prerequisites" [ref=f8e265] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=69#prerequisite-editor"
+        - region "Edit IT 143 — Synthetic prerequisite 1" [ref=f8e266]:
+          - generic [ref=f8e267]:
+            - generic [ref=f8e268]:
+              - heading "Edit IT 143 — Synthetic prerequisite 1" [level=4] [ref=f8e269]
+              - paragraph [ref=f8e270]: "Curriculum: Synthetic BSIT Curriculum · A"
+            - generic [ref=f8e271]: Unverified
+          - generic [ref=f8e272]:
+            - generic [ref=f8e273]:
+              - text: Search subjects
+              - searchbox "Search subjects" [ref=f8e274]
+            - paragraph [ref=f8e275]: Select every required subject in this curriculum version. Saving a changed list automatically resets its verification to Needs Review.
+            - generic [ref=f8e276]:
+              - checkbox "IT 102 - Synthetic prerequisite 2 (Y1 1st Semester)" [ref=f8e277]
+              - text: IT 102 - Synthetic prerequisite 2 (Y1 1st Semester)
+            - generic [ref=f8e278]:
+              - checkbox "IT 103 - Synthetic prerequisite 3 (Y1 2nd Semester)" [ref=f8e279]
+              - text: IT 103 - Synthetic prerequisite 3 (Y1 2nd Semester)
+            - generic [ref=f8e280]:
+              - checkbox "IT 104 - Synthetic CACR prerequisite (Y2 1st Semester)" [ref=f8e281]
+              - text: IT 104 - Synthetic CACR prerequisite (Y2 1st Semester)
+            - generic [ref=f8e282]:
+              - checkbox "IT 200 - Synthetic no-prerequisite target (Y2 1st Semester)" [ref=f8e283]
+              - text: IT 200 - Synthetic no-prerequisite target (Y2 1st Semester)
+            - generic [ref=f8e284]:
+              - checkbox "IT 201 - Synthetic single-prerequisite target (Y2 1st Semester)" [ref=f8e285]
+              - text: IT 201 - Synthetic single-prerequisite target (Y2 1st Semester)
+            - generic [ref=f8e286]:
+              - checkbox "IT 202 - Synthetic multiple-prerequisite target (Y2 1st Semester)" [ref=f8e287]
+              - text: IT 202 - Synthetic multiple-prerequisite target (Y2 1st Semester)
+            - generic [ref=f8e288]:
+              - checkbox "IT 203 - Synthetic failed target (Y2 1st Semester)" [ref=f8e289]
+              - text: IT 203 - Synthetic failed target (Y2 1st Semester)
+            - generic [ref=f8e290]:
+              - checkbox "IT 204 - Synthetic INC target (Y2 1st Semester)" [ref=f8e291]
+              - text: IT 204 - Synthetic INC target (Y2 1st Semester)
+            - generic [ref=f8e292]:
+              - checkbox "IT 205 - Synthetic missing target (Y2 1st Semester)" [ref=f8e293]
+              - text: IT 205 - Synthetic missing target (Y2 1st Semester)
+            - generic [ref=f8e294]:
+              - checkbox "IT 206 - Synthetic rejected/resubmission target (Y2 1st Semester)" [ref=f8e295]
+              - text: IT 206 - Synthetic rejected/resubmission target (Y2 1st Semester)
+            - generic [ref=f8e296]:
+              - checkbox "IT 207 - Synthetic pending target (Y2 1st Semester)" [ref=f8e297]
+              - text: IT 207 - Synthetic pending target (Y2 1st Semester)
+            - generic [ref=f8e298]:
+              - checkbox "IT 208 - Synthetic unverified target (Y2 1st Semester)" [ref=f8e299]
+              - text: IT 208 - Synthetic unverified target (Y2 1st Semester)
+            - generic [ref=f8e300]:
+              - checkbox "IT 105 - Synthetic resubmission prerequisite (Y2 2nd Semester)" [ref=f8e301]
+              - text: IT 105 - Synthetic resubmission prerequisite (Y2 2nd Semester)
+            - generic [ref=f8e302]:
+              - checkbox "IT 106 - Synthetic pending prerequisite (Y2 2nd Semester)" [ref=f8e303]
+              - text: IT 106 - Synthetic pending prerequisite (Y2 2nd Semester)
+            - generic [ref=f8e304]:
+              - checkbox "IT 107 - Synthetic rollback prerequisite (Y2 2nd Semester)" [ref=f8e305]
+              - text: IT 107 - Synthetic rollback prerequisite (Y2 2nd Semester)
+            - generic [ref=f8e306]:
+              - checkbox "IT 409 - Synthetic CACR target (Y4 1st Semester)" [ref=f8e307]
+              - text: IT 409 - Synthetic CACR target (Y4 1st Semester)
+            - button "Save Prerequisites" [ref=f8e308]
+          - paragraph [ref=f8e309]: After the list is correct, confirm the definition below using its official source. An empty list is not treated as “no prerequisites” until that status is explicitly saved.
+          - generic [ref=f8e310]:
+            - generic [ref=f8e311]:
+              - text: Verification Status
+              - combobox "Verification Status" [ref=f8e312]:
+                - option "Unverified"
+                - 'option "Verified: No Prerequisites" [selected]'
+                - 'option "Verified: Prerequisites Present"'
+            - generic [ref=f8e313]:
+              - text: Official source reference
+              - textbox "Official source reference" [ref=f8e314]:
+                - /placeholder: Approved curriculum page or resolution
+            - button "Confirm Prerequisite Definition" [ref=f8e315]
+        - group [ref=f8e316]:
+          - 'generic "Advanced: prerequisite relationship list and dependency viewer" [ref=f8e317] [cursor=pointer]'
+          - option "Select" [selected]
+          - option "IT 143 - Synthetic prerequisite 1"
+          - option "IT 102 - Synthetic prerequisite 2"
+          - option "IT 103 - Synthetic prerequisite 3"
+          - option "IT 104 - Synthetic CACR prerequisite"
+          - option "IT 200 - Synthetic no-prerequisite target"
+          - option "IT 201 - Synthetic single-prerequisite target"
+          - option "IT 202 - Synthetic multiple-prerequisite target"
+          - option "IT 203 - Synthetic failed target"
+          - option "IT 204 - Synthetic INC target"
+          - option "IT 205 - Synthetic missing target"
+          - option "IT 206 - Synthetic rejected/resubmission target"
+          - option "IT 207 - Synthetic pending target"
+          - option "IT 208 - Synthetic unverified target"
+          - option "IT 105 - Synthetic resubmission prerequisite"
+          - option "IT 106 - Synthetic pending prerequisite"
+          - option "IT 107 - Synthetic rollback prerequisite"
+          - option "IT 409 - Synthetic CACR target"

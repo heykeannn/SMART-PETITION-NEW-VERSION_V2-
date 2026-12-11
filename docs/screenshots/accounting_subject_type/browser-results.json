@@ -1,0 +1,66 @@
+{
+  "passed": 34,
+  "checks": [
+    "Unresolved type has a selector with no automatic default",
+    "Calculate button remains visible and disabled without required inputs",
+    "Weeks alone cannot bypass explicit classification",
+    "Lecture preview applies 1.15 and PHP 12,834.00",
+    "Changing type updates Laboratory preview to 1.20 and PHP 13,392.00",
+    "Invalid weeks blocked in browser: \"\"",
+    "Invalid weeks blocked in browser: \"0\"",
+    "Invalid weeks blocked in browser: \"-1\"",
+    "Invalid weeks blocked in browser: \"1.5\"",
+    "Invalid weeks blocked in browser: \"65536\"",
+    "Valid financial inputs enable Calculate & Save Draft",
+    "Financial computation has no mobile horizontal overflow",
+    "Actual Calculate & Save Draft click returns HTTP 303",
+    "Actual save displays successful committed draft confirmation",
+    "Saved classification and server-computed values persist after refresh despite tampered client amounts",
+    "Actual Publish Assessment click returns HTTP 303",
+    "Assessment publication succeeds",
+    "Actual View PAOS click opens the authenticated document",
+    "Authenticated PAOS returns HTTP 200 with valid PDF bytes",
+    "Exact browser total for group 101",
+    "Saved type persists for group 101",
+    "Browser publication succeeds for group 101",
+    "Exact browser total for group 102",
+    "Multiple-petitioner preview preserves remainder cents",
+    "Saved type persists for group 102",
+    "Browser publication succeeds for group 102",
+    "Mixed subjects remain blocked for policy clarification",
+    "Existing valid component classification cannot be overridden through a selector",
+    "Missing instructor rate blocks browser calculation",
+    "Zero eligible petitioners block browser calculation",
+    "Missing program association remains blocked",
+    "Manipulated invalid POST displays the exact server validation error",
+    "Authenticated non-Accounting role is denied HTTP 403",
+    "No application JavaScript exceptions during authenticated checks"
+  ],
+  "http": [
+    {
+      "url": "http://127.0.0.1:8094/accounting/accounting_assessments.php?id=100",
+      "status": 303
+    },
+    {
+      "url": "http://127.0.0.1:8094/accounting/accounting_assessments.php?id=100",
+      "status": 303
+    },
+    {
+      "url": "http://127.0.0.1:8094/accounting/accounting_assessments.php?id=101",
+      "status": 303
+    },
+    {
+      "url": "http://127.0.0.1:8094/accounting/accounting_assessments.php?id=101",
+      "status": 303
+    },
+    {
+      "url": "http://127.0.0.1:8094/accounting/accounting_assessments.php?id=102",
+      "status": 303
+    },
+    {
+      "url": "http://127.0.0.1:8094/accounting/accounting_assessments.php?id=102",
+      "status": 303
+    }
+  ],
+  "errors": []
+}

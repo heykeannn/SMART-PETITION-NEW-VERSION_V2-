@@ -3,18 +3,11 @@ require_once dirname(__DIR__) . '/app/bootstrap.php';
 $pageRole = 'accounting';
 require dirname(__DIR__) . '/app/page.php';
 require_once dirname(__DIR__) . '/app/group_accounting.php';
-require_once dirname(__DIR__) . '/app/instructor_rates.php';
-$rateError = '';
+// Instructor hourly rates are now maintained exclusively by Super Admin.
+// Accounting keeps a read-only view; no rate mutation endpoint exists here.
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-    try {
-        if (post('action') !== 'save_rate') throw new DomainException('Unknown action.');
-        $facultyId = filter_var(post('faculty_id'), FILTER_VALIDATE_INT);
-        if (!$facultyId || $facultyId < 1) throw new DomainException('Select a valid instructor.');
-        save_instructor_rate($facultyId, post('hourly_rate'));
-        flash('Instructor hourly rate saved. Published assessments remain unchanged.');
-        redirect('/accounting/accounting_dashboard.php#instructor-rates');
-    } catch (DomainException $exception) { $rateError = $exception->getMessage(); }
-    catch (Throwable $exception) { error_log('Instructor rate update failed: '.get_class($exception)); $rateError = 'Unable to save the rate. Please try again.'; }
+    http_response_code(403);
+    exit('Instructor hourly rates are managed by Super Admin. Accounting access is read-only.');
 }
 $rateSearch = is_string($_GET['instructor_search'] ?? null) ? mb_substr(trim($_GET['instructor_search']),0,100) : '';
 $rateInstructors = query("SELECT f.faculty_id,f.hourly_rate,f.academic_rank,e.employee_number,
@@ -26,10 +19,8 @@ $rateInstructors = query("SELECT f.faculty_id,f.hourly_rate,f.academic_rank,e.em
 $subject_summary = accounting_groups();
 $obligations = payment_obligations();
 $forAssessment = count(array_filter($subject_summary, fn($r) => $r['status'] !== 'PUBLISHED'));
-$awaitingPayment = 0; $assessedCents = 0; $collectedCents = 0;
+$awaitingPayment = 0;
 foreach ($obligations as $obligation) {
-    $assessedCents += money_cents($obligation['amount']);
-    $collectedCents += money_cents($obligation['paid_amount']);
     if (money_cents($obligation['paid_amount']) < money_cents($obligation['amount'])) $awaitingPayment++;
 }
 ?>
@@ -39,7 +30,7 @@ foreach ($obligations as $obligation) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= e(url('/assets/css/accounting_dashboard.css')) ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Accounting | Dashboard</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
@@ -47,6 +38,9 @@ foreach ($obligations as $obligation) {
     <link rel="stylesheet" href="<?= e(url('/assets/css/accounting_workflow.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('/assets/css/skeleton_loading.css')) ?>">
     <script src="<?= e(asset_url('/assets/js/skeleton_loading.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
     <div class="main">
@@ -82,18 +76,7 @@ foreach ($obligations as $obligation) {
             </header>
         </div>
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>ACCOUNTING</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button class="dashboard">Dashboard</button>
-                    <button type="button" onclick="document.getElementById('instructor-rates').scrollIntoView()">Instructor Rates</button>
-                    <button type="button" onclick="accountingAssessments()">Assessments</button>
-                    <button type="button" onclick="accountingPayment()">Payment Verification</button>
-                    <button type="button" onclick="paosDocuments()">PAOS Documents</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/accounting_sidebar.php'; ?>
             <main class="content">
                 <div class="skeleton_scope" data-skeleton="accounting">
                     <div class="skeleton_overlay skeleton_accounting" aria-hidden="true">
@@ -105,7 +88,7 @@ foreach ($obligations as $obligation) {
                             <div class="report_section">
                                 <span class="skel_line skel_w160 skel_h16"></span>
                                 <div class="dashboard_cards skeleton_cards">
-                                    <?php for ($i = 0; $i < 4; $i++): ?>
+                                    <?php for ($i = 0; $i < 2; $i++): ?>
                                         <div class="report_card skeleton_card">
                                             <span class="skel_line skel_w110 skel_h12"></span>
                                             <span class="skel_line skel_w140 skel_h30"></span>
@@ -188,14 +171,6 @@ foreach ($obligations as $obligation) {
                                     <div id="card3" class="report_card">
                                         <span>AWAITING PAYMENT</span>
                                         <h2><?= $awaitingPayment ?></h2>
-                                    </div>
-                                    <div id="card4" class="report_card">
-                                        <span>TOTAL ASSESSED</span>
-                                        <h2><?= e('₱' . number_format((float) cents_decimal($assessedCents), 2, '.', ',')) ?></h2>
-                                    </div>
-                                    <div id="card5" class="report_card">
-                                        <span>TOTAL COLLECTED</span>
-                                        <h2><?= e('₱' . number_format((float) cents_decimal($collectedCents), 2, '.', ',')) ?></h2>
                                     </div>
                                 </div>
                             </div>

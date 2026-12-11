@@ -1,0 +1,79 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - img "evsulogo" [ref=f5e6]
+      - paragraph [ref=f5e7]: Smart Petitioned Subject Management System
+    - generic [ref=f5e11] [cursor=pointer]:
+      - paragraph [ref=f5e12]: Synthetic Accounting
+      - generic [ref=f5e13]: ⌄
+  - generic [ref=f5e14]:
+    - complementary [ref=f5e15]:
+      - navigation "Accounting navigation" [ref=f5e16]:
+        - button "Dashboard" [ref=f5e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f5e20] [cursor=pointer]
+        - button "Assessments" [ref=f5e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f5e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f5e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f5e32] [cursor=pointer]
+    - main [ref=f5e35]:
+      - generic [ref=f5e36]:
+        - heading "Fee Assessments" [level=3] [ref=f5e37]
+        - paragraph [ref=f5e38]: Endorsed petitions requiring computation and confirmation
+      - article [ref=f5e40]:
+        - region "Petition Information" [ref=f5e41]:
+          - generic [ref=f5e42]:
+            - heading "Petition Information" [level=4] [ref=f5e43]
+            - generic [ref=f5e44]: Department Head approved
+          - generic [ref=f5e45]:
+            - generic [ref=f5e46]:
+              - term [ref=f5e47]: Petition reference
+              - definition [ref=f5e48]: PET-2026-0004
+            - generic [ref=f5e49]:
+              - term [ref=f5e50]: Subject
+              - definition [ref=f5e51]:
+                - text: SYN 111
+                - generic [ref=f5e52]: SYNTHETIC Phase 1.1 Test Only
+            - generic [ref=f5e53]:
+              - term [ref=f5e54]: Academic year & semester
+              - definition [ref=f5e55]:
+                - text: 2023-2024
+                - generic [ref=f5e56]: 2nd Semester
+            - generic [ref=f5e57]:
+              - term [ref=f5e58]: Assigned instructor
+              - definition [ref=f5e59]: Synthetic Faculty
+            - generic [ref=f5e60]:
+              - term [ref=f5e61]: Instructor hourly rate
+              - definition [ref=f5e62]: ₱200.44 / hour
+            - generic [ref=f5e63]:
+              - term [ref=f5e64]: Subject type
+              - definition [ref=f5e65]: LEC
+            - generic [ref=f5e66]:
+              - term [ref=f5e67]: Subject units
+              - definition [ref=f5e68]: "3.0"
+            - generic [ref=f5e69]:
+              - term [ref=f5e70]: Eligible petitioners
+              - definition [ref=f5e71]: "8"
+            - generic [ref=f5e72]:
+              - term [ref=f5e73]: Current petition status
+              - definition [ref=f5e74]:
+                - generic [ref=f5e75]: Approved
+        - region "Financial Computation" [ref=f5e76]:
+          - heading "Financial Computation" [level=4] [ref=f5e78]
+          - generic [ref=f5e79]:
+            - generic [ref=f5e80]:
+              - term [ref=f5e81]: Total assessment
+              - definition [ref=f5e82]: ₱4,149.11
+            - generic [ref=f5e83]:
+              - term [ref=f5e84]: Petitioner count at calculation
+              - definition [ref=f5e85]: "8"
+            - generic [ref=f5e86]:
+              - term [ref=f5e87]: Individual payable allocation
+              - definition [ref=f5e88]: ₱518.64 × 7; ₱518.63 × 1
+            - generic [ref=f5e89]:
+              - term [ref=f5e90]: Calculation status
+              - definition [ref=f5e91]: Published
+        - generic "Assessment actions" [ref=f5e92]:
+          - link "← Back to assessments" [ref=f5e93] [cursor=pointer]:
+            - /url: /accounting/accounting_assessments.php
+          - link "Record / Verify Payments" [ref=f5e94] [cursor=pointer]:
+            - /url: /accounting/accounting_payment.php?group_id=49

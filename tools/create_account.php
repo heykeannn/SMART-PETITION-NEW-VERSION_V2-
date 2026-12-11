@@ -14,7 +14,7 @@ try {
     if ($role === 'faculty') {
         if (empty($data['department_id']) || !is_string($data['academic_rank'] ?? null) || trim($data['academic_rank']) === '' || strlen($data['academic_rank']) > 100)
             throw new RuntimeException('Faculty requires department_id and academic_rank.');
-        if (array_key_exists('hourly_rate', $data)) throw new RuntimeException('Only Accounting can set hourly rates through Instructor Rate Management.');
+        if (array_key_exists('hourly_rate', $data)) throw new RuntimeException('Only Super Admin can set hourly rates through Instructor Rate Management.');
         $load = filter_var($data['external_load_count'] ?? null, FILTER_VALIDATE_INT);
         if ($load === false || $load < 0) throw new RuntimeException('Invalid faculty load.');
     }

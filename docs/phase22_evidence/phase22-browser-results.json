@@ -1,0 +1,62 @@
+[
+  {
+    "status": "PASS",
+    "name": "Browser SQL identity remains on private test database"
+  },
+  {
+    "status": "PASS",
+    "name": "superadmin authenticated through isolated browser login"
+  },
+  {
+    "status": "PASS",
+    "name": "Super Admin sidebar opens Instructor Rates"
+  },
+  {
+    "status": "PASS",
+    "name": "Super Admin instructor search finds the synthetic instructor"
+  },
+  {
+    "status": "PASS",
+    "name": "Valid browser rate change persists and appears in rate history with reason"
+  },
+  {
+    "status": "PASS",
+    "name": "Server rejects over-precision rate and leaves profile/history unchanged"
+  },
+  {
+    "status": "PASS",
+    "name": "accounting authenticated through isolated browser login"
+  },
+  {
+    "status": "PASS",
+    "name": "Accounting rate view is explicitly read-only"
+  },
+  {
+    "status": "PASS",
+    "name": "Accounting direct rate-modification request is forbidden and leaves data unchanged"
+  },
+  {
+    "status": "PASS",
+    "name": "Super Admin creates a petition batch through the browser and receives a unique PET reference"
+  },
+  {
+    "status": "PASS",
+    "name": "New PET reference is unique in the isolated database"
+  },
+  {
+    "status": "PASS",
+    "name": "Created PET group reference is visible in the authenticated employee UI"
+  },
+  {
+    "status": "PASS",
+    "name": "student2 authenticated through isolated browser login"
+  },
+  {
+    "status": "PASS",
+    "name": "Student sees the group reference for an authorized petition membership"
+  },
+  {
+    "status": "PASS",
+    "name": "Student does not see a petition group outside their membership"
+  }
+]

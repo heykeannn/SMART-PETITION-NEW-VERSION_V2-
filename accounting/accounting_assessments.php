@@ -3,6 +3,7 @@ require_once dirname(__DIR__) . '/app/bootstrap.php';
 $pageRole = 'accounting';
 require dirname(__DIR__) . '/app/page.php';
 require_once dirname(__DIR__) . '/app/group_accounting.php';
+require_once dirname(__DIR__) . '/app/cashier_workflow.php';
 require_once dirname(__DIR__) . '/app/paos.php';
 require_once dirname(__DIR__) . '/app/paos_view.php';
 $subject_summary = accounting_groups();
@@ -14,15 +15,32 @@ if ($id) {
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         try {
             $action = post('action');
-            if ($action === 'save') save_group_assessment($id,post('basis'),post('rate'),post('hours'));
-            elseif ($action === 'publish') publish_group_assessment($id);
+            if ($action === 'save') save_group_assessment($id,post('weeks'),post('subject_type') === '' ? null : post('subject_type'));
+            elseif ($action === 'forward' && cashier_financial_workflow_enabled()) forward_group_assessment($id);
+            elseif ($action === 'publish' && !cashier_financial_workflow_enabled()) publish_group_assessment($id);
             else throw new DomainException('Invalid assessment action.');
-            flash('Assessment '.($action === 'publish' ? 'published.' : 'draft saved. PAOS financial fields were not updated.'));
+            flash($action === 'forward' ? 'Assessment forwarded to Cashier for review.' : ($action === 'publish' ? 'Assessment published and PAOS financial fields updated.' : 'Formula-based assessment draft saved.'));
             redirect('/accounting/accounting_assessments.php?id='.$id . ($action === 'publish' ? '&paos=1' : ''));
         } catch (DomainException $exception) { $error=$exception->getMessage(); }
     }
     $draft = query('SELECT * FROM group_assessments WHERE group_id=?',[$id])->fetch();
     $members = eligible_group_members($id);
+    $assessmentSchemaReady = assessment_computation_schema_ready();
+    $subjectType = null;
+    $subjectTypeError = '';
+    $classificationSelectable = false;
+    try {
+        if ($draft && $draft['status'] === 'issued' && $draft['subject_type'] !== null) {
+            $subjectType = $draft['subject_type'];
+        } else {
+            $sourceType = assessment_subject_source_type($selectedGroup);
+            $classificationSelectable = $sourceType === null;
+            $selection = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && post('action') === 'save'
+                ? (post('subject_type') ?: null) : ($sourceType === null ? assessment_saved_subject_type($selectedGroup,$draft) : null);
+            $subjectType = assessment_subject_classification($selectedGroup,$selection);
+        }
+    }
+    catch (DomainException $exception) { $subjectTypeError = $exception->getMessage(); }
 }
 ?>
 <!DOCTYPE html>
@@ -31,12 +49,15 @@ if ($id) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= e(url('/assets/css/accounting_assessment.css')) ?>?v=<?= (int) @filemtime(dirname(__DIR__) . '/assets/css/accounting_assessment.css') ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Accounting | Fee Assessments</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('/assets/css/paos.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
     <div class="main">
@@ -72,18 +93,7 @@ if ($id) {
             </header>
         </div>
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>ACCOUNTING</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button type="button" onclick="accountingDashboard()">Dashboard</button>
-                    <button type="button" onclick="accountingInstructorRates()">Instructor Rates</button>
-                    <button class="dashboard">Assessments</button>
-                    <button type="button" onclick="accountingPayment()">Payment Verification</button>
-                    <button type="button" onclick="paosDocuments()">PAOS Documents</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/accounting_sidebar.php'; ?>
             <main class="content">
                 <div class="studentwelcome">
                     <h3>Fee Assessments</h3>
@@ -103,6 +113,8 @@ if ($id) {
 
     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/student_dropdown.js')) ?>"></script>
+    <script src="<?= e(asset_url('/assets/js/paos.js')) ?>"></script>
+    <script src="<?= e(asset_url('/assets/js/accounting_assessment.js')) ?>"></script>
 </body>
 </html>
 

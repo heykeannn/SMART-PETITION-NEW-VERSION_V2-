@@ -1,0 +1,56 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - img "EVSU logo" [ref=f3e6]
+      - paragraph [ref=f3e7]: Smart Petitioned Subject Management System
+    - generic [ref=f3e8] [cursor=pointer]:
+      - generic [ref=f3e9]: "25"
+      - generic [ref=f3e12]:
+        - paragraph [ref=f3e13]: Synthetic Accounting
+        - generic [aria-hidden] [ref=f3e14]: ▾
+  - generic [ref=f3e15]:
+    - complementary [ref=f3e16]:
+      - navigation "Accounting navigation" [ref=f3e17]:
+        - button "Dashboard" [ref=f3e18] [cursor=pointer]
+        - button "Instructor Rates" [ref=f3e21] [cursor=pointer]
+        - button "Assessments" [ref=f3e24] [cursor=pointer]
+        - button "Payment Verification" [ref=f3e27] [cursor=pointer]
+        - button "PAOS Documents" [ref=f3e30] [cursor=pointer]
+        - button "Approval Queue" [ref=f3e33] [cursor=pointer]
+    - main [ref=f3e36]:
+      - generic [ref=f3e37]:
+        - generic [ref=f3e38]:
+          - heading "Accounting Approval Queue" [level=3] [ref=f3e39]
+          - paragraph [ref=f3e40]: Review petition requests requiring your approval or action.
+        - status [ref=f3e41]: Petition decision recorded successfully.
+        - status [ref=f3e42]:
+          - generic [ref=f3e43]:
+            - generic [ref=f3e44]:
+              - paragraph [ref=f3e45]: PAOS DOCUMENT
+              - heading "PAOS document updated after your action" [level=3] [ref=f3e46]
+            - generic [ref=f3e47]: Registered - Fully Approved
+          - generic [ref=f3e49]:
+            - generic [ref=f3e50]:
+              - term [ref=f3e51]: Control number
+              - definition [ref=f3e52]: EVSU-PAOS-2026-000012
+            - generic [ref=f3e53]:
+              - term [ref=f3e54]: Document version
+              - definition [ref=f3e55]: Version 6
+            - generic [ref=f3e56]:
+              - term [ref=f3e57]: Current stage
+              - definition [ref=f3e58]: University President
+            - generic [ref=f3e59]:
+              - term [ref=f3e60]: Document status
+              - definition [ref=f3e61]: Registered - Fully Approved
+            - generic [ref=f3e62]:
+              - term [ref=f3e63]: Last updated
+              - definition [ref=f3e64]: Dec 8, 2026 1:38 AM UTC
+          - generic [ref=f3e65]:
+            - link "View PAOS" [ref=f3e66] [cursor=pointer]:
+              - /url: /paos_document.php?group_id=56&mode=view
+            - link "Download PDF" [ref=f3e68] [cursor=pointer]:
+              - /url: /paos_document.php?group_id=56&mode=download
+            - link "Version history" [ref=f3e70] [cursor=pointer]:
+              - /url: /paos_documents.php?group_id=56
+          - button "Close PAOS notice" [ref=f3e72] [cursor=pointer]: Close
+        - generic [ref=f3e73]: No petition groups are currently available for your approval.

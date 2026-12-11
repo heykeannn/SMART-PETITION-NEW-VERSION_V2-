@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit;
+require_once dirname(__DIR__).'/app/bootstrap.php';
+require_once dirname(__DIR__).'/app/paos.php';
+if(env('DB_DATABASE')!=='evsu_director_visibility_20261203')throw new RuntimeException('Synthetic Director visibility database only.');
+set_exception_handler(static function(Throwable $e):void{fwrite(STDERR,get_class($e).': '.$e->getMessage().PHP_EOL);exit(1);});
+$checks=[];
+function director_check(bool $ok,string $message):void{global $checks;if(!$ok)throw new RuntimeException($message);$checks[]=$message;echo 'PASS: '.$message.PHP_EOL;}
+db()->exec('START TRANSACTION READ ONLY');
+$director=query("SELECT u.user_id,u.role,u.is_active,u.must_change_password,e.employee_id,e.department_id,CONCAT(e.first_name,' ',e.last_name) AS name FROM users u JOIN employees e USING(user_id) WHERE u.username='late_director'")->fetch();
+$outside=query("SELECT user_id,role FROM users WHERE username='outside_director'")->fetch();
+director_check($director['role']==='campus_director' && (int)$director['is_active']===1 && (int)$director['department_id']===1 && (int)$director['must_change_password']===0,'New synthetic Director remains active, correctly scoped, and completes real password change');
+$approvals=query('SELECT * FROM petition_approvals WHERE group_id=100 ORDER BY sequence_no')->fetchAll();
+director_check(count($approvals)===5 && approved_workflow_prefix(100,5),'Five sequential approvals exist with no duplicate stage');
+director_check((int)$approvals[2]['approver_id']===(int)$director['employee_id'] && $approvals[2]['approval_role']==='campus_director','Actual new Director employee ID retained in approval history');
+$accountingAudit=(int)query("SELECT MIN(audit_id) FROM audit_logs WHERE action='petition_group_approved' AND actor_user_id=10 AND entity_id=100")->fetchColumn();
+$creationAudit=(int)query("SELECT MIN(audit_id) FROM audit_logs WHERE action='phase3_user_saved' AND entity_id=?",[$director['user_id']])->fetchColumn();
+director_check($creationAudit>$accountingAudit && $accountingAudit>0,'Director account was created after committed Accounting approval');
+director_check(query('SELECT status FROM petition_groups WHERE group_id=100')->fetchColumn()==='approved' && current_workflow_step(100)===6,'President approval completes unchanged workflow');
+director_check(!paos_can_view($outside,100),'Out-of-scope Director cannot access PAOS even after final approval');
+$doc=paos_document(100);
+director_check((int)$doc['current_version']===6 && (int)$doc['current_stage']===5 && $doc['status']==='finalized','Six PAOS revisions reach final stage under same registry');
+$versions=query('SELECT * FROM paos_document_versions WHERE paos_id=? ORDER BY version_no',[$doc['paos_id']])->fetchAll();
+director_check(count($versions)===6,'Exactly one PAOS revision per existing lifecycle event');
+$snapshot=json_decode($versions[3]['data_snapshot'],true,512,JSON_THROW_ON_ERROR);
+director_check($snapshot['signatories']['campus_director']===$director['name'] && (int)$versions[3]['actor_user_id']===(int)$director['user_id'],'PAOS V4 signatory and recorded actor identify actual new Director');
+foreach($versions as $version)director_check(hash_equals($version['sha256'],hash_file('sha256',paos_version_file($version))),'PAOS V'.$version['version_no'].' PDF hash valid');
+$original=query('SELECT * FROM evsu_accounting_type_20261203.paos_document_versions WHERE paos_id=? ORDER BY version_no',[$doc['paos_id']])->fetchAll();
+director_check(array_slice($versions,0,2)===$original,'Pre-existing PAOS V1/V2 rows, snapshots and hashes unchanged');
+director_check(query('SELECT control_no FROM evsu_accounting_type_20261203.paos_documents WHERE group_id=100')->fetchColumn()===$doc['control_no'],'Original PAOS control number preserved');
+director_check(query('SELECT * FROM group_assessments WHERE group_id=100')->fetch()===query('SELECT * FROM evsu_accounting_type_20261203.group_assessments WHERE group_id=100')->fetch(),'Existing financial calculation and published assessment unchanged');
+db()->rollBack();
+$work=trim(file_get_contents('/tmp/evsu-director-visibility-path'));
+file_put_contents($work.'/database-results.json',json_encode(['passed'=>count($checks),'checks'=>$checks],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR));
+echo count($checks).' focused database checks passed.'.PHP_EOL;

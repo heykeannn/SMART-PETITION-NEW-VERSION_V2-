@@ -1,0 +1,135 @@
+- generic [ref=f13e2]:
+  - banner [ref=f13e4]:
+    - generic [ref=f13e5]:
+      - img "evsulogo" [ref=f13e6]
+      - paragraph [ref=f13e7]: Smart Petitioned Subject Management System
+    - generic [ref=f13e8] [cursor=pointer]:
+      - generic [ref=f13e9]: 
+      - generic [ref=f13e11]:
+        - paragraph [ref=f13e12]: Demo Accounting
+        - generic [ref=f13e13]: ⌄
+  - generic [ref=f13e14]:
+    - complementary [ref=f13e15]:
+      - navigation "Accounting navigation" [ref=f13e16]:
+        - button "Dashboard" [ref=f13e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f13e20] [cursor=pointer]
+        - button "Assessments" [ref=f13e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f13e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f13e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f13e32] [cursor=pointer]
+    - main [ref=f13e35]:
+      - generic [ref=f13e36]:
+        - heading "Payment Verification" [level=3] [ref=f13e37]
+        - paragraph [ref=f13e38]: Confirmed payment records and Cashier petition verification
+      - table [ref=f13e41]:
+        - rowgroup [ref=f13e42]:
+          - row [ref=f13e43]:
+            - columnheader "Student" [ref=f13e44]
+            - columnheader "Student ID" [ref=f13e45]
+            - columnheader "Petition / Subject" [ref=f13e46]
+            - columnheader "Required amount" [ref=f13e47]
+            - columnheader "Confirmed paid" [ref=f13e48]
+            - columnheader "Balance" [ref=f13e49]
+            - columnheader "Payment Method" [ref=f13e50]
+            - columnheader "Status" [ref=f13e51]
+            - columnheader "Payment details / Record payment" [ref=f13e52]
+        - rowgroup [ref=f13e53]:
+          - row [ref=f13e54]:
+            - cell "Kean Maglasang" [ref=f13e55]
+            - cell "223344" [ref=f13e56]
+            - cell "EVSU-G-16031CE92A24 / IT 343A" [ref=f13e57]
+            - cell "₱39,960.00" [ref=f13e58]
+            - cell "₱39,960.00" [ref=f13e59]
+            - cell "₱0.00" [ref=f13e60]
+            - cell "Cash" [ref=f13e61]
+            - cell "Paid" [ref=f13e64]
+            - cell [ref=f13e66]:
+              - button "View Details" [ref=f13e67] [cursor=pointer]
+          - row [ref=f13e68]:
+            - cell "Kean Andre Maglasang" [ref=f13e69]
+            - cell "DEMO-STU-001" [ref=f13e70]
+            - cell "EVSU-G-CC81B00DDB03 / CCNA 323" [ref=f13e71]
+            - cell "₱8,100.00" [ref=f13e72]
+            - cell "₱8,100.00" [ref=f13e73]
+            - cell "₱0.00" [ref=f13e74]
+            - cell "Cash" [ref=f13e75]
+            - cell "Paid" [ref=f13e78]
+            - cell [ref=f13e80]:
+              - button "View Details" [ref=f13e81] [cursor=pointer]
+          - row [ref=f13e82]:
+            - cell "Kean Maglasang" [ref=f13e83]
+            - cell "223344" [ref=f13e84]
+            - cell "EVSU-G-CC81B00DDB03 / CCNA 323" [ref=f13e85]
+            - cell "₱8,100.00" [ref=f13e86]
+            - cell "₱8,100.00" [ref=f13e87]
+            - cell "₱0.00" [ref=f13e88]
+            - cell "Cash" [ref=f13e89]
+            - cell "Paid" [ref=f13e92]
+            - cell [ref=f13e94]:
+              - button "View Details" [ref=f13e95] [cursor=pointer]
+          - row [ref=f13e96]:
+            - cell "TEST Student" [ref=f13e97]
+            - cell "TEST.12333" [ref=f13e98]
+            - cell "EVSU-G-658A8BA09A08 / CCNA 323" [ref=f13e99]
+            - cell "₱13,392.00" [ref=f13e100]
+            - cell "₱13,392.00" [ref=f13e101]
+            - cell "₱0.00" [ref=f13e102]
+            - cell "Cash" [ref=f13e103]
+            - cell "Paid" [ref=f13e106]
+            - cell [ref=f13e108]:
+              - button "View Details" [ref=f13e109] [cursor=pointer]
+          - row [ref=f13e110]:
+            - cell "TEST Student" [ref=f13e111]
+            - cell "TEST.12333" [ref=f13e112]
+            - cell "PET-2026-0006 / CCNA 223" [ref=f13e113]
+            - cell "₱27,216.00" [ref=f13e114]
+            - cell "₱27,216.00" [ref=f13e115]
+            - cell "₱0.00" [ref=f13e116]
+            - cell "Cash" [ref=f13e117]
+            - cell "Paid" [ref=f13e120]
+            - cell [ref=f13e122]:
+              - button "View Details" [ref=f13e123] [cursor=pointer]
+          - row [ref=f13e124]:
+            - cell "Kean Andre Maglasang" [ref=f13e125]
+            - cell "DEMO-STU-001" [ref=f13e126]
+            - cell "PET-2026-0007 / IT 313" [ref=f13e127]
+            - cell "₱29,808.00" [ref=f13e128]
+            - cell "₱29,808.00" [ref=f13e129]
+            - cell "₱0.00" [ref=f13e130]
+            - cell "Cash" [ref=f13e131]
+            - cell "Paid" [ref=f13e134]
+            - cell [ref=f13e136]:
+              - button "View Details" [ref=f13e137] [cursor=pointer]
+          - row [ref=f13e138]:
+            - cell "Kirylldave Bangcoyo" [ref=f13e139]
+            - cell "2022-345676" [ref=f13e140]
+            - cell "PET-2026-0008 / IT 313" [ref=f13e141]
+            - cell "₱12,834.00" [ref=f13e142]
+            - cell "₱12,834.00" [ref=f13e143]
+            - cell "₱0.00" [ref=f13e144]
+            - cell "Cash" [ref=f13e145]
+            - cell "Paid" [ref=f13e148]
+            - cell [ref=f13e150]:
+              - button "View Details" [ref=f13e151] [cursor=pointer]
+          - row [ref=f13e152]:
+            - cell "Kirylldave Bangcoyo" [ref=f13e153]
+            - cell "2022-345676" [ref=f13e154]
+            - cell "PET-2026-0010 / CCNA 223" [ref=f13e155]
+            - cell "₱29,160.00" [ref=f13e156]
+            - cell "₱29,160.00" [ref=f13e157]
+            - cell "₱0.00" [ref=f13e158]
+            - cell "Cash" [ref=f13e159]
+            - cell "Paid" [ref=f13e162]
+            - cell [ref=f13e164]:
+              - button "View Details" [ref=f13e165] [cursor=pointer]
+          - row [ref=f13e166]:
+            - cell "Jhoncarlo Nudalo" [ref=f13e167]
+            - cell "2022-31559" [ref=f13e168]
+            - cell "PET-2026-0011 / CCNA 223" [ref=f13e169]
+            - cell "₱27,216.00" [ref=f13e170]
+            - cell "₱27,216.00" [ref=f13e171]
+            - cell "₱0.00" [ref=f13e172]
+            - cell "GCash" [ref=f13e173]
+            - cell "Paid" [ref=f13e176]
+            - cell [ref=f13e178]:
+              - button "View Details" [ref=f13e179] [cursor=pointer]

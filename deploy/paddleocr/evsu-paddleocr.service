@@ -1,0 +1,40 @@
+[Unit]
+Description=EVSU local PaddleOCR academic evidence API
+After=local-fs.target
+
+[Service]
+Type=simple
+User=kean
+Group=kean
+WorkingDirectory=/opt/lampp/htdocs/SMART-PETITION-BACKUP
+EnvironmentFile=/etc/evsu/paddleocr.env
+Environment=PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True
+Environment=OCR_CPU_THREADS=2
+Environment=OCR_MAX_CONCURRENT=1
+Environment=OCR_TIMEOUT_SECONDS=120
+ExecStart=/home/kean/evsu-ocr/.venv/bin/python -m uvicorn ocr_service.app:app --host 127.0.0.1 --port 8001 --workers 1 --no-access-log --log-level warning
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=240s
+TimeoutStopSec=20s
+UMask=0077
+StandardOutput=null
+StandardError=null
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/8
+ReadOnlyPaths=/home/kean/.paddlex/official_models
+ReadWritePaths=/home/kean/.paddlex/temp /home/kean/.paddlex/locks /home/kean/.paddlex/func_ret
+MemoryMax=2G
+
+[Install]
+WantedBy=multi-user.target

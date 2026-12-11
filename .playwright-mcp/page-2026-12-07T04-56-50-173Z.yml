@@ -1,0 +1,10 @@
+- generic [ref=f12e5]:
+  - heading "Insufficient balance" [level=1] [ref=f12e10]
+  - generic [ref=f12e11]: Your payment method has insufficient balance to perform this transaction. Please try a different payment method.
+  - link "Back to Merchant" [ref=f12e12] [cursor=pointer]:
+    - /url: http://127.0.0.1:8120/student/maya_return.php?reference=EVSUM-NCYGEPUUHIUOH0G1U2SJ6OJM
+  - generic [ref=f12e13]: You will be redirected to the merchant site after 5s.
+  - generic [ref=f12e14]:
+    - paragraph [ref=f12e15]: "Error code: PY0105"
+    - paragraph [ref=f12e16]: "Payment ID: 6b4545782e69"
+    - paragraph [ref=f12e17]: "Merchant ref no: EVSUM-NCYGEPUUHIUOH0G1U2SJ6OJM"

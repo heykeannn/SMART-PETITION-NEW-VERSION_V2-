@@ -15,7 +15,7 @@ if (PHP_SAPI === 'cli-server') {
         $student = query('SELECT * FROM students WHERE student_id=?', [$_POST['student_id'] ?? 0])->fetch();
         if (!$student) throw new DomainException('Missing test student.');
         $user = query('SELECT * FROM users WHERE user_id=?', [$student['user_id']])->fetch();
-        $id = save_petition($user, $student, $_POST, $_FILES['grade_proof'] ?? []);
+        $id = save_petition($user, $student, $_POST, $_FILES['reason_proof'] ?? []);
         echo json_encode(['id' => $id]);
     } catch (DomainException $error) {
         http_response_code(422); echo json_encode(['error' => $error->getMessage()]);
@@ -38,14 +38,28 @@ function expect_denied(callable $action, string $message): void {
     }
     throw new RuntimeException('Expected rejection: ' . $message);
 }
-function submit_fixture(int $student, int $subject, string $grade = '5.00'): array {
+function remove_test_tree(string $root): void {
+    if (!is_dir($root)) return;
+    $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ($iterator as $entry) {
+        if ($entry->isDir() && !$entry->isLink()) rmdir($entry->getPathname());
+        else unlink($entry->getPathname());
+    }
+    rmdir($root);
+}
+function submit_fixture(int $student, int $subject, ?string $grade = '5.00', string $reason = 'failed_subject', bool $includeProof = true): array {
     global $port;
     $boundary = 'evsu' . bin2hex(random_bytes(12));
     $body = '';
-    foreach (['student_id'=>$student, 'subject'=>$subject, 'semester'=>1, 'grade'=>$grade] as $name=>$value) {
+    $fields = ['student_id'=>$student, 'subject'=>$subject, 'semester'=>1, 'academic_year'=>'2090-2091',
+        'student_classification'=>'evsu_student', 'petition_reason'=>$reason,
+        'reason_explanation'=>'Synthetic isolated petition test explanation.'];
+    if ($grade !== null) $fields['grade'] = $grade;
+    foreach ($fields as $name=>$value) {
         $body .= "--$boundary\r\nContent-Disposition: form-data; name=\"$name\"\r\n\r\n$value\r\n";
     }
-    $body .= "--$boundary\r\nContent-Disposition: form-data; name=\"grade_proof\"; filename=\"grade.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF\n\r\n--$boundary--\r\n";
+    if ($includeProof) $body .= "--$boundary\r\nContent-Disposition: form-data; name=\"reason_proof\"; filename=\"grade.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF\n\r\n";
+    $body .= "--$boundary--\r\n";
     $context = stream_context_create(['http'=>['method'=>'POST', 'ignore_errors'=>true, 'timeout'=>10,
         'header'=>"Content-Type: multipart/form-data; boundary=$boundary\r\nX-Test-Token: " . env('INDIVIDUAL_TEST_TOKEN') . "\r\nConnection: close\r\n",
         'content'=>$body]]);
@@ -80,9 +94,10 @@ try {
         usleep(100000);
     }
     individual_check($ready, 'Isolated upload server ready');
-    query("INSERT INTO departments VALUES (1,'TEST','Test Department')");
-    query("INSERT INTO programs VALUES (1,1,'TEST','Test Program')");
+    query("INSERT INTO departments (department_id,department_code,department_name) VALUES (1,'TEST','Test Department')");
+    query("INSERT INTO programs (program_id,department_id,program_code,program_name) VALUES (1,1,'TEST','Test Program')");
     query("INSERT INTO semesters (semester_id,academic_year,semester,is_active,petition_open_at,petition_close_at) VALUES (1,'2090-2091','1st Semester',1,DATE_SUB(UTC_TIMESTAMP(),INTERVAL 1 DAY),DATE_ADD(UTC_TIMESTAMP(),INTERVAL 1 DAY))");
+    query("INSERT INTO curriculums (curriculum_id,program_id,curriculum_name,is_active) VALUES (1,1,'Synthetic individual-petition test identity',1)");
     $actors = [];
     foreach (PETITION_WORKFLOW as $step=>$role) {
         query('INSERT INTO users (email,username,password_hash,role) VALUES (?,?,?,?)', [$role.'@example.test',$role,'unused-test-hash',$role]);
@@ -90,22 +105,31 @@ try {
         query("INSERT INTO employees (user_id,employee_number,first_name,last_name,department_id) VALUES (?,?,'Test','Reviewer',1)", [$uid,'EMP'.$uid]);
         $actors[$step] = ['user'=>$uid, 'employee'=>(int)db()->lastInsertId(), 'role'=>$role];
     }
+    query("INSERT INTO users (email,username,password_hash,role) VALUES ('faculty@example.test','test-faculty','unused-test-hash','faculty')");
+    $facultyUserId=(int)db()->lastInsertId();
+    query("INSERT INTO employees (user_id,employee_number,first_name,last_name,department_id) VALUES (?,'EMPFACULTY','Test','Faculty',1)",[$facultyUserId]);
+    $facultyId=(int)db()->lastInsertId();
+    query("INSERT INTO faculty_profiles (faculty_id,academic_rank) VALUES (?,'Synthetic Test Faculty')",[$facultyId]);
     for ($i=1; $i<=9; $i++) {
         query("INSERT INTO users (email,role) VALUES (?,'student')", ['student'.$i.'@example.test']);
         query("INSERT INTO students (student_id,user_id,student_number,first_name,last_name,program_id,year_level) VALUES (?,?,?,'Test','Student',1,1)", [$i,(int)db()->lastInsertId(),'STU'.$i]);
         query('INSERT INTO student_term_enrollments (student_id,semester_id,verified_at) VALUES (?,1,UTC_TIMESTAMP())', [$i]);
+        query("INSERT INTO student_academic_profiles (student_id,curriculum_id,target_petition_year_level,target_petition_semester) VALUES (?,1,1,'1st Semester')", [$i]);
     }
     for ($size=1; $size<=9; $size++) {
         query("INSERT INTO subjects (subject_id,subject_code,subject_name,units,department_id) VALUES (?,?,'Test Subject',3,1)", [$size,'SUB'.$size]);
-        query('INSERT INTO subject_programs VALUES (?,1)', [$size]);
+        query('INSERT INTO subject_programs (subject_id,program_id) VALUES (?,1)', [$size]);
+        query("INSERT INTO curriculum_subjects (curriculum_id,subject_id,curriculum_year_level,curriculum_semester,prerequisite_verification_status) VALUES (1,?,1,'1st Semester','VERIFIED_NO_PREREQUISITES')", [$size]);
         // Historical offering setting must not propagate to a new group or gate submission.
         query('INSERT INTO subject_offerings VALUES (?,1,1,0,8)', [$size]);
         for ($student=1; $student<=$size; $student++) {
-            individual_check(isset(submit_fixture($student, $size)['id']), "Submit student $student in cohort of $size");
+            $submission = submit_fixture($student, $size);
+            individual_check(isset($submission['id']), "Submit student $student in cohort of $size" . (isset($submission['id']) ? '' : ': ' . ($submission['error'] ?? 'no response ID')));
         }
         $group = query('SELECT * FROM petition_groups WHERE subject_id=?', [$size])->fetch();
         individual_check($group['status']==='pending' && (int)$group['min_petitioners']===1, "$size petitioners: pending, no automatic approval, legacy offering ignored");
         individual_check(str_contains(submit_fixture(1,$size)['error'] ?? '', 'already have an active petition'), 'Duplicate submission blocked');
+        query('UPDATE petition_groups SET assigned_faculty_id=? WHERE group_id=?', [$facultyId,$group['group_id']]);
         query('UPDATE petition_groups SET min_petitioners=8 WHERE group_id=?', [$group['group_id']]);
         $actor = $actors[2];
         $finalApprovalStep = max(array_keys(PETITION_WORKFLOW));
@@ -113,6 +137,19 @@ try {
         expect_denied(fn()=>process_group_approval((int)$group['group_id'], $actor['role'], 2, 'approved', '', $actor['employee']), 'not awaiting your approval stage');
         foreach ($actors as $step=>$actor) {
             $_SESSION = ['user_id'=>$actor['user'], 'auth_version'=>1, 'last_seen'=>time()];
+            if ($step===2) {
+                // Give every synthetic petitioner a valid issued obligation and
+                // a fully verified payment. This satisfies the unchanged
+                // Accounting gate instead of bypassing it in the test.
+                query("INSERT INTO group_assessments (group_id,faculty_id,rate_basis,rate_amount,teaching_hours,total_amount,student_count,status,prepared_by,prepared_at,published_by,published_at) VALUES (?,?, 'hourly',10.00,?,?,?,'issued',?,UTC_TIMESTAMP(),?,UTC_TIMESTAMP())",[(int)$group['group_id'],$facultyId,10*$size,100*$size,$size,(int)$actors[2]['employee'],(int)$actors[2]['employee']]);
+                $groupAssessmentId=(int)db()->lastInsertId();
+                foreach (query('SELECT petition_id FROM petitions WHERE group_id=? ORDER BY petition_id',[$group['group_id']])->fetchAll() as $memberIndex=>$petitionRow) {
+                    query("INSERT INTO fee_assessments (petition_id,revision_no,amount,status,issued_by,issued_at,group_assessment_id) VALUES (?,1,100.00,'issued',?,UTC_TIMESTAMP(),?)",[(int)$petitionRow['petition_id'],(int)$actors[2]['employee'],$groupAssessmentId]);
+                    $assessmentId=(int)db()->lastInsertId();
+                    $receipt='SYN-OR-'.$size.'-'.$memberIndex;
+                    query("INSERT INTO payments (assessment_id,amount,currency,provider,provider_transaction_id,idempotency_key,status,paid_at,receipt_reference,verified_at) VALUES (?,100.00,'PHP','manual_or',?,?,'paid',UTC_TIMESTAMP(),?,UTC_TIMESTAMP())",[$assessmentId,$receipt,'synthetic-'.$receipt,$receipt]);
+                }
+            }
             if ($step===1) {
                 expect_denied(fn()=>process_group_approval((int)$group['group_id'], $actor['role'], 1, 'rejected', '', $actor['employee'],1), 'Please provide a reason for rejecting this petition.');
                 foreach (query('SELECT d.document_id FROM petition_documents d JOIN petitions p ON p.petition_id=d.petition_id WHERE p.group_id=?',[$group['group_id']])->fetchAll() as $doc) {
@@ -125,13 +162,26 @@ try {
         }
         individual_check((int)query("SELECT COUNT(*) FROM petitions WHERE group_id=? AND status='approved'",[$group['group_id']])->fetchColumn()===$size, "$size petitioners: all approved through normal workflow");
     }
+    query("INSERT INTO subjects (subject_id,subject_code,subject_name,units,department_id) VALUES (11,'MISSED','Missed target subject',3,1)");
+    query('INSERT INTO subject_programs (subject_id,program_id) VALUES (11,1)');
+    query("INSERT INTO curriculum_subjects (curriculum_id,subject_id,curriculum_year_level,curriculum_semester,prerequisite_verification_status) VALUES (1,11,1,'1st Semester','VERIFIED_NO_PREREQUISITES')");
+    query('INSERT INTO subject_offerings VALUES (11,1,1,0,8)');
+    individual_check(str_contains(submit_fixture(1,11,null,'failed_subject',false)['error'] ?? '', 'grade shown'), 'Failed-subject reason requires the grade shown on the academic record');
+    individual_check(str_contains(submit_fixture(1,11,'5.00','failed_subject',false)['error'] ?? '', 'Upload the academic record'), 'Failed-subject reason requires its supporting academic record');
+    individual_check((int)query('SELECT COUNT(*) FROM petitions WHERE subject_id=11')->fetchColumn()===0, 'Failed-subject validation failures create no petition rows');
+    $noGradeApplication=submit_fixture(1,11,null,'missed_subject',false);
+    individual_check(isset($noGradeApplication['id']), 'Missed-subject petition accepted without fabricated target grade or required failure evidence');
+    individual_check(query('SELECT declared_grade FROM petitions WHERE petition_id=?',[(int)$noGradeApplication['id']])->fetchColumn()===null, 'Non-failure petition stores SQL NULL grade');
+    individual_check((int)query('SELECT COUNT(*) FROM petition_documents WHERE petition_id=?',[(int)$noGradeApplication['id']])->fetchColumn()===0, 'Reason evidence remains optional when not mandated by the selected reason');
+    $reasonText=(string)query('SELECT reason FROM petitions WHERE petition_id=?',[(int)$noGradeApplication['id']])->fetchColumn();
+    individual_check(str_contains($reasonText,'Existing EVSU Student') && str_contains($reasonText,'Subject Not Currently Offered')===false && str_contains($reasonText,'Missed Subject'), 'Classification and petition reason persist separately from prerequisite records');
     // An unused offering permits negative eligibility tests to reach their own validations.
     query("INSERT INTO subjects (subject_id,subject_code,subject_name,units,department_id) VALUES (10,'NEG','Negative checks',3,1)");
-    query('INSERT INTO subject_programs VALUES (10,1)'); query('INSERT INTO subject_offerings VALUES (10,1,1,0,8)');
-    individual_check(str_contains(submit_fixture(1,10,'1.00')['error'] ?? '', 'declared grade'), 'Ineligible declared grade rejected');
+    query('INSERT INTO subject_programs (subject_id,program_id) VALUES (10,1)'); query('INSERT INTO subject_offerings VALUES (10,1,1,0,8)');
+    individual_check(str_contains(submit_fixture(1,10,'1.00')['error'] ?? '', 'grade shown'), 'Ineligible declared grade rejected');
     $conditions = [
         ['UPDATE student_term_enrollments SET status=\'withdrawn\' WHERE student_id=1', 'UPDATE student_term_enrollments SET status=\'enrolled\' WHERE student_id=1', 'Enrollment'],
-        ['DELETE FROM subject_programs WHERE subject_id=10', 'INSERT INTO subject_programs VALUES (10,1)', 'Program mapping'],
+        ['DELETE FROM subject_programs WHERE subject_id=10', 'INSERT INTO subject_programs (subject_id,program_id) VALUES (10,1)', 'Program mapping'],
         ['UPDATE subject_offerings SET is_regular_offered=1 WHERE subject_id=10', 'UPDATE subject_offerings SET is_regular_offered=0 WHERE subject_id=10', 'Regular offering'],
         ['UPDATE subject_offerings SET accepts_petitions=0 WHERE subject_id=10', 'UPDATE subject_offerings SET accepts_petitions=1 WHERE subject_id=10', 'Offering permission'],
         ['UPDATE subjects SET is_active=0 WHERE subject_id=10', 'UPDATE subjects SET is_active=1 WHERE subject_id=10', 'Active subject'],
@@ -161,10 +211,9 @@ try {
 finally {
     if (is_resource($process)) { proc_terminate($process); proc_close($process); }
     if ($created) { db(true); $server->exec('DROP DATABASE '.$testDatabase); }
-    // Delete only files created in this randomly named test directory.
-    foreach (glob($testRoot.'/uploads/*') ?: [] as $file) unlink($file);
-    if (is_file($testRoot.'/server.log')) unlink($testRoot.'/server.log');
-    foreach (['/uploads','/public',''] as $suffix) if (is_dir($testRoot.$suffix)) rmdir($testRoot.$suffix);
+    // Delete only the uniquely named synthetic test directory, including
+    // private PAOS subdirectories created by the normal approval workflow.
+    remove_test_tree($testRoot);
 }
 echo "$checks checks passed; isolated test resources removed.\n";
 exit($failed ? 1 : 0);

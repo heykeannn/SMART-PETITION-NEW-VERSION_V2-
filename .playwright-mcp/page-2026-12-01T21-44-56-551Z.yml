@@ -1,0 +1,132 @@
+- generic [ref=f27e2]:
+  - banner [ref=f27e4]:
+    - generic [ref=f27e5]:
+      - img "evsulogo" [ref=f27e6]
+      - paragraph [ref=f27e7]: Smart Petitioned Subject Management System
+    - generic [ref=f27e8] [cursor=pointer]:
+      - generic [ref=f27e9]:
+        - strong [ref=f27e10]: Synthetic Paddle Student Test
+        - button "Student account menu" [expanded] [active] [ref=f27e11]
+      - generic [ref=f27e137]:
+        - generic [ref=f27e138]:
+          - paragraph [ref=f27e139]: paddle.student.caf8d904@evsu.edu.ph
+          - generic [ref=f27e140]: PADDLE-CAF8D904
+        - link "My Profile" [ref=f27e142]:
+          - /url: /student/student_profile.php
+        - group [ref=f27e145]:
+          - generic "Notifications" [ref=f27e146]
+        - link "Settings" [ref=f27e149]:
+          - /url: /student/student_settings.php
+        - button "Logout" [ref=f27e153]
+  - generic [ref=f27e12]:
+    - complementary [ref=f27e13]:
+      - navigation [ref=f27e14]:
+        - button "Dashboard" [ref=f27e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f27e18] [cursor=pointer]
+        - button "My Petition" [ref=f27e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f27e24] [cursor=pointer]
+    - main [ref=f27e27]:
+      - paragraph [ref=f27e28]: Your enrollment is pending verification. Please contact the System Administrator to verify your academic enrollment before submitting a petition.
+      - generic [ref=f27e29]:
+        - heading "Apply for Petition" [level=3] [ref=f27e30]
+        - paragraph [ref=f27e31]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+      - generic [ref=f27e34]:
+        - generic [ref=f27e35]:
+          - generic [ref=f27e36]:
+            - heading "Petition Information" [level=4] [ref=f27e37]
+            - generic [ref=f27e38]: Academic Year
+            - combobox "Academic Year" [ref=f27e39]:
+              - option "Choose an academic year" [selected]
+            - paragraph [ref=f27e40]: Semester
+            - generic [ref=f27e41]: Subject to Petition
+            - combobox "Subject to Petition" [disabled] [ref=f27e43]
+            - paragraph [ref=f27e44]: Search subjects available to your registered program and selected academic year and semester.
+            - combobox [disabled] [aria-hidden] [ref=f27e45]
+          - generic [ref=f27e46]:
+            - heading "Academic Grade Evidence" [level=4] [ref=f27e47]
+            - generic [ref=f27e48] [cursor=pointer]:
+              - generic [ref=f27e52]: Upload your official grade record or screenshot
+              - generic [ref=f27e53]: PDF, JPG or PNG · up to 5 MB
+          - generic [ref=f27e54]:
+            - heading "Detected Academic Information" [level=4] [ref=f27e55]
+            - generic [ref=f27e56]:
+              - generic [ref=f27e57]:
+                - term [ref=f27e58]: Subject code
+                - definition [ref=f27e59]: —
+              - generic [ref=f27e60]:
+                - term [ref=f27e61]: Subject title
+                - definition [ref=f27e62]: —
+              - generic [ref=f27e63]:
+                - term [ref=f27e64]: Grade
+                - definition [ref=f27e65]: —
+              - generic [ref=f27e66]:
+                - term [ref=f27e67]: Grade interpretation
+                - definition [ref=f27e68]: —
+              - generic [ref=f27e69]:
+                - term [ref=f27e70]: Historical record term
+                - definition [ref=f27e71]: —
+              - generic [ref=f27e72]:
+                - term [ref=f27e73]: Subject match
+                - definition [ref=f27e74]: —
+              - generic [ref=f27e75]:
+                - term [ref=f27e76]: Attempts
+                - definition [ref=f27e77]: —
+              - generic [ref=f27e78]:
+                - term [ref=f27e79]: Historical section
+                - definition [ref=f27e80]: —
+              - generic [ref=f27e81]:
+                - term [ref=f27e82]: Detected account name
+                - definition [ref=f27e83]: —
+              - generic [ref=f27e84]:
+                - term [ref=f27e85]: Name consistency
+                - definition [ref=f27e86]: —
+              - generic [ref=f27e87]:
+                - term [ref=f27e88]: Academic program
+                - definition [ref=f27e89]: —
+              - generic [ref=f27e90]:
+                - term [ref=f27e91]: Profile picture
+                - definition [ref=f27e92]: —
+              - generic [ref=f27e93]:
+                - term [ref=f27e94]: OCR confidence
+                - definition [ref=f27e95]: —
+              - generic [ref=f27e96]:
+                - term [ref=f27e97]: Review status
+                - definition [ref=f27e98]: —
+            - table [ref=f27e100]:
+              - rowgroup [ref=f27e101]:
+                - row [ref=f27e102]:
+                  - columnheader "Academic year" [ref=f27e103]
+                  - columnheader "Semester" [ref=f27e104]
+                  - columnheader "Grade" [ref=f27e105]
+                  - columnheader "Completion grade" [ref=f27e106]
+                  - columnheader "Code" [ref=f27e107]
+                  - columnheader "Section" [ref=f27e108]
+                  - columnheader "Description" [ref=f27e109]
+                  - columnheader "Confidence" [ref=f27e110]
+                  - columnheader "Review status" [ref=f27e111]
+              - rowgroup
+          - generic [ref=f27e112]:
+            - heading "Prerequisite Requirements" [level=4] [ref=f27e113]
+            - paragraph [ref=f27e114]: Select a subject to review its prerequisites and current eligibility.
+          - generic [ref=f27e115]:
+            - heading "Final Submission" [level=4] [ref=f27e116]
+            - button "Submit Petition" [disabled] [ref=f27e117]
+        - complementary "Petition application guidance" [ref=f27e118]:
+          - generic [ref=f27e119]:
+            - heading "Individual Petitions" [level=4] [ref=f27e120]
+            - paragraph [ref=f27e121]: You may submit an individual petition. Petitions are grouped by subject and term, then reviewed through the existing staff and approval process.
+          - generic [ref=f27e122]:
+            - heading "Eligibility Requirements" [level=4] [ref=f27e123]
+            - list [ref=f27e124]:
+              - listitem [ref=f27e125]: Your selected subject must belong to your program and be available for petition in the selected term.
+              - listitem [ref=f27e126]: You must be enrolled for the term and submit while the petition window is open.
+              - listitem [ref=f27e127]: Applicable prerequisites and academic requirements must be satisfied and verified.
+              - listitem [ref=f27e128]: Eligibility is checked again when you submit.
+          - generic [ref=f27e129]:
+            - heading "Grade Evidence Upload" [level=4] [ref=f27e130]
+            - list [ref=f27e131]:
+              - listitem [ref=f27e132]: Open the official EVSU Student Portal, choose Grades, and capture the account name, profile area, academic program, term, and complete subject row.
+              - listitem [ref=f27e133]: On mobile, use the browser menu to enable Desktop site before opening Grades. Normal mobile view may hide descriptions behind horizontal scrolling.
+              - listitem [ref=f27e134]: Upload a full-screen or scrolling screenshot. Keep the selected subject code, description, and grade readable; do not crop the row manually.
+              - listitem [ref=f27e135]: "Accepted files: PDF, JPG, JPEG or PNG, up to 5 MB."
+              - listitem [ref=f27e136]: OCR is preliminary. A reviewer checks identity context and academic evidence; OCR does not verify a grade or approve a petition.

@@ -1,0 +1,44 @@
+- generic [ref=f11e2]:
+  - banner [ref=f11e4]:
+    - generic [ref=f11e5]:
+      - img "evsulogo" [ref=f11e6]
+      - paragraph [ref=f11e7]: Smart Petitioned Subject Management System
+    - generic [ref=f11e8] [cursor=pointer]:
+      - generic [ref=f11e9]: 
+      - generic [ref=f11e11]:
+        - paragraph [ref=f11e12]: Synthetic Accounting
+        - generic [ref=f11e13]: ⌄
+  - generic [ref=f11e14]:
+    - complementary [ref=f11e15]:
+      - navigation "Accounting navigation" [ref=f11e16]:
+        - button "Dashboard" [ref=f11e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f11e20] [cursor=pointer]
+        - button "Assessments" [ref=f11e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f11e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f11e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f11e32] [cursor=pointer]
+    - main [ref=f11e35]:
+      - generic [ref=f11e36]:
+        - heading "Payment Verification" [level=3] [ref=f11e37]
+        - paragraph [ref=f11e38]: Confirmed payment records and Cashier petition verification
+      - table [ref=f11e41]:
+        - rowgroup [ref=f11e42]:
+          - row [ref=f11e43]:
+            - columnheader "Student" [ref=f11e44]
+            - columnheader "Student ID" [ref=f11e45]
+            - columnheader "Petition / Subject" [ref=f11e46]
+            - columnheader "Assessed" [ref=f11e47]
+            - columnheader "Paid" [ref=f11e48]
+            - columnheader "Balance" [ref=f11e49]
+            - columnheader "Status" [ref=f11e50]
+            - columnheader "Payment records / Record payment" [ref=f11e51]
+        - rowgroup [ref=f11e52]:
+          - row [ref=f11e53]:
+            - cell "Eli Pending" [ref=f11e54]
+            - cell "PM21-S005" [ref=f11e55]
+            - cell "PM21-G-PENDING /" [ref=f11e56]
+            - cell "₱800.00" [ref=f11e57]
+            - cell "₱0.00" [ref=f11e58]
+            - cell "₱800.00" [ref=f11e59]
+            - cell "Unpaid" [ref=f11e60]
+            - cell "— Resolve the pending PayMongo checkout before recording a manual payment." [ref=f11e62]

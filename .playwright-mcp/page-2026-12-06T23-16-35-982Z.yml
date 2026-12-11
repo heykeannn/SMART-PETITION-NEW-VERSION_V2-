@@ -1,0 +1,15 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e3]: PayMaya
+  - generic [ref=f2e6]:
+    - generic [ref=f2e7]: Sandbox Payment Authentication
+    - generic [ref=f2e8]: "Provide your card's passkey below:"
+    - generic [ref=f2e9]:
+      - generic [ref=f2e10]: "Merchant:"
+      - generic [ref=f2e11]: Maya Developers Portal
+      - generic [ref=f2e12]: "Amount:"
+      - generic [ref=f2e13]: 4160.7 PHP
+      - generic [ref=f2e14]: "Card Number:"
+      - generic [ref=f2e15]: 4123 45XX XXXX 1381
+      - generic [ref=f2e16]: "Passkey:"
+      - textbox "Passkey:" [ref=f2e18]
+      - button "Submit" [ref=f2e20] [cursor=pointer]

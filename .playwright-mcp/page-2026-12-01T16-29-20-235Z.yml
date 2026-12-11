@@ -1,0 +1,195 @@
+- generic [ref=f7e1]:
+  - generic [ref=f7e2]:
+    - banner [ref=f7e4]:
+      - generic [ref=f7e5]:
+        - img "EVSU" [ref=f7e6]
+        - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+      - generic [ref=f7e9] [cursor=pointer]:
+        - paragraph [ref=f7e10]: Demo Super Admin
+        - generic [ref=f7e11]: Superadmin
+    - generic [ref=f7e12]:
+      - complementary [ref=f7e13]:
+        - navigation "Super Admin navigation" [ref=f7e14]:
+          - link "Dashboard" [ref=f7e15] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin.php
+          - link "Petition Management" [ref=f7e19] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_petition_management.php
+          - link "User Management" [ref=f7e22] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=users
+          - link "Subject & Prerequisite Management" [ref=f7e25] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php
+          - link "Workflow Monitoring" [ref=f7e28] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_workflow.php
+          - link "Reports & Analytics" [ref=f7e31] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_report.php
+          - link "System Logs" [ref=f7e34] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_logs.php
+          - link "Settings" [ref=f7e37] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/settings.php
+          - link "PAOS Documents" [ref=f7e40] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/paos_documents.php
+      - main [ref=f7e43]:
+        - generic [ref=f7e44]:
+          - generic [ref=f7e45]:
+            - generic [ref=f7e46]:
+              - paragraph [ref=f7e47]: ACADEMIC SETUP
+              - heading "Subject & Prerequisite Management" [level=1] [ref=f7e48]
+              - paragraph [ref=f7e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+            - link "＋ Add Subject" [ref=f7e50] [cursor=pointer]:
+              - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=subjects
+          - status [ref=f7e51]: Prerequisite proposal saved. It remains pending academic confirmation and is not used for student eligibility.
+          - generic [ref=f7e52]:
+            - generic [ref=f7e53]:
+              - text: Academic program
+              - combobox "Academic program" [ref=f7e54]:
+                - option "BAEL — Bachelor of Arts in English Language"
+                - option "BAFil — Batsilyer ng Sining sa Filipino"
+                - option "BCAEd — Bachelor of Culture & Arts Education"
+                - option "BEED — Bachelor in Elementary Education"
+                - option "BHumServ — Bachelor in Human Services"
+                - option "BIndTech — Bachelor of Industrial Technology"
+                - option "BPEd — Bachelor of Physical Education"
+                - option "BSA-ACC — Bachelor of Science in Accountancy"
+                - option "BSA-AGR — Bachelor of Science in Agriculture"
+                - option "BSAr — Bachelor of Science in Architecture"
+                - option "BSCE — Bachelor of Science in Civil Engineering"
+                - option "BSChE — Bachelor of Science in Chemical Engineering"
+                - option "BSChem — Bachelor of Science in Chemistry"
+                - option "BSE — Bachelor of Science in Entrepreneurship"
+                - option "BSECE — Bachelor of Science in Electronics Engineering"
+                - option "BSEcon — Bachelor of Science in Economics"
+                - option "BSEd — Bachelor of Secondary Education"
+                - option "BSEE — Bachelor of Science in Electrical Engineering"
+                - option "BSES — Bachelor of Science in Environmental Science"
+                - option "BSGE — Bachelor of Science in Geodetic Engineering"
+                - option "BSHM — Bachelor of Science in Hospitality Management"
+                - option "BSHRT — Bachelor of Science in Hotel and Restaurant Technology"
+                - option "BSID — Bachelor of Science in Interior Design"
+                - option "BSIE — Bachelor of Science in Industrial Engineering"
+                - option "BSIT — Bachelor of Science in Information Technology" [selected]
+                - option "BSM — Bachelor of Science in Marketing"
+                - option "BSMath — Bachelor of Science in Mathematics"
+                - option "BSME — Bachelor of Science in Mechanical Engineering"
+                - option "BSMT — Bachelor of Science in Mechanical Technology"
+                - option "BSND — Bachelor of Science in Nutrition & Dietetics"
+                - option "BSOA — Bachelor of Science in Office Administration"
+                - option "BSStat — Bachelor of Science in Statistics"
+                - option "BTLEd — Bachelor of Technology & Livelihood Education"
+                - option "BTVTEd — Bachelor of Technical-Vocational Teacher Education"
+                - option "DTS — Diploma in Teaching Secondary"
+            - generic [ref=f7e55]:
+              - text: Search subject
+              - searchbox "Search subject" [ref=f7e56]: CCNA
+            - button "Search" [ref=f7e57] [cursor=pointer]
+          - table [ref=f7e59]:
+            - rowgroup [ref=f7e60]:
+              - row [ref=f7e61]:
+                - columnheader "Subject Code" [ref=f7e62]
+                - columnheader "Subject Title / Identity" [ref=f7e63]
+                - columnheader "Units" [ref=f7e64]
+                - columnheader "Prerequisites" [ref=f7e65]
+                - columnheader "Status" [ref=f7e66]
+                - columnheader "Availability" [ref=f7e67]
+                - columnheader "Actions" [ref=f7e68]
+            - rowgroup [ref=f7e69]:
+              - row [ref=f7e70]:
+                - cell [ref=f7e71]:
+                  - strong [ref=f7e72]: CCNA 213
+                - cell "Introduction to Networks Existing catalog identity · subject ID 33" [ref=f7e73]:
+                  - text: Introduction to Networks
+                  - generic [ref=f7e74]: Existing catalog identity · subject ID 33
+                - cell "3.0" [ref=f7e75]
+                - cell "Prerequisite decision pending" [ref=f7e76]
+                - cell "Pending Confirmation" [ref=f7e77]
+                - cell "Available 2023-2024 · 1st Semester" [ref=f7e79]:
+                  - generic [ref=f7e80]: Available
+                  - generic [ref=f7e81]: 2023-2024 · 1st Semester
+                - cell [ref=f7e82]:
+                  - button "Edit Prerequisites" [ref=f7e83] [cursor=pointer]
+              - row [ref=f7e84]:
+                - cell [ref=f7e85]:
+                  - strong [ref=f7e86]: CCNA 223
+                - cell "Routing and Switching Essentials Existing catalog identity · subject ID 22" [ref=f7e87]:
+                  - text: Routing and Switching Essentials
+                  - generic [ref=f7e88]: Existing catalog identity · subject ID 22
+                - cell "3.0" [ref=f7e89]
+                - cell "CCNA 213 — Introduction to Networks" [ref=f7e90]
+                - cell "Proposed · Pending Confirmation" [ref=f7e92]
+                - cell "Available 2023-2024 · 2nd Semester" [ref=f7e94]:
+                  - generic [ref=f7e95]: Available
+                  - generic [ref=f7e96]: 2023-2024 · 2nd Semester
+                - cell [ref=f7e97]:
+                  - button "Edit Prerequisites" [ref=f7e98] [cursor=pointer]
+              - row [ref=f7e99]:
+                - cell [ref=f7e100]:
+                  - strong [ref=f7e101]: CCNA 313
+                - cell "Scaling Networks Existing catalog identity · subject ID 15" [ref=f7e102]:
+                  - text: Scaling Networks
+                  - generic [ref=f7e103]: Existing catalog identity · subject ID 15
+                - cell "3.0" [ref=f7e104]
+                - cell "CCNA 223 — Routing and Switching Essentials" [ref=f7e105]
+                - cell "Proposed · Pending Confirmation" [ref=f7e107]
+                - cell "Available 2024-2025 · 1st Semester" [ref=f7e109]:
+                  - generic [ref=f7e110]: Available
+                  - generic [ref=f7e111]: 2024-2025 · 1st Semester
+                - cell [ref=f7e112]:
+                  - button "Edit Prerequisites" [ref=f7e113] [cursor=pointer]
+              - row [ref=f7e114]:
+                - cell [ref=f7e115]:
+                  - strong [ref=f7e116]: CCNA 323
+                - cell "Connecting Networks Existing catalog identity · subject ID 12" [ref=f7e117]:
+                  - text: Connecting Networks
+                  - generic [ref=f7e118]: Existing catalog identity · subject ID 12
+                - cell "3.0" [ref=f7e119]
+                - cell "Not yet reviewed" [ref=f7e120]
+                - cell "Pending Review" [ref=f7e121]
+                - cell "Available 2024-2025 · 2nd Semester" [ref=f7e123]:
+                  - generic [ref=f7e124]: Available
+                  - generic [ref=f7e125]: 2024-2025 · 2nd Semester
+                - cell [ref=f7e126]:
+                  - button "Edit Prerequisites" [ref=f7e127] [cursor=pointer]
+  - dialog "Subject details" [ref=f7e128]:
+    - generic [ref=f7e129]:
+      - generic [ref=f7e131]:
+        - paragraph [ref=f7e132]: EDIT SUBJECT
+        - heading "Subject details" [level=2] [ref=f7e133]
+      - generic [active] [ref=f7e134]:
+        - generic [ref=f7e135]:
+          - generic [ref=f7e136]:
+            - generic [ref=f7e137]: Academic Program
+            - strong [ref=f7e138]: BSIT — Bachelor of Science in Information Technology
+          - generic [ref=f7e139]:
+            - generic [ref=f7e140]: Subject Code
+            - strong [ref=f7e141]: CCNA 323
+          - generic [ref=f7e142]:
+            - generic [ref=f7e143]: Subject Title
+            - strong [ref=f7e144]: Connecting Networks
+          - generic [ref=f7e145]:
+            - generic [ref=f7e146]: Academic Units
+            - strong [ref=f7e147]: "3.0"
+          - generic [ref=f7e148]:
+            - generic [ref=f7e149]: Identity Source
+            - strong [ref=f7e150]: Existing global catalog record
+        - group "Does this subject have prerequisites?" [ref=f7e151]:
+          - generic [ref=f7e153]:
+            - radio "Yes, it has prerequisites." [ref=f7e154]
+            - text: Yes, it has prerequisites.
+          - generic [ref=f7e155]:
+            - radio "No prerequisites required." [ref=f7e156]
+            - text: No prerequisites required.
+        - group "Review status" [ref=f7e157]:
+          - generic [ref=f7e159]:
+            - radio "Save as a proposal for academic review." [checked] [ref=f7e160]
+            - text: Save as a proposal for academic review.
+          - generic [ref=f7e161]:
+            - radio "Verify against the official academic source." [ref=f7e162]
+            - text: Verify against the official academic source.
+        - generic [ref=f7e163]: Source reference
+        - textbox "Source reference" [ref=f7e164]:
+          - /placeholder: Curriculum, catalog, or academic review source
+        - generic [ref=f7e165]:
+          - checkbox "I confirm this information matches the official academic source and is accurate." [ref=f7e166]
+          - generic [ref=f7e167]: I confirm this information matches the official academic source and is accurate.
+      - generic [ref=f7e168]:
+        - button "Cancel" [ref=f7e169] [cursor=pointer]
+        - button "Save Changes" [ref=f7e170] [cursor=pointer]

@@ -1,0 +1,76 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - img "evsulogo" [ref=f3e6]
+      - paragraph [ref=f3e7]: Smart Petitioned Subject Management System
+    - generic [ref=f3e9]:
+      - strong [ref=f3e10]: Synthetic Student
+      - button "Student account menu" [ref=f3e11] [cursor=pointer]
+  - generic [ref=f3e12]:
+    - complementary [ref=f3e13]:
+      - navigation [ref=f3e14]:
+        - button "Dashboard" [ref=f3e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f3e18] [cursor=pointer]
+        - button "My Petition" [ref=f3e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f3e24] [cursor=pointer]
+    - main [ref=f3e27]:
+      - generic [ref=f3e28]:
+        - heading "Apply for Petition" [level=3] [ref=f3e29]
+        - paragraph [ref=f3e30]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+        - paragraph [ref=f3e31]:
+          - text: "Target: Second Year · 1st Semester ·"
+          - link "Change in Student Settings" [ref=f3e32] [cursor=pointer]:
+            - /url: /student/student_settings.php
+        - paragraph [ref=f3e33]: "Eligible to submit: 1 subject(s) have passed verified identity, prerequisite, and applicable requirement checks. Preparation-only subjects remain blocked from final submission."
+        - region "Academic eligibility review" [ref=f3e34]:
+          - strong [ref=f3e35]: Subjects needing academic review
+          - list [ref=f3e36]:
+            - listitem [ref=f3e37]:
+              - strong [ref=f3e38]: IT 202
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 103: The subject is incomplete (including INC) and does not count as completed.."
+            - listitem [ref=f3e39]:
+              - strong [ref=f3e40]: IT 203
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 209: A verified academic record reports failure.."
+            - listitem [ref=f3e41]:
+              - strong [ref=f3e42]: IT 204
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 103: The subject is incomplete (including INC) and does not count as completed.."
+            - listitem [ref=f3e43]:
+              - strong [ref=f3e44]: IT 205
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 104: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f3e45]:
+              - strong [ref=f3e46]: IT 208
+              - text: ": Prerequisite information for this subject has not been academically verified."
+          - paragraph [ref=f3e47]: Upload official academic proof for the exact prerequisite subject when evidence is missing. Pending or rejected evidence does not make a subject eligible; an authorized reviewer must verify the academic outcome.
+      - generic [ref=f3e50]:
+        - generic [ref=f3e51]:
+          - generic "Application progress" [ref=f3e52]: Step 4 of 5
+          - region "Step 4 — Prerequisite Review & Evidence" [ref=f3e97]:
+            - heading "Step 4 — Prerequisite Review & Evidence" [level=4] [ref=f3e98]
+            - paragraph [ref=f3e99]: "Verified prerequisites for the selected subject:"
+            - list [ref=f3e100]:
+              - listitem [ref=f3e101]: IT 102 — Synthetic prerequisite 2 — Verified as passed
+              - listitem [ref=f3e102]: IT 103 — Synthetic prerequisite 3 — Incomplete/INC; does not satisfy this prerequisite — The subject is incomplete (including INC) and does not count as completed.
+            - paragraph [ref=f3e103]: Preparation only — final submission is blocked until reviewed requirements are resolved. One or more required prerequisites are not verified as passed.
+            - generic [ref=f3e104]: Provide previous-school records for each listed prerequisite; subject equivalency must be reviewed by an authorized verifier. Evidence is reviewed separately and does not count as passed until an authorized reviewer verifies the academic outcome.
+            - generic [ref=f3e105]: Prerequisite subject requiring evidence
+            - combobox "Prerequisite subject requiring evidence" [ref=f3e106]:
+              - option "Choose one of this subject's prerequisites"
+              - option "IT 103 — Synthetic prerequisite 3 (evidence needed)" [selected]
+            - generic [ref=f3e107] [cursor=pointer]: Upload prerequisite grade screenshot or official recordEVSU portal grade evidence or previous-school academic record · PDF, JPG or PNG · max 5MB
+            - paragraph [ref=f3e108]: Evidence is linked to the exact prerequisite subject and remains pending until an authorized reviewer records the academic outcome. OCR and matching subject codes never establish authenticity or equivalency.
+            - button "Submit Prerequisite Evidence for Review" [ref=f3e109]
+          - generic [ref=f3e63]:
+            - button "Back" [ref=f3e89] [cursor=pointer]
+            - button "Continue" [active] [ref=f3e64] [cursor=pointer]
+        - generic [ref=f3e65]:
+          - generic [ref=f3e66]:
+            - heading "Individual Petitions" [level=4] [ref=f3e67]
+            - paragraph [ref=f3e68]: Eligible students may submit a petition individually. There is no minimum group size for review or approval. Petitions are grouped by subject and academic term and remain subject to staff eligibility review and the normal approval process.
+          - generic [ref=f3e69]:
+            - heading "Eligibility Requirements" [level=4] [ref=f3e70]
+            - list [ref=f3e71]:
+              - listitem [ref=f3e72]: Subject must match your verified program and saved target year level and semester.
+              - listitem [ref=f3e73]: Subject must be within the First–Third Year, First or Second Semester petition scope.
+              - listitem [ref=f3e74]: Subject is not offered in the current term's regular block.
+              - listitem [ref=f3e75]: Provide supporting records appropriate to your petition reason; prerequisite evidence is reviewed separately.
+              - listitem [ref=f3e76]: Student must be officially enrolled for the term.

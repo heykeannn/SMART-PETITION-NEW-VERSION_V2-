@@ -1,0 +1,55 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - img "evsulogo" [ref=f9e6]
+      - paragraph [ref=f9e7]: Smart Petitioned Subject Management System
+    - generic [ref=f9e9]:
+      - strong [ref=f9e10]: Other Petitioner
+      - button "Student account menu" [ref=f9e11] [cursor=pointer]
+  - generic [ref=f9e12]:
+    - complementary [ref=f9e13]:
+      - navigation [ref=f9e14]:
+        - button "Dashboard" [ref=f9e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f9e18] [cursor=pointer]
+        - button "My Petition" [ref=f9e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f9e24] [cursor=pointer]
+    - main [ref=f9e27]:
+      - generic [ref=f9e28]:
+        - heading "Payment Assessment" [level=3] [ref=f9e29]
+        - paragraph [ref=f9e30]: Fees computed and confirmed by the Accounting Office.
+      - generic [ref=f9e31]:
+        - generic [ref=f9e32]:
+          - generic [ref=f9e33]:
+            - heading "Assessed Petitions" [level=4] [ref=f9e34]
+            - paragraph [ref=f9e35]: Issued assessments and verified payment balances
+          - generic [ref=f9e36]:
+            - generic [ref=f9e37]: OUTSTANDING
+            - generic [ref=f9e38]: ₱1,383.04
+        - status [ref=f9e39]: MAYA SANDBOX · Test mode only. No real money will be charged.
+        - table [ref=f9e41]:
+          - rowgroup [ref=f9e42]:
+            - row [ref=f9e43]:
+              - columnheader "Reference" [ref=f9e44]
+              - columnheader "Subject" [ref=f9e45]
+              - columnheader "Instructor / Term" [ref=f9e46]
+              - columnheader "Students Sharing" [ref=f9e47]
+              - columnheader "Total Compensation" [ref=f9e48]
+              - columnheader "My Share" [ref=f9e49]
+              - columnheader "Status" [ref=f9e50]
+              - columnheader "Actions" [ref=f9e51]
+          - rowgroup [ref=f9e52]:
+            - row [ref=f9e53]:
+              - cell "EVSU-G-212A40BBCB28" [ref=f9e54]
+              - cell "CCNA 223 Routing and Switching Essentials" [ref=f9e55]:
+                - generic [ref=f9e56]: CCNA 223
+                - generic [ref=f9e57]: Routing and Switching Essentials
+              - cell "Synthetic Faculty 2023-2024 2nd Semester" [ref=f9e58]: Synthetic Faculty2023-2024 2nd Semester
+              - cell "3" [ref=f9e59]
+              - cell "₱4,149.11" [ref=f9e60]
+              - cell "₱1,383.04" [ref=f9e61]
+              - cell "EXPIRED" [ref=f9e62]
+              - cell [ref=f9e65]:
+                - generic [ref=f9e66]:
+                  - button "Retry Pay Now" [ref=f9e67]
+                  - link "View Slip" [ref=f9e69] [cursor=pointer]:
+                    - /url: download_assessment.php?id=14

@@ -1,13 +1,18 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/app/bootstrap.php';
-$pageRole = array_values(array_diff(array_keys(DASHBOARDS), ['student','superadmin']));
+$pageRole = array_values(array_diff(array_keys(DASHBOARDS), ['student','superadmin','cashier','department_head']));
 require __DIR__ . '/app/page.php';
 require_once __DIR__ . '/app/petitions.php';
 require_once __DIR__ . '/app/paos.php';
 require_once __DIR__ . '/app/paos_view.php';
+if ($user['role'] === 'accounting' && env('GPC_ACCOUNTING_APPROVAL_REQUIRED', '0') === '1') require_once __DIR__ . '/app/group_payment_certification.php';
 
 $error = '';
+if (in_array($user['role'],['campus_director','vpaa','university_president'],true)) {
+    $executiveScope = executive_approval_scope($user);
+    if (!$executiveScope['ready']) { http_response_code(403); exit(e($executiveScope['error'])); }
+}
 $actorStep = workflow_step_for_role($user['role']);
 if ($actorStep === null) { http_response_code(403); exit('This account has no approval workflow stage.'); }
 $scriptPath = $_SERVER['SCRIPT_NAME'] ?? '/workflow.php';
@@ -45,40 +50,35 @@ $scopedRole = $user['role'] === 'department_head';
 $departmentFilter = $scopedRole ? ' AND s.department_id=?' : '';
 $params = [$actorStep, $user['role']];
 if ($scopedRole) $params[] = (int)$accountProfile['department_id'];
-$isExecutive = in_array($actorStep, [4, 5], true);
-$identity = academic_identity_sql('s', 'v', 'g');
-$statusFilter = $isExecutive ? '' : " AND g.status IN ('pending','under_review','approved','awaiting_payment')";
-$stageFilter = $isExecutive
-    ? "(pa.status IS NOT NULL OR (g.status='under_review' AND pa.status IS NULL AND COALESCE((SELECT MAX(sequence_no) FROM petition_approvals x WHERE x.group_id=g.group_id AND x.status='approved'),0)=?))"
-    : "COALESCE((SELECT MAX(sequence_no) FROM petition_approvals x WHERE x.group_id=g.group_id AND x.status='approved'),0)=?";
-$groups = query(
-     "SELECT g.group_id, g.reference_no, g.status, {$identity['code']} AS subject_code, {$identity['title']} AS subject_name,
-            d.department_name, t.academic_year, t.semester,
-            COUNT(DISTINCT p.petition_id) AS petition_count,
-            pa.status AS current_approval_status
-     FROM petition_groups g
-     JOIN subjects s ON s.subject_id=g.subject_id
-      {$identity['join']}
-     JOIN departments d ON d.department_id=s.department_id
-     JOIN semesters t ON t.semester_id=g.semester_id
-     JOIN petitions p ON p.group_id=g.group_id
-     LEFT JOIN petition_approvals pa ON pa.group_id=g.group_id AND pa.sequence_no=? AND pa.approval_role=?
-     WHERE 1=1 {$statusFilter}
-       {$departmentFilter}
-     GROUP BY g.group_id, g.reference_no, g.status, {$identity['code']}, {$identity['title']},
-              d.department_name, t.academic_year, t.semester, pa.status
-      HAVING {$stageFilter}
-     ORDER BY g.created_at ASC",
-    array_merge($params, [$actorStep - 1])
-)->fetchAll();
+$isExecutive = in_array($actorStep, [3, 4, 5], true);
 if ($isExecutive) {
-    $requestedGroupId = filter_var($_GET['group_id'] ?? null, FILTER_VALIDATE_INT);
-    $groups = array_values(array_filter($groups, static function (array $group) use ($actorStep, $requestedGroupId): bool {
-        if ($requestedGroupId && (int)$group['group_id'] !== $requestedGroupId) return false;
-        if ($group['current_approval_status'] !== null) return true;
-        return approved_workflow_prefix((int)$group['group_id'], $actorStep - 1)
-            && group_fully_paid((int)$group['group_id']);
-    }));
+    $groups = executive_approval_dashboard($user['role'])['groups'];
+    $requestedGroupId = filter_var($_GET['group_id'] ?? null,FILTER_VALIDATE_INT);
+    if ($requestedGroupId) $groups = array_values(array_filter($groups, static fn(array $group): bool => (int)$group['group_id'] === $requestedGroupId));
+} else {
+    $identity = academic_identity_sql('s', 'v', 'g');
+    $statusFilter = " AND g.status IN ('pending','under_review','approved','awaiting_payment')";
+    $stageFilter = "COALESCE((SELECT MAX(sequence_no) FROM petition_approvals x WHERE x.group_id=g.group_id AND x.status='approved'),0)=?";
+    $groups = query(
+         "SELECT g.group_id, g.reference_no, g.status, {$identity['code']} AS subject_code, {$identity['title']} AS subject_name,
+                d.department_name, t.academic_year, t.semester,
+                COUNT(DISTINCT p.petition_id) AS petition_count,
+                pa.status AS current_approval_status
+         FROM petition_groups g
+         JOIN subjects s ON s.subject_id=g.subject_id
+          {$identity['join']}
+         JOIN departments d ON d.department_id=s.department_id
+         JOIN semesters t ON t.semester_id=g.semester_id
+         JOIN petitions p ON p.group_id=g.group_id
+         LEFT JOIN petition_approvals pa ON pa.group_id=g.group_id AND pa.sequence_no=? AND pa.approval_role=?
+         WHERE 1=1 {$statusFilter}
+           {$departmentFilter}
+         GROUP BY g.group_id, g.reference_no, g.status, {$identity['code']}, {$identity['title']},
+                  d.department_name, t.academic_year, t.semester, pa.status
+          HAVING {$stageFilter}
+         ORDER BY g.created_at ASC",
+        array_merge($params, [$actorStep - 1])
+    )->fetchAll();
 }
 $roleNames = [
     'department_head' => 'Department Head', 'accounting' => 'Accounting',
@@ -92,20 +92,6 @@ $dashboardStyles = [
     'vpaa' => '/assets/css/vicepresident_dashboard.css',
     'university_president' => '/assets/css/president_dashboard.css',
 ];
-$sidebarLinks = [
-    'department_head' => [
-        ['Petition Groups', '/department_head/departHead_petition_groups.php'],
-        ['Instructors', '/department_head/departHead_instructors.php'],
-        ['Subjects', '/department_head/departHead_subjects.php'],
-        ['Students', '/department_head/departHead_students.php'],
-        ['Reports', '/department_head/departHead_reports.php'],
-    ],
-    'accounting' => [
-        ['Instructor Rates', '/accounting/accounting_dashboard.php#instructor-rates'],
-        ['Assessments', '/accounting/accounting_assessments.php'],
-        ['Payment Verification', '/accounting/accounting_payment.php'],
-    ],
-];
 $roleName = $roleNames[$user['role']];
 ?>
 <!doctype html>
@@ -115,7 +101,7 @@ $roleName = $roleNames[$user['role']];
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="app-base" content="<?= e($workflowBase) ?>">
 <title><?= e($roleName) ?> Approval Queue | EVSU</title>
-<link rel="shortcut icon" href="<?= e($workflowPath('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+<link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
 <link rel="stylesheet" href="<?= e($workflowAsset($dashboardStyles[$user['role']])) ?>">
 <link rel="stylesheet" href="<?= e($workflowAsset('/assets/css/auth.css')) ?>">
@@ -123,8 +109,12 @@ $roleName = $roleNames[$user['role']];
 <link rel="stylesheet" href="<?= e($workflowAsset('/assets/css/workflow.css')) ?>">
 <link rel="stylesheet" href="<?= e($workflowAsset('/assets/css/approval_remarks.css')) ?>">
 <link rel="stylesheet" href="<?= e($workflowAsset('/assets/css/paos.css')) ?>">
+<?php if ($user['role'] === 'accounting'): ?><link rel="stylesheet" href="<?= e($workflowAsset('/assets/css/accounting_workflow.css')) ?>"><?php endif; ?>
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
-<body>
+<body<?= $user['role'] === 'accounting' ? ' class="accounting_approval_page"' : '' ?>>
 <div class="main">
 <div class="main2"><header>
     <div class="brand"><img src="<?= e($workflowPath('/assets/icons/evsu_logo.png')) ?>" alt="EVSU logo"><p>Smart Petitioned Subject Management System</p></div>
@@ -141,26 +131,43 @@ $roleName = $roleNames[$user['role']];
         <div class="profile_dropdown" id="profileDropdown">
             <div class="profile_info"><p><?= e($user['email']) ?></p><span><?= e($roleName) ?></span></div>
             <div class="profile_divider"></div>
+            <?php require __DIR__.'/app/campus_director_profile_link.php'; ?>
             <form class="logout_form" method="post" action="<?= e($workflowPath('/logout.php')) ?>"><?= csrf_field() ?><button type="submit" class="logout_button">Logout</button></form>
         </div>
     </div>
 </header></div>
 <div class="main_content">
-    <aside class="sidebar">
-        <div class="sidebar_header"><h3><?= e(strtoupper($roleName)) ?></h3></div>
-        <nav class="sidebar_nav" aria-label="Employee navigation">
-            <a class="workflow_nav_link" href="<?= e($workflowPath(DASHBOARDS[$user['role']])) ?>">Dashboard</a>
-            <?php foreach ($sidebarLinks[$user['role']] ?? [] as [$label, $path]): ?>
-                <a class="workflow_nav_link" href="<?= e($workflowPath($path)) ?>"><?= e($label) ?></a>
-            <?php endforeach; ?>
-            <a class="workflow_nav_link is_active" href="<?= e($workflowPath('/workflow.php')) ?>" aria-current="page">Approval Queue</a>
-        </nav>
-    </aside>
+    <?php if ($user['role'] === 'department_head'): ?>
+        <?php require __DIR__ . '/department_head/components/department_head_sidebar.php'; ?>
+    <?php elseif ($user['role'] === 'accounting'): ?>
+        <?php require __DIR__ . '/accounting/components/accounting_sidebar.php'; ?>
+    <?php else: ?>
+        <aside class="sidebar">
+            <div class="sidebar_header"><h3><?= e(strtoupper($roleName)) ?></h3></div>
+            <nav class="sidebar_nav" aria-label="Employee navigation">
+                <a class="workflow_nav_link" href="<?= e($workflowPath(DASHBOARDS[$user['role']])) ?>">Dashboard</a>
+                <a class="workflow_nav_link is_active" href="<?= e($workflowPath('/workflow.php')) ?>" aria-current="page">Approval Queue</a>
+            </nav>
+        </aside>
+    <?php endif; ?>
     <main class="content">
-        <div class="workflow_container">
-            <a class="back_link" href="<?= e($workflowPath(DASHBOARDS[$user['role']])) ?>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Dashboard</a>
+        <div class="workflow_container<?= $user['role'] === 'accounting' ? ' accounting_workflow_container' : '' ?>"<?= $user['role'] === 'accounting' ? ' id="accountingApprovalCards"' : '' ?>>
+            <?php if ($user['role'] !== 'accounting'): ?>
+                <a class="back_link" href="<?= e($workflowPath(DASHBOARDS[$user['role']])) ?>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Dashboard</a>
+            <?php endif; ?>
             <div class="studentwelcome"><h3><?= e($roleName) ?> Approval Queue</h3><p>Review petition requests requiring your approval or action.</p></div>
             <?php messages($error); ?>
+            <?php if ($user['role'] === 'accounting'): ?>
+                <div class="accounting_approval_search" role="search">
+                    <label for="paosControlSearch">Search by PAOS Control Number</label>
+                    <div class="accounting_approval_search_field">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="text" id="paosControlSearch" role="searchbox" placeholder="EVSU-PAOS-2026-000003" autocomplete="off" spellcheck="false" aria-controls="accountingApprovalCards">
+                        <button type="button" id="clearPaosControlSearch" aria-label="Clear search" title="Clear search" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <p class="accounting_approval_no_match" id="noPaosSearchMatch" role="status" hidden>No matching petition found</p>
+            <?php endif; ?>
             <?php
             $noticeGroupId = filter_var($_GET['paos_group'] ?? '',FILTER_VALIDATE_INT) ?: 0;
             if ($noticeGroupId && ($noticeDocument = paos_document((int)$noticeGroupId)) && paos_can_view($user,(int)$noticeGroupId)) {
@@ -178,8 +185,10 @@ $roleName = $roleNames[$user['role']];
                     if (in_array($group['status'], ['rejected', 'cancelled'], true)) $stageName = ucwords($group['status']);
                     $statusName = ucwords(str_replace('_', ' ', $group['status']));
                     $statusColor = in_array($group['status'], ['approved', 'completed'], true) ? 'green' : (in_array($group['status'], ['rejected', 'cancelled'], true) ? 'red' : 'yellow');
+                    $groupPaos = paos_available() ? paos_document((int)$group['group_id']) : null;
+                    $searchControlNo = $groupPaos && paos_can_view($user,(int)$group['group_id']) ? (string)$groupPaos['control_no'] : '';
                 ?>
-                <section class="review_card" aria-labelledby="group-<?= (int)$group['group_id'] ?>">
+                <section class="review_card" aria-labelledby="group-<?= (int)$group['group_id'] ?>"<?= $user['role'] === 'accounting' ? ' data-paos-control="'.e($searchControlNo).'"' : '' ?>>
                     <div class="review_card_header">
                         <div><p class="workflow_eyebrow">PETITION GROUP</p><h4 id="group-<?= (int)$group['group_id'] ?>"><?= e($group['subject_code']) ?> - <?= e($group['subject_name']) ?></h4></div>
                         <span class="status_badge <?= e($statusColor) ?>"><span class="badge_dot"></span><?= e($statusName) ?></span>
@@ -195,7 +204,13 @@ $roleName = $roleNames[$user['role']];
                             <div class="info_item"><small>Current Status</small><strong><?= e($statusName) ?></strong></div>
                         </div>
                         <div class="workflow_stage"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Your approval stage: <?= (int)$actorStep ?> of <?= count(PETITION_WORKFLOW) ?> - <?= e($roleName) ?></div>
-                        <?php $groupPaos = paos_available() ? paos_document((int)$group['group_id']) : null; ?>
+                        <?php if ($user['role'] === 'accounting' && $actorStep === 2 && env('GPC_ACCOUNTING_APPROVAL_REQUIRED', '0') === '1' && gpc_actor_can_access_group($user, (int)$group['group_id'])): ?>
+                            <?php $gpcRecord = gpc_schema_ready() ? gpc_certification_for_group((int)$group['group_id']) : null; ?>
+                            <section class="paos_card" aria-label="Group Payment Certification review"><div class="paos_card_head"><div><p class="paos_eyebrow">FINANCIAL VERIFICATION</p><h3>Group Payment Certification</h3></div></div><div class="paos_card_body">
+                            <?php if ($gpcRecord && $gpcRecord['validity_status'] === 'valid'): ?><p><?= e($gpcRecord['certification_reference']) ?> · Cashier certified <?= e(cents_display((int)$gpcRecord['verified_payments_cents'])) ?> PHP for <?= (int)$gpcRecord['eligible_count'] ?> eligible petitioner(s).</p><a class="paos_btn paos_btn_primary" href="<?= e(url('/cashier/group_payment_certification.php?certification_id='.(int)$gpcRecord['certification_id'])) ?>">View certification</a>
+                            <?php else: ?><p>Accounting approval requires a valid Cashier certification for the current published assessment.</p><?php endif; ?>
+                            </div></section>
+                        <?php endif; ?>
                         <?php if ($groupPaos && paos_can_view($user,(int)$group['group_id'])): ?>
                             <div class="paos_card">
                                 <div class="paos_card_head"><div><p class="paos_eyebrow">PAOS DOCUMENT</p><h3>Review the latest available version</h3></div><?= paos_render_status_badge($groupPaos) ?></div>
@@ -241,5 +256,7 @@ $roleName = $roleNames[$user['role']];
 <script src="<?= e($workflowAsset('/assets/js/student_dropdown.js')) ?>"></script>
 <script src="<?= e($workflowAsset('/assets/js/approval_remarks.js')) ?>"></script>
 <script src="<?= e($workflowAsset('/assets/js/paos.js')) ?>"></script>
+<?php if ($user['role'] === 'accounting'): ?><script defer src="<?= e($workflowAsset('/assets/js/accounting_approval_search.js')) ?>"></script><?php endif; ?>
+<script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
 </body>
 </html>

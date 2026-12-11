@@ -10,12 +10,16 @@ $petitions = superadmin_petitions('pending');
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/admin_pending.css')) ?>?v=<?= filemtime(dirname(__DIR__) . '/assets/css/admin_pending.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Super Admin Petition Management - EVSU Petition Portal</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_sidebar.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
     <div class="main">
@@ -52,32 +56,7 @@ $petitions = superadmin_petitions('pending');
             </header>
         </div>
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>SUPER ADMIN</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button type="button" onclick="adminDashboard()">Dashboard</button>
-                    <button type="button" class="dashboard" onclick="adminPmanagement()">Petition Management</button>
-                    <div class="sidebar_dropdown open" hidden>
-                        <button type="button" class="dashboard" id="petitionManagementButton">
-                            <span>Petition Management</span>
-                            <span class="dropdown_arrow">⌄</span>
-                        </button>
-                        <div class="sidebar_dropdown_menu show" id="petitionManagementMenu">
-                            <button type="button" onclick="adminPmanagement()">All Petitions</button>
-                            <button type="button" class="all_petitions">Pending Petitions</button>
-                            <button type="button" onclick="adminApproved()">Approved Petitions</button>
-                            <button type="button" onclick="adminRejected()">Rejected Petitions</button>
-                        </div>
-                    </div>
-                    <button type="button" onclick="adminUmanagement()">User Management</button>
-                    <button type="button" onclick="adminWorkflow()">Workflow Monitoring</button>
-                    <button type="button" onclick="adminReports()">Reports & Analytics</button>
-                    <button type="button" onclick="adminLogs()">System Logs</button>
-                    <button type="button" onclick="adminSettings()">Settings</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/superadmin_sidebar.php'; ?>
             <main class="content">
                 <div class="admin_welcome">
                     <h3>Pending Petitions</h3>

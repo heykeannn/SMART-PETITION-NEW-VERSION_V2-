@@ -1,0 +1,27 @@
+- generic [ref=f1e3]:
+  - img "evsulogo" [ref=f1e4]
+  - heading "Change Password" [level=2] [ref=f1e5]
+  - paragraph [ref=f1e6]: Your administrator has issued a temporary password. Please create a new password to secure your account.
+  - generic [ref=f1e7]:
+    - generic [ref=f1e8]:
+      - generic [ref=f1e9]:
+        - generic [ref=f1e10]:
+          - textbox "New Password" [active] [ref=f1e11]
+          - img "Toggle password" [ref=f1e12] [cursor=pointer]
+        - paragraph
+      - generic [ref=f1e13]:
+        - paragraph [ref=f1e14]: "Password must contain:"
+        - list [ref=f1e15]:
+          - listitem [ref=f1e16]: ✓ 12+ characters
+          - listitem [ref=f1e17]: ✓ One uppercase
+          - listitem [ref=f1e18]: ✓ One lowercase
+          - listitem [ref=f1e19]: ✓ One number
+          - listitem [ref=f1e20]: ✓ One special character
+        - generic [ref=f1e21]: Password strength
+      - generic [ref=f1e24]:
+        - generic [ref=f1e25]:
+          - textbox "Confirm New Password" [ref=f1e26]
+          - img "Toggle password" [ref=f1e27] [cursor=pointer]
+        - paragraph
+      - button "Change Password" [ref=f1e29] [cursor=pointer]
+    - button "Cancel" [ref=f1e31] [cursor=pointer]

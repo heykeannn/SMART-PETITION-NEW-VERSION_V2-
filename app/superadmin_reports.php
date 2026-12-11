@@ -1,23 +1,33 @@
 <?php
 declare(strict_types=1);
 
-/** All report dates use the database connection's UTC timezone and half-open ranges. */
+/** Build report calendar ranges in Manila and UTC query boundaries for UTC-stored timestamps. */
 function superadmin_report_period(string $key): array {
-    $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+    $manila = new DateTimeZone(APP_DISPLAY_TIMEZONE);
+    $utc = new DateTimeZone('UTC');
+    $now = new DateTimeImmutable('now', $manila);
     $year = (int)$now->format('Y');
-    $month = (int)$now->format('n');
     $ranges = [
-        'this_year' => ["$year-01-01", ($year + 1) . '-01-01', 'This Year'],
-        'last_year' => [($year - 1) . '-01-01', "$year-01-01", 'Last Year'],
-        'this_month' => [$now->format('Y-m-01'), $now->modify('first day of next month')->format('Y-m-d'), 'This Month'],
-        'last_month' => [$now->modify('first day of last month')->format('Y-m-d'), $now->format('Y-m-01'), 'Last Month'],
+        'this_year' => [new DateTimeImmutable($year . '-01-01 00:00:00', $manila), new DateTimeImmutable(($year + 1) . '-01-01 00:00:00', $manila), 'This Year'],
+        'last_year' => [new DateTimeImmutable(($year - 1) . '-01-01 00:00:00', $manila), new DateTimeImmutable($year . '-01-01 00:00:00', $manila), 'Last Year'],
+        'this_month' => [$now->modify('first day of this month')->setTime(0, 0), $now->modify('first day of next month')->setTime(0, 0), 'This Month'],
+        'last_month' => [$now->modify('first day of last month')->setTime(0, 0), $now->modify('first day of this month')->setTime(0, 0), 'Last Month'],
     ];
     if (!isset($ranges[$key])) throw new InvalidArgumentException('Invalid reporting period.');
-    return $ranges[$key];
+    [$start, $end, $label] = $ranges[$key];
+    return [
+        'start_utc' => $start->setTimezone($utc)->format('Y-m-d H:i:s'),
+        'end_utc' => $end->setTimezone($utc)->format('Y-m-d H:i:s'),
+        'start' => $start->format('M j, Y'),
+        'end' => $end->modify('-1 day')->format('M j, Y'),
+        'start_local' => $start,
+        'end_local' => $end,
+        'label' => $label,
+    ];
 }
 
 function superadmin_report_data(string $key): array {
-    [$start, $end, $label] = superadmin_report_period($key);
+    $period = superadmin_report_period($key);
     $identity = academic_identity_sql('s', 'v', 'g');
     // The final approval record is required even if a legacy row says approved.
     $rows = query("SELECT g.group_id,g.status,g.created_at,
@@ -26,12 +36,11 @@ function superadmin_report_data(string $key): array {
         EXISTS(SELECT 1 FROM petition_administrative_actions x WHERE x.group_id=g.group_id
             AND x.action_type='cancelled') AS admin_cancelled
         FROM petition_groups g WHERE g.created_at >= ? AND g.created_at < ?
-        ORDER BY g.created_at,g.group_id", [$start, $end])->fetchAll();
+        ORDER BY g.created_at,g.group_id", [$period['start_utc'], $period['end_utc']])->fetchAll();
     $counts = ['total'=>count($rows),'approved'=>0,'pending'=>0,'rejected'=>0];
     $monthly = [];
-    $cursor = new DateTimeImmutable($start, new DateTimeZone('UTC'));
-    $stop = new DateTimeImmutable($end, new DateTimeZone('UTC'));
-    while ($cursor < $stop) {
+    $cursor = $period['start_local'];
+    while ($cursor < $period['end_local']) {
         $monthly[$cursor->format('Y-m')] = ['label'=>$cursor->format('M'), 'count'=>0];
         $cursor = $cursor->modify('+1 month');
     }
@@ -44,22 +53,24 @@ function superadmin_report_data(string $key): array {
         } else {
             ++$counts['pending'];
         }
-        ++$monthly[substr($row['created_at'], 0, 7)]['count'];
+        $createdAt = new DateTimeImmutable((string)$row['created_at'], new DateTimeZone('UTC'));
+        $monthKey = $createdAt->setTimezone(new DateTimeZone(APP_DISPLAY_TIMEZONE))->format('Y-m');
+        ++$monthly[$monthKey]['count'];
     }
     $subjects = query("SELECT {$identity['code']} AS subject_code,{$identity['title']} AS subject_name,COUNT(*) AS petition_count
         FROM petition_groups g JOIN subjects s ON s.subject_id=g.subject_id {$identity['join']}
         WHERE g.created_at >= ? AND g.created_at < ?
         GROUP BY s.subject_id,s.subject_code,s.subject_name" . ($identity['join'] ? ',v.subject_code,v.subject_title' : '') . "
-        ORDER BY petition_count DESC,s.subject_code LIMIT 4", [$start,$end])->fetchAll();
-    return ['key'=>$key,'label'=>$label,'start'=>$start,'end'=>$end,
-        'generated_at'=>gmdate('Y-m-d H:i:s') . ' UTC', 'counts'=>$counts,
+        ORDER BY petition_count DESC,s.subject_code LIMIT 4", [$period['start_utc'], $period['end_utc']])->fetchAll();
+    return ['key'=>$key,'label'=>$period['label'],'start'=>$period['start'],'end'=>$period['end'],
+        'generated_at'=>app_display_datetime(gmdate('Y-m-d H:i:s')), 'counts'=>$counts,
         'monthly'=>array_values($monthly), 'subjects'=>$subjects];
 }
 
 function superadmin_report_lines(array $report): array {
     $c = $report['counts'];
     $lines = ['Smart Petitioned Subject Management System EVSU', 'Reports & Analytics',
-        'Period: ' . $report['label'] . ' (' . $report['start'] . ' to ' . date('Y-m-d', strtotime($report['end'] . ' -1 day')) . ')',
+        'Period: ' . $report['label'] . ' (' . $report['start'] . ' to ' . $report['end'] . ')',
         'Generated: ' . $report['generated_at'], '', 'Petition group statistics',
         'Total: ' . $c['total'], 'Approved: ' . $c['approved'],
         'Pending: ' . $c['pending'], 'Rejected (including cancellations): ' . $c['rejected'],

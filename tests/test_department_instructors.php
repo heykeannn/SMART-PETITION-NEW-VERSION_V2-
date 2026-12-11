@@ -45,13 +45,13 @@ try {
     $response=instructor_request(1,$weak);
     instructor_check(str_contains($response,'12-72') && !str_contains($response,'short'), 'Weak password rejected and not retained');
     $rateAttack=$form; $rateAttack['hourly_rate']='450.25';
-    instructor_check(str_contains(instructor_request(1,$rateAttack),'Only Accounting'), 'Department Head rate POST rejected');
+    instructor_check(str_contains(instructor_request(1,$rateAttack),'Only Super Admin'), 'Department Head rate POST rejected');
     instructor_check((int)query('SELECT COUNT(*) FROM users')->fetchColumn()===2, 'Rejected rate POST creates no instructor');
     instructor_check(str_contains(instructor_request(1,$form),'saved successfully'), 'Add endpoint saves instructor');
     $row=query("SELECT u.*,e.employee_id,e.department_id,f.hourly_rate,f.external_load_count FROM users u JOIN employees e ON e.user_id=u.user_id JOIN faculty_profiles f ON f.faculty_id=e.employee_id WHERE u.username='faculty'")->fetch();
     instructor_check($row && (int)$row['department_id']===1 && $row['role']==='faculty', 'Submitted department ignored; faculty belongs to acting head department');
     instructor_check(password_verify($form['password'],$row['password_hash']) && (int)$row['must_change_password']===1, 'Password hashed; first-login change required');
-    instructor_check($row && $row['hourly_rate']===null && (int)$row['external_load_count']===2, 'Rank/load saved; hourly rate left for Accounting');
+    instructor_check($row && $row['hourly_rate']===null && (int)$row['external_load_count']===2, 'Rank/load saved; hourly rate left for Super Admin');
     $page=instructor_request(1,[],'GET',true);
     instructor_check(str_contains($page,'Test Faculty') && str_contains($page,'Not Set') && str_contains($page,'Department One') && !str_contains($page,'name="hourly_rate"'), 'Instructor list renders read-only Not Set rate');
     instructor_check(!str_contains(instructor_request(2,[],'GET',true),'Test Faculty'), 'Other department cannot list instructor');
@@ -62,10 +62,10 @@ try {
     instructor_check(str_contains(instructor_request(2,$edit),'not found in your department'), 'Cross-department edit blocked');
     instructor_check(str_contains(instructor_request(2,[],'GET',true,['edit'=>$row['employee_id']]),'not found in your department'), 'Cross-department edit form blocked');
     $rateEdit=$edit; $rateEdit['hourly_rate']='500.50';
-    instructor_check(str_contains(instructor_request(1,$rateEdit),'Only Accounting'), 'Department Head cannot update rate through edit POST');
+    instructor_check(str_contains(instructor_request(1,$rateEdit),'Only Super Admin'), 'Department Head cannot update rate through edit POST');
     instructor_check(query('SELECT hourly_rate FROM faculty_profiles WHERE faculty_id=?',[$row['employee_id']])->fetchColumn()===null, 'Rejected rate edit leaves rate unconfigured');
     instructor_check(str_contains(instructor_request(1,$edit),'saved successfully'), 'Own-department edit succeeds');
-    instructor_check(query('SELECT hourly_rate FROM faculty_profiles WHERE faculty_id=?',[$row['employee_id']])->fetchColumn()===null, 'Editing preserves Accounting-managed rate');
+    instructor_check(query('SELECT hourly_rate FROM faculty_profiles WHERE faculty_id=?',[$row['employee_id']])->fetchColumn()===null, 'Editing preserves Super Admin-managed rate');
     instructor_check(query('SELECT password_hash FROM users WHERE user_id=?',[$row['user_id']])->fetchColumn()===$row['password_hash'], 'Editing preserves account password');
     query('UPDATE users SET must_change_password=0,auth_version=1 WHERE user_id=?',[$row['user_id']]);
     instructor_check(str_contains(instructor_request((int)$row['user_id'],$form),'do not have access'), 'Faculty cannot use department-head endpoint');

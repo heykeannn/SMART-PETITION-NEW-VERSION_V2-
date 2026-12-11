@@ -1,0 +1,26 @@
+/* Shared Super Admin frame and navigation. Loaded after page stylesheets. */
+html, body { height: 100%; }
+body { overflow: hidden; }
+.main { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.main2 { flex: 0 0 auto; }
+.main2 header { position: relative; z-index: 2; }
+.main_content { display: flex; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.main_content > .superadmin_sidebar { box-sizing: border-box; display: flex; flex: 0 0 240px; flex-direction: column; width: 240px; min-width: 240px; height: 100%; min-height: 0; margin: 0; padding: 20px 12px; overflow-x: hidden; overflow-y: auto; background: var(--theme-sidebar); border-right: 1px solid var(--theme-sidebar-border); }
+.superadmin_sidebar .sidebar_header { flex: 0 0 auto; margin: 0 0 16px; padding: 0 0 15px; border-bottom: 1px solid var(--theme-sidebar-border); }
+.superadmin_sidebar .sidebar_header h3 { margin: 0; color: var(--theme-sidebar-text); text-align: center; font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+.superadmin_sidebar .sidebar_nav { display: flex; flex-direction: column; gap: 5px; }
+.superadmin_sidebar .superadmin_nav_link { box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; padding: 10px 12px; border: 0; border-left: 4px solid transparent; border-radius: 9px; background: transparent; color: var(--theme-sidebar-text); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.35; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+.superadmin_sidebar .superadmin_nav_link:hover { background: var(--theme-sidebar-hover); color: var(--theme-sidebar-text); }
+.superadmin_sidebar .superadmin_nav_link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.superadmin_sidebar .superadmin_nav_link.is_active { border-left-color: #f2c300; background: var(--theme-sidebar-active); color: var(--theme-sidebar-active-text); }
+.superadmin_sidebar .superadmin_nav_icon { display: inline-flex; flex: 0 0 20px; align-items: center; justify-content: center; width: 20px; height: 20px; }
+.superadmin_sidebar .superadmin_nav_icon img { display: block; width: 20px; height: 20px; object-fit: contain; filter: invert(89%) sepia(8%) saturate(411%) hue-rotate(177deg) brightness(94%) contrast(91%); }
+.superadmin_sidebar .superadmin_nav_link.is_active .superadmin_nav_icon img { filter: brightness(0) invert(1); }
+.superadmin_sidebar .superadmin_nav_label { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.main_content > .content { box-sizing: border-box; flex: 1 1 auto; width: auto; min-width: 0; min-height: 0; height: auto; margin-left: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 900px) {
+  .main_content { flex-direction: column; }
+  .main_content > .superadmin_sidebar { flex: 0 0 auto; width: 100%; min-width: 0; height: auto; max-height: min(42vh, 340px); overflow-y: auto; }
+  .superadmin_sidebar .sidebar_nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .main_content > .content { width: 100%; height: auto; }
+}

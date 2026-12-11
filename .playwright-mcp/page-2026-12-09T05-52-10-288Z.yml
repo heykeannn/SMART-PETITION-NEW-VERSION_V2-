@@ -1,0 +1,38 @@
+- generic [ref=f13e2]:
+  - banner [ref=f13e4]:
+    - generic [ref=f13e5]:
+      - img "evsulogo" [ref=f13e6]
+      - paragraph [ref=f13e7]: Smart Petitioned Subject Management System
+    - generic [ref=f13e9]:
+      - strong [ref=f13e10]: Ari Unpaid
+      - button "Student account menu" [ref=f13e11] [cursor=pointer]
+  - generic [ref=f13e12]:
+    - complementary [ref=f13e13]:
+      - heading "STUDENT" [level=3] [ref=f13e15]
+      - navigation [ref=f13e16]:
+        - button "Dashboard" [ref=f13e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f13e20] [cursor=pointer]
+        - button "My Petition" [ref=f13e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f13e26] [cursor=pointer]
+    - main [ref=f13e29]:
+      - generic [ref=f13e31]:
+        - generic [ref=f13e32]:
+          - heading "Welcome, Ari Unpaid" [level=3] [ref=f13e33]
+          - paragraph [ref=f13e34]: Synthetic Test Program / Year 2
+          - paragraph [ref=f13e35]: "Student ID: PM21-S001"
+        - generic [ref=f13e36]:
+          - generic [ref=f13e38]:
+            - paragraph [ref=f13e39]: MY PETITIONS
+            - heading "1" [level=3] [ref=f13e40]: "0"
+          - generic [ref=f13e45]:
+            - paragraph [ref=f13e46]: APPROVED
+            - heading "0" [level=3] [ref=f13e47]
+          - generic [ref=f13e52]:
+            - paragraph [ref=f13e53]: AMOUNT PAYABLE
+            - heading "₱1,200.00" [level=3] [ref=f13e54]: ₱505.56
+        - region "Enrollment verification status" [ref=f13e57]:
+          - generic [ref=f13e60]:
+            - strong [ref=f13e61]: "Enrollment Verification: Verified"
+            - paragraph [ref=f13e62]: Your academic enrollment is verified. Browse available petition offerings across year levels and academic terms in Apply for Petition.
+            - paragraph [ref=f13e63]: "Verified term: 2026-2027 — 1st Semester"
+          - button "Dismiss enrollment verification notification" [ref=f13e64] [cursor=pointer]

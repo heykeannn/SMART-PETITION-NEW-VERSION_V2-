@@ -1,0 +1,76 @@
+- generic [ref=f12e2]:
+  - banner [ref=f12e4]:
+    - generic [ref=f12e5]:
+      - img "EVSU" [ref=f12e6]
+      - paragraph [ref=f12e7]: Smart Petitioned Subject Management System
+    - generic [ref=f12e8] [cursor=pointer]:
+      - generic "Notifications" [ref=f12e9]: "0"
+      - generic [ref=f12e12]:
+        - paragraph [ref=f12e13]: Synthetic Cashier
+        - generic [aria-hidden] [ref=f12e14]: ⌄
+  - generic [ref=f12e15]:
+    - complementary [ref=f12e16]:
+      - navigation "Cashier navigation" [ref=f12e17]:
+        - link "Dashboard" [ref=f12e18] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=f12e22] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Payment Monitoring" [ref=f12e26] [cursor=pointer]:
+          - /url: /cashier/payment_monitor.php
+    - main [ref=f12e30]:
+      - generic [ref=f12e31]:
+        - heading "Payment Monitoring" [level=3] [ref=f12e32]
+        - paragraph [ref=f12e33]: Read-only group balances and verified payment history for published assessments.
+      - article [ref=f12e34]:
+        - heading "EVSU-G-6558FC193C11 — CCNA 223 Routing and Switching Essentials" [level=4] [ref=f12e35]
+        - paragraph [ref=f12e36]: "Instructor: Synthetic Faculty · Assessment: ₱4,149.11 · Verified: ₱4,149.11 · Outstanding: ₱0.00 · Fully Paid (100.0%)"
+        - region "Group Payment Certification" [ref=f12e37]:
+          - heading "Group Payment Certification" [level=5] [ref=f12e38]
+          - paragraph [ref=f12e39]: "Certification unavailable:"
+          - list [ref=f12e40]:
+            - listitem [ref=f12e41]: No Cashier publication event is recorded.
+        - heading "Eligible payment obligations" [level=5] [ref=f12e42]
+        - table [ref=f12e45]:
+          - rowgroup [ref=f12e46]:
+            - row [ref=f12e47]:
+              - columnheader "Student" [ref=f12e48]
+              - columnheader "Student Reference" [ref=f12e49]
+              - columnheader "Assessment" [ref=f12e50]
+              - columnheader "Verified Paid" [ref=f12e51]
+              - columnheader "Outstanding" [ref=f12e52]
+              - columnheader "Status" [ref=f12e53]
+          - rowgroup [ref=f12e54]:
+            - row [ref=f12e55]:
+              - cell "Synthetic Petitioner" [ref=f12e56]
+              - cell "SYNTH-001" [ref=f12e57]
+              - cell "₱4,149.11" [ref=f12e58]
+              - cell "₱4,149.11" [ref=f12e59]
+              - cell "₱0.00" [ref=f12e60]
+              - cell "Fully Paid" [ref=f12e61]
+        - heading "Payment transaction history" [level=5] [ref=f12e62]
+        - table [ref=f12e65]:
+          - rowgroup [ref=f12e66]:
+            - row [ref=f12e67]:
+              - columnheader "Student" [ref=f12e68]
+              - columnheader "Amount" [ref=f12e69]
+              - columnheader "Method" [ref=f12e70]
+              - columnheader "Payment reference" [ref=f12e71]
+              - columnheader "Status" [ref=f12e72]
+              - columnheader "Initiated" [ref=f12e73]
+              - columnheader "Verified" [ref=f12e74]
+              - columnheader "Confirmation" [ref=f12e75]
+          - rowgroup [ref=f12e76]:
+            - row [ref=f12e77]:
+              - cell "Synthetic Petitioner (SYNTH-001)" [ref=f12e78]
+              - cell "₱4,149.11" [ref=f12e79]
+              - cell "PayMongo test" [ref=f12e80]
+              - cell "pay_b3194996f6f285f2" [ref=f12e81]
+              - cell "Paid" [ref=f12e82]
+              - cell "2026-12-05 10:41:22" [ref=f12e83]
+              - cell "2026-12-05 10:41:22" [ref=f12e84]
+              - cell [ref=f12e85]:
+                - link "View / Download" [ref=f12e86] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=84
+        - paragraph [ref=f12e87]:
+          - link "Back to payment groups" [ref=f12e88] [cursor=pointer]:
+            - /url: /cashier/payment_monitor.php

@@ -1,0 +1,127 @@
+- generic [ref=f7e1]:
+  - generic [aria-hidden] [ref=f7e2]:
+    - banner [ref=f7e4]:
+      - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+      - generic [ref=f7e9]:
+        - strong [ref=f7e10]: Other Petitioner
+        - button [ref=f7e70] [cursor=pointer]
+    - generic [ref=f7e12]:
+      - complementary [ref=f7e13]:
+        - navigation [ref=f7e14]:
+          - button [ref=f7e71] [cursor=pointer]:
+            - generic [ref=f7e17]: Dashboard
+          - button [ref=f7e72] [cursor=pointer]:
+            - generic [ref=f7e20]: Apply for Petition
+          - button [ref=f7e73] [cursor=pointer]:
+            - generic [ref=f7e23]: My Petition
+          - button [ref=f7e74] [cursor=pointer]:
+            - generic [ref=f7e26]: Payment Assessment
+      - main [ref=f7e27]:
+        - generic [ref=f7e28]:
+          - heading [level=3] [ref=f7e75]: My Petitions
+          - paragraph [ref=f7e30]: Manage your active subject petitions.
+        - generic [ref=f7e31]:
+          - generic [ref=f7e32]:
+            - textbox [ref=f7e76]:
+              - /placeholder: Search reference or subject
+            - combobox [ref=f7e37] [cursor=pointer]
+          - table [ref=f7e39]:
+            - rowgroup [ref=f7e40]:
+              - row [ref=f7e77]:
+                - columnheader [ref=f7e78]: Reference
+                - columnheader [ref=f7e79]: Subject
+                - columnheader [ref=f7e80]: Petitioners
+                - columnheader [ref=f7e81]: Instructor
+                - columnheader [ref=f7e82]: Status
+                - columnheader [ref=f7e83]: Action
+            - rowgroup [ref=f7e48]:
+              - row [ref=f7e84]:
+                - cell [ref=f7e85]: "EVSU-P-9DDEE20D81D4 Group: PET-2026-0001"
+                - cell [ref=f7e86]:
+                  - generic [ref=f7e52]: SYN 106
+                  - generic [ref=f7e53]: Synthetic Sequence No Prerequisites
+                - cell [ref=f7e87]: "1"
+                - cell [ref=f7e88]: Synthetic Faculty
+                - cell [ref=f7e89]:
+                  - generic [ref=f7e57]: APPROVED (DEMO ONLY)
+                - cell [ref=f7e90]:
+                  - link [ref=f7e91] [cursor=pointer]:
+                    - /url: /student/view_petition.php?id=154
+                    - text: Open
+          - generic [ref=f7e61]:
+            - generic [ref=f7e62]: Showing 1 of 1 petition group(s)
+            - generic [ref=f7e63]:
+              - button [disabled] [ref=f7e64]
+              - generic [ref=f7e66]: 1 / 1
+              - button [disabled] [ref=f7e67]
+  - dialog "Petition Details" [ref=f7e94]:
+    - banner [ref=f7e95]:
+      - heading "Petition Details" [level=2] [ref=f7e96]
+      - button "Close petition details" [active] [ref=f7e97] [cursor=pointer]
+    - region "Petition Details" [ref=f7e100]:
+      - generic [ref=f7e101]:
+        - generic [ref=f7e102]:
+          - paragraph [ref=f7e103]: Petition reference EVSU-P-9DDEE20D81D4
+          - heading "Petition Details" [level=2] [ref=f7e104]
+        - 'generic "Petition status: Approved (Demo Only)" [ref=f7e105]': Approved (Demo Only)
+      - generic [ref=f7e107]:
+        - region "Petition subject" [ref=f7e108]:
+          - generic [ref=f7e109]: SYN 106
+          - heading "Synthetic Sequence No Prerequisites" [level=3] [ref=f7e110]
+        - generic [ref=f7e111]:
+          - generic [ref=f7e112]:
+            - term [ref=f7e113]: Petition reference
+            - definition [ref=f7e114]: EVSU-P-9DDEE20D81D4
+          - generic [ref=f7e115]:
+            - term [ref=f7e116]: Group reference
+            - definition [ref=f7e117]: PET-2026-0001
+          - generic [ref=f7e118]:
+            - term [ref=f7e119]: Academic year
+            - definition [ref=f7e120]: 2023-2024
+          - generic [ref=f7e121]:
+            - term [ref=f7e122]: Semester
+            - definition [ref=f7e123]: 2nd Semester
+          - generic [ref=f7e124]:
+            - term [ref=f7e125]: Declared grade
+            - definition [ref=f7e126]: Not applicable to this petition
+          - generic [ref=f7e127]:
+            - term [ref=f7e128]: Assigned instructor
+            - definition [ref=f7e129]: Synthetic Faculty
+          - generic [ref=f7e130]:
+            - term [ref=f7e131]: Petitioners
+            - definition [ref=f7e132]: "1"
+        - region "Approval tracker" [ref=f7e133]:
+          - heading "Approval tracker" [level=3] [ref=f7e134]
+          - list [ref=f7e135]:
+            - listitem [ref=f7e136]:
+              - strong [ref=f7e137]: Department Head
+              - text: — Approved
+              - generic [ref=f7e138]: 2026-12-06 23:10:52 UTC
+            - listitem [ref=f7e139]:
+              - strong [ref=f7e140]: Accounting
+              - text: — Approved
+              - generic [ref=f7e141]: 2026-12-08 01:38:00 UTC
+            - listitem [ref=f7e142]:
+              - strong [ref=f7e143]: Campus Director
+              - text: — Approved (Mock — Demo Only)
+              - generic [ref=f7e144]: 2026-12-08 01:38:00 UTC
+            - listitem [ref=f7e145]:
+              - strong [ref=f7e146]: Vpaa
+              - text: — Approved (Mock — Demo Only)
+              - generic [ref=f7e147]: 2026-12-08 01:38:00 UTC
+            - listitem [ref=f7e148]:
+              - strong [ref=f7e149]: University President
+              - text: — Approved (Mock — Demo Only)
+              - generic [ref=f7e150]: 2026-12-08 01:38:00 UTC
+          - paragraph [ref=f7e151]: These executive stages are simulated for academic demonstration. They are not institutional approvals or signatures.
+        - region "Submitted documents" [ref=f7e152]:
+          - heading "Submitted documents" [level=3] [ref=f7e153]
+          - list [ref=f7e154]:
+            - listitem [ref=f7e155]:
+              - generic [ref=f7e156]:
+                - strong [ref=f7e157]: synthetic-syn106-grade.png
+                - generic [ref=f7e158]: Verified
+              - link "View Document" [ref=f7e159] [cursor=pointer]:
+                - /url: /document.php?id=118&view=1
+    - contentinfo [ref=f7e161]:
+      - button "Close" [ref=f7e162] [cursor=pointer]

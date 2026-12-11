@@ -5,6 +5,7 @@ const DASHBOARDS = [
     'faculty' => '/faculty/faculty_dashboard.php',
     'superadmin' => '/superadmin/admin.php',
     'accounting' => '/accounting/accounting_dashboard.php',
+    'cashier' => '/cashier/cashier_dashboard.php',
     'campus_director' => '/campusdirector/campusdirector_dashboard.php',
     'vpaa' => '/vicepresident/vicepresident_dashboard.php',
     'university_president' => '/president/president_dashboard.php',
@@ -16,14 +17,34 @@ function audit(string $action, ?int $actor = null, ?int $entity = null, ?string 
 function current_user(): ?array {
     if (empty($_SESSION['user_id'])) return null;
     if (time() - ($_SESSION['last_seen'] ?? 0) > (int) env('SESSION_IDLE_SECONDS', '1800')) {
-        unset($_SESSION['user_id']); return null;
+        unset($_SESSION['user_id'], $_SESSION['temporary_password_change']); return null;
     }
     $user = query('SELECT user_id, email, username, role, is_active, auth_version, must_change_password FROM users WHERE user_id = ?', [$_SESSION['user_id']])->fetch();
     if (!$user || !$user['is_active'] || (int)$user['auth_version'] !== (int)($_SESSION['auth_version'] ?? 0)) {
-        unset($_SESSION['user_id']); return null;
+        unset($_SESSION['user_id'], $_SESSION['temporary_password_change']); return null;
     }
     $_SESSION['last_seen'] = time();
     return $user;
+}
+function superadmin_temporary_password_issuance_matches(int $userId, int $authVersion): bool {
+    $row = query("SELECT a.details, actor.role AS actor_role
+        FROM audit_logs a
+        JOIN users actor ON actor.user_id=a.actor_user_id
+        WHERE a.action='employee_temporary_password_issued' AND a.entity_id=?
+        ORDER BY a.audit_id DESC LIMIT 1", [$userId])->fetch();
+    if (!$row || $row['actor_role'] !== 'superadmin') return false;
+    $details = json_decode((string)$row['details'], true);
+    return is_array($details) && (int)($details['credential_version'] ?? 0) === $authVersion;
+}
+function temporary_password_change_session_valid(array $user): bool {
+    $grant = $_SESSION['temporary_password_change'] ?? null;
+    return is_array($grant)
+        && (int)($user['must_change_password'] ?? 0) === 1
+        && !in_array($user['role'] ?? '', ['student','superadmin'], true)
+        && (int)($grant['user_id'] ?? 0) === (int)$user['user_id']
+        && (int)($grant['auth_version'] ?? 0) === (int)$user['auth_version']
+        && (int)($grant['expires_at'] ?? 0) > time()
+        && superadmin_temporary_password_issuance_matches((int)$user['user_id'], (int)$user['auth_version']);
 }
 function require_role(string|array $roles): array {
     $roles = (array)$roles;
@@ -36,13 +57,18 @@ function require_role(string|array $roles): array {
         redirect('/employee/employee_login.php');
     }
     if (!in_array($user['role'], $roles, true)) { http_response_code(403); exit('You do not have access to this page.'); }
+    if (isset($_SESSION['temporary_password_change']) && !temporary_password_change_session_valid($user)) {
+        unset($_SESSION['user_id'], $_SESSION['auth_version'], $_SESSION['temporary_password_change']);
+        session_regenerate_id(true);
+        flash('Your restricted password-change session expired. Sign in again.');
+        redirect('/employee/employee_login.php');
+    }
     // Enforce mandatory password change before allowing access to any protected page.
     // Skip enforcement on the change-password page itself to avoid redirect loops.
     if ((int)($user['must_change_password'] ?? 0) === 1
         && $user['role'] !== 'student'
         && basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'employee_changepass.php'
         && basename($_SERVER['SCRIPT_NAME'] ?? '') !== 'logout.php') {
-        flash('You must change your password before continuing.');
         redirect('/employee/employee_changepass.php');
     }
     return $user;
@@ -59,6 +85,16 @@ function profile(array $user): array {
 function login_user(array $user): void {
     session_regenerate_id(true);
     $_SESSION = ['user_id' => (int)$user['user_id'], 'auth_version' => (int)$user['auth_version'], 'last_seen' => time(), 'csrf' => bin2hex(random_bytes(32))];
+    if ((int)($user['must_change_password'] ?? 0) === 1
+        && !in_array($user['role'] ?? '', ['student','superadmin'], true)
+        && superadmin_temporary_password_issuance_matches((int)$user['user_id'], (int)$user['auth_version'])) {
+        $_SESSION['temporary_password_change'] = [
+            'user_id' => (int)$user['user_id'],
+            'auth_version' => (int)$user['auth_version'],
+            'issued_at' => time(),
+            'expires_at' => time() + 600,
+        ];
+    }
     query('UPDATE users SET last_login_at=UTC_TIMESTAMP() WHERE user_id=?', [$user['user_id']]);
     audit('login_success', (int)$user['user_id']);
 }

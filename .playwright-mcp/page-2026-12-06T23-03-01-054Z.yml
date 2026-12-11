@@ -1,0 +1,136 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "evsulogo" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e9]:
+      - strong [ref=f2e10]: Synthetic Closure
+      - button "Student account menu" [ref=f2e11] [cursor=pointer]
+  - generic [ref=f2e12]:
+    - complementary [ref=f2e13]:
+      - heading "STUDENT" [level=3] [ref=f2e148]
+      - navigation [ref=f2e14]:
+        - button "Dashboard" [ref=f2e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f2e18] [cursor=pointer]
+        - button "My Petition" [ref=f2e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f2e24] [cursor=pointer]
+    - main [ref=f2e27]:
+      - generic [ref=f2e28]:
+        - heading "Apply for Petition" [level=3] [ref=f2e29]
+        - paragraph [ref=f2e30]: Select an available subject you wish to petition.
+      - generic [ref=f2e33]:
+        - generic [ref=f2e35]:
+          - heading "Available Petitionable Subjects" [level=4] [ref=f2e36]
+          - paragraph [ref=f2e37]: Browse subjects from all year levels and semesters.
+          - generic [ref=f2e38]: Search subjects
+          - searchbox "Search subjects" [ref=f2e39]
+          - status [ref=f2e40]: 12 available subjects
+          - combobox [disabled] [aria-hidden] [ref=f2e41]
+          - generic "Available petitionable subjects" [ref=f2e42]:
+            - button "SYN 3050 Synthetic Offering Persistence Academic placement pending ● Available" [ref=f2e43] [cursor=pointer]:
+              - generic [ref=f2e44]:
+                - strong [ref=f2e45]: SYN 3050
+                - generic [ref=f2e46]: Synthetic Offering Persistence
+                - generic [ref=f2e47]: Academic placement pending
+                - generic [ref=f2e48]: ● Available
+              - generic [aria-hidden] [ref=f2e49]: ○
+            - button "CCNA 223 Routing and Switching Essentials Academic placement pending ● Available" [ref=f2e50] [cursor=pointer]:
+              - generic [ref=f2e51]:
+                - strong [ref=f2e52]: CCNA 223
+                - generic [ref=f2e53]: Routing and Switching Essentials
+                - generic [ref=f2e54]: Academic placement pending
+                - generic [ref=f2e55]: ● Available
+              - generic [aria-hidden] [ref=f2e56]: ○
+            - button "CCNA 323 Connecting Networks Academic placement pending ● Available" [ref=f2e57] [cursor=pointer]:
+              - generic [ref=f2e58]:
+                - strong [ref=f2e59]: CCNA 323
+                - generic [ref=f2e60]: Connecting Networks
+                - generic [ref=f2e61]: Academic placement pending
+                - generic [ref=f2e62]: ● Available
+              - generic [aria-hidden] [ref=f2e63]: ○
+            - button "CLZ 201 Synthetic petition target Academic placement pending ● Available" [active] [pressed] [ref=f2e64] [cursor=pointer]:
+              - generic [ref=f2e65]:
+                - strong [ref=f2e66]: CLZ 201
+                - generic [ref=f2e67]: Synthetic petition target
+                - generic [ref=f2e68]: Academic placement pending
+                - generic [ref=f2e69]: ● Available
+              - generic [aria-hidden] [ref=f2e70]: ✓
+            - button "SYN 102 Synthetic No Prerequisites Academic placement pending ● Available" [ref=f2e71] [cursor=pointer]:
+              - generic [ref=f2e72]:
+                - strong [ref=f2e73]: SYN 102
+                - generic [ref=f2e74]: Synthetic No Prerequisites
+                - generic [ref=f2e75]: Academic placement pending
+                - generic [ref=f2e76]: ● Available
+              - generic [aria-hidden] [ref=f2e77]: ○
+            - button "SYN 104 Synthetic Rollback Fixture Academic placement pending ● Available" [ref=f2e78] [cursor=pointer]:
+              - generic [ref=f2e79]:
+                - strong [ref=f2e80]: SYN 104
+                - generic [ref=f2e81]: Synthetic Rollback Fixture
+                - generic [ref=f2e82]: Academic placement pending
+                - generic [ref=f2e83]: ● Available
+              - generic [aria-hidden] [ref=f2e84]: ○
+            - button "SYN 105 Synthetic Sequence No Prerequisites Academic placement pending ● Available" [ref=f2e85] [cursor=pointer]:
+              - generic [ref=f2e86]:
+                - strong [ref=f2e87]: SYN 105
+                - generic [ref=f2e88]: Synthetic Sequence No Prerequisites
+                - generic [ref=f2e89]: Academic placement pending
+                - generic [ref=f2e90]: ● Available
+              - generic [aria-hidden] [ref=f2e91]: ○
+            - button "SYN 106 Synthetic Sequence No Prerequisites Academic placement pending ● Available" [ref=f2e92] [cursor=pointer]:
+              - generic [ref=f2e93]:
+                - strong [ref=f2e94]: SYN 106
+                - generic [ref=f2e95]: Synthetic Sequence No Prerequisites
+                - generic [ref=f2e96]: Academic placement pending
+                - generic [ref=f2e97]: ● Available
+              - generic [aria-hidden] [ref=f2e98]: ○
+            - button "SYN 2046 Synthetic Networking Target Academic placement pending ● Available" [ref=f2e99] [cursor=pointer]:
+              - generic [ref=f2e100]:
+                - strong [ref=f2e101]: SYN 2046
+                - generic [ref=f2e102]: Synthetic Networking Target
+                - generic [ref=f2e103]: Academic placement pending
+                - generic [ref=f2e104]: ● Available
+              - generic [aria-hidden] [ref=f2e105]: ○
+            - button "SYN 2048 Synthetic Simplified No Prerequisites Academic placement pending ● Available" [ref=f2e106] [cursor=pointer]:
+              - generic [ref=f2e107]:
+                - strong [ref=f2e108]: SYN 2048
+                - generic [ref=f2e109]: Synthetic Simplified No Prerequisites
+                - generic [ref=f2e110]: Academic placement pending
+                - generic [ref=f2e111]: ● Available
+              - generic [aria-hidden] [ref=f2e112]: ○
+            - button "SYN 207 Synthetic Networking Target Academic placement pending ● Available" [ref=f2e113] [cursor=pointer]:
+              - generic [ref=f2e114]:
+                - strong [ref=f2e115]: SYN 207
+                - generic [ref=f2e116]: Synthetic Networking Target
+                - generic [ref=f2e117]: Academic placement pending
+                - generic [ref=f2e118]: ● Available
+              - generic [aria-hidden] [ref=f2e119]: ○
+            - button "SYN 208 Synthetic Simplified No Prerequisites Academic placement pending ● Available" [ref=f2e120] [cursor=pointer]:
+              - generic [ref=f2e121]:
+                - strong [ref=f2e122]: SYN 208
+                - generic [ref=f2e123]: Synthetic Simplified No Prerequisites
+                - generic [ref=f2e124]: Academic placement pending
+                - generic [ref=f2e125]: ● Available
+              - generic [aria-hidden] [ref=f2e126]: ○
+          - generic [ref=f2e149]:
+            - generic [ref=f2e150]: Selected subject
+            - strong [ref=f2e151]: CLZ 201 — Synthetic petition target
+          - button "Continue to Grade Verification" [ref=f2e127] [cursor=pointer]
+        - complementary "Petition application guidance" [ref=f2e128]:
+          - generic [ref=f2e129]:
+            - heading "Individual Petitions" [level=4] [ref=f2e130]
+            - paragraph [ref=f2e131]: You may submit an individual petition. Petitions are grouped by subject and term, then reviewed through the existing staff and approval process.
+          - generic [ref=f2e132]:
+            - heading "Eligibility Requirements" [level=4] [ref=f2e133]
+            - list [ref=f2e134]:
+              - listitem [ref=f2e135]: Your selected subject must belong to your registered program and be available during the active petition period.
+              - listitem [ref=f2e136]: For a failed-subject petition, the target grade must preliminarily read as 5.0.
+              - listitem [ref=f2e137]: Required prerequisite evidence must preliminarily read as passed. The Department Head verifies the original evidence after submission.
+              - listitem [ref=f2e138]: The server checks your enrollment, offering, subject identity, evidence, and existing petition state when you submit.
+          - generic [ref=f2e139]:
+            - heading "Grade Evidence Upload" [level=4] [ref=f2e140]
+            - list [ref=f2e141]:
+              - listitem [ref=f2e142]: Open the official EVSU Student Portal, choose Grades, and capture the account name, profile area, academic program, term, and complete subject row.
+              - listitem [ref=f2e143]: On mobile, use the browser menu to enable Desktop site before opening Grades. Normal mobile view may hide descriptions behind horizontal scrolling.
+              - listitem [ref=f2e144]: Upload a full-screen or scrolling screenshot. Keep the selected subject code, description, and grade readable; do not crop the row manually.
+              - listitem [ref=f2e145]: "Accepted files: PDF, JPG, JPEG or PNG, up to 5 MB."
+              - listitem [ref=f2e146]: OCR is preliminary. A Department Head reviews the original evidence before academic approval; OCR does not verify a grade or approve a petition.

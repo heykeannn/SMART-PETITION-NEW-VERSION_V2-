@@ -98,20 +98,18 @@ button:active{
     opacity: 0.8;
 }
 
-.backpage{
-    position: absolute;
-    top: 725px;
-    left: 675px;
-}
-
 .backpage a{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
     text-decoration: none;
-    color: red;
+    color: maroon;
     font-size: small;
 }
 
 .backpage a:hover{
-    color: rgb(43, 151, 44);
+    text-decoration: underline;
 }
 
 .backpage a:active{
@@ -192,13 +190,6 @@ button:active{
         width: 20%;
     }
 
-    .backpage{
-        position: static;
-        width: 90%;
-        margin: 15px auto 0;
-        text-align: center;
-    }
-
     .otp_container{
         gap: 6px;
         margin-top: 35px;
@@ -215,11 +206,6 @@ button:active{
 
     .login_card{
         width: 92%;
-    }
-
-    .backpage{
-        width: 92%;
-        margin: 15px auto 0;
     }
 
     img{

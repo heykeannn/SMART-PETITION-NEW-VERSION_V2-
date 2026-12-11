@@ -1,0 +1,103 @@
+- generic [ref=f6e2]:
+  - banner [ref=f6e4]:
+    - generic [ref=f6e5]:
+      - img "evsulogo" [ref=f6e6]
+      - paragraph [ref=f6e7]: Smart Petitioned Subject Management System
+    - generic [ref=f6e11] [cursor=pointer]:
+      - paragraph [ref=f6e12]: Synthetic Accounting
+      - generic [ref=f6e13]: ⌄
+  - generic [ref=f6e14]:
+    - complementary [ref=f6e15]:
+      - navigation "Accounting navigation" [ref=f6e16]:
+        - button "Dashboard" [ref=f6e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f6e20] [cursor=pointer]
+        - button "Assessments" [ref=f6e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f6e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f6e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f6e32] [cursor=pointer]
+    - main [ref=f6e35]:
+      - generic [ref=f6e36]:
+        - heading "Fee Assessments" [level=3] [ref=f6e37]
+        - paragraph [ref=f6e38]: Endorsed petitions requiring computation and confirmation
+      - article [ref=f6e40]:
+        - region "Petition Information" [ref=f6e41]:
+          - generic [ref=f6e42]:
+            - heading "Petition Information" [level=4] [ref=f6e43]
+            - generic [ref=f6e44]: Department Head approved
+          - generic [ref=f6e45]:
+            - generic [ref=f6e46]:
+              - term [ref=f6e47]: Petition reference
+              - definition [ref=f6e48]: PET-2026-0002
+            - generic [ref=f6e49]:
+              - term [ref=f6e50]: Subject
+              - definition [ref=f6e51]:
+                - text: SYN 111
+                - generic [ref=f6e52]: SYNTHETIC Phase 1.1 Test Only
+            - generic [ref=f6e53]:
+              - term [ref=f6e54]: Academic year & semester
+              - definition [ref=f6e55]:
+                - text: 2024-2025
+                - generic [ref=f6e56]: 2nd Semester
+            - generic [ref=f6e57]:
+              - term [ref=f6e58]: Assigned instructor
+              - definition [ref=f6e59]: Synthetic Faculty
+            - generic [ref=f6e60]:
+              - term [ref=f6e61]: Instructor hourly rate
+              - definition [ref=f6e62]: ₱200.44 / hour
+            - generic [ref=f6e63]:
+              - term [ref=f6e64]: Subject type
+              - definition [ref=f6e65]: LEC
+            - generic [ref=f6e66]:
+              - term [ref=f6e67]: Subject units
+              - definition [ref=f6e68]: "3.0"
+            - generic [ref=f6e69]:
+              - term [ref=f6e70]: Eligible petitioners
+              - definition [ref=f6e71]: "8"
+            - generic [ref=f6e72]:
+              - term [ref=f6e73]: Current petition status
+              - definition [ref=f6e74]:
+                - generic [ref=f6e75]: Approved
+        - region "Financial Computation" [ref=f6e76]:
+          - heading "Financial Computation" [level=4] [ref=f6e78]
+          - generic [ref=f6e79]:
+            - generic [ref=f6e80]:
+              - generic [ref=f6e81]:
+                - term [ref=f6e82]: Assigned instructor
+                - definition [ref=f6e83]: Synthetic Faculty
+              - generic [ref=f6e84]:
+                - term [ref=f6e85]: Instructor hourly rate
+                - definition [ref=f6e86]: ₱200.44
+              - generic [ref=f6e87]:
+                - term [ref=f6e88]: Confirmed subject type
+                - definition [ref=f6e89]: LEC
+              - generic [ref=f6e90]:
+                - term [ref=f6e91]: Subject units
+                - definition [ref=f6e92]: "3.0"
+              - generic [ref=f6e93]:
+                - term [ref=f6e94]: Subject type multiplier
+                - definition [ref=f6e95]: "1.15"
+              - generic [ref=f6e96]:
+                - term [ref=f6e97]: Eligible petitioners
+                - definition [ref=f6e98]: "8"
+            - generic [ref=f6e99]:
+              - text: Number of weeks (Accounting input)
+              - spinbutton "Number of weeks (Accounting input)" [ref=f6e100]: "7"
+            - generic [ref=f6e101]:
+              - generic [ref=f6e102]:
+                - text: Computation
+                - strong [ref=f6e103]: LEC. ₱200.44 × 3 units × 7 weeks × 1.15 = ₱4,840.63
+              - generic [ref=f6e104]:
+                - text: Before rounding
+                - strong [ref=f6e105]: ₱4,840.62600
+              - generic [ref=f6e106]:
+                - text: Total assessment
+                - strong [ref=f6e107]: ₱4,840.63
+              - generic [ref=f6e108]:
+                - text: Individual payable allocation
+                - strong [ref=f6e109]: ₱605.08 × 7; ₱605.07 × 1
+            - button "Calculate & Save Draft" [ref=f6e110] [cursor=pointer]
+          - status [ref=f6e111]: Financial inputs are valid. Calculate & Save Draft to persist the server-validated assessment.
+        - generic "Assessment actions" [ref=f6e112]:
+          - link "← Back to assessments" [ref=f6e113] [cursor=pointer]:
+            - /url: /accounting/accounting_assessments.php
+          - button "Forward Assessment to Cashier" [ref=f6e115] [cursor=pointer]

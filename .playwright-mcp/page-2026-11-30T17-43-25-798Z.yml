@@ -1,0 +1,174 @@
+- generic [ref=f8e2]:
+  - banner [ref=f8e4]:
+    - generic [ref=f8e5]:
+      - img "evsulogo" [ref=f8e6]
+      - paragraph [ref=f8e7]: Smart Petitioned Subject Management System
+    - generic [ref=f8e9]:
+      - strong [ref=f8e10]: Synthetic Student
+      - button "Student account menu" [ref=f8e11] [cursor=pointer]
+  - generic [ref=f8e12]:
+    - complementary [ref=f8e13]:
+      - heading "STUDENT" [level=3] [ref=f8e15]
+      - navigation [ref=f8e16]:
+        - button "Dashboard" [ref=f8e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f8e20] [cursor=pointer]
+        - button "My Petition" [ref=f8e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f8e26] [cursor=pointer]
+    - main [ref=f8e29]:
+      - region "Account Settings" [ref=f8e30]:
+        - heading "Account Settings" [level=1] [ref=f8e31]
+        - paragraph [ref=f8e32]: Keep your personal details and current year level up to date. Student ID, email and program are managed by the university.
+        - generic [ref=f8e33]:
+          - generic [ref=f8e34]:
+            - paragraph [ref=f8e35]: Your curriculum assignment has been verified from your admission cohort.
+            - generic [ref=f8e36]:
+              - generic [ref=f8e37]: Student ID
+              - textbox "Student ID" [ref=f8e38]: SYN5411-001
+            - generic [ref=f8e39]:
+              - generic [ref=f8e40]: Registered Email
+              - textbox "Registered Email" [ref=f8e41]: phase5411.student@example.invalid
+            - generic [ref=f8e42]:
+              - generic [ref=f8e43]: Academic Program
+              - textbox "Academic Program" [ref=f8e44]: Synthetic BSIT Validation
+            - generic [ref=f8e45]:
+              - generic [ref=f8e46]: First Name
+              - textbox "First Name" [ref=f8e47]: Synthetic
+            - generic [ref=f8e48]:
+              - generic [ref=f8e49]: Middle Name (optional)
+              - textbox "Middle Name (optional)" [disabled] [ref=f8e50]
+              - generic [ref=f8e51]: Middle name editing is awaiting administrator setup.
+            - generic [ref=f8e52]:
+              - generic [ref=f8e53]: Last Name
+              - textbox "Last Name" [ref=f8e54]: Student
+            - generic [ref=f8e55]:
+              - generic [ref=f8e56]: Applicable Curriculum
+              - textbox "Applicable Curriculum" [ref=f8e57]: Synthetic BSIT Curriculum
+            - generic [ref=f8e58]:
+              - generic [ref=f8e59]: Admission Academic Year
+              - textbox [ref=f8e60]: 2025-2026
+            - generic [ref=f8e61]:
+              - generic [ref=f8e62]: Curriculum Assignment Verification
+              - textbox [ref=f8e63]: VERIFIED
+            - generic [ref=f8e64]:
+              - generic [ref=f8e65]: Academic Standing Verification
+              - textbox [ref=f8e66]: UNVERIFIED
+              - generic [ref=f8e67]: Student-editable year level does not establish verified academic standing.
+            - generic [ref=f8e68]:
+              - generic [ref=f8e69]: Target Petition Year Level
+              - combobox "Target Petition Year Level" [ref=f8e70]:
+                - option "Select"
+                - option "First Year"
+                - option "Second Year" [selected]
+                - option "Third Year"
+                - option "Fourth Year"
+            - generic [ref=f8e71]:
+              - generic [ref=f8e72]: Target Curriculum Period
+              - combobox "Target Curriculum Period" [ref=f8e73]:
+                - option "Select"
+                - option "1st Semester" [selected]
+                - option "2nd Semester"
+                - option "Summer"
+                - option "Midyear"
+              - generic [ref=f8e74]: This selects the subject's year/period in your curriculum. The actual petition term is selected from current offerings and must have verified enrollment and an open petition window.
+            - generic [ref=f8e75]:
+              - generic [ref=f8e76]: Year Level
+              - combobox "Year Level" [ref=f8e77]:
+                - option "Select year level"
+                - option "1st Year"
+                - option "2nd Year"
+                - option "3rd Year" [selected]
+                - option "4th Year"
+          - paragraph [ref=f8e78]: Changing your year level does not change existing petitions or verified enrollment. Subject availability still depends on your program, verified term enrollment and the petition window.
+          - generic [ref=f8e79]:
+            - button "Save Changes" [ref=f8e80] [cursor=pointer]
+            - link "Cancel" [ref=f8e81] [cursor=pointer]:
+              - /url: /student/student_dashboard.php
+      - region "Academic Evidence" [ref=f8e82]:
+        - heading "Academic Evidence" [level=2] [ref=f8e83]
+        - paragraph [ref=f8e84]: Submit supporting records for authorized academic review. Pending or rejected evidence is not used for eligibility.
+        - generic [ref=f8e85]:
+          - generic [ref=f8e86]:
+            - generic [ref=f8e87]:
+              - generic [ref=f8e88]: Evidence type
+              - combobox "Evidence type" [ref=f8e89]:
+                - option "Select evidence type" [selected]
+                - option "Admission year / cohort"
+                - option "Curriculum assignment"
+                - option "Fourth Year Standing"
+                - option "Academic subject record"
+                - option "Other academic evidence"
+            - generic [ref=f8e90]:
+              - generic [ref=f8e91]: Prerequisite subject
+              - combobox "Prerequisite subject" [ref=f8e92]:
+                - option "Select the exact prerequisite subject" [selected]
+                - option "IT 102 — Synthetic prerequisite 2"
+                - option "IT 103 — Synthetic prerequisite 3"
+                - option "IT 107 — Synthetic rollback prerequisite"
+                - option "IT 200 — Synthetic no-prerequisite target"
+                - option "IT 201 — Synthetic single-prerequisite target"
+                - option "IT 202 — Synthetic multiple-prerequisite target"
+                - option "IT 203 — Synthetic failed target"
+                - option "IT 204 — Synthetic INC target"
+                - option "IT 205 — Synthetic missing target"
+                - option "IT 206 — Synthetic rejected/resubmission target"
+                - option "IT 207 — Synthetic pending target"
+                - option "IT 208 — Synthetic unverified target"
+            - generic [ref=f8e93]:
+              - generic [ref=f8e94]: Supporting file
+              - button "Supporting file" [ref=f8e95]
+              - generic [ref=f8e96]: PDF, JPG, or PNG up to 5 MB. Files are stored outside the public web root.
+          - button "Submit Evidence for Review" [ref=f8e98] [cursor=pointer]
+        - heading "Submitted Evidence" [level=3] [ref=f8e99]
+        - table [ref=f8e100]:
+          - rowgroup [ref=f8e101]:
+            - row [ref=f8e102]:
+              - columnheader "File" [ref=f8e103]
+              - columnheader "Type / Subject" [ref=f8e104]
+              - columnheader "Status" [ref=f8e105]
+              - columnheader "Submitted" [ref=f8e106]
+          - rowgroup [ref=f8e107]:
+            - row [ref=f8e108]:
+              - cell "phase5411_synthetic_academic_proof.pdf" [ref=f8e109]
+              - cell "subject record IT 104 — Synthetic CACR prerequisite" [ref=f8e110]: subject recordIT 104 — Synthetic CACR prerequisite
+              - cell "Verified" [ref=f8e111]
+              - cell "2026-11-30 15:49:47" [ref=f8e112]
+            - row [ref=f8e113]:
+              - cell "synthetic-rollback.pdf" [ref=f8e114]
+              - cell "subject record IT 107 — Synthetic rollback prerequisite" [ref=f8e115]: subject recordIT 107 — Synthetic rollback prerequisite
+              - cell "Pending" [ref=f8e116]
+              - cell "2026-11-30 15:13:26" [ref=f8e117]
+            - row [ref=f8e118]:
+              - cell "synthetic-cross.pdf" [ref=f8e119]
+              - cell "subject record" [ref=f8e120]
+              - cell "Pending" [ref=f8e121]
+              - cell "2026-11-30 15:13:26" [ref=f8e122]
+            - row [ref=f8e123]:
+              - cell "synthetic-pending.pdf" [ref=f8e124]
+              - cell "subject record IT 106 — Synthetic pending prerequisite" [ref=f8e125]: subject recordIT 106 — Synthetic pending prerequisite
+              - cell "Verified" [ref=f8e126]
+              - cell "2026-11-30 15:13:24" [ref=f8e127]
+            - row [ref=f8e128]:
+              - cell "synthetic-resubmit.pdf" [ref=f8e129]
+              - cell "subject record IT 105 — Synthetic resubmission prerequisite" [ref=f8e130]: subject recordIT 105 — Synthetic resubmission prerequisite
+              - cell "Verified" [ref=f8e131]
+              - cell "2026-11-30 15:13:24" [ref=f8e132]
+            - row [ref=f8e133]:
+              - cell "synthetic-reject.pdf" [ref=f8e134]
+              - cell "subject record IT 105 — Synthetic resubmission prerequisite" [ref=f8e135]: subject recordIT 105 — Synthetic resubmission prerequisite
+              - cell "Rejected" [ref=f8e136]
+              - cell "2026-11-30 15:13:24" [ref=f8e137]
+            - row [ref=f8e138]:
+              - cell "synthetic-inc.pdf" [ref=f8e139]
+              - cell "subject record IT 103 — Synthetic prerequisite 3" [ref=f8e140]: subject recordIT 103 — Synthetic prerequisite 3
+              - cell "Verified" [ref=f8e141]
+              - cell "2026-11-30 15:13:24" [ref=f8e142]
+            - row [ref=f8e143]:
+              - cell "synthetic-failed.pdf" [ref=f8e144]
+              - cell "subject record IT 102 — Synthetic prerequisite 2" [ref=f8e145]: subject recordIT 102 — Synthetic prerequisite 2
+              - cell "Verified" [ref=f8e146]
+              - cell "2026-11-30 15:13:24" [ref=f8e147]
+            - row [ref=f8e148]:
+              - cell "synthetic-pass.pdf" [ref=f8e149]
+              - cell "subject record IT 143 — Synthetic prerequisite 1" [ref=f8e150]: subject recordIT 143 — Synthetic prerequisite 1
+              - cell "Verified" [ref=f8e151]
+              - cell "2026-11-30 15:13:24" [ref=f8e152]

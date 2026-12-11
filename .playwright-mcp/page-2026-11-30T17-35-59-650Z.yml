@@ -1,0 +1,146 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "evsulogo" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e8] [cursor=pointer]:
+      - generic [ref=f2e11]:
+        - paragraph [ref=f2e12]: Synthetic Curriculum Admin
+        - generic [ref=f2e13]: ⌄
+      - generic [ref=f2e129]:
+        - generic [ref=f2e130]:
+          - paragraph [ref=f2e131]: phase542.superadmin@example.invalid
+          - generic [ref=f2e132]: Superadmin
+        - link "My Profile" [ref=f2e134]:
+          - /url: "#"
+        - button "Logout" [ref=f2e136]
+  - generic [ref=f2e14]:
+    - complementary [ref=f2e15]:
+      - navigation "Super Admin navigation" [ref=f2e16]:
+        - link "Dashboard" [ref=f2e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f2e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f2e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Curriculum & Prerequisites" [ref=f2e26] [cursor=pointer]:
+          - /url: /superadmin/curriculum_management.php
+        - link "Workflow Monitoring" [ref=f2e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f2e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f2e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f2e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f2e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f2e44]:
+      - generic [ref=f2e45]:
+        - generic [ref=f2e46]:
+          - heading "Curriculum & Prerequisites" [level=3] [ref=f2e47]
+          - paragraph [ref=f2e48]: Manage curriculum versions, subject mappings, prerequisite verification, and imports.
+        - navigation "Curriculum sections" [ref=f2e49]:
+          - link "Curriculums" [ref=f2e50] [cursor=pointer]:
+            - /url: "?tab=curriculums"
+          - link "Curriculum Subjects" [ref=f2e51] [cursor=pointer]:
+            - /url: "?tab=subjects&curriculum_id=8"
+          - link "Prerequisites" [ref=f2e52] [cursor=pointer]:
+            - /url: "?tab=prerequisites&curriculum_id=8"
+          - link "Import" [ref=f2e53] [cursor=pointer]:
+            - /url: "?tab=import"
+        - heading "Create Curriculum" [level=3] [ref=f2e54]
+        - generic [ref=f2e55]:
+          - generic [ref=f2e56]:
+            - text: Program
+            - generic [ref=f2e57]:
+              - generic [aria-hidden]: ⌕
+              - combobox "Program Show programs" [ref=f2e58]
+              - button "Show programs" [ref=f2e59] [cursor=pointer]: ⌄
+          - generic [ref=f2e60]:
+            - text: Curriculum Name
+            - textbox "Curriculum Name" [ref=f2e61]
+          - generic [ref=f2e62]:
+            - text: Version
+            - textbox "Version" [ref=f2e63]
+          - generic [ref=f2e64]:
+            - text: Effective Academic Year
+            - textbox "Effective Academic Year" [ref=f2e65]:
+              - /placeholder: 2025-2026
+          - generic [ref=f2e66]:
+            - text: Status
+            - combobox "Status" [ref=f2e67]:
+              - option "Inactive — activate after academic review" [selected]
+          - button "Create" [ref=f2e68] [cursor=pointer]
+        - heading "Curriculum List" [level=3] [ref=f2e69]
+        - generic [ref=f2e70]:
+          - generic [ref=f2e71]:
+            - text: Program
+            - combobox "Program" [ref=f2e72]:
+              - option "All" [selected]
+              - option "P5411"
+          - generic [ref=f2e73]:
+            - text: Year
+            - textbox "Year" [ref=f2e74]
+          - button "Filter" [ref=f2e75] [cursor=pointer]
+        - table [ref=f2e76]:
+          - rowgroup [ref=f2e77]:
+            - row [ref=f2e78]:
+              - columnheader "Program" [ref=f2e79]
+              - columnheader "Name" [ref=f2e80]
+              - columnheader "Version" [ref=f2e81]
+              - columnheader "Year" [ref=f2e82]
+              - columnheader "Status" [ref=f2e83]
+              - columnheader "Subjects" [ref=f2e84]
+              - columnheader "Prereqs" [ref=f2e85]
+              - columnheader "Actions" [ref=f2e86]
+          - rowgroup [ref=f2e87]:
+            - row [ref=f2e88]:
+              - cell "P5411" [ref=f2e89]
+              - cell "Phase 5.4.2 Readiness Display" [ref=f2e90]
+              - cell "Synthetic" [ref=f2e91]
+              - cell "2098-2099" [ref=f2e92]
+              - cell "Inactive 2 curriculum-wide blockers 1 of 1 subjects remain unavailable pending subject-level review." [ref=f2e93]: Inactive2 curriculum-wide blockers1 of 1 subjects remain unavailable pending subject-level review.
+              - cell "1" [ref=f2e94]
+              - cell "0" [ref=f2e95]
+              - cell [ref=f2e96]:
+                - link "View Curriculum" [ref=f2e97] [cursor=pointer]:
+                  - /url: "?tab=subjects&curriculum_id=8"
+                - link "View Prerequisites" [ref=f2e98] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&curriculum_id=8"
+                - link "Review & Correct" [ref=f2e99] [cursor=pointer]:
+                  - /url: "?tab=import&review_curriculum_id=8"
+                - button "Activate Curriculum" [disabled] [ref=f2e100]
+                - text: No verified admission cohort is mapped to this curriculum. Curriculum level academic notes still require review.
+            - row [ref=f2e101]:
+              - cell "P5411" [ref=f2e102]
+              - cell "Synthetic BSIT Curriculum" [ref=f2e103]
+              - cell "A" [ref=f2e104]
+              - cell "2025-2026" [ref=f2e105]
+              - cell "Active" [ref=f2e106]
+              - cell "17" [ref=f2e107]
+              - cell "9" [ref=f2e108]
+              - cell [ref=f2e109]:
+                - link "View Curriculum" [ref=f2e110] [cursor=pointer]:
+                  - /url: "?tab=subjects&curriculum_id=2"
+                - link "View Prerequisites" [ref=f2e111] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&curriculum_id=2"
+                - link "Edit" [ref=f2e112] [cursor=pointer]:
+                  - /url: "?tab=curriculums&edit_curriculum_id=2"
+                - button "Deactivate" [ref=f2e114] [cursor=pointer]
+            - row [ref=f2e115]:
+              - cell "P5411" [ref=f2e116]
+              - cell "Synthetic BSIT Curriculum" [ref=f2e117]
+              - cell "B" [ref=f2e118]
+              - cell "2026-2027" [ref=f2e119]
+              - cell "Active" [ref=f2e120]
+              - cell "1" [ref=f2e121]
+              - cell "0" [ref=f2e122]
+              - cell [ref=f2e123]:
+                - link "View Curriculum" [ref=f2e124] [cursor=pointer]:
+                  - /url: "?tab=subjects&curriculum_id=3"
+                - link "View Prerequisites" [ref=f2e125] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&curriculum_id=3"
+                - link "Edit" [ref=f2e126] [cursor=pointer]:
+                  - /url: "?tab=curriculums&edit_curriculum_id=3"
+                - button "Deactivate" [ref=f2e128] [cursor=pointer]

@@ -1,0 +1,156 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "EVSU" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e9] [cursor=pointer]:
+      - paragraph [ref=f2e10]: Synthetic Superadmin
+      - generic [ref=f2e11]: ⌄
+  - generic [ref=f2e12]:
+    - complementary [ref=f2e13]:
+      - navigation "Super Admin navigation" [ref=f2e14]:
+        - link "Dashboard" [ref=f2e15] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f2e18] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f2e21] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Instructor Rates" [ref=f2e24] [cursor=pointer]:
+          - /url: /superadmin/instructor_rates.php
+        - link "Subject & Prerequisite Management" [ref=f2e27] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f2e30] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f2e33] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f2e36] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f2e39] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f2e42] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f2e45]:
+      - generic [ref=f2e46]:
+        - generic [ref=f2e47]:
+          - generic [ref=f2e48]:
+            - paragraph [ref=f2e49]: ACADEMIC SETUP
+            - heading "Subject & Prerequisite Management" [level=1] [ref=f2e50]
+            - paragraph [ref=f2e51]: Search existing subject identities, review units, and configure prerequisite relationships.
+          - link "＋ Add Subject" [ref=f2e52] [cursor=pointer]:
+            - /url: /superadmin/management.php?section=subjects
+        - region "Active Petition Subjects" [ref=f2e53]:
+          - generic [ref=f2e54]:
+            - generic [ref=f2e55]:
+              - paragraph [ref=f2e56]: PETITION AVAILABILITY
+              - heading "Active Petition Subjects" [level=2] [ref=f2e57]
+              - paragraph [ref=f2e58]: Open or close canonical subjects for student petitions. Opening a subject prepares the current-term offering and an authorized open batch; closing it removes the subject from new student selections without changing existing petitions.
+            - generic "Petition subject summary" [ref=f2e59]:
+              - generic [ref=f2e60]:
+                - strong [ref=f2e61]: "0"
+                - generic [ref=f2e62]: Total subjects
+              - generic [ref=f2e63]:
+                - strong [ref=f2e64]: "0"
+                - generic [ref=f2e65]: Open
+              - generic [ref=f2e66]:
+                - strong [ref=f2e67]: "0"
+                - generic [ref=f2e68]: Closed
+          - generic [ref=f2e69]:
+            - generic [ref=f2e70]:
+              - text: Search subject
+              - searchbox "Search subject" [ref=f2e71]
+            - generic [ref=f2e72]:
+              - text: Petition status
+              - combobox "Petition status" [ref=f2e73]:
+                - option "All statuses" [selected]
+                - option "Open"
+                - option "Closed"
+            - button "Filter" [ref=f2e74] [cursor=pointer]
+          - table [ref=f2e76]:
+            - rowgroup [ref=f2e77]:
+              - row [ref=f2e78]:
+                - columnheader "Subject Code" [ref=f2e79]
+                - columnheader "Subject Description" [ref=f2e80]
+                - columnheader "Program" [ref=f2e81]
+                - columnheader "Year Level" [ref=f2e82]
+                - columnheader "Semester" [ref=f2e83]
+                - columnheader "Petition Status" [ref=f2e84]
+                - columnheader "Action" [ref=f2e85]
+            - rowgroup [ref=f2e86]:
+              - row [ref=f2e87]:
+                - cell "No matching active petition subjects No active canonical subjects are linked to this program." [ref=f2e88]:
+                  - strong [ref=f2e89]: No matching active petition subjects
+                  - generic [ref=f2e90]: No active canonical subjects are linked to this program.
+        - generic [ref=f2e91]:
+          - generic [ref=f2e92]:
+            - text: Academic program
+            - combobox "Academic program" [ref=f2e93]:
+              - option "BSIT — Bachelor of Science in Information Technology" [selected]
+          - generic [ref=f2e94]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f2e95]: CLZ 201
+          - button "Search" [ref=f2e96] [cursor=pointer]
+        - table [ref=f2e98]:
+          - rowgroup [ref=f2e99]:
+            - row [ref=f2e100]:
+              - columnheader "Subject Code" [ref=f2e101]
+              - columnheader "Subject Title / Identity" [ref=f2e102]
+              - columnheader "Units" [ref=f2e103]
+              - columnheader "Prerequisites" [ref=f2e104]
+              - columnheader "Status" [ref=f2e105]
+              - columnheader "Actions" [ref=f2e106]
+          - rowgroup [ref=f2e107]:
+            - row [ref=f2e108]:
+              - cell [ref=f2e109]:
+                - strong [ref=f2e110]: CLZ 201
+              - cell "Synthetic petition target Exact program subject identity" [ref=f2e111]:
+                - text: Synthetic petition target
+                - generic [ref=f2e112]: Exact program subject identity
+              - cell "3.0" [ref=f2e113]
+              - cell "CLZ 101 — Synthetic prerequisite Alpha CLZ 102 — Synthetic prerequisite Beta CLZ 103 — Synthetic prerequisite Gamma" [ref=f2e114]:
+                - generic [ref=f2e115]: CLZ 101 — Synthetic prerequisite Alpha
+                - generic [ref=f2e116]: CLZ 102 — Synthetic prerequisite Beta
+                - generic [ref=f2e117]: CLZ 103 — Synthetic prerequisite Gamma
+              - cell "Configured Identity — Verified" [ref=f2e118]:
+                - generic [ref=f2e119]: Configured
+                - generic [ref=f2e120]: Identity — Verified
+              - cell [ref=f2e121]:
+                - button "Manage Subject" [ref=f2e122] [cursor=pointer]
+        - dialog "Manage Subject" [ref=f2e123]:
+          - generic [ref=f2e124]:
+            - generic [ref=f2e125]:
+              - heading "Manage Subject" [level=2] [ref=f2e126]
+              - paragraph [ref=f2e127]: CLZ 201 — Synthetic petition target
+              - generic [ref=f2e128]: BSIT · 3.0 units · 2023-2024 — 2nd Semester
+            - button "Close Manage Subject" [ref=f2e129] [cursor=pointer]: ×
+          - tablist "Subject management" [ref=f2e130]:
+            - tab "Subject Details" [ref=f2e131] [cursor=pointer]
+            - tab "Petition Batches" [active] [selected] [ref=f2e132] [cursor=pointer]
+            - tab "Prerequisites" [ref=f2e133] [cursor=pointer]
+          - generic [ref=f2e134]:
+            - status [ref=f2e136]: Active Petition Subjects is unavailable until migration 042 is applied. Student petition availability fails closed in the meantime.
+            - tabpanel "Petition Batches" [ref=f2e184]:
+              - heading "Petition batches" [level=3] [ref=f2e185]
+              - paragraph [ref=f2e186]:
+                - text: Batches follow the selected academic term.
+                - button "Change term" [ref=f2e187] [cursor=pointer]
+              - generic [ref=f2e188]:
+                - paragraph [ref=f2e189]: New batches use the saved offering minimum. Approved batches remain closed.
+                - button "Create Open Batch" [ref=f2e191] [cursor=pointer]
+                - article [ref=f2e192]:
+                  - generic [ref=f2e193]:
+                    - generic [ref=f2e194]:
+                      - strong [ref=f2e195]: PET-2026-0001
+                      - generic [ref=f2e196]: "Batch #45 · Approved"
+                    - generic [ref=f2e197]: Closed
+                  - generic [ref=f2e198]:
+                    - generic [ref=f2e199]:
+                      - term [ref=f2e200]: Minimum petitioners
+                      - definition [ref=f2e201]: "1"
+                    - generic [ref=f2e202]:
+                      - term [ref=f2e203]: Applications
+                      - definition [ref=f2e204]: "1"
+                  - group [ref=f2e205]:
+                    - generic "View Petitioners (1)" [ref=f2e206] [cursor=pointer]
+          - button "Close" [ref=f2e181] [cursor=pointer]
+        - group [ref=f2e182]:
+          - generic "Advanced academic record review" [ref=f2e183] [cursor=pointer]

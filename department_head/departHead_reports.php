@@ -11,11 +11,14 @@ $departmentGroups = department_groups((int)$accountProfile['department_id']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= e(url('/assets/css/department_reports.css')) ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Department Head | Reports</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 
@@ -52,19 +55,7 @@ $departmentGroups = department_groups((int)$accountProfile['department_id']);
             </header>
         </div>
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>DEPARTMENT HEAD</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button onclick="departDashboard()">Dashboard</button>
-                    <button onclick="departGroups()">Petition Groups</button>
-                    <button onclick="departIntructors()">Instructors</button>
-                    <button onclick="departSubjects()">Subjects</button>
-                    <button onclick="departStudents()">Students</button>
-                    <button class="dashboard">Reports</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/department_head_sidebar.php'; ?>
             <main class="content">
                 <div class="studentwelcome">
                     <h3>Petition Reports</h3>

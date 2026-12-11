@@ -1,0 +1,19 @@
+- generic [ref=f4e3]:
+  - img "EVSU logo" [ref=f4e4]
+  - heading "Reset Password" [level=2] [ref=f4e5]
+  - heading "Student Password Recovery" [level=4] [ref=f4e6]
+  - generic [ref=f4e7]:
+    - generic [ref=f4e8]:
+      - paragraph [ref=f4e9]: Use 12–72 characters with uppercase, lowercase, a number, and a special character.
+      - generic [ref=f4e10]: New Password
+      - generic [ref=f4e11]:
+        - textbox "New Password" [ref=f4e12]
+        - button "Show password" [ref=f4e13] [cursor=pointer]
+      - generic [ref=f4e15]: Confirm New Password
+      - generic [ref=f4e16]:
+        - textbox "Confirm New Password" [ref=f4e17]
+        - button "Show password" [ref=f4e18] [cursor=pointer]
+      - button "Reset Password" [ref=f4e21] [cursor=pointer]
+    - button "Start Again" [ref=f4e24] [cursor=pointer]
+  - link "Back to Student Login" [ref=f4e26] [cursor=pointer]:
+    - /url: /student/student_login.php

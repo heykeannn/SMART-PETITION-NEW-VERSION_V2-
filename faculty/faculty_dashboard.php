@@ -5,7 +5,7 @@ $pageRole = 'faculty'; require dirname(__DIR__) . '/app/page.php';
 ?>
 <!doctype html>
 <html lang="en">
-<head>
+<head><link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="app-base" content="<?= e(base_path()) ?>">
@@ -13,6 +13,9 @@ $pageRole = 'faculty'; require dirname(__DIR__) . '/app/page.php';
     <link rel="stylesheet" href="<?= e(asset_url('/assets/css/skeleton_loading.css')) ?>">
     <script src="<?= e(asset_url('/assets/js/skeleton_loading.js')) ?>"></script>
     <title>Faculty Dashboard</title>
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
     <main style="max-width:760px;margin:60px auto;padding:28px;background:#fff;border-radius:12px;font-family:Arial,sans-serif">

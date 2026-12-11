@@ -1,0 +1,72 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - img "evsulogo" [ref=f1e6]
+      - paragraph [ref=f1e7]: Smart Petitioned Subject Management System
+    - generic [ref=f1e9]:
+      - strong [ref=f1e10]: Kean Andre Maglasang
+      - button "Student account menu" [ref=f1e11] [cursor=pointer]
+  - generic [ref=f1e12]:
+    - complementary [ref=f1e13]:
+      - navigation [ref=f1e14]:
+        - button "Dashboard" [ref=f1e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f1e18] [cursor=pointer]
+        - button "My Petition" [ref=f1e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f1e24] [cursor=pointer]
+    - main [ref=f1e27]:
+      - generic [ref=f1e28]:
+        - heading "Payment Assessment" [level=3] [ref=f1e29]
+        - paragraph [ref=f1e30]: Fees computed and confirmed by the Accounting Office.
+      - generic [ref=f1e31]:
+        - generic [ref=f1e32]:
+          - generic [ref=f1e33]:
+            - heading "Assessed Petitions" [level=4] [ref=f1e34]
+            - paragraph [ref=f1e35]: Issued assessments and verified payment balances
+          - generic [ref=f1e36]:
+            - generic [ref=f1e37]: OUTSTANDING
+            - generic [ref=f1e38]: ₱0.00
+        - status [ref=f1e39]: GCash payment is currently unavailable. The QR image and account number have not been configured.
+        - table [ref=f1e41]:
+          - rowgroup [ref=f1e42]:
+            - row [ref=f1e43]:
+              - columnheader "Reference" [ref=f1e44]
+              - columnheader "Subject" [ref=f1e45]
+              - columnheader "Instructor / Term" [ref=f1e46]
+              - columnheader "Students Sharing" [ref=f1e47]
+              - columnheader "Total Compensation" [ref=f1e48]
+              - columnheader "My Share" [ref=f1e49]
+              - columnheader "Status" [ref=f1e50]
+              - columnheader "Actions" [ref=f1e51]
+          - rowgroup [ref=f1e52]:
+            - row [ref=f1e53]:
+              - cell "PET-2026-0007" [ref=f1e54]
+              - cell "IT 313 Advanced Database Systems" [ref=f1e55]:
+                - generic [ref=f1e56]: IT 313
+                - generic [ref=f1e57]: Advanced Database Systems
+              - cell "Joseph Jaymel S. Morpos 2024-2025 1st Semester" [ref=f1e58]: Joseph Jaymel S. Morpos2024-2025 1st Semester
+              - cell "1" [ref=f1e59]
+              - cell "₱29,808.00" [ref=f1e60]
+              - cell "₱29,808.00" [ref=f1e61]
+              - cell "PAID" [ref=f1e62]
+              - cell [ref=f1e65]:
+                - generic [ref=f1e66]:
+                  - link "View Receipt" [ref=f1e67] [cursor=pointer]:
+                    - /url: /student/payment_receipt.php?payment_id=18
+                  - link "View Slip" [ref=f1e69] [cursor=pointer]:
+                    - /url: download_assessment.php?id=14
+            - row [ref=f1e71]:
+              - cell "EVSU-G-CC81B00DDB03" [ref=f1e72]
+              - cell "CCNA 323 Connecting Networks" [ref=f1e73]:
+                - generic [ref=f1e74]: CCNA 323
+                - generic [ref=f1e75]: Connecting Networks
+              - cell "Edward Bertulfo 2024-2025 2nd Semester" [ref=f1e76]: Edward Bertulfo2024-2025 2nd Semester
+              - cell "2" [ref=f1e77]
+              - cell "₱16,200.00" [ref=f1e78]
+              - cell "₱8,100.00" [ref=f1e79]
+              - cell "PAID" [ref=f1e80]
+              - cell [ref=f1e83]:
+                - generic [ref=f1e84]:
+                  - link "View Receipt" [ref=f1e85] [cursor=pointer]:
+                    - /url: /student/payment_receipt.php?payment_id=8
+                  - link "View Slip" [ref=f1e87] [cursor=pointer]:
+                    - /url: download_assessment.php?id=4

@@ -1,0 +1,108 @@
+- generic [ref=f22e2]:
+  - banner [ref=f22e4]:
+    - generic [ref=f22e5]:
+      - img "evsulogo" [ref=f22e6]
+      - paragraph [ref=f22e7]: Smart Petitioned Subject Management System
+    - generic [ref=f22e11] [cursor=pointer]:
+      - paragraph [ref=f22e12]: Demo Accounting
+      - generic [ref=f22e13]: ⌄
+  - generic [ref=f22e14]:
+    - complementary [ref=f22e15]:
+      - navigation "Accounting navigation" [ref=f22e16]:
+        - button "Dashboard" [ref=f22e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f22e20] [cursor=pointer]
+        - button "Assessments" [ref=f22e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f22e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f22e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f22e32] [cursor=pointer]
+    - main [ref=f22e35]:
+      - generic [ref=f22e36]:
+        - heading "Fee Assessments" [level=3] [ref=f22e37]
+        - paragraph [ref=f22e38]: Endorsed petitions requiring computation and confirmation
+      - article [ref=f22e40]:
+        - region "Petition Information" [ref=f22e41]:
+          - generic [ref=f22e42]:
+            - heading "Petition Information" [level=4] [ref=f22e43]
+            - generic [ref=f22e44]: Department Head approved
+          - generic [ref=f22e45]:
+            - generic [ref=f22e46]:
+              - term [ref=f22e47]: Petition reference
+              - definition [ref=f22e48]: SYN-ACC-MIX
+            - generic [ref=f22e49]:
+              - term [ref=f22e50]: Subject
+              - definition [ref=f22e51]:
+                - text: SYN MIX 113
+                - generic [ref=f22e52]: Synthetic Mixed Subject
+            - generic [ref=f22e53]:
+              - term [ref=f22e54]: Academic year & semester
+              - definition [ref=f22e55]:
+                - text: 2025-2026
+                - generic [ref=f22e56]: Summer
+            - generic [ref=f22e57]:
+              - term [ref=f22e58]: Assigned instructor
+              - definition [ref=f22e59]: Joseph Jaymel S. Morpos
+            - generic [ref=f22e60]:
+              - term [ref=f22e61]: Instructor hourly rate
+              - definition [ref=f22e62]: ₱480.00 / hour
+            - generic [ref=f22e63]:
+              - term [ref=f22e64]: Subject type
+              - definition [ref=f22e65]: Needs Accounting clarification
+            - generic [ref=f22e66]:
+              - term [ref=f22e67]: Subject units
+              - definition [ref=f22e68]: "3.0"
+            - generic [ref=f22e69]:
+              - term [ref=f22e70]: Eligible petitioners
+              - definition [ref=f22e71]: "1"
+            - generic [ref=f22e72]:
+              - term [ref=f22e73]: Current petition status
+              - definition [ref=f22e74]:
+                - generic [ref=f22e75]: Under Review
+        - region "Financial Computation" [ref=f22e76]:
+          - heading "Financial Computation" [level=4] [ref=f22e78]
+          - generic [ref=f22e79]:
+            - generic [ref=f22e80]:
+              - generic [ref=f22e81]:
+                - term [ref=f22e82]: Assigned instructor
+                - definition [ref=f22e83]: Joseph Jaymel S. Morpos
+              - generic [ref=f22e84]:
+                - term [ref=f22e85]: Instructor hourly rate
+                - definition [ref=f22e86]: ₱480.00
+              - generic [ref=f22e87]:
+                - term [ref=f22e88]: Confirmed subject type
+                - definition [ref=f22e89]: Awaiting Accounting selection
+              - generic [ref=f22e90]:
+                - term [ref=f22e91]: Subject units
+                - definition [ref=f22e92]: "3.0"
+              - generic [ref=f22e93]:
+                - term [ref=f22e94]: Subject type multiplier
+                - definition [ref=f22e95]: Select subject type
+              - generic [ref=f22e96]:
+                - term [ref=f22e97]: Eligible petitioners
+                - definition [ref=f22e98]: "1"
+            - generic [ref=f22e99]:
+              - text: Subject Type (Accounting confirmation)
+              - combobox "Subject Type (Accounting confirmation)" [ref=f22e100]:
+                - option "Select actual subject type" [selected]
+                - option "Lecture"
+                - option "Laboratory"
+            - generic [ref=f22e101]:
+              - text: Number of weeks (Accounting input)
+              - spinbutton "Number of weeks (Accounting input)" [ref=f22e102]
+            - generic [ref=f22e103]:
+              - generic [ref=f22e104]:
+                - text: Computation
+                - strong [ref=f22e105]: —
+              - generic [ref=f22e106]:
+                - text: Before rounding
+                - strong [ref=f22e107]: —
+              - generic [ref=f22e108]:
+                - text: Total assessment
+                - strong [ref=f22e109]: —
+              - generic [ref=f22e110]:
+                - text: Individual payable allocation
+                - strong [ref=f22e111]: —
+            - button "Calculate & Save Draft" [disabled] [ref=f22e112]
+          - status [ref=f22e113]: Select Lecture or Laboratory based on the actual subject classification.
+        - generic "Assessment actions" [ref=f22e114]:
+          - link "← Back to assessments" [ref=f22e115] [cursor=pointer]:
+            - /url: /accounting/accounting_assessments.php

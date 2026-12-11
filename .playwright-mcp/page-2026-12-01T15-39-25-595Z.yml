@@ -1,0 +1,1168 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - img "EVSU" [ref=f3e6]
+      - paragraph [ref=f3e7]: Smart Petitioned Subject Management System
+    - generic [ref=f3e9] [cursor=pointer]:
+      - paragraph [ref=f3e10]: Test Admin
+      - generic [ref=f3e11]: Superadmin
+  - generic [ref=f3e12]:
+    - complementary [ref=f3e13]:
+      - navigation "Super Admin navigation" [ref=f3e14]:
+        - link "Dashboard" [ref=f3e15] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f3e19] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f3e22] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f3e25] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f3e28] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f3e31] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f3e34] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f3e37] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f3e40] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f3e43]:
+      - generic [ref=f3e44]:
+        - generic [ref=f3e45]:
+          - generic [ref=f3e46]:
+            - paragraph [ref=f3e47]: ACADEMIC SETUP
+            - heading "Subject & Prerequisite Management" [level=1] [ref=f3e48]
+            - paragraph [ref=f3e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+          - link "＋ Add Subject" [ref=f3e50] [cursor=pointer]:
+            - /url: /superadmin/management.php?section=subjects
+        - generic [ref=f3e51]:
+          - generic [ref=f3e52]:
+            - text: Academic program
+            - combobox "Academic program" [ref=f3e53]:
+              - option "BSIT — Bachelor of Science in Information Technology" [selected]
+          - generic [ref=f3e54]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f3e55]
+          - button "Search" [ref=f3e56] [cursor=pointer]
+        - table [ref=f3e58]:
+          - rowgroup [ref=f3e59]:
+            - row [ref=f3e60]:
+              - columnheader "Subject Code" [ref=f3e61]
+              - columnheader "Subject Title / Identity" [ref=f3e62]
+              - columnheader "Units" [ref=f3e63]
+              - columnheader "Prerequisites" [ref=f3e64]
+              - columnheader "Status" [ref=f3e65]
+              - columnheader "Availability" [ref=f3e66]
+              - columnheader "Actions" [ref=f3e67]
+          - rowgroup [ref=f3e68]:
+            - row [ref=f3e69]:
+              - cell [ref=f3e70]:
+                - strong [ref=f3e71]: CCNA 213
+              - cell "Introduction to Networks Existing catalog identity · subject ID 101" [ref=f3e72]:
+                - text: Introduction to Networks
+                - generic [ref=f3e73]: Existing catalog identity · subject ID 101
+              - cell "3.0" [ref=f3e74]
+              - cell "Prerequisite decision pending" [ref=f3e75]
+              - cell "Proposed · Pending Review" [ref=f3e76]
+              - cell "Unavailable No active-term offering" [ref=f3e78]:
+                - generic [ref=f3e79]: Unavailable
+                - generic [ref=f3e80]: No active-term offering
+              - cell [ref=f3e81]:
+                - button "Edit Prerequisites" [ref=f3e82] [cursor=pointer]
+            - row [ref=f3e83]:
+              - cell [ref=f3e84]:
+                - strong [ref=f3e85]: CCNA 223
+              - cell "Routing and Switching Essentials Existing catalog identity · subject ID 102" [ref=f3e86]:
+                - text: Routing and Switching Essentials
+                - generic [ref=f3e87]: Existing catalog identity · subject ID 102
+              - cell "3.0" [ref=f3e88]
+              - cell "CCNA 213 — Introduction to Networks" [ref=f3e89]
+              - cell "Proposed · Pending Review" [ref=f3e91]
+              - cell "Unavailable No active-term offering" [ref=f3e93]:
+                - generic [ref=f3e94]: Unavailable
+                - generic [ref=f3e95]: No active-term offering
+              - cell [ref=f3e96]:
+                - button "Edit Prerequisites" [ref=f3e97] [cursor=pointer]
+            - row [ref=f3e98]:
+              - cell [ref=f3e99]:
+                - strong [ref=f3e100]: CCNA 313
+              - cell "Scaling Networks Existing catalog identity · subject ID 103" [ref=f3e101]:
+                - text: Scaling Networks
+                - generic [ref=f3e102]: Existing catalog identity · subject ID 103
+              - cell "3.0" [ref=f3e103]
+              - cell "CCNA 223 — Routing and Switching Essentials" [ref=f3e104]
+              - cell "Proposed · Pending Review" [ref=f3e106]
+              - cell "Unavailable No active-term offering" [ref=f3e108]:
+                - generic [ref=f3e109]: Unavailable
+                - generic [ref=f3e110]: No active-term offering
+              - cell [ref=f3e111]:
+                - button "Edit Prerequisites" [ref=f3e112] [cursor=pointer]
+            - row [ref=f3e113]:
+              - cell [ref=f3e114]:
+                - strong [ref=f3e115]: CCNA 323
+              - cell "Connecting Networks Existing catalog identity · subject ID 104" [ref=f3e116]:
+                - text: Connecting Networks
+                - generic [ref=f3e117]: Existing catalog identity · subject ID 104
+              - cell "3.0" [ref=f3e118]
+              - cell "CCNA 313 — Scaling Networks" [ref=f3e119]
+              - cell "Proposed · Pending Review" [ref=f3e121]
+              - cell "Unavailable No active-term offering" [ref=f3e123]:
+                - generic [ref=f3e124]: Unavailable
+                - generic [ref=f3e125]: No active-term offering
+              - cell [ref=f3e126]:
+                - button "Edit Prerequisites" [ref=f3e127] [cursor=pointer]
+            - row [ref=f3e128]:
+              - cell [ref=f3e129]:
+                - strong [ref=f3e130]: GE EL 003
+              - cell "GE Elective 3 Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e131]:
+                - text: GE Elective 3
+                - generic [ref=f3e132]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e133]: Academic identity needs review
+              - cell "3.0" [ref=f3e134]
+              - cell "Not yet reviewed" [ref=f3e135]
+              - cell "Needs Review" [ref=f3e136]
+              - cell "Unavailable No active-term offering" [ref=f3e138]:
+                - generic [ref=f3e139]: Unavailable
+                - generic [ref=f3e140]: No active-term offering
+              - cell [ref=f3e141]:
+                - button "Edit Prerequisites" [ref=f3e142] [cursor=pointer]
+            - row [ref=f3e143]:
+              - cell [ref=f3e144]:
+                - strong [ref=f3e145]: GEN ED 001
+              - cell "Purposive Communication Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e146]:
+                - text: Purposive Communication
+                - generic [ref=f3e147]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e148]: Academic identity needs review
+              - cell "3.0" [ref=f3e149]
+              - cell "Not yet reviewed" [ref=f3e150]
+              - cell "Needs Review" [ref=f3e151]
+              - cell "Unavailable No active-term offering" [ref=f3e153]:
+                - generic [ref=f3e154]: Unavailable
+                - generic [ref=f3e155]: No active-term offering
+              - cell [ref=f3e156]:
+                - button "Edit Prerequisites" [ref=f3e157] [cursor=pointer]
+            - row [ref=f3e158]:
+              - cell [ref=f3e159]:
+                - strong [ref=f3e160]: GEN ED 002
+              - cell "Understanding the Self Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e161]:
+                - text: Understanding the Self
+                - generic [ref=f3e162]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e163]: Academic identity needs review
+              - cell "3.0" [ref=f3e164]
+              - cell "Not yet reviewed" [ref=f3e165]
+              - cell "Needs Review" [ref=f3e166]
+              - cell "Unavailable No active-term offering" [ref=f3e168]:
+                - generic [ref=f3e169]: Unavailable
+                - generic [ref=f3e170]: No active-term offering
+              - cell [ref=f3e171]:
+                - button "Edit Prerequisites" [ref=f3e172] [cursor=pointer]
+            - row [ref=f3e173]:
+              - cell [ref=f3e174]:
+                - strong [ref=f3e175]: GEN ED 003
+              - cell "Readings in Philippine History Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e176]:
+                - text: Readings in Philippine History
+                - generic [ref=f3e177]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e178]: Academic identity needs review
+              - cell "3.0" [ref=f3e179]
+              - cell "Not yet reviewed" [ref=f3e180]
+              - cell "Needs Review" [ref=f3e181]
+              - cell "Unavailable No active-term offering" [ref=f3e183]:
+                - generic [ref=f3e184]: Unavailable
+                - generic [ref=f3e185]: No active-term offering
+              - cell [ref=f3e186]:
+                - button "Edit Prerequisites" [ref=f3e187] [cursor=pointer]
+            - row [ref=f3e188]:
+              - cell [ref=f3e189]:
+                - strong [ref=f3e190]: GEN ED 004
+              - cell "Mathematics in the Modern World Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e191]:
+                - text: Mathematics in the Modern World
+                - generic [ref=f3e192]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e193]: Academic identity needs review
+              - cell "3.0" [ref=f3e194]
+              - cell "Not yet reviewed" [ref=f3e195]
+              - cell "Needs Review" [ref=f3e196]
+              - cell "Unavailable No active-term offering" [ref=f3e198]:
+                - generic [ref=f3e199]: Unavailable
+                - generic [ref=f3e200]: No active-term offering
+              - cell [ref=f3e201]:
+                - button "Edit Prerequisites" [ref=f3e202] [cursor=pointer]
+            - row [ref=f3e203]:
+              - cell [ref=f3e204]:
+                - strong [ref=f3e205]: GEN ED 005
+              - cell "Art Appreciation Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e206]:
+                - text: Art Appreciation
+                - generic [ref=f3e207]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e208]: Academic identity needs review
+              - cell "3.0" [ref=f3e209]
+              - cell "Not yet reviewed" [ref=f3e210]
+              - cell "Needs Review" [ref=f3e211]
+              - cell "Unavailable No active-term offering" [ref=f3e213]:
+                - generic [ref=f3e214]: Unavailable
+                - generic [ref=f3e215]: No active-term offering
+              - cell [ref=f3e216]:
+                - button "Edit Prerequisites" [ref=f3e217] [cursor=pointer]
+            - row [ref=f3e218]:
+              - cell [ref=f3e219]:
+                - strong [ref=f3e220]: GEN ED 006
+              - cell "Ethics Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e221]:
+                - text: Ethics
+                - generic [ref=f3e222]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e223]: Academic identity needs review
+              - cell "3.0" [ref=f3e224]
+              - cell "Not yet reviewed" [ref=f3e225]
+              - cell "Needs Review" [ref=f3e226]
+              - cell "Unavailable No active-term offering" [ref=f3e228]:
+                - generic [ref=f3e229]: Unavailable
+                - generic [ref=f3e230]: No active-term offering
+              - cell [ref=f3e231]:
+                - button "Edit Prerequisites" [ref=f3e232] [cursor=pointer]
+            - row [ref=f3e233]:
+              - cell [ref=f3e234]:
+                - strong [ref=f3e235]: GEN ED 007
+              - cell "The Contemporary World Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e236]:
+                - text: The Contemporary World
+                - generic [ref=f3e237]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e238]: Academic identity needs review
+              - cell "3.0" [ref=f3e239]
+              - cell "Not yet reviewed" [ref=f3e240]
+              - cell "Needs Review" [ref=f3e241]
+              - cell "Unavailable No active-term offering" [ref=f3e243]:
+                - generic [ref=f3e244]: Unavailable
+                - generic [ref=f3e245]: No active-term offering
+              - cell [ref=f3e246]:
+                - button "Edit Prerequisites" [ref=f3e247] [cursor=pointer]
+            - row [ref=f3e248]:
+              - cell [ref=f3e249]:
+                - strong [ref=f3e250]: GEN ED 008
+              - cell "Science, Technology and Society Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e251]:
+                - text: Science, Technology and Society
+                - generic [ref=f3e252]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e253]: Academic identity needs review
+              - cell "3.0" [ref=f3e254]
+              - cell "Not yet reviewed" [ref=f3e255]
+              - cell "Needs Review" [ref=f3e256]
+              - cell "Unavailable No active-term offering" [ref=f3e258]:
+                - generic [ref=f3e259]: Unavailable
+                - generic [ref=f3e260]: No active-term offering
+              - cell [ref=f3e261]:
+                - button "Edit Prerequisites" [ref=f3e262] [cursor=pointer]
+            - row [ref=f3e263]:
+              - cell [ref=f3e264]:
+                - strong [ref=f3e265]: GEN EL 001
+              - cell "GE Elective 1 Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e266]:
+                - text: GE Elective 1
+                - generic [ref=f3e267]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e268]: Academic identity needs review
+              - cell "3.0" [ref=f3e269]
+              - cell "Not yet reviewed" [ref=f3e270]
+              - cell "Needs Review" [ref=f3e271]
+              - cell "Unavailable No active-term offering" [ref=f3e273]:
+                - generic [ref=f3e274]: Unavailable
+                - generic [ref=f3e275]: No active-term offering
+              - cell [ref=f3e276]:
+                - button "Edit Prerequisites" [ref=f3e277] [cursor=pointer]
+            - row [ref=f3e278]:
+              - cell [ref=f3e279]:
+                - strong [ref=f3e280]: GEN EL 002
+              - cell "GE Elective 2 Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e281]:
+                - text: GE Elective 2
+                - generic [ref=f3e282]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e283]: Academic identity needs review
+              - cell "3.0" [ref=f3e284]
+              - cell "Not yet reviewed" [ref=f3e285]
+              - cell "Needs Review" [ref=f3e286]
+              - cell "Unavailable No active-term offering" [ref=f3e288]:
+                - generic [ref=f3e289]: Unavailable
+                - generic [ref=f3e290]: No active-term offering
+              - cell [ref=f3e291]:
+                - button "Edit Prerequisites" [ref=f3e292] [cursor=pointer]
+            - row [ref=f3e293]:
+              - cell [ref=f3e294]:
+                - strong [ref=f3e295]: IT 113
+              - cell "Information Technology Fundamentals Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e296]:
+                - text: Information Technology Fundamentals
+                - generic [ref=f3e297]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e298]: Academic identity needs review
+              - cell "3.0" [ref=f3e299]
+              - cell "Not yet reviewed" [ref=f3e300]
+              - cell "Needs Review" [ref=f3e301]
+              - cell "Unavailable No active-term offering" [ref=f3e303]:
+                - generic [ref=f3e304]: Unavailable
+                - generic [ref=f3e305]: No active-term offering
+              - cell [ref=f3e306]:
+                - button "Edit Prerequisites" [ref=f3e307] [cursor=pointer]
+            - row [ref=f3e308]:
+              - cell [ref=f3e309]:
+                - strong [ref=f3e310]: IT 113
+              - cell "Introduction to Computing Existing catalog identity · subject ID 54" [ref=f3e311]:
+                - text: Introduction to Computing
+                - generic [ref=f3e312]: Existing catalog identity · subject ID 54
+              - cell "3.0" [ref=f3e313]
+              - cell "Not yet reviewed" [ref=f3e314]
+              - cell "Pending Review" [ref=f3e315]
+              - cell "Unavailable No active-term offering" [ref=f3e317]:
+                - generic [ref=f3e318]: Unavailable
+                - generic [ref=f3e319]: No active-term offering
+              - cell [ref=f3e320]:
+                - button "Edit Prerequisites" [ref=f3e321] [cursor=pointer]
+            - row [ref=f3e322]:
+              - cell [ref=f3e323]:
+                - strong [ref=f3e324]: IT 123
+              - cell "Human Computer Interaction Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e325]:
+                - text: Human Computer Interaction
+                - generic [ref=f3e326]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e327]: Academic identity needs review
+              - cell "3.0" [ref=f3e328]
+              - cell "Not yet reviewed" [ref=f3e329]
+              - cell "Needs Review" [ref=f3e330]
+              - cell "Unavailable No active-term offering" [ref=f3e332]:
+                - generic [ref=f3e333]: Unavailable
+                - generic [ref=f3e334]: No active-term offering
+              - cell [ref=f3e335]:
+                - button "Edit Prerequisites" [ref=f3e336] [cursor=pointer]
+            - row [ref=f3e337]:
+              - cell [ref=f3e338]:
+                - strong [ref=f3e339]: IT 123
+              - cell "Introduction to Human Computer Interaction Existing catalog identity · subject ID 39" [ref=f3e340]:
+                - text: Introduction to Human Computer Interaction
+                - generic [ref=f3e341]: Existing catalog identity · subject ID 39
+              - cell "3.0" [ref=f3e342]
+              - cell "Not yet reviewed" [ref=f3e343]
+              - cell "Pending Review" [ref=f3e344]
+              - cell "Unavailable No active-term offering" [ref=f3e346]:
+                - generic [ref=f3e347]: Unavailable
+                - generic [ref=f3e348]: No active-term offering
+              - cell [ref=f3e349]:
+                - button "Edit Prerequisites" [ref=f3e350] [cursor=pointer]
+            - row [ref=f3e351]:
+              - cell [ref=f3e352]:
+                - strong [ref=f3e353]: IT 133
+              - cell "Computer Programming 1 Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e354]:
+                - text: Computer Programming 1
+                - generic [ref=f3e355]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e356]: Academic identity needs review
+              - cell "3.0" [ref=f3e357]
+              - cell "Not yet reviewed" [ref=f3e358]
+              - cell "Needs Review" [ref=f3e359]
+              - cell "Unavailable No active-term offering" [ref=f3e361]:
+                - generic [ref=f3e362]: Unavailable
+                - generic [ref=f3e363]: No active-term offering
+              - cell [ref=f3e364]:
+                - button "Edit Prerequisites" [ref=f3e365] [cursor=pointer]
+            - row [ref=f3e366]:
+              - cell [ref=f3e367]:
+                - strong [ref=f3e368]: IT 143
+              - cell "Computer Programming 2 Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e369]:
+                - text: Computer Programming 2
+                - generic [ref=f3e370]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e371]: Academic identity needs review
+              - cell "3.0" [ref=f3e372]
+              - cell "Not yet reviewed" [ref=f3e373]
+              - cell "Needs Review" [ref=f3e374]
+              - cell "Unavailable No active-term offering" [ref=f3e376]:
+                - generic [ref=f3e377]: Unavailable
+                - generic [ref=f3e378]: No active-term offering
+              - cell [ref=f3e379]:
+                - button "Edit Prerequisites" [ref=f3e380] [cursor=pointer]
+            - row [ref=f3e381]:
+              - cell [ref=f3e382]:
+                - strong [ref=f3e383]: IT 143
+              - cell "Discrete Mathematics Existing catalog identity · subject ID 42" [ref=f3e384]:
+                - text: Discrete Mathematics
+                - generic [ref=f3e385]: Existing catalog identity · subject ID 42
+              - cell "3.0" [ref=f3e386]
+              - cell "Not yet reviewed" [ref=f3e387]
+              - cell "Pending Review" [ref=f3e388]
+              - cell "Unavailable No active-term offering" [ref=f3e390]:
+                - generic [ref=f3e391]: Unavailable
+                - generic [ref=f3e392]: No active-term offering
+              - cell [ref=f3e393]:
+                - button "Edit Prerequisites" [ref=f3e394] [cursor=pointer]
+            - row [ref=f3e395]:
+              - cell [ref=f3e396]:
+                - strong [ref=f3e397]: IT 153
+              - cell "Discrete Structures Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e398]:
+                - text: Discrete Structures
+                - generic [ref=f3e399]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e400]: Academic identity needs review
+              - cell "3.0" [ref=f3e401]
+              - cell "Not yet reviewed" [ref=f3e402]
+              - cell "Needs Review" [ref=f3e403]
+              - cell "Unavailable No active-term offering" [ref=f3e405]:
+                - generic [ref=f3e406]: Unavailable
+                - generic [ref=f3e407]: No active-term offering
+              - cell [ref=f3e408]:
+                - button "Edit Prerequisites" [ref=f3e409] [cursor=pointer]
+            - row [ref=f3e410]:
+              - cell [ref=f3e411]:
+                - strong [ref=f3e412]: IT 163
+              - cell "Computer Programming 2 Existing catalog identity · subject ID 38" [ref=f3e413]:
+                - text: Computer Programming 2
+                - generic [ref=f3e414]: Existing catalog identity · subject ID 38
+              - cell "3.0" [ref=f3e415]
+              - cell "Not yet reviewed" [ref=f3e416]
+              - cell "Pending Review" [ref=f3e417]
+              - cell "Unavailable No active-term offering" [ref=f3e419]:
+                - generic [ref=f3e420]: Unavailable
+                - generic [ref=f3e421]: No active-term offering
+              - cell [ref=f3e422]:
+                - button "Edit Prerequisites" [ref=f3e423] [cursor=pointer]
+            - row [ref=f3e424]:
+              - cell [ref=f3e425]:
+                - strong [ref=f3e426]: IT 163
+              - cell "Statistics and Probability Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e427]:
+                - text: Statistics and Probability
+                - generic [ref=f3e428]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e429]: Academic identity needs review
+              - cell "3.0" [ref=f3e430]
+              - cell "Not yet reviewed" [ref=f3e431]
+              - cell "Needs Review" [ref=f3e432]
+              - cell "Unavailable No active-term offering" [ref=f3e434]:
+                - generic [ref=f3e435]: Unavailable
+                - generic [ref=f3e436]: No active-term offering
+              - cell [ref=f3e437]:
+                - button "Edit Prerequisites" [ref=f3e438] [cursor=pointer]
+            - row [ref=f3e439]:
+              - cell [ref=f3e440]:
+                - strong [ref=f3e441]: IT 213
+              - cell "Data Structures and Algorithms Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e442]:
+                - text: Data Structures and Algorithms
+                - generic [ref=f3e443]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e444]: Academic identity needs review
+              - cell "3.0" [ref=f3e445]
+              - cell "Not yet reviewed" [ref=f3e446]
+              - cell "Needs Review" [ref=f3e447]
+              - cell "Unavailable No active-term offering" [ref=f3e449]:
+                - generic [ref=f3e450]: Unavailable
+                - generic [ref=f3e451]: No active-term offering
+              - cell [ref=f3e452]:
+                - button "Edit Prerequisites" [ref=f3e453] [cursor=pointer]
+            - row [ref=f3e454]:
+              - cell [ref=f3e455]:
+                - strong [ref=f3e456]: IT 223
+              - cell "Fundamental of Information Management Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e457]:
+                - text: Fundamental of Information Management
+                - generic [ref=f3e458]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e459]: Academic identity needs review
+              - cell "3.0" [ref=f3e460]
+              - cell "Not yet reviewed" [ref=f3e461]
+              - cell "Needs Review" [ref=f3e462]
+              - cell "Unavailable No active-term offering" [ref=f3e464]:
+                - generic [ref=f3e465]: Unavailable
+                - generic [ref=f3e466]: No active-term offering
+              - cell [ref=f3e467]:
+                - button "Edit Prerequisites" [ref=f3e468] [cursor=pointer]
+            - row [ref=f3e469]:
+              - cell [ref=f3e470]:
+                - strong [ref=f3e471]: IT 223
+              - cell "Information Management Existing catalog identity · subject ID 28" [ref=f3e472]:
+                - text: Information Management
+                - generic [ref=f3e473]: Existing catalog identity · subject ID 28
+              - cell "3.0" [ref=f3e474]
+              - cell "Not yet reviewed" [ref=f3e475]
+              - cell "Pending Review" [ref=f3e476]
+              - cell "Unavailable No active-term offering" [ref=f3e478]:
+                - generic [ref=f3e479]: Unavailable
+                - generic [ref=f3e480]: No active-term offering
+              - cell [ref=f3e481]:
+                - button "Edit Prerequisites" [ref=f3e482] [cursor=pointer]
+            - row [ref=f3e483]:
+              - cell [ref=f3e484]:
+                - strong [ref=f3e485]: IT 233
+              - cell "Object Oriented Programming Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e486]:
+                - text: Object Oriented Programming
+                - generic [ref=f3e487]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e488]: Academic identity needs review
+              - cell "3.0" [ref=f3e489]
+              - cell "Not yet reviewed" [ref=f3e490]
+              - cell "Needs Review" [ref=f3e491]
+              - cell "Unavailable No active-term offering" [ref=f3e493]:
+                - generic [ref=f3e494]: Unavailable
+                - generic [ref=f3e495]: No active-term offering
+              - cell [ref=f3e496]:
+                - button "Edit Prerequisites" [ref=f3e497] [cursor=pointer]
+            - row [ref=f3e498]:
+              - cell [ref=f3e499]:
+                - strong [ref=f3e500]: IT 243
+              - cell "Quantitative Methods Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e501]:
+                - text: Quantitative Methods
+                - generic [ref=f3e502]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e503]: Academic identity needs review
+              - cell "3.0" [ref=f3e504]
+              - cell "Not yet reviewed" [ref=f3e505]
+              - cell "Needs Review" [ref=f3e506]
+              - cell "Unavailable No active-term offering" [ref=f3e508]:
+                - generic [ref=f3e509]: Unavailable
+                - generic [ref=f3e510]: No active-term offering
+              - cell [ref=f3e511]:
+                - button "Edit Prerequisites" [ref=f3e512] [cursor=pointer]
+            - row [ref=f3e513]:
+              - cell [ref=f3e514]:
+                - strong [ref=f3e515]: IT 253
+              - cell "Platform Technologies Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e516]:
+                - text: Platform Technologies
+                - generic [ref=f3e517]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e518]: Academic identity needs review
+              - cell "3.0" [ref=f3e519]
+              - cell "Not yet reviewed" [ref=f3e520]
+              - cell "Needs Review" [ref=f3e521]
+              - cell "Unavailable No active-term offering" [ref=f3e523]:
+                - generic [ref=f3e524]: Unavailable
+                - generic [ref=f3e525]: No active-term offering
+              - cell [ref=f3e526]:
+                - button "Edit Prerequisites" [ref=f3e527] [cursor=pointer]
+            - row [ref=f3e528]:
+              - cell [ref=f3e529]:
+                - strong [ref=f3e530]: IT 263
+              - cell "Event-Driven Programming Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e531]:
+                - text: Event-Driven Programming
+                - generic [ref=f3e532]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e533]: Academic identity needs review
+              - cell "3.0" [ref=f3e534]
+              - cell "Not yet reviewed" [ref=f3e535]
+              - cell "Needs Review" [ref=f3e536]
+              - cell "Unavailable No active-term offering" [ref=f3e538]:
+                - generic [ref=f3e539]: Unavailable
+                - generic [ref=f3e540]: No active-term offering
+              - cell [ref=f3e541]:
+                - button "Edit Prerequisites" [ref=f3e542] [cursor=pointer]
+            - row [ref=f3e543]:
+              - cell [ref=f3e544]:
+                - strong [ref=f3e545]: IT 263
+              - cell "Integrative Programming and Technologies 1 Existing catalog identity · subject ID 24" [ref=f3e546]:
+                - text: Integrative Programming and Technologies 1
+                - generic [ref=f3e547]: Existing catalog identity · subject ID 24
+              - cell "3.0" [ref=f3e548]
+              - cell "Not yet reviewed" [ref=f3e549]
+              - cell "Pending Review" [ref=f3e550]
+              - cell "Unavailable No active-term offering" [ref=f3e552]:
+                - generic [ref=f3e553]: Unavailable
+                - generic [ref=f3e554]: No active-term offering
+              - cell [ref=f3e555]:
+                - button "Edit Prerequisites" [ref=f3e556] [cursor=pointer]
+            - row [ref=f3e557]:
+              - cell [ref=f3e558]:
+                - strong [ref=f3e559]: IT 283
+              - cell "Fundamentals of Artificial Intelligence Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e560]:
+                - text: Fundamentals of Artificial Intelligence
+                - generic [ref=f3e561]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e562]: Academic identity needs review
+              - cell "3.0" [ref=f3e563]
+              - cell "Not yet reviewed" [ref=f3e564]
+              - cell "Needs Review" [ref=f3e565]
+              - cell "Unavailable No active-term offering" [ref=f3e567]:
+                - generic [ref=f3e568]: Unavailable
+                - generic [ref=f3e569]: No active-term offering
+              - cell [ref=f3e570]:
+                - button "Edit Prerequisites" [ref=f3e571] [cursor=pointer]
+            - row [ref=f3e572]:
+              - cell [ref=f3e573]:
+                - strong [ref=f3e574]: IT 303
+              - cell "Information Assurance and Security 2 Existing catalog identity · subject ID 5" [ref=f3e575]:
+                - text: Information Assurance and Security 2
+                - generic [ref=f3e576]: Existing catalog identity · subject ID 5
+              - cell "3.0" [ref=f3e577]
+              - cell "Not yet reviewed" [ref=f3e578]
+              - cell "Pending Review" [ref=f3e579]
+              - cell "Unavailable No active-term offering" [ref=f3e581]:
+                - generic [ref=f3e582]: Unavailable
+                - generic [ref=f3e583]: No active-term offering
+              - cell [ref=f3e584]:
+                - button "Edit Prerequisites" [ref=f3e585] [cursor=pointer]
+            - row [ref=f3e586]:
+              - cell [ref=f3e587]:
+                - strong [ref=f3e588]: IT 303
+              - cell "Social and Professional Issues Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e589]:
+                - text: Social and Professional Issues
+                - generic [ref=f3e590]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e591]: Academic identity needs review
+              - cell "3.0" [ref=f3e592]
+              - cell "Not yet reviewed" [ref=f3e593]
+              - cell "Needs Review" [ref=f3e594]
+              - cell "Unavailable No active-term offering" [ref=f3e596]:
+                - generic [ref=f3e597]: Unavailable
+                - generic [ref=f3e598]: No active-term offering
+              - cell [ref=f3e599]:
+                - button "Edit Prerequisites" [ref=f3e600] [cursor=pointer]
+            - row [ref=f3e601]:
+              - cell [ref=f3e602]:
+                - strong [ref=f3e603]: IT 303A
+              - cell "Capstone Project and Research 1 Existing catalog identity · subject ID 4" [ref=f3e604]:
+                - text: Capstone Project and Research 1
+                - generic [ref=f3e605]: Existing catalog identity · subject ID 4
+              - cell "3.0" [ref=f3e606]
+              - cell "Not yet reviewed" [ref=f3e607]
+              - cell "Excluded" [ref=f3e608]
+              - cell "Unavailable No active-term offering" [ref=f3e610]:
+                - generic [ref=f3e611]: Unavailable
+                - generic [ref=f3e612]: No active-term offering
+              - cell "Excluded from setup" [ref=f3e613]
+            - row [ref=f3e615]:
+              - cell [ref=f3e616]:
+                - strong [ref=f3e617]: IT 303A
+              - cell "Capstone Project and Research 1 * Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e618]:
+                - text: Capstone Project and Research 1 *
+                - generic [ref=f3e619]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e620]: Academic identity needs review
+              - cell "3.0" [ref=f3e621]
+              - cell "Not yet reviewed" [ref=f3e622]
+              - cell "Excluded" [ref=f3e623]
+              - cell "Unavailable No active-term offering" [ref=f3e625]:
+                - generic [ref=f3e626]: Unavailable
+                - generic [ref=f3e627]: No active-term offering
+              - cell "Excluded from setup" [ref=f3e628]
+            - row [ref=f3e630]:
+              - cell [ref=f3e631]:
+                - strong [ref=f3e632]: IT 313
+              - cell "Advanced Database Systems Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e633]:
+                - text: Advanced Database Systems
+                - generic [ref=f3e634]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e635]: Academic identity needs review
+              - cell "3.0" [ref=f3e636]
+              - cell "Not yet reviewed" [ref=f3e637]
+              - cell "Needs Review" [ref=f3e638]
+              - cell "Unavailable No active-term offering" [ref=f3e640]:
+                - generic [ref=f3e641]: Unavailable
+                - generic [ref=f3e642]: No active-term offering
+              - cell [ref=f3e643]:
+                - button "Edit Prerequisites" [ref=f3e644] [cursor=pointer]
+            - row [ref=f3e645]:
+              - cell [ref=f3e646]:
+                - strong [ref=f3e647]: IT 323
+              - cell "Project Management for IT Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e648]:
+                - text: Project Management for IT
+                - generic [ref=f3e649]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e650]: Academic identity needs review
+              - cell "3.0" [ref=f3e651]
+              - cell "Not yet reviewed" [ref=f3e652]
+              - cell "Needs Review" [ref=f3e653]
+              - cell "Unavailable No active-term offering" [ref=f3e655]:
+                - generic [ref=f3e656]: Unavailable
+                - generic [ref=f3e657]: No active-term offering
+              - cell [ref=f3e658]:
+                - button "Edit Prerequisites" [ref=f3e659] [cursor=pointer]
+            - row [ref=f3e660]:
+              - cell [ref=f3e661]:
+                - strong [ref=f3e662]: IT 323
+              - cell "Software Engineering Existing catalog identity · subject ID 6" [ref=f3e663]:
+                - text: Software Engineering
+                - generic [ref=f3e664]: Existing catalog identity · subject ID 6
+              - cell "3.0" [ref=f3e665]
+              - cell "Not yet reviewed" [ref=f3e666]
+              - cell "Pending Review" [ref=f3e667]
+              - cell "Unavailable No active-term offering" [ref=f3e669]:
+                - generic [ref=f3e670]: Unavailable
+                - generic [ref=f3e671]: No active-term offering
+              - cell [ref=f3e672]:
+                - button "Edit Prerequisites" [ref=f3e673] [cursor=pointer]
+            - row [ref=f3e674]:
+              - cell [ref=f3e675]:
+                - strong [ref=f3e676]: IT 333
+              - cell "Data Mining and Analytics Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e677]:
+                - text: Data Mining and Analytics
+                - generic [ref=f3e678]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e679]: Academic identity needs review
+              - cell "3.0" [ref=f3e680]
+              - cell "Not yet reviewed" [ref=f3e681]
+              - cell "Needs Review" [ref=f3e682]
+              - cell "Unavailable No active-term offering" [ref=f3e684]:
+                - generic [ref=f3e685]: Unavailable
+                - generic [ref=f3e686]: No active-term offering
+              - cell [ref=f3e687]:
+                - button "Edit Prerequisites" [ref=f3e688] [cursor=pointer]
+            - row [ref=f3e689]:
+              - cell [ref=f3e690]:
+                - strong [ref=f3e691]: IT 333
+              - cell "Systems Analysis and Design Existing catalog identity · subject ID 19" [ref=f3e692]:
+                - text: Systems Analysis and Design
+                - generic [ref=f3e693]: Existing catalog identity · subject ID 19
+              - cell "3.0" [ref=f3e694]
+              - cell "Not yet reviewed" [ref=f3e695]
+              - cell "Pending Review" [ref=f3e696]
+              - cell "Unavailable No active-term offering" [ref=f3e698]:
+                - generic [ref=f3e699]: Unavailable
+                - generic [ref=f3e700]: No active-term offering
+              - cell [ref=f3e701]:
+                - button "Edit Prerequisites" [ref=f3e702] [cursor=pointer]
+            - row [ref=f3e703]:
+              - cell [ref=f3e704]:
+                - strong [ref=f3e705]: IT 343
+              - cell "Multimedia Systems Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e706]:
+                - text: Multimedia Systems
+                - generic [ref=f3e707]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e708]: Academic identity needs review
+              - cell "3.0" [ref=f3e709]
+              - cell "Not yet reviewed" [ref=f3e710]
+              - cell "Needs Review" [ref=f3e711]
+              - cell "Unavailable No active-term offering" [ref=f3e713]:
+                - generic [ref=f3e714]: Unavailable
+                - generic [ref=f3e715]: No active-term offering
+              - cell [ref=f3e716]:
+                - button "Edit Prerequisites" [ref=f3e717] [cursor=pointer]
+            - row [ref=f3e718]:
+              - cell [ref=f3e719]:
+                - strong [ref=f3e720]: IT 353
+              - cell "Data Mining and Analytics Existing catalog identity · subject ID 8" [ref=f3e721]:
+                - text: Data Mining and Analytics
+                - generic [ref=f3e722]: Existing catalog identity · subject ID 8
+              - cell "3.0" [ref=f3e723]
+              - cell "Not yet reviewed" [ref=f3e724]
+              - cell "Pending Review" [ref=f3e725]
+              - cell "Unavailable No active-term offering" [ref=f3e727]:
+                - generic [ref=f3e728]: Unavailable
+                - generic [ref=f3e729]: No active-term offering
+              - cell [ref=f3e730]:
+                - button "Edit Prerequisites" [ref=f3e731] [cursor=pointer]
+            - row [ref=f3e732]:
+              - cell [ref=f3e733]:
+                - strong [ref=f3e734]: IT 353
+              - cell "Systems Integration and Architecture Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e735]:
+                - text: Systems Integration and Architecture
+                - generic [ref=f3e736]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e737]: Academic identity needs review
+              - cell "3.0" [ref=f3e738]
+              - cell "Not yet reviewed" [ref=f3e739]
+              - cell "Needs Review" [ref=f3e740]
+              - cell "Unavailable No active-term offering" [ref=f3e742]:
+                - generic [ref=f3e743]: Unavailable
+                - generic [ref=f3e744]: No active-term offering
+              - cell [ref=f3e745]:
+                - button "Edit Prerequisites" [ref=f3e746] [cursor=pointer]
+            - row [ref=f3e747]:
+              - cell [ref=f3e748]:
+                - strong [ref=f3e749]: IT 353A
+              - cell "Systems Integration and Architecture 1 Existing catalog identity · subject ID 18" [ref=f3e750]:
+                - text: Systems Integration and Architecture 1
+                - generic [ref=f3e751]: Existing catalog identity · subject ID 18
+              - cell "3.0" [ref=f3e752]
+              - cell "Not yet reviewed" [ref=f3e753]
+              - cell "Pending Review" [ref=f3e754]
+              - cell "Unavailable No active-term offering" [ref=f3e756]:
+                - generic [ref=f3e757]: Unavailable
+                - generic [ref=f3e758]: No active-term offering
+              - cell [ref=f3e759]:
+                - button "Edit Prerequisites" [ref=f3e760] [cursor=pointer]
+            - row [ref=f3e761]:
+              - cell [ref=f3e762]:
+                - strong [ref=f3e763]: IT 353A
+              - cell "Virtualization and Cloud Platforms Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e764]:
+                - text: Virtualization and Cloud Platforms
+                - generic [ref=f3e765]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e766]: Academic identity needs review
+              - cell "3.0" [ref=f3e767]
+              - cell "Not yet reviewed" [ref=f3e768]
+              - cell "Needs Review" [ref=f3e769]
+              - cell "Unavailable No active-term offering" [ref=f3e771]:
+                - generic [ref=f3e772]: Unavailable
+                - generic [ref=f3e773]: No active-term offering
+              - cell [ref=f3e774]:
+                - button "Edit Prerequisites" [ref=f3e775] [cursor=pointer]
+            - row [ref=f3e776]:
+              - cell [ref=f3e777]:
+                - strong [ref=f3e778]: IT 363
+              - cell "Information Assurance and Security Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e779]:
+                - text: Information Assurance and Security
+                - generic [ref=f3e780]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e781]: Academic identity needs review
+              - cell "3.0" [ref=f3e782]
+              - cell "Not yet reviewed" [ref=f3e783]
+              - cell "Needs Review" [ref=f3e784]
+              - cell "Unavailable No active-term offering" [ref=f3e786]:
+                - generic [ref=f3e787]: Unavailable
+                - generic [ref=f3e788]: No active-term offering
+              - cell [ref=f3e789]:
+                - button "Edit Prerequisites" [ref=f3e790] [cursor=pointer]
+            - row [ref=f3e791]:
+              - cell [ref=f3e792]:
+                - strong [ref=f3e793]: IT 363
+              - cell "Information Assurance and Security 1 Existing catalog identity · subject ID 11" [ref=f3e794]:
+                - text: Information Assurance and Security 1
+                - generic [ref=f3e795]: Existing catalog identity · subject ID 11
+              - cell "3.0" [ref=f3e796]
+              - cell "Not yet reviewed" [ref=f3e797]
+              - cell "Pending Review" [ref=f3e798]
+              - cell "Unavailable No active-term offering" [ref=f3e800]:
+                - generic [ref=f3e801]: Unavailable
+                - generic [ref=f3e802]: No active-term offering
+              - cell [ref=f3e803]:
+                - button "Edit Prerequisites" [ref=f3e804] [cursor=pointer]
+            - row [ref=f3e805]:
+              - cell [ref=f3e806]:
+                - strong [ref=f3e807]: IT 363A
+              - cell "Application Development and Emerging Technologies Existing catalog identity · subject ID 7" [ref=f3e808]:
+                - text: Application Development and Emerging Technologies
+                - generic [ref=f3e809]: Existing catalog identity · subject ID 7
+              - cell "3.0" [ref=f3e810]
+              - cell "Not yet reviewed" [ref=f3e811]
+              - cell "Pending Review" [ref=f3e812]
+              - cell "Unavailable No active-term offering" [ref=f3e814]:
+                - generic [ref=f3e815]: Unavailable
+                - generic [ref=f3e816]: No active-term offering
+              - cell [ref=f3e817]:
+                - button "Edit Prerequisites" [ref=f3e818] [cursor=pointer]
+            - row [ref=f3e819]:
+              - cell [ref=f3e820]:
+                - strong [ref=f3e821]: IT 363A
+              - cell "Information Technology Strategy Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e822]:
+                - text: Information Technology Strategy
+                - generic [ref=f3e823]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e824]: Academic identity needs review
+              - cell "3.0" [ref=f3e825]
+              - cell "Not yet reviewed" [ref=f3e826]
+              - cell "Needs Review" [ref=f3e827]
+              - cell "Unavailable No active-term offering" [ref=f3e829]:
+                - generic [ref=f3e830]: Unavailable
+                - generic [ref=f3e831]: No active-term offering
+              - cell [ref=f3e832]:
+                - button "Edit Prerequisites" [ref=f3e833] [cursor=pointer]
+            - row [ref=f3e834]:
+              - cell [ref=f3e835]:
+                - strong [ref=f3e836]: IT 373
+              - cell "Web Systems and Technology Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e837]:
+                - text: Web Systems and Technology
+                - generic [ref=f3e838]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e839]: Academic identity needs review
+              - cell "3.0" [ref=f3e840]
+              - cell "Not yet reviewed" [ref=f3e841]
+              - cell "Needs Review" [ref=f3e842]
+              - cell "Unavailable No active-term offering" [ref=f3e844]:
+                - generic [ref=f3e845]: Unavailable
+                - generic [ref=f3e846]: No active-term offering
+              - cell [ref=f3e847]:
+                - button "Edit Prerequisites" [ref=f3e848] [cursor=pointer]
+            - row [ref=f3e849]:
+              - cell [ref=f3e850]:
+                - strong [ref=f3e851]: IT 373
+              - cell "Web Systems and Technology 2 Existing catalog identity · subject ID 17" [ref=f3e852]:
+                - text: Web Systems and Technology 2
+                - generic [ref=f3e853]: Existing catalog identity · subject ID 17
+              - cell "3.0" [ref=f3e854]
+              - cell "Not yet reviewed" [ref=f3e855]
+              - cell "Pending Review" [ref=f3e856]
+              - cell "Unavailable No active-term offering" [ref=f3e858]:
+                - generic [ref=f3e859]: Unavailable
+                - generic [ref=f3e860]: No active-term offering
+              - cell [ref=f3e861]:
+                - button "Edit Prerequisites" [ref=f3e862] [cursor=pointer]
+            - row [ref=f3e863]:
+              - cell [ref=f3e864]:
+                - strong [ref=f3e865]: IT 373A
+              - cell "Event-Driven Programming Existing catalog identity · subject ID 20" [ref=f3e866]:
+                - text: Event-Driven Programming
+                - generic [ref=f3e867]: Existing catalog identity · subject ID 20
+              - cell "3.0" [ref=f3e868]
+              - cell "Not yet reviewed" [ref=f3e869]
+              - cell "Pending Review" [ref=f3e870]
+              - cell "Unavailable No active-term offering" [ref=f3e872]:
+                - generic [ref=f3e873]: Unavailable
+                - generic [ref=f3e874]: No active-term offering
+              - cell [ref=f3e875]:
+                - button "Edit Prerequisites" [ref=f3e876] [cursor=pointer]
+            - row [ref=f3e877]:
+              - cell [ref=f3e878]:
+                - strong [ref=f3e879]: IT 373A
+              - cell "Innovation and Technopreneurship Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e880]:
+                - text: Innovation and Technopreneurship
+                - generic [ref=f3e881]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e882]: Academic identity needs review
+              - cell "3.0" [ref=f3e883]
+              - cell "Not yet reviewed" [ref=f3e884]
+              - cell "Needs Review" [ref=f3e885]
+              - cell "Unavailable No active-term offering" [ref=f3e887]:
+                - generic [ref=f3e888]: Unavailable
+                - generic [ref=f3e889]: No active-term offering
+              - cell [ref=f3e890]:
+                - button "Edit Prerequisites" [ref=f3e891] [cursor=pointer]
+            - row [ref=f3e892]:
+              - cell [ref=f3e893]:
+                - strong [ref=f3e894]: IT 383
+              - cell "Integrative Programming and Technologies Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e895]:
+                - text: Integrative Programming and Technologies
+                - generic [ref=f3e896]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e897]: Academic identity needs review
+              - cell "3.0" [ref=f3e898]
+              - cell "Not yet reviewed" [ref=f3e899]
+              - cell "Needs Review" [ref=f3e900]
+              - cell "Unavailable No active-term offering" [ref=f3e902]:
+                - generic [ref=f3e903]: Unavailable
+                - generic [ref=f3e904]: No active-term offering
+              - cell [ref=f3e905]:
+                - button "Edit Prerequisites" [ref=f3e906] [cursor=pointer]
+            - row [ref=f3e907]:
+              - cell [ref=f3e908]:
+                - strong [ref=f3e909]: IT 383
+              - cell "Integrative Programming and Technologies 2 Existing catalog identity · subject ID 13" [ref=f3e910]:
+                - text: Integrative Programming and Technologies 2
+                - generic [ref=f3e911]: Existing catalog identity · subject ID 13
+              - cell "3.0" [ref=f3e912]
+              - cell "Not yet reviewed" [ref=f3e913]
+              - cell "Pending Review" [ref=f3e914]
+              - cell "Unavailable No active-term offering" [ref=f3e916]:
+                - generic [ref=f3e917]: Unavailable
+                - generic [ref=f3e918]: No active-term offering
+              - cell [ref=f3e919]:
+                - button "Edit Prerequisites" [ref=f3e920] [cursor=pointer]
+            - row [ref=f3e921]:
+              - cell [ref=f3e922]:
+                - strong [ref=f3e923]: IT 383A
+              - cell "Mobile Application Development and Emerging Technologies Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e924]:
+                - text: Mobile Application Development and Emerging Technologies
+                - generic [ref=f3e925]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e926]: Academic identity needs review
+              - cell "3.0" [ref=f3e927]
+              - cell "Not yet reviewed" [ref=f3e928]
+              - cell "Needs Review" [ref=f3e929]
+              - cell "Unavailable No active-term offering" [ref=f3e931]:
+                - generic [ref=f3e932]: Unavailable
+                - generic [ref=f3e933]: No active-term offering
+              - cell [ref=f3e934]:
+                - button "Edit Prerequisites" [ref=f3e935] [cursor=pointer]
+            - row [ref=f3e936]:
+              - cell [ref=f3e937]:
+                - strong [ref=f3e938]: IT 383A
+              - cell "Systems Integration and Architecture 2 Existing catalog identity · subject ID 14" [ref=f3e939]:
+                - text: Systems Integration and Architecture 2
+                - generic [ref=f3e940]: Existing catalog identity · subject ID 14
+              - cell "3.0" [ref=f3e941]
+              - cell "Not yet reviewed" [ref=f3e942]
+              - cell "Pending Review" [ref=f3e943]
+              - cell "Unavailable No active-term offering" [ref=f3e945]:
+                - generic [ref=f3e946]: Unavailable
+                - generic [ref=f3e947]: No active-term offering
+              - cell [ref=f3e948]:
+                - button "Edit Prerequisites" [ref=f3e949] [cursor=pointer]
+            - row [ref=f3e950]:
+              - cell [ref=f3e951]:
+                - strong [ref=f3e952]: IT 393
+              - cell "IT Electives Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e953]:
+                - text: IT Electives
+                - generic [ref=f3e954]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e955]: Academic identity needs review
+              - cell "3.0" [ref=f3e956]
+              - cell "Not yet reviewed" [ref=f3e957]
+              - cell "Needs Review" [ref=f3e958]
+              - cell "Unavailable No active-term offering" [ref=f3e960]:
+                - generic [ref=f3e961]: Unavailable
+                - generic [ref=f3e962]: No active-term offering
+              - cell [ref=f3e963]:
+                - button "Edit Prerequisites" [ref=f3e964] [cursor=pointer]
+            - row [ref=f3e965]:
+              - cell [ref=f3e966]:
+                - strong [ref=f3e967]: IT 393
+              - cell "Social and Professional Issues Existing catalog identity · subject ID 21" [ref=f3e968]:
+                - text: Social and Professional Issues
+                - generic [ref=f3e969]: Existing catalog identity · subject ID 21
+              - cell "3.0" [ref=f3e970]
+              - cell "Not yet reviewed" [ref=f3e971]
+              - cell "Pending Review" [ref=f3e972]
+              - cell "Unavailable No active-term offering" [ref=f3e974]:
+                - generic [ref=f3e975]: Unavailable
+                - generic [ref=f3e976]: No active-term offering
+              - cell [ref=f3e977]:
+                - button "Edit Prerequisites" [ref=f3e978] [cursor=pointer]
+            - row [ref=f3e979]:
+              - cell [ref=f3e980]:
+                - strong [ref=f3e981]: IT 413
+              - cell "System Administration and Maintenance Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e982]:
+                - text: System Administration and Maintenance
+                - generic [ref=f3e983]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e984]: Academic identity needs review
+              - cell "3.0" [ref=f3e985]
+              - cell "Not yet reviewed" [ref=f3e986]
+              - cell "Needs Review" [ref=f3e987]
+              - cell "Unavailable No active-term offering" [ref=f3e989]:
+                - generic [ref=f3e990]: Unavailable
+                - generic [ref=f3e991]: No active-term offering
+              - cell [ref=f3e992]:
+                - button "Edit Prerequisites" [ref=f3e993] [cursor=pointer]
+            - row [ref=f3e994]:
+              - cell [ref=f3e995]:
+                - strong [ref=f3e996]: IT 426
+              - cell "Practicum (486 hours) Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e997]:
+                - text: Practicum (486 hours)
+                - generic [ref=f3e998]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e999]: Academic identity needs review
+              - cell "6.0" [ref=f3e1000]
+              - cell "Not yet reviewed" [ref=f3e1001]
+              - cell "Excluded" [ref=f3e1002]
+              - cell "Unavailable No active-term offering" [ref=f3e1004]:
+                - generic [ref=f3e1005]: Unavailable
+                - generic [ref=f3e1006]: No active-term offering
+              - cell "Excluded from setup" [ref=f3e1007]
+            - row [ref=f3e1009]:
+              - cell [ref=f3e1010]:
+                - strong [ref=f3e1011]: IT 433
+              - cell "Capstone Project and Research 2 Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1012]:
+                - text: Capstone Project and Research 2
+                - generic [ref=f3e1013]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1014]: Academic identity needs review
+              - cell "3.0" [ref=f3e1015]
+              - cell "Not yet reviewed" [ref=f3e1016]
+              - cell "Excluded" [ref=f3e1017]
+              - cell "Unavailable No active-term offering" [ref=f3e1019]:
+                - generic [ref=f3e1020]: Unavailable
+                - generic [ref=f3e1021]: No active-term offering
+              - cell "Excluded from setup" [ref=f3e1022]
+            - row [ref=f3e1024]:
+              - cell [ref=f3e1025]:
+                - strong [ref=f3e1026]: NET 01
+              - 'cell "Introduction to Networking and Network Protocols: Fundamental, Concepts, and Services Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1027]':
+                - text: "Introduction to Networking and Network Protocols: Fundamental, Concepts, and Services"
+                - generic [ref=f3e1028]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1029]: Academic identity needs review
+              - cell "3.0" [ref=f3e1030]
+              - cell "Not yet reviewed" [ref=f3e1031]
+              - cell "Needs Review" [ref=f3e1032]
+              - cell "Unavailable No active-term offering" [ref=f3e1034]:
+                - generic [ref=f3e1035]: Unavailable
+                - generic [ref=f3e1036]: No active-term offering
+              - cell [ref=f3e1037]:
+                - button "Edit Prerequisites" [ref=f3e1038] [cursor=pointer]
+            - row [ref=f3e1039]:
+              - cell [ref=f3e1040]:
+                - strong [ref=f3e1041]: NET 02
+              - 'cell "Routing, Switching, and Wireless Networks: Concept Configuration and Management Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1042]':
+                - text: "Routing, Switching, and Wireless Networks: Concept Configuration and Management"
+                - generic [ref=f3e1043]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1044]: Academic identity needs review
+              - cell "3.0" [ref=f3e1045]
+              - cell "Not yet reviewed" [ref=f3e1046]
+              - cell "Needs Review" [ref=f3e1047]
+              - cell "Unavailable No active-term offering" [ref=f3e1049]:
+                - generic [ref=f3e1050]: Unavailable
+                - generic [ref=f3e1051]: No active-term offering
+              - cell [ref=f3e1052]:
+                - button "Edit Prerequisites" [ref=f3e1053] [cursor=pointer]
+            - row [ref=f3e1054]:
+              - cell [ref=f3e1055]:
+                - strong [ref=f3e1056]: NET 03
+              - cell "Enterprise Networking Security and Automation Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1057]:
+                - text: Enterprise Networking Security and Automation
+                - generic [ref=f3e1058]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1059]: Academic identity needs review
+              - cell "3.0" [ref=f3e1060]
+              - cell "Not yet reviewed" [ref=f3e1061]
+              - cell "Needs Review" [ref=f3e1062]
+              - cell "Unavailable No active-term offering" [ref=f3e1064]:
+                - generic [ref=f3e1065]: Unavailable
+                - generic [ref=f3e1066]: No active-term offering
+              - cell [ref=f3e1067]:
+                - button "Edit Prerequisites" [ref=f3e1068] [cursor=pointer]
+            - row [ref=f3e1069]:
+              - cell [ref=f3e1070]:
+                - strong [ref=f3e1071]: NSTP 113
+              - cell "CWTS, LTS, MTS (Naval or Air Force) Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1072]:
+                - text: CWTS, LTS, MTS (Naval or Air Force)
+                - generic [ref=f3e1073]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1074]: Academic identity needs review
+              - cell "3.0" [ref=f3e1075]
+              - cell "Not yet reviewed" [ref=f3e1076]
+              - cell "Excluded" [ref=f3e1077]
+              - cell "Unavailable No active-term offering" [ref=f3e1079]:
+                - generic [ref=f3e1080]: Unavailable
+                - generic [ref=f3e1081]: No active-term offering
+              - cell "Excluded from setup" [ref=f3e1082]
+            - row [ref=f3e1084]:
+              - cell [ref=f3e1085]:
+                - strong [ref=f3e1086]: NSTP 123
+              - cell "CWTS, LTS, MTS (Naval or Air Force) Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1087]:
+                - text: CWTS, LTS, MTS (Naval or Air Force)
+                - generic [ref=f3e1088]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1089]: Academic identity needs review
+              - cell "3.0" [ref=f3e1090]
+              - cell "Not yet reviewed" [ref=f3e1091]
+              - cell "Excluded" [ref=f3e1092]
+              - cell "Unavailable No active-term offering" [ref=f3e1094]:
+                - generic [ref=f3e1095]: Unavailable
+                - generic [ref=f3e1096]: No active-term offering
+              - cell "Excluded from setup" [ref=f3e1097]
+            - row [ref=f3e1099]:
+              - cell [ref=f3e1100]:
+                - strong [ref=f3e1101]: PE 112
+              - cell "(PATHFIT) Movement Competency Training Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1102]:
+                - text: (PATHFIT) Movement Competency Training
+                - generic [ref=f3e1103]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1104]: Academic identity needs review
+              - cell "2.0" [ref=f3e1105]
+              - cell "Not yet reviewed" [ref=f3e1106]
+              - cell "Needs Review" [ref=f3e1107]
+              - cell "Unavailable No active-term offering" [ref=f3e1109]:
+                - generic [ref=f3e1110]: Unavailable
+                - generic [ref=f3e1111]: No active-term offering
+              - cell [ref=f3e1112]:
+                - button "Edit Prerequisites" [ref=f3e1113] [cursor=pointer]
+            - row [ref=f3e1114]:
+              - cell [ref=f3e1115]:
+                - strong [ref=f3e1116]: PE 122
+              - cell "(PATHFIT) Fitness Training Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1117]:
+                - text: (PATHFIT) Fitness Training
+                - generic [ref=f3e1118]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1119]: Academic identity needs review
+              - cell "2.0" [ref=f3e1120]
+              - cell "Not yet reviewed" [ref=f3e1121]
+              - cell "Needs Review" [ref=f3e1122]
+              - cell "Unavailable No active-term offering" [ref=f3e1124]:
+                - generic [ref=f3e1125]: Unavailable
+                - generic [ref=f3e1126]: No active-term offering
+              - cell [ref=f3e1127]:
+                - button "Edit Prerequisites" [ref=f3e1128] [cursor=pointer]
+            - row [ref=f3e1129]:
+              - cell [ref=f3e1130]:
+                - strong [ref=f3e1131]: PE 212
+              - cell "(PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities -1 Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1132]:
+                - text: (PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities -1
+                - generic [ref=f3e1133]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1134]: Academic identity needs review
+              - cell "2.0" [ref=f3e1135]
+              - cell "Not yet reviewed" [ref=f3e1136]
+              - cell "Needs Review" [ref=f3e1137]
+              - cell "Unavailable No active-term offering" [ref=f3e1139]:
+                - generic [ref=f3e1140]: Unavailable
+                - generic [ref=f3e1141]: No active-term offering
+              - cell [ref=f3e1142]:
+                - button "Edit Prerequisites" [ref=f3e1143] [cursor=pointer]
+            - row [ref=f3e1144]:
+              - cell [ref=f3e1145]:
+                - strong [ref=f3e1146]: PE 222
+              - cell "(PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities - 2 Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1147]:
+                - text: (PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities - 2
+                - generic [ref=f3e1148]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1149]: Academic identity needs review
+              - cell "2.0" [ref=f3e1150]
+              - cell "Not yet reviewed" [ref=f3e1151]
+              - cell "Needs Review" [ref=f3e1152]
+              - cell "Unavailable No active-term offering" [ref=f3e1154]:
+                - generic [ref=f3e1155]: Unavailable
+                - generic [ref=f3e1156]: No active-term offering
+              - cell [ref=f3e1157]:
+                - button "Edit Prerequisites" [ref=f3e1158] [cursor=pointer]
+            - row [ref=f3e1159]:
+              - cell [ref=f3e1160]:
+                - strong [ref=f3e1161]: RIZAL 001
+              - cell "Rizal's Life and Works Existing catalog identity · subject ID 31" [ref=f3e1162]:
+                - text: Rizal's Life and Works
+                - generic [ref=f3e1163]: Existing catalog identity · subject ID 31
+              - cell "3.0" [ref=f3e1164]
+              - cell "Not yet reviewed" [ref=f3e1165]
+              - cell "Pending Review" [ref=f3e1166]
+              - cell "Unavailable No active-term offering" [ref=f3e1168]:
+                - generic [ref=f3e1169]: Unavailable
+                - generic [ref=f3e1170]: No active-term offering
+              - cell [ref=f3e1171]:
+                - button "Edit Prerequisites" [ref=f3e1172] [cursor=pointer]
+            - row [ref=f3e1173]:
+              - cell [ref=f3e1174]:
+                - strong [ref=f3e1175]: RIZAL 001
+              - cell "Rizal, Life and Works Curriculum identity · Bachelor of Science in Information Technology Curriculum Academic identity needs review" [ref=f3e1176]:
+                - text: Rizal, Life and Works
+                - generic [ref=f3e1177]: Curriculum identity · Bachelor of Science in Information Technology Curriculum
+                - generic [ref=f3e1178]: Academic identity needs review
+              - cell "3.0" [ref=f3e1179]
+              - cell "Not yet reviewed" [ref=f3e1180]
+              - cell "Needs Review" [ref=f3e1181]
+              - cell "Unavailable No active-term offering" [ref=f3e1183]:
+                - generic [ref=f3e1184]: Unavailable
+                - generic [ref=f3e1185]: No active-term offering
+              - cell [ref=f3e1186]:
+                - button "Edit Prerequisites" [ref=f3e1187] [cursor=pointer]

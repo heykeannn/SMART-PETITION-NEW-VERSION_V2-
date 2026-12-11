@@ -1,0 +1,491 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "evsulogo" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e11] [cursor=pointer]:
+      - paragraph [ref=f2e12]: Synthetic Curriculum Admin
+      - generic [ref=f2e13]: ⌄
+  - generic [ref=f2e14]:
+    - complementary [ref=f2e15]:
+      - navigation "Super Admin navigation" [ref=f2e16]:
+        - link "Dashboard" [ref=f2e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f2e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f2e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Prerequisite Management" [ref=f2e26] [cursor=pointer]:
+          - /url: /superadmin/curriculum_management.php?tab=prerequisites
+        - link "Workflow Monitoring" [ref=f2e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f2e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f2e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f2e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f2e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f2e44]:
+      - generic [ref=f2e45]:
+        - generic [ref=f2e46]:
+          - heading "Prerequisite Management" [level=3] [ref=f2e47]
+          - paragraph [ref=f2e48]: Configure and verify prerequisite rules for subjects in an academic program. Subject identities remain curriculum-specific internally to protect historical academic records.
+        - navigation "Prerequisite management" [ref=f2e49]:
+          - link "Prerequisite Subjects" [ref=f2e50] [cursor=pointer]:
+            - /url: "?tab=prerequisites&program_id=67&curriculum_id=2"
+        - generic [ref=f2e52]:
+          - heading "Subject Prerequisites" [level=3] [ref=f2e53]
+          - paragraph [ref=f2e54]: Only reviewed, exact subject identities and explicitly confirmed prerequisite definitions can authorize a petition. Unresolved records stay blocked.
+        - generic [ref=f2e55]:
+          - generic [ref=f2e56]:
+            - text: Academic Program
+            - combobox "Academic Program" [ref=f2e57]:
+              - option "All programs"
+              - option "P5411 — Synthetic BSIT Validation" [selected]
+          - generic [ref=f2e58]:
+            - text: Exact subject identity set
+            - combobox "Exact subject identity set" [ref=f2e59]:
+              - option "P5411 — Phase 5.4.2 Readiness Display · Synthetic · 2098-2099"
+              - option "P5411 — Synthetic BSIT Curriculum · A · 2025-2026" [selected]
+              - option "P5411 — Synthetic BSIT Curriculum · B · 2026-2027"
+          - generic [ref=f2e60]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f2e61]
+        - table [ref=f2e63]:
+          - rowgroup [ref=f2e64]:
+            - row [ref=f2e65]:
+              - columnheader "Subject Code" [ref=f2e66]
+              - columnheader "Subject Title" [ref=f2e67]
+              - columnheader "Required Prerequisites" [ref=f2e68]
+              - columnheader "Verification Status" [ref=f2e69]
+              - columnheader "Special Requirements" [ref=f2e70]
+              - columnheader "Petition Availability" [ref=f2e71]
+              - columnheader "Actions" [ref=f2e72]
+          - rowgroup [ref=f2e73]:
+            - row [ref=f2e74]:
+              - cell [ref=f2e75]:
+                - strong [ref=f2e76]: IT 143
+              - cell "Synthetic prerequisite 1" [ref=f2e77]
+              - cell "None confirmed" [ref=f2e78]
+              - cell "Verified — No Prerequisites" [ref=f2e79]
+              - cell "None recorded" [ref=f2e81]
+              - cell "No term offering configured" [ref=f2e82]:
+                - text: No term offering configured
+                - group [ref=f2e83]:
+                  - generic "Configure term" [ref=f2e84] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e85]:
+                - link "Edit prerequisites" [ref=f2e86] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=53#prerequisite-editor"
+            - row [ref=f2e87]:
+              - cell [ref=f2e88]:
+                - strong [ref=f2e89]: IT 102
+              - cell "Synthetic prerequisite 2" [ref=f2e90]
+              - cell "None confirmed" [ref=f2e91]
+              - cell "Verified — No Prerequisites" [ref=f2e92]
+              - cell "None recorded" [ref=f2e94]
+              - cell "No term offering configured" [ref=f2e95]:
+                - text: No term offering configured
+                - group [ref=f2e96]:
+                  - generic "Configure term" [ref=f2e97] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e98]:
+                - link "Edit prerequisites" [ref=f2e99] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=54#prerequisite-editor"
+            - row [ref=f2e100]:
+              - cell [ref=f2e101]:
+                - strong [ref=f2e102]: IT 103
+              - cell "Synthetic prerequisite 3" [ref=f2e103]
+              - cell "None confirmed" [ref=f2e104]
+              - cell "Verified — No Prerequisites" [ref=f2e105]
+              - cell "None recorded" [ref=f2e107]
+              - cell "No term offering configured" [ref=f2e108]:
+                - text: No term offering configured
+                - group [ref=f2e109]:
+                  - generic "Configure term" [ref=f2e110] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e111]:
+                - link "Edit prerequisites" [ref=f2e112] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=55#prerequisite-editor"
+            - row [ref=f2e113]:
+              - cell [ref=f2e114]:
+                - strong [ref=f2e115]: IT 104
+              - cell "Synthetic CACR prerequisite" [ref=f2e116]
+              - cell "None confirmed" [ref=f2e117]
+              - cell "Verified — No Prerequisites" [ref=f2e118]
+              - cell "None recorded" [ref=f2e120]
+              - cell "No term offering configured" [ref=f2e121]:
+                - text: No term offering configured
+                - group [ref=f2e122]:
+                  - generic "Configure term" [ref=f2e123] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e124]:
+                - link "Edit prerequisites" [ref=f2e125] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=56#prerequisite-editor"
+            - row [ref=f2e126]:
+              - cell [ref=f2e127]:
+                - strong [ref=f2e128]: IT 200
+              - cell "Synthetic no-prerequisite target" [ref=f2e129]
+              - cell "None confirmed" [ref=f2e130]
+              - cell "Verified — No Prerequisites" [ref=f2e131]
+              - cell "None recorded" [ref=f2e133]
+              - cell [ref=f2e134]:
+                - list [ref=f2e135]:
+                  - listitem [ref=f2e136]: 2098-2099 · 1st Semester — Petitions accepted, not regularly offered
+                - group [ref=f2e137]:
+                  - generic "Configure term" [active] [ref=f2e138] [cursor=pointer]
+                  - generic [ref=f2e320]:
+                    - generic [ref=f2e321]:
+                      - text: Academic term
+                      - combobox "Academic term" [ref=f2e322]:
+                        - option "Choose term" [selected]
+                        - option "2098-2099 · 1st Semester"
+                    - generic [ref=f2e323]:
+                      - text: Accept petitions
+                      - combobox "Accept petitions" [ref=f2e324]:
+                        - option "Choose" [selected]
+                        - option "Yes"
+                        - option "No"
+                    - generic [ref=f2e325]:
+                      - text: Regularly offered
+                      - combobox "Regularly offered" [ref=f2e326]:
+                        - option "Choose" [selected]
+                        - option "Yes"
+                        - option "No"
+                    - button "Save availability" [ref=f2e327] [cursor=pointer]
+              - cell [ref=f2e139]:
+                - link "Edit prerequisites" [ref=f2e140] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=60#prerequisite-editor"
+            - row [ref=f2e141]:
+              - cell [ref=f2e142]:
+                - strong [ref=f2e143]: IT 201
+              - cell "Synthetic single-prerequisite target" [ref=f2e144]
+              - cell [ref=f2e145]:
+                - list [ref=f2e146]:
+                  - listitem [ref=f2e147]: IT 143 — Synthetic prerequisite 1
+              - cell "Verified — With Prerequisites" [ref=f2e148]
+              - cell "None recorded" [ref=f2e150]
+              - cell "No term offering configured" [ref=f2e151]:
+                - text: No term offering configured
+                - group [ref=f2e152]:
+                  - generic "Configure term" [ref=f2e153] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e154]:
+                - link "Edit prerequisites" [ref=f2e155] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=61#prerequisite-editor"
+            - row [ref=f2e156]:
+              - cell [ref=f2e157]:
+                - strong [ref=f2e158]: IT 202
+              - cell "Synthetic multiple-prerequisite target" [ref=f2e159]
+              - cell [ref=f2e160]:
+                - list [ref=f2e161]:
+                  - listitem [ref=f2e162]: IT 143 — Synthetic prerequisite 1
+                  - listitem [ref=f2e163]: IT 102 — Synthetic prerequisite 2
+              - cell "Verified — With Prerequisites" [ref=f2e164]
+              - cell "None recorded" [ref=f2e166]
+              - cell "No term offering configured" [ref=f2e167]:
+                - text: No term offering configured
+                - group [ref=f2e168]:
+                  - generic "Configure term" [ref=f2e169] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e170]:
+                - link "Edit prerequisites" [ref=f2e171] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=62#prerequisite-editor"
+            - row [ref=f2e172]:
+              - cell [ref=f2e173]:
+                - strong [ref=f2e174]: IT 203
+              - cell "Synthetic failed target" [ref=f2e175]
+              - cell [ref=f2e176]:
+                - list [ref=f2e177]:
+                  - listitem [ref=f2e178]: IT 102 — Synthetic prerequisite 2
+              - cell "Verified — With Prerequisites" [ref=f2e179]
+              - cell "None recorded" [ref=f2e181]
+              - cell [ref=f2e182]:
+                - list [ref=f2e183]:
+                  - listitem [ref=f2e184]: 2098-2099 · 1st Semester — Petitions accepted, not regularly offered
+                - group [ref=f2e185]:
+                  - generic "Configure term" [ref=f2e186] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e187]:
+                - link "Edit prerequisites" [ref=f2e188] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=63#prerequisite-editor"
+            - row [ref=f2e189]:
+              - cell [ref=f2e190]:
+                - strong [ref=f2e191]: IT 204
+              - cell "Synthetic INC target" [ref=f2e192]
+              - cell [ref=f2e193]:
+                - list [ref=f2e194]:
+                  - listitem [ref=f2e195]: IT 103 — Synthetic prerequisite 3
+              - cell "Verified — With Prerequisites" [ref=f2e196]
+              - cell "None recorded" [ref=f2e198]
+              - cell "No term offering configured" [ref=f2e199]:
+                - text: No term offering configured
+                - group [ref=f2e200]:
+                  - generic "Configure term" [ref=f2e201] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e202]:
+                - link "Edit prerequisites" [ref=f2e203] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=64#prerequisite-editor"
+            - row [ref=f2e204]:
+              - cell [ref=f2e205]:
+                - strong [ref=f2e206]: IT 205
+              - cell "Synthetic missing target" [ref=f2e207]
+              - cell [ref=f2e208]:
+                - list [ref=f2e209]:
+                  - listitem [ref=f2e210]: IT 104 — Synthetic CACR prerequisite
+              - cell "Verified — With Prerequisites" [ref=f2e211]
+              - cell "None recorded" [ref=f2e213]
+              - cell [ref=f2e214]:
+                - list [ref=f2e215]:
+                  - listitem [ref=f2e216]: 2098-2099 · 1st Semester — Petitions accepted, not regularly offered
+                - group [ref=f2e217]:
+                  - generic "Configure term" [ref=f2e218] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e219]:
+                - link "Edit prerequisites" [ref=f2e220] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=65#prerequisite-editor"
+            - row [ref=f2e221]:
+              - cell [ref=f2e222]:
+                - strong [ref=f2e223]: IT 206
+              - cell "Synthetic rejected/resubmission target" [ref=f2e224]
+              - cell [ref=f2e225]:
+                - list [ref=f2e226]:
+                  - listitem [ref=f2e227]: IT 105 — Synthetic resubmission prerequisite
+              - cell "Verified — With Prerequisites" [ref=f2e228]
+              - cell "None recorded" [ref=f2e230]
+              - cell "No term offering configured" [ref=f2e231]:
+                - text: No term offering configured
+                - group [ref=f2e232]:
+                  - generic "Configure term" [ref=f2e233] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e234]:
+                - link "Edit prerequisites" [ref=f2e235] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=66#prerequisite-editor"
+            - row [ref=f2e236]:
+              - cell [ref=f2e237]:
+                - strong [ref=f2e238]: IT 207
+              - cell "Synthetic pending target" [ref=f2e239]
+              - cell [ref=f2e240]:
+                - list [ref=f2e241]:
+                  - listitem [ref=f2e242]: IT 106 — Synthetic pending prerequisite
+              - cell "Verified — With Prerequisites" [ref=f2e243]
+              - cell "None recorded" [ref=f2e245]
+              - cell "No term offering configured" [ref=f2e246]:
+                - text: No term offering configured
+                - group [ref=f2e247]:
+                  - generic "Configure term" [ref=f2e248] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e249]:
+                - link "Edit prerequisites" [ref=f2e250] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=67#prerequisite-editor"
+            - row [ref=f2e251]:
+              - cell [ref=f2e252]:
+                - strong [ref=f2e253]: IT 208
+              - cell "Synthetic unverified target" [ref=f2e254]
+              - cell [ref=f2e255]:
+                - list [ref=f2e256]:
+                  - listitem [ref=f2e257]: IT 143 — Synthetic prerequisite 1
+              - cell "Needs Review" [ref=f2e258]
+              - cell "None recorded" [ref=f2e260]
+              - cell "No term offering configured" [ref=f2e261]:
+                - text: No term offering configured
+                - group [ref=f2e262]:
+                  - generic "Configure term" [ref=f2e263] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e264]:
+                - link "Edit prerequisites" [ref=f2e265] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=68#prerequisite-editor"
+            - row [ref=f2e266]:
+              - cell [ref=f2e267]:
+                - strong [ref=f2e268]: IT 105
+              - cell "Synthetic resubmission prerequisite" [ref=f2e269]
+              - cell "None confirmed" [ref=f2e270]
+              - cell "Verified — No Prerequisites" [ref=f2e271]
+              - cell "None recorded" [ref=f2e273]
+              - cell "No term offering configured" [ref=f2e274]:
+                - text: No term offering configured
+                - group [ref=f2e275]:
+                  - generic "Configure term" [ref=f2e276] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e277]:
+                - link "Edit prerequisites" [ref=f2e278] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=57#prerequisite-editor"
+            - row [ref=f2e279]:
+              - cell [ref=f2e280]:
+                - strong [ref=f2e281]: IT 106
+              - cell "Synthetic pending prerequisite" [ref=f2e282]
+              - cell "None confirmed" [ref=f2e283]
+              - cell "Verified — No Prerequisites" [ref=f2e284]
+              - cell "None recorded" [ref=f2e286]
+              - cell "No term offering configured" [ref=f2e287]:
+                - text: No term offering configured
+                - group [ref=f2e288]:
+                  - generic "Configure term" [ref=f2e289] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e290]:
+                - link "Edit prerequisites" [ref=f2e291] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=58#prerequisite-editor"
+            - row [ref=f2e292]:
+              - cell [ref=f2e293]:
+                - strong [ref=f2e294]: IT 107
+              - cell "Synthetic rollback prerequisite" [ref=f2e295]
+              - cell "None confirmed" [ref=f2e296]
+              - cell "Verified — No Prerequisites" [ref=f2e297]
+              - cell "None recorded" [ref=f2e299]
+              - cell "No term offering configured" [ref=f2e300]:
+                - text: No term offering configured
+                - group [ref=f2e301]:
+                  - generic "Configure term" [ref=f2e302] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e303]:
+                - link "Edit prerequisites" [ref=f2e304] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=59#prerequisite-editor"
+            - row [ref=f2e305]:
+              - cell [ref=f2e306]:
+                - strong [ref=f2e307]: IT 409
+              - cell "Synthetic CACR target" [ref=f2e308]
+              - cell "None confirmed" [ref=f2e309]
+              - cell "Verified — No Prerequisites" [ref=f2e310]
+              - cell "Reviewed" [ref=f2e312]
+              - cell "No term offering configured" [ref=f2e313]:
+                - text: No term offering configured
+                - group [ref=f2e314]:
+                  - generic "Configure term" [ref=f2e315] [cursor=pointer]
+                  - option "Choose term" [selected]
+                  - option "2098-2099 · 1st Semester"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+                  - option "Choose" [selected]
+                  - option "Yes"
+                  - option "No"
+              - cell [ref=f2e316]:
+                - link "Edit prerequisites" [ref=f2e317] [cursor=pointer]:
+                  - /url: "?tab=prerequisites&program_id=67&curriculum_id=2&target_cs_id=69#prerequisite-editor"
+        - group [ref=f2e318]:
+          - 'generic "Advanced: prerequisite relationship list and dependency viewer" [ref=f2e319] [cursor=pointer]'
+          - option "Select" [selected]
+          - option "IT 143 - Synthetic prerequisite 1"
+          - option "IT 102 - Synthetic prerequisite 2"
+          - option "IT 103 - Synthetic prerequisite 3"
+          - option "IT 104 - Synthetic CACR prerequisite"
+          - option "IT 200 - Synthetic no-prerequisite target"
+          - option "IT 201 - Synthetic single-prerequisite target"
+          - option "IT 202 - Synthetic multiple-prerequisite target"
+          - option "IT 203 - Synthetic failed target"
+          - option "IT 204 - Synthetic INC target"
+          - option "IT 205 - Synthetic missing target"
+          - option "IT 206 - Synthetic rejected/resubmission target"
+          - option "IT 207 - Synthetic pending target"
+          - option "IT 208 - Synthetic unverified target"
+          - option "IT 105 - Synthetic resubmission prerequisite"
+          - option "IT 106 - Synthetic pending prerequisite"
+          - option "IT 107 - Synthetic rollback prerequisite"
+          - option "IT 409 - Synthetic CACR target"

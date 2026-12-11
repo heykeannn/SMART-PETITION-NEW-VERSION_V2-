@@ -1,0 +1,65 @@
+- generic [ref=f6e2]:
+  - banner [ref=f6e4]:
+    - generic [ref=f6e5]:
+      - img "evsulogo" [ref=f6e6]
+      - paragraph [ref=f6e7]: Smart Petitioned Subject Management System
+    - generic [ref=f6e9]:
+      - strong [ref=f6e10]: Synthetic UI Tester
+      - button "Student account menu" [ref=f6e11] [cursor=pointer]
+  - generic [ref=f6e12]:
+    - complementary [ref=f6e13]:
+      - heading "STUDENT" [level=3] [ref=f6e15]
+      - navigation [ref=f6e16]:
+        - button "Dashboard" [ref=f6e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f6e20] [cursor=pointer]
+        - button "My Petition" [ref=f6e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f6e26] [cursor=pointer]
+    - main [ref=f6e29]:
+      - generic [ref=f6e30]:
+        - heading "Apply for Petition" [level=3] [ref=f6e31]
+        - paragraph [ref=f6e32]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+      - generic [ref=f6e35]:
+        - generic [ref=f6e36]:
+          - generic [ref=f6e37]:
+            - heading "Petition Information" [level=4] [ref=f6e38]
+            - generic [ref=f6e39]: Academic Year
+            - combobox "Academic Year" [ref=f6e40]:
+              - option "Choose an academic year"
+              - option "2025-2026" [selected]
+            - paragraph [ref=f6e41]: Semester
+            - generic [ref=f6e80] [cursor=pointer]:
+              - radio "2nd Semester" [ref=f6e81]
+              - generic [ref=f6e82]: 2nd Semester
+            - generic [ref=f6e42]: Subject to Petition
+            - combobox "Subject to Petition" [disabled] [ref=f6e44]
+            - paragraph [ref=f6e45]: Search subjects available to your registered program and selected academic year and semester.
+            - combobox [disabled] [aria-hidden] [ref=f6e46]
+          - generic [ref=f6e47]:
+            - heading "Academic Grade Evidence" [level=4] [ref=f6e48]
+            - generic [ref=f6e49]:
+              - generic [ref=f6e53]: Upload your official grade record or screenshot
+              - generic [ref=f6e54]: PDF, JPG or PNG · up to 5 MB
+              - button "Upload your official grade record or screenshot PDF, JPG or PNG · up to 5 MB" [disabled] [ref=f6e55]
+          - generic [ref=f6e56]:
+            - heading "Final Submission" [level=4] [ref=f6e57]
+            - paragraph [ref=f6e58]: Choose a subject to see the remaining application requirements.
+            - button "Submit Petition" [disabled] [ref=f6e59]
+        - complementary "Petition application guidance" [ref=f6e60]:
+          - generic [ref=f6e61]:
+            - heading "Individual Petitions" [level=4] [ref=f6e62]
+            - paragraph [ref=f6e63]: You may submit an individual petition. Petitions are grouped by subject and term, then reviewed through the existing staff and approval process.
+          - generic [ref=f6e64]:
+            - heading "Eligibility Requirements" [level=4] [ref=f6e65]
+            - list [ref=f6e66]:
+              - listitem [ref=f6e67]: Your selected subject must belong to your program and be available for petition in the selected term.
+              - listitem [ref=f6e68]: You must be enrolled for the term and submit while the petition window is open.
+              - listitem [ref=f6e69]: Applicable prerequisites and academic requirements must be satisfied and verified.
+              - listitem [ref=f6e70]: Eligibility is checked again when you submit.
+          - generic [ref=f6e71]:
+            - heading "Grade Evidence Upload" [level=4] [ref=f6e72]
+            - list [ref=f6e73]:
+              - listitem [ref=f6e74]: Open the official EVSU Student Portal, choose Grades, and capture the account name, profile area, academic program, term, and complete subject row.
+              - listitem [ref=f6e75]: On mobile, use the browser menu to enable Desktop site before opening Grades. Normal mobile view may hide descriptions behind horizontal scrolling.
+              - listitem [ref=f6e76]: Upload a full-screen or scrolling screenshot. Keep the selected subject code, description, and grade readable; do not crop the row manually.
+              - listitem [ref=f6e77]: "Accepted files: PDF, JPG, JPEG or PNG, up to 5 MB."
+              - listitem [ref=f6e78]: OCR is preliminary. A reviewer checks identity context and academic evidence; OCR does not verify a grade or approve a petition.

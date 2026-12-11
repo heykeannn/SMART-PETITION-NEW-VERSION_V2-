@@ -1,0 +1,935 @@
+- generic [ref=f36e2]:
+  - banner [ref=f36e4]:
+    - generic [ref=f36e5]:
+      - img "evsulogo" [ref=f36e6]
+      - paragraph [ref=f36e7]: Smart Petitioned Subject Management System
+    - generic [ref=f36e11] [cursor=pointer]:
+      - paragraph [ref=f36e12]: Synthetic Paddle Fixture Admin
+      - generic [ref=f36e13]: ⌄
+  - generic [ref=f36e14]:
+    - complementary [ref=f36e15]:
+      - navigation "Super Admin navigation" [ref=f36e16]:
+        - link "Dashboard" [ref=f36e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f36e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f36e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f36e26] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f36e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f36e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f36e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f36e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f36e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f36e44]:
+      - generic [ref=f36e45]:
+        - heading "Management" [level=3] [ref=f36e46]
+        - paragraph [ref=f36e47]: Manage users, subjects, instructors, departments, and programs.
+      - navigation [ref=f36e48]:
+        - link "Users" [ref=f36e49] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Students" [ref=f36e50] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=students
+        - link "Subjects" [ref=f36e51] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=subjects
+        - link "Instructors" [ref=f36e52] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=instructors
+        - link "Departments & Programs" [ref=f36e53] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic
+        - link "Academic Setup" [ref=f36e54] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic_setup
+      - status [ref=f36e55]: Student enrollment verified and saved.
+      - generic [ref=f36e56]:
+        - heading "Create Semester" [level=2] [ref=f36e57]
+        - generic [ref=f36e59]:
+          - generic [ref=f36e60]:
+            - generic [ref=f36e61]:
+              - text: Academic Year (e.g. 2026-2027)
+              - textbox "Academic Year (e.g. 2026-2027)" [ref=f36e62]
+            - generic [ref=f36e63]:
+              - text: Semester
+              - combobox "Semester" [ref=f36e64] [cursor=pointer]:
+                - option "1st Semester" [selected]
+                - option "2nd Semester"
+                - option "Summer"
+            - generic [ref=f36e65]:
+              - text: Petition Opens (UTC)
+              - textbox "Petition Opens (UTC)" [ref=f36e66]
+            - generic [ref=f36e67]:
+              - text: Petition Closes (UTC)
+              - textbox "Petition Closes (UTC)" [ref=f36e68]
+            - generic [ref=f36e69]:
+              - checkbox "Active" [ref=f36e70] [cursor=pointer]
+              - text: Active
+          - button "Save Semester" [ref=f36e71] [cursor=pointer]
+      - generic [ref=f36e73]:
+        - heading "Semesters" [level=2] [ref=f36e74]
+        - table [ref=f36e77]:
+          - rowgroup [ref=f36e78]:
+            - row [ref=f36e79]:
+              - columnheader "Academic Year" [ref=f36e80]
+              - columnheader "Semester" [ref=f36e81]
+              - columnheader "Petition Window (UTC)" [ref=f36e82]
+              - columnheader "Status" [ref=f36e83]
+              - columnheader "Actions" [ref=f36e84]
+          - rowgroup [ref=f36e85]:
+            - row [ref=f36e86]:
+              - cell [ref=f36e87]:
+                - generic [ref=f36e88]:
+                  - generic [ref=f36e89]:
+                    - generic [ref=f36e90]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e91]: DEMO-2026-2027
+                    - generic [ref=f36e92]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e93] [cursor=pointer]:
+                        - option "1st Semester" [selected]
+                        - option "2nd Semester"
+                        - option "Summer"
+                    - generic [ref=f36e94]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e95]: 2026-10-30T18:57
+                    - generic [ref=f36e96]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e97]: 2027-01-29T18:57
+                    - generic [ref=f36e98]:
+                      - checkbox "Active" [ref=f36e99] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e100] [cursor=pointer]
+                - button "Activate" [ref=f36e103] [cursor=pointer]
+            - row [ref=f36e104]:
+              - cell [ref=f36e105]:
+                - generic [ref=f36e106]:
+                  - generic [ref=f36e107]:
+                    - generic [ref=f36e108]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e109]: 2025-2026
+                    - generic [ref=f36e110]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e111] [cursor=pointer]:
+                        - option "1st Semester"
+                        - option "2nd Semester" [selected]
+                        - option "Summer"
+                    - generic [ref=f36e112]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e113]: 2020-01-01T00:00
+                    - generic [ref=f36e114]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e115]: 2035-12-31T23:59
+                    - generic [ref=f36e116]:
+                      - checkbox "Active" [checked] [ref=f36e117] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e118] [cursor=pointer]
+                - button "Deactivate" [ref=f36e121] [cursor=pointer]
+            - row [ref=f36e122]:
+              - cell [ref=f36e123]:
+                - generic [ref=f36e124]:
+                  - generic [ref=f36e125]:
+                    - generic [ref=f36e126]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e127]: 2025-2026
+                    - generic [ref=f36e128]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e129] [cursor=pointer]:
+                        - option "1st Semester"
+                        - option "2nd Semester"
+                        - option "Summer" [selected]
+                    - generic [ref=f36e130]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e131]: 2020-01-01T00:00
+                    - generic [ref=f36e132]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e133]: 2035-12-31T23:59
+                    - generic [ref=f36e134]:
+                      - checkbox "Active" [checked] [ref=f36e135] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e136] [cursor=pointer]
+                - button "Deactivate" [ref=f36e139] [cursor=pointer]
+            - row [ref=f36e140]:
+              - cell [ref=f36e141]:
+                - generic [ref=f36e142]:
+                  - generic [ref=f36e143]:
+                    - generic [ref=f36e144]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e145]: 2024-2025
+                    - generic [ref=f36e146]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e147] [cursor=pointer]:
+                        - option "1st Semester" [selected]
+                        - option "2nd Semester"
+                        - option "Summer"
+                    - generic [ref=f36e148]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e149]: 2020-01-01T00:00
+                    - generic [ref=f36e150]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e151]: 2035-12-31T23:59
+                    - generic [ref=f36e152]:
+                      - checkbox "Active" [checked] [ref=f36e153] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e154] [cursor=pointer]
+                - button "Deactivate" [ref=f36e157] [cursor=pointer]
+            - row [ref=f36e158]:
+              - cell [ref=f36e159]:
+                - generic [ref=f36e160]:
+                  - generic [ref=f36e161]:
+                    - generic [ref=f36e162]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e163]: 2024-2025
+                    - generic [ref=f36e164]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e165] [cursor=pointer]:
+                        - option "1st Semester"
+                        - option "2nd Semester" [selected]
+                        - option "Summer"
+                    - generic [ref=f36e166]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e167]: 2020-01-01T00:00
+                    - generic [ref=f36e168]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e169]: 2035-12-31T23:59
+                    - generic [ref=f36e170]:
+                      - checkbox "Active" [checked] [ref=f36e171] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e172] [cursor=pointer]
+                - button "Deactivate" [ref=f36e175] [cursor=pointer]
+            - row [ref=f36e176]:
+              - cell [ref=f36e177]:
+                - generic [ref=f36e178]:
+                  - generic [ref=f36e179]:
+                    - generic [ref=f36e180]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e181]: 2024-2025
+                    - generic [ref=f36e182]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e183] [cursor=pointer]:
+                        - option "1st Semester"
+                        - option "2nd Semester"
+                        - option "Summer" [selected]
+                    - generic [ref=f36e184]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e185]: 2020-01-01T00:00
+                    - generic [ref=f36e186]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e187]: 2035-12-31T23:59
+                    - generic [ref=f36e188]:
+                      - checkbox "Active" [checked] [ref=f36e189] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e190] [cursor=pointer]
+                - button "Deactivate" [ref=f36e193] [cursor=pointer]
+            - row [ref=f36e194]:
+              - cell [ref=f36e195]:
+                - generic [ref=f36e196]:
+                  - generic [ref=f36e197]:
+                    - generic [ref=f36e198]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e199]: 2023-2024
+                    - generic [ref=f36e200]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e201] [cursor=pointer]:
+                        - option "1st Semester" [selected]
+                        - option "2nd Semester"
+                        - option "Summer"
+                    - generic [ref=f36e202]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e203]: 2020-01-01T00:00
+                    - generic [ref=f36e204]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e205]: 2035-12-31T23:59
+                    - generic [ref=f36e206]:
+                      - checkbox "Active" [checked] [ref=f36e207] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e208] [cursor=pointer]
+                - button "Deactivate" [ref=f36e211] [cursor=pointer]
+            - row [ref=f36e212]:
+              - cell [ref=f36e213]:
+                - generic [ref=f36e214]:
+                  - generic [ref=f36e215]:
+                    - generic [ref=f36e216]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e217]: 2023-2024
+                    - generic [ref=f36e218]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e219] [cursor=pointer]:
+                        - option "1st Semester"
+                        - option "2nd Semester" [selected]
+                        - option "Summer"
+                    - generic [ref=f36e220]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e221]: 2020-01-01T00:00
+                    - generic [ref=f36e222]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e223]: 2035-12-31T23:59
+                    - generic [ref=f36e224]:
+                      - checkbox "Active" [checked] [ref=f36e225] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e226] [cursor=pointer]
+                - button "Deactivate" [ref=f36e229] [cursor=pointer]
+            - row [ref=f36e230]:
+              - cell [ref=f36e231]:
+                - generic [ref=f36e232]:
+                  - generic [ref=f36e233]:
+                    - generic [ref=f36e234]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e235]: 2022-2023
+                    - generic [ref=f36e236]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e237] [cursor=pointer]:
+                        - option "1st Semester" [selected]
+                        - option "2nd Semester"
+                        - option "Summer"
+                    - generic [ref=f36e238]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e239]: 2020-01-01T00:00
+                    - generic [ref=f36e240]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e241]: 2035-12-31T23:59
+                    - generic [ref=f36e242]:
+                      - checkbox "Active" [checked] [ref=f36e243] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e244] [cursor=pointer]
+                - button "Deactivate" [ref=f36e247] [cursor=pointer]
+            - row [ref=f36e248]:
+              - cell [ref=f36e249]:
+                - generic [ref=f36e250]:
+                  - generic [ref=f36e251]:
+                    - generic [ref=f36e252]:
+                      - text: Academic Year
+                      - textbox "Academic Year" [ref=f36e253]: 2022-2023
+                    - generic [ref=f36e254]:
+                      - text: Semester
+                      - combobox "Semester" [ref=f36e255] [cursor=pointer]:
+                        - option "1st Semester"
+                        - option "2nd Semester" [selected]
+                        - option "Summer"
+                    - generic [ref=f36e256]:
+                      - text: Opens
+                      - textbox "Opens" [ref=f36e257]: 2020-01-01T00:00
+                    - generic [ref=f36e258]:
+                      - text: Closes
+                      - textbox "Closes" [ref=f36e259]: 2035-12-31T23:59
+                    - generic [ref=f36e260]:
+                      - checkbox "Active" [checked] [ref=f36e261] [cursor=pointer]
+                      - text: Active
+                  - button "Update" [ref=f36e262] [cursor=pointer]
+                - button "Deactivate" [ref=f36e265] [cursor=pointer]
+      - generic [ref=f36e266]:
+        - heading "Subject Offerings" [level=2] [ref=f36e267]
+        - generic [ref=f36e269]:
+          - generic [ref=f36e270]:
+            - text: Semester
+            - combobox "Semester" [ref=f36e271] [cursor=pointer]:
+              - option "DEMO-2026-2027 — 1st Semester" [selected]
+              - option "2025-2026 — 2nd Semester"
+              - option "2025-2026 — Summer"
+              - option "2024-2025 — 1st Semester"
+              - option "2024-2025 — 2nd Semester"
+              - option "2024-2025 — Summer"
+              - option "2023-2024 — 1st Semester"
+              - option "2023-2024 — 2nd Semester"
+              - option "2022-2023 — 1st Semester"
+              - option "2022-2023 — 2nd Semester"
+          - button "Load Subjects" [ref=f36e272] [cursor=pointer]
+        - generic [ref=f36e273]:
+          - table [ref=f36e275]:
+            - rowgroup [ref=f36e276]:
+              - row [ref=f36e277]:
+                - columnheader "Subject" [ref=f36e278]
+                - columnheader "Accepts Petitions" [ref=f36e279]
+                - columnheader "Regularly Offered" [ref=f36e280]
+            - rowgroup [ref=f36e281]:
+              - row [ref=f36e282]:
+                - cell "CCNA 213 — Introduction to Networks" [ref=f36e283]
+                - cell [ref=f36e284]:
+                  - checkbox [ref=f36e285]
+                - cell [ref=f36e286]:
+                  - checkbox [checked] [ref=f36e287]
+              - row [ref=f36e288]:
+                - cell "CCNA 223 — Routing and Switching Essentials" [ref=f36e289]
+                - cell [ref=f36e290]:
+                  - checkbox [ref=f36e291]
+                - cell [ref=f36e292]:
+                  - checkbox [checked] [ref=f36e293]
+              - row [ref=f36e294]:
+                - cell "CCNA 313 — Scaling Networks" [ref=f36e295]
+                - cell [ref=f36e296]:
+                  - checkbox [ref=f36e297]
+                - cell [ref=f36e298]:
+                  - checkbox [checked] [ref=f36e299]
+              - row [ref=f36e300]:
+                - cell "CCNA 323 — Connecting Networks" [ref=f36e301]
+                - cell [ref=f36e302]:
+                  - checkbox [ref=f36e303]
+                - cell [ref=f36e304]:
+                  - checkbox [checked] [ref=f36e305]
+              - row [ref=f36e306]:
+                - cell "DRR 113 — Disaster Risk Reduction and Education in Emergencies" [ref=f36e307]
+                - cell [ref=f36e308]:
+                  - checkbox [ref=f36e309]
+                - cell [ref=f36e310]:
+                  - checkbox [checked] [ref=f36e311]
+              - row [ref=f36e312]:
+                - cell "GE EL 003 — GE Elective 3" [ref=f36e313]
+                - cell [ref=f36e314]:
+                  - checkbox [ref=f36e315]
+                - cell [ref=f36e316]:
+                  - checkbox [checked] [ref=f36e317]
+              - row [ref=f36e318]:
+                - cell "GEN ED 001 — Purposive Communication" [ref=f36e319]
+                - cell [ref=f36e320]:
+                  - checkbox [ref=f36e321]
+                - cell [ref=f36e322]:
+                  - checkbox [checked] [ref=f36e323]
+              - row [ref=f36e324]:
+                - cell "GEN ED 002 — Understanding the Self" [ref=f36e325]
+                - cell [ref=f36e326]:
+                  - checkbox [ref=f36e327]
+                - cell [ref=f36e328]:
+                  - checkbox [checked] [ref=f36e329]
+              - row [ref=f36e330]:
+                - cell "GEN ED 003 — Readings in Philippine History" [ref=f36e331]
+                - cell [ref=f36e332]:
+                  - checkbox [ref=f36e333]
+                - cell [ref=f36e334]:
+                  - checkbox [checked] [ref=f36e335]
+              - row [ref=f36e336]:
+                - cell "GEN ED 004 — Mathematics in the Modern World" [ref=f36e337]
+                - cell [ref=f36e338]:
+                  - checkbox [ref=f36e339]
+                - cell [ref=f36e340]:
+                  - checkbox [checked] [ref=f36e341]
+              - row [ref=f36e342]:
+                - cell "GEN ED 005 — Art Appreciation" [ref=f36e343]
+                - cell [ref=f36e344]:
+                  - checkbox [ref=f36e345]
+                - cell [ref=f36e346]:
+                  - checkbox [checked] [ref=f36e347]
+              - row [ref=f36e348]:
+                - cell "GEN ED 006 — Ethics" [ref=f36e349]
+                - cell [ref=f36e350]:
+                  - checkbox [ref=f36e351]
+                - cell [ref=f36e352]:
+                  - checkbox [checked] [ref=f36e353]
+              - row [ref=f36e354]:
+                - cell "GEN ED 007 — The Contemporary World" [ref=f36e355]
+                - cell [ref=f36e356]:
+                  - checkbox [ref=f36e357]
+                - cell [ref=f36e358]:
+                  - checkbox [checked] [ref=f36e359]
+              - row [ref=f36e360]:
+                - cell "GEN ED 008 — Science, Technology and Society" [ref=f36e361]
+                - cell [ref=f36e362]:
+                  - checkbox [ref=f36e363]
+                - cell [ref=f36e364]:
+                  - checkbox [checked] [ref=f36e365]
+              - row [ref=f36e366]:
+                - cell "GEN ED 009 — The Entrepreneurial Mind" [ref=f36e367]
+                - cell [ref=f36e368]:
+                  - checkbox [ref=f36e369]
+                - cell [ref=f36e370]:
+                  - checkbox [checked] [ref=f36e371]
+              - row [ref=f36e372]:
+                - cell "GEN EL 001 — GE Elective 1" [ref=f36e373]
+                - cell [ref=f36e374]:
+                  - checkbox [ref=f36e375]
+                - cell [ref=f36e376]:
+                  - checkbox [checked] [ref=f36e377]
+              - row [ref=f36e378]:
+                - cell "GEN EL 002 — GE Elective 2" [ref=f36e379]
+                - cell [ref=f36e380]:
+                  - checkbox [ref=f36e381]
+                - cell [ref=f36e382]:
+                  - checkbox [checked] [ref=f36e383]
+              - row [ref=f36e384]:
+                - cell "GEN. ED. 003 — Readings in Philippine History" [ref=f36e385]
+                - cell [ref=f36e386]:
+                  - checkbox [ref=f36e387]
+                - cell [ref=f36e388]:
+                  - checkbox [checked] [ref=f36e389]
+              - row [ref=f36e390]:
+                - cell "GEN. ED. 005 — Art Appreciation" [ref=f36e391]
+                - cell [ref=f36e392]:
+                  - checkbox [ref=f36e393]
+                - cell [ref=f36e394]:
+                  - checkbox [checked] [ref=f36e395]
+              - row [ref=f36e396]:
+                - cell "GEN. ED. 006 — Ethics" [ref=f36e397]
+                - cell [ref=f36e398]:
+                  - checkbox [ref=f36e399]
+                - cell [ref=f36e400]:
+                  - checkbox [checked] [ref=f36e401]
+              - row [ref=f36e402]:
+                - cell "GEN. ED. 007 — The Contemporary World" [ref=f36e403]
+                - cell [ref=f36e404]:
+                  - checkbox [ref=f36e405]
+                - cell [ref=f36e406]:
+                  - checkbox [checked] [ref=f36e407]
+              - row [ref=f36e408]:
+                - cell "GEN. ED. 010 — Living in the IT Era" [ref=f36e409]
+                - cell [ref=f36e410]:
+                  - checkbox [ref=f36e411]
+                - cell [ref=f36e412]:
+                  - checkbox [checked] [ref=f36e413]
+              - row [ref=f36e414]:
+                - cell "GEN. ED. 011 — Technical Writing" [ref=f36e415]
+                - cell [ref=f36e416]:
+                  - checkbox [ref=f36e417]
+                - cell [ref=f36e418]:
+                  - checkbox [checked] [ref=f36e419]
+              - row [ref=f36e420]:
+                - cell "GEN. ED. 08 — Science, Technology, and Society" [ref=f36e421]
+                - cell [ref=f36e422]:
+                  - checkbox [ref=f36e423]
+                - cell [ref=f36e424]:
+                  - checkbox [checked] [ref=f36e425]
+              - row [ref=f36e426]:
+                - cell "IT 113 — Introduction to Computing" [ref=f36e427]
+                - cell [ref=f36e428]:
+                  - checkbox [ref=f36e429]
+                - cell [ref=f36e430]:
+                  - checkbox [checked] [ref=f36e431]
+              - row [ref=f36e432]:
+                - cell "IT 123 — Introduction to Human Computer Interaction" [ref=f36e433]
+                - cell [ref=f36e434]:
+                  - checkbox [ref=f36e435]
+                - cell [ref=f36e436]:
+                  - checkbox [checked] [ref=f36e437]
+              - row [ref=f36e438]:
+                - cell "IT 133 — Computer Programming 1" [ref=f36e439]
+                - cell [ref=f36e440]:
+                  - checkbox [ref=f36e441]
+                - cell [ref=f36e442]:
+                  - checkbox [checked] [ref=f36e443]
+              - row [ref=f36e444]:
+                - cell "IT 134 — Computer Programming 1" [ref=f36e445]
+                - cell [ref=f36e446]:
+                  - checkbox [ref=f36e447]
+                - cell [ref=f36e448]:
+                  - checkbox [checked] [ref=f36e449]
+              - row [ref=f36e450]:
+                - cell "IT 143 — Discrete Mathematics" [ref=f36e451]
+                - cell [ref=f36e452]:
+                  - checkbox [ref=f36e453]
+                - cell [ref=f36e454]:
+                  - checkbox [checked] [ref=f36e455]
+              - row [ref=f36e456]:
+                - cell "IT 153 — Discrete Structures" [ref=f36e457]
+                - cell [ref=f36e458]:
+                  - checkbox [ref=f36e459]
+                - cell [ref=f36e460]:
+                  - checkbox [checked] [ref=f36e461]
+              - row [ref=f36e462]:
+                - cell "IT 163 — Computer Programming 2" [ref=f36e463]
+                - cell [ref=f36e464]:
+                  - checkbox [ref=f36e465]
+                - cell [ref=f36e466]:
+                  - checkbox [checked] [ref=f36e467]
+              - row [ref=f36e468]:
+                - cell "IT 213 — Data Structures and Algorithms" [ref=f36e469]
+                - cell [ref=f36e470]:
+                  - checkbox [ref=f36e471]
+                - cell [ref=f36e472]:
+                  - checkbox [checked] [ref=f36e473]
+              - row [ref=f36e474]:
+                - cell "IT 223 — Information Management" [ref=f36e475]
+                - cell [ref=f36e476]:
+                  - checkbox [ref=f36e477]
+                - cell [ref=f36e478]:
+                  - checkbox [checked] [ref=f36e479]
+              - row [ref=f36e480]:
+                - cell "IT 233 — Object Oriented Programming" [ref=f36e481]
+                - cell [ref=f36e482]:
+                  - checkbox [ref=f36e483]
+                - cell [ref=f36e484]:
+                  - checkbox [checked] [ref=f36e485]
+              - row [ref=f36e486]:
+                - cell "IT 243 — Quantitative Methods" [ref=f36e487]
+                - cell [ref=f36e488]:
+                  - checkbox [ref=f36e489]
+                - cell [ref=f36e490]:
+                  - checkbox [checked] [ref=f36e491]
+              - row [ref=f36e492]:
+                - cell "IT 253 — Platform Technologies" [ref=f36e493]
+                - cell [ref=f36e494]:
+                  - checkbox [ref=f36e495]
+                - cell [ref=f36e496]:
+                  - checkbox [checked] [ref=f36e497]
+              - row [ref=f36e498]:
+                - cell "IT 263 — Integrative Programming and Technologies 1" [ref=f36e499]
+                - cell [ref=f36e500]:
+                  - checkbox [ref=f36e501]
+                - cell [ref=f36e502]:
+                  - checkbox [checked] [ref=f36e503]
+              - row [ref=f36e504]:
+                - cell "IT 283 — Fundamentals of Artificial Intelligence" [ref=f36e505]
+                - cell [ref=f36e506]:
+                  - checkbox [ref=f36e507]
+                - cell [ref=f36e508]:
+                  - checkbox [checked] [ref=f36e509]
+              - row [ref=f36e510]:
+                - cell "IT 293 — Statistics and Probability" [ref=f36e511]
+                - cell [ref=f36e512]:
+                  - checkbox [ref=f36e513]
+                - cell [ref=f36e514]:
+                  - checkbox [checked] [ref=f36e515]
+              - row [ref=f36e516]:
+                - cell "IT 303 — Information Assurance and Security 2" [ref=f36e517]
+                - cell [ref=f36e518]:
+                  - checkbox [ref=f36e519]
+                - cell [ref=f36e520]:
+                  - checkbox [checked] [ref=f36e521]
+              - row [ref=f36e522]:
+                - cell "IT 303A — Capstone Project and Research 1" [ref=f36e523]
+                - cell [ref=f36e524]:
+                  - checkbox [ref=f36e525]
+                - cell [ref=f36e526]:
+                  - checkbox [checked] [ref=f36e527]
+              - row [ref=f36e528]:
+                - cell "IT 313 — Advanced Database Systems" [ref=f36e529]
+                - cell [ref=f36e530]:
+                  - checkbox [ref=f36e531]
+                - cell [ref=f36e532]:
+                  - checkbox [checked] [ref=f36e533]
+              - row [ref=f36e534]:
+                - cell "IT 323 — Software Engineering" [ref=f36e535]
+                - cell [ref=f36e536]:
+                  - checkbox [ref=f36e537]
+                - cell [ref=f36e538]:
+                  - checkbox [checked] [ref=f36e539]
+              - row [ref=f36e540]:
+                - cell "IT 333 — Systems Analysis and Design" [ref=f36e541]
+                - cell [ref=f36e542]:
+                  - checkbox [ref=f36e543]
+                - cell [ref=f36e544]:
+                  - checkbox [checked] [ref=f36e545]
+              - row [ref=f36e546]:
+                - cell "IT 343 — Multimedia Systems" [ref=f36e547]
+                - cell [ref=f36e548]:
+                  - checkbox [ref=f36e549]
+                - cell [ref=f36e550]:
+                  - checkbox [checked] [ref=f36e551]
+              - row [ref=f36e552]:
+                - cell "IT 343A — IT Electives" [ref=f36e553]
+                - cell [ref=f36e554]:
+                  - checkbox [ref=f36e555]
+                - cell [ref=f36e556]:
+                  - checkbox [checked] [ref=f36e557]
+              - row [ref=f36e558]:
+                - cell "IT 353 — Data Mining and Analytics" [ref=f36e559]
+                - cell [ref=f36e560]:
+                  - checkbox [ref=f36e561]
+                - cell [ref=f36e562]:
+                  - checkbox [checked] [ref=f36e563]
+              - row [ref=f36e564]:
+                - cell "IT 353A — Systems Integration and Architecture 1" [ref=f36e565]
+                - cell [ref=f36e566]:
+                  - checkbox [ref=f36e567]
+                - cell [ref=f36e568]:
+                  - checkbox [checked] [ref=f36e569]
+              - row [ref=f36e570]:
+                - cell "IT 363 — Information Assurance and Security 1" [ref=f36e571]
+                - cell [ref=f36e572]:
+                  - checkbox [ref=f36e573]
+                - cell [ref=f36e574]:
+                  - checkbox [checked] [ref=f36e575]
+              - row [ref=f36e576]:
+                - cell "IT 363A — Application Development and Emerging Technologies" [ref=f36e577]
+                - cell [ref=f36e578]:
+                  - checkbox [ref=f36e579]
+                - cell [ref=f36e580]:
+                  - checkbox [checked] [ref=f36e581]
+              - row [ref=f36e582]:
+                - cell "IT 373 — Web Systems and Technology 2" [ref=f36e583]
+                - cell [ref=f36e584]:
+                  - checkbox [ref=f36e585]
+                - cell [ref=f36e586]:
+                  - checkbox [checked] [ref=f36e587]
+              - row [ref=f36e588]:
+                - cell "IT 373A — Event-Driven Programming" [ref=f36e589]
+                - cell [ref=f36e590]:
+                  - checkbox [ref=f36e591]
+                - cell [ref=f36e592]:
+                  - checkbox [checked] [ref=f36e593]
+              - row [ref=f36e594]:
+                - cell "IT 383 — Integrative Programming and Technologies 2" [ref=f36e595]
+                - cell [ref=f36e596]:
+                  - checkbox [ref=f36e597]
+                - cell [ref=f36e598]:
+                  - checkbox [checked] [ref=f36e599]
+              - row [ref=f36e600]:
+                - cell "IT 383A — Systems Integration and Architecture 2" [ref=f36e601]
+                - cell [ref=f36e602]:
+                  - checkbox [ref=f36e603]
+                - cell [ref=f36e604]:
+                  - checkbox [checked] [ref=f36e605]
+              - row [ref=f36e606]:
+                - cell "IT 393 — Social and Professional Issues" [ref=f36e607]
+                - cell [ref=f36e608]:
+                  - checkbox [ref=f36e609]
+                - cell [ref=f36e610]:
+                  - checkbox [checked] [ref=f36e611]
+              - row [ref=f36e612]:
+                - cell "IT 413 — System Administration and Maintenance" [ref=f36e613]
+                - cell [ref=f36e614]:
+                  - checkbox [ref=f36e615]
+                - cell [ref=f36e616]:
+                  - checkbox [checked] [ref=f36e617]
+              - row [ref=f36e618]:
+                - cell "IT 426 — Practicum (486 hours)" [ref=f36e619]
+                - cell [ref=f36e620]:
+                  - checkbox [ref=f36e621]
+                - cell [ref=f36e622]:
+                  - checkbox [checked] [ref=f36e623]
+              - row [ref=f36e624]:
+                - cell "IT 433 — Capstone Project and Research 2" [ref=f36e625]
+                - cell [ref=f36e626]:
+                  - checkbox [ref=f36e627]
+                - cell [ref=f36e628]:
+                  - checkbox [checked] [ref=f36e629]
+              - row [ref=f36e630]:
+                - cell "IT213 — Data Structures and Algorithms" [ref=f36e631]
+                - cell [ref=f36e632]:
+                  - checkbox [ref=f36e633]
+                - cell [ref=f36e634]:
+                  - checkbox [checked] [ref=f36e635]
+              - row [ref=f36e636]:
+                - cell "IT233 — Object Oriented Programming" [ref=f36e637]
+                - cell [ref=f36e638]:
+                  - checkbox [ref=f36e639]
+                - cell [ref=f36e640]:
+                  - checkbox [checked] [ref=f36e641]
+              - row [ref=f36e642]:
+                - cell "IT253 — Platform Technologies" [ref=f36e643]
+                - cell [ref=f36e644]:
+                  - checkbox [ref=f36e645]
+                - cell [ref=f36e646]:
+                  - checkbox [checked] [ref=f36e647]
+              - row [ref=f36e648]:
+                - cell "IT273 — Web Systems Technologies" [ref=f36e649]
+                - cell [ref=f36e650]:
+                  - checkbox [ref=f36e651]
+                - cell [ref=f36e652]:
+                  - checkbox [checked] [ref=f36e653]
+              - row [ref=f36e654]:
+                - cell "MATH ENHANCE 1 — College Algebra and Trigonometry" [ref=f36e655]
+                - cell [ref=f36e656]:
+                  - checkbox [ref=f36e657]
+                - cell [ref=f36e658]:
+                  - checkbox [checked] [ref=f36e659]
+              - row [ref=f36e660]:
+                - 'cell "NET 01 — Introduction to Networking and Network Protocols: Fundamental, Concepts, and Services" [ref=f36e661]'
+                - cell [ref=f36e662]:
+                  - checkbox [ref=f36e663]
+                - cell [ref=f36e664]:
+                  - checkbox [checked] [ref=f36e665]
+              - row [ref=f36e666]:
+                - 'cell "NET 02 — Routing, Switching, and Wireless Networks: Concept Configuration and Management" [ref=f36e667]'
+                - cell [ref=f36e668]:
+                  - checkbox [ref=f36e669]
+                - cell [ref=f36e670]:
+                  - checkbox [checked] [ref=f36e671]
+              - row [ref=f36e672]:
+                - cell "NET 03 — Enterprise Networking Security and Automation" [ref=f36e673]
+                - cell [ref=f36e674]:
+                  - checkbox [ref=f36e675]
+                - cell [ref=f36e676]:
+                  - checkbox [checked] [ref=f36e677]
+              - row [ref=f36e678]:
+                - cell "NSTP 113 — CWTS, LTS, MTS (Naval or Air Force)" [ref=f36e679]
+                - cell [ref=f36e680]:
+                  - checkbox [ref=f36e681]
+                - cell [ref=f36e682]:
+                  - checkbox [checked] [ref=f36e683]
+              - row [ref=f36e684]:
+                - cell "NSTP 123 — CWTS, LTS, MTS (Naval or Air Force)" [ref=f36e685]
+                - cell [ref=f36e686]:
+                  - checkbox [ref=f36e687]
+                - cell [ref=f36e688]:
+                  - checkbox [checked] [ref=f36e689]
+              - row [ref=f36e690]:
+                - cell "PATHFIT 112 — Movement Competency Training" [ref=f36e691]
+                - cell [ref=f36e692]:
+                  - checkbox [ref=f36e693]
+                - cell [ref=f36e694]:
+                  - checkbox [checked] [ref=f36e695]
+              - row [ref=f36e696]:
+                - cell "PATHFIT 122 — Fitness Training" [ref=f36e697]
+                - cell [ref=f36e698]:
+                  - checkbox [ref=f36e699]
+                - cell [ref=f36e700]:
+                  - checkbox [checked] [ref=f36e701]
+              - row [ref=f36e702]:
+                - cell "PATHFIT 212 — Dance, Sports, Group Exercise, Outdoor and Adventure Activities" [ref=f36e703]
+                - cell [ref=f36e704]:
+                  - checkbox [ref=f36e705]
+                - cell [ref=f36e706]:
+                  - checkbox [checked] [ref=f36e707]
+              - row [ref=f36e708]:
+                - cell "PATHFIT 222 — Dance, Sport Group Exercise Outdoor & Adventure Activities" [ref=f36e709]
+                - cell [ref=f36e710]:
+                  - checkbox [ref=f36e711]
+                - cell [ref=f36e712]:
+                  - checkbox [checked] [ref=f36e713]
+              - row [ref=f36e714]:
+                - cell "PE 112 — (PATHFIT) Movement Competency Training" [ref=f36e715]
+                - cell [ref=f36e716]:
+                  - checkbox [ref=f36e717]
+                - cell [ref=f36e718]:
+                  - checkbox [checked] [ref=f36e719]
+              - row [ref=f36e720]:
+                - cell "PE 122 — (PATHFIT) Fitness Training" [ref=f36e721]
+                - cell [ref=f36e722]:
+                  - checkbox [ref=f36e723]
+                - cell [ref=f36e724]:
+                  - checkbox [checked] [ref=f36e725]
+              - row [ref=f36e726]:
+                - cell "PE 212 — (PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities -1" [ref=f36e727]
+                - cell [ref=f36e728]:
+                  - checkbox [ref=f36e729]
+                - cell [ref=f36e730]:
+                  - checkbox [checked] [ref=f36e731]
+              - row [ref=f36e732]:
+                - cell "PE 222 — (PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities - 2" [ref=f36e733]
+                - cell [ref=f36e734]:
+                  - checkbox [ref=f36e735]
+                - cell [ref=f36e736]:
+                  - checkbox [checked] [ref=f36e737]
+              - row [ref=f36e738]:
+                - cell "RIZAL 001 — Rizal's Life and Works" [ref=f36e739]
+                - cell [ref=f36e740]:
+                  - checkbox [ref=f36e741]
+                - cell [ref=f36e742]:
+                  - checkbox [checked] [ref=f36e743]
+              - row [ref=f36e744]:
+                - cell "SYN-OCR100 — Synthetic prerequisite subject" [ref=f36e745]
+                - cell [ref=f36e746]:
+                  - checkbox [ref=f36e747]
+                - cell [ref=f36e748]:
+                  - checkbox [checked] [ref=f36e749]
+              - row [ref=f36e750]:
+                - cell "SYN-OCR200 — Synthetic target petition subject" [ref=f36e751]
+                - cell [ref=f36e752]:
+                  - checkbox [ref=f36e753]
+                - cell [ref=f36e754]:
+                  - checkbox [checked] [ref=f36e755]
+          - button "Save Offering Flags" [ref=f36e756] [cursor=pointer]
+      - generic [ref=f36e758]:
+        - heading "Pending Enrollment Verification" [level=2] [ref=f36e759]
+        - paragraph [ref=f36e761]: Newly registered students appear here until a verified term enrollment exists. Confirm or correct the program and year level against official records, then select the appropriate academic term. Only active terms with open petition windows make petition subjects available.
+        - paragraph [ref=f36e764]: No students are awaiting enrollment verification.
+      - generic [ref=f36e765]:
+        - heading "Manual Student Enrollment" [level=2] [ref=f36e766]
+        - generic [ref=f36e768]:
+          - generic [ref=f36e769]:
+            - generic [ref=f36e770]:
+              - text: Registered Student
+              - combobox "Registered Student" [ref=f36e771] [cursor=pointer]:
+                - option "PA2612027ca125 — Synthetic PaddleTest" [selected]
+                - option "PADDLE-CAF8D904 — Synthetic Paddle Student Test"
+            - generic [ref=f36e772]:
+              - text: Semester
+              - combobox "Semester" [ref=f36e773] [cursor=pointer]:
+                - option "DEMO-2026-2027 — 1st Semester" [selected]
+                - option "2025-2026 — 2nd Semester"
+                - option "2025-2026 — Summer"
+                - option "2024-2025 — 1st Semester"
+                - option "2024-2025 — 2nd Semester"
+                - option "2024-2025 — Summer"
+                - option "2023-2024 — 1st Semester"
+                - option "2023-2024 — 2nd Semester"
+                - option "2022-2023 — 1st Semester"
+                - option "2022-2023 — 2nd Semester"
+            - generic [ref=f36e774]:
+              - text: Program
+              - combobox "Program" [ref=f36e775] [cursor=pointer]:
+                - option "BAEL — Bachelor of Arts in English Language" [selected]
+                - option "BAFil — Batsilyer ng Sining sa Filipino"
+                - option "BCAEd — Bachelor of Culture & Arts Education"
+                - option "BEED — Bachelor in Elementary Education"
+                - option "BHumServ — Bachelor in Human Services"
+                - option "BIndTech — Bachelor of Industrial Technology"
+                - option "BPEd — Bachelor of Physical Education"
+                - option "BSA-ACC — Bachelor of Science in Accountancy"
+                - option "BSA-AGR — Bachelor of Science in Agriculture"
+                - option "BSAr — Bachelor of Science in Architecture"
+                - option "BSCE — Bachelor of Science in Civil Engineering"
+                - option "BSChE — Bachelor of Science in Chemical Engineering"
+                - option "BSChem — Bachelor of Science in Chemistry"
+                - option "BSE — Bachelor of Science in Entrepreneurship"
+                - option "BSECE — Bachelor of Science in Electronics Engineering"
+                - option "BSEcon — Bachelor of Science in Economics"
+                - option "BSEd — Bachelor of Secondary Education"
+                - option "BSEE — Bachelor of Science in Electrical Engineering"
+                - option "BSES — Bachelor of Science in Environmental Science"
+                - option "BSGE — Bachelor of Science in Geodetic Engineering"
+                - option "BSHM — Bachelor of Science in Hospitality Management"
+                - option "BSHRT — Bachelor of Science in Hotel and Restaurant Technology"
+                - option "BSID — Bachelor of Science in Interior Design"
+                - option "BSIE — Bachelor of Science in Industrial Engineering"
+                - option "BSIT — Bachelor of Science in Information Technology"
+                - option "BSM — Bachelor of Science in Marketing"
+                - option "BSMath — Bachelor of Science in Mathematics"
+                - option "BSME — Bachelor of Science in Mechanical Engineering"
+                - option "BSMT — Bachelor of Science in Mechanical Technology"
+                - option "BSND — Bachelor of Science in Nutrition & Dietetics"
+                - option "BSOA — Bachelor of Science in Office Administration"
+                - option "BSStat — Bachelor of Science in Statistics"
+                - option "BTLEd — Bachelor of Technology & Livelihood Education"
+                - option "BTVTEd — Bachelor of Technical-Vocational Teacher Education"
+                - option "DTS — Diploma in Teaching Secondary"
+                - option "PADDLE-8F90BDA3 — Synthetic PaddleOCR Academic Test 8f90bda3"
+            - generic [ref=f36e776]:
+              - text: Year Level
+              - spinbutton "Year Level" [ref=f36e777]: "1"
+          - button "Save Enrollment" [ref=f36e778] [cursor=pointer]
+      - generic [ref=f36e780]:
+        - heading "CSV Enrollment Import" [level=2] [ref=f36e781]
+        - paragraph [ref=f36e783]:
+          - text: "Maximum 512 KB and 2,000 rows. Required header:"
+          - code [ref=f36e784]: student_number,semester,year_level,program_code
+          - text: . Use
+          - code [ref=f36e785]: 2026-2027|1st Semester
+          - text: when a semester name is not unique.
+        - generic [ref=f36e786]:
+          - generic [ref=f36e787]:
+            - text: CSV file
+            - button "CSV file" [ref=f36e788]
+          - button "Preview CSV" [ref=f36e789] [cursor=pointer]
+      - generic [ref=f36e790]:
+        - heading "Official Registration Roster" [level=2] [ref=f36e791]
+        - paragraph [ref=f36e793]:
+          - text: Roster storage is not installed. Review and apply
+          - code [ref=f36e794]: assets/database/migrations/009_official_student_roster.sql
+          - text: before using this optional control. Registration continues with its existing email-domain and OTP checks while the table is absent.
+      - generic [ref=f36e795]:
+        - heading "Recent Enrollments" [level=2] [ref=f36e796]
+        - table [ref=f36e799]:
+          - rowgroup [ref=f36e800]:
+            - row [ref=f36e801]:
+              - columnheader "Student" [ref=f36e802]
+              - columnheader "Name" [ref=f36e803]
+              - columnheader "Program" [ref=f36e804]
+              - columnheader "Semester" [ref=f36e805]
+              - columnheader "Status" [ref=f36e806]
+              - columnheader "Verified" [ref=f36e807]
+          - rowgroup [ref=f36e808]:
+            - row [ref=f36e809]:
+              - cell "PA2612027ca125" [ref=f36e810]
+              - cell "Synthetic PaddleTest" [ref=f36e811]
+              - cell "BSIT" [ref=f36e812]
+              - cell "2025-2026 — 2nd Semester" [ref=f36e813]
+              - cell "enrolled" [ref=f36e814]
+              - cell "2026-12-01 20:53:01" [ref=f36e815]
+            - row [ref=f36e816]:
+              - cell "PADDLE-CAF8D904" [ref=f36e817]
+              - cell "Synthetic Paddle Student Test" [ref=f36e818]
+              - cell "PADDLE-8F90BDA3" [ref=f36e819]
+              - cell "2025-2026 — 2nd Semester" [ref=f36e820]
+              - cell "enrolled" [ref=f36e821]
+              - cell "2026-12-01 21:48:06" [ref=f36e822]

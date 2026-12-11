@@ -1,0 +1,132 @@
+- generic [ref=f8e2]:
+  - banner [ref=f8e4]:
+    - generic [ref=f8e5]:
+      - img "evsulogo" [ref=f8e6]
+      - paragraph [ref=f8e7]: Smart Petitioned Subject Management System
+    - generic [ref=f8e9]:
+      - strong [ref=f8e10]: Other Petitioner
+      - button "Student account menu" [ref=f8e11] [cursor=pointer]
+  - generic [ref=f8e12]:
+    - complementary [ref=f8e13]:
+      - navigation [ref=f8e14]:
+        - button "Dashboard" [ref=f8e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f8e18] [cursor=pointer]
+        - button "My Petition" [ref=f8e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f8e24] [cursor=pointer]
+    - main [ref=f8e27]:
+      - generic [ref=f8e28]:
+        - heading "Payment Assessment" [level=3] [ref=f8e29]
+        - paragraph [ref=f8e30]: Fees computed and confirmed by the Accounting Office.
+      - generic [ref=f8e31]:
+        - generic [ref=f8e32]:
+          - generic [ref=f8e33]:
+            - heading "Assessed Petitions" [level=4] [ref=f8e34]
+            - paragraph [ref=f8e35]: Issued assessments and verified payment balances
+          - generic [ref=f8e36]:
+            - generic [ref=f8e37]: OUTSTANDING
+            - generic [ref=f8e38]: ₱5,532.16
+        - status [ref=f8e39]: MAYA SANDBOX · Test mode only. No real money will be charged.
+        - table [ref=f8e41]:
+          - rowgroup [ref=f8e42]:
+            - row [ref=f8e43]:
+              - columnheader "Reference" [ref=f8e44]
+              - columnheader "Subject" [ref=f8e45]
+              - columnheader "Instructor / Term" [ref=f8e46]
+              - columnheader "Students Sharing" [ref=f8e47]
+              - columnheader "Total Compensation" [ref=f8e48]
+              - columnheader "My Share" [ref=f8e49]
+              - columnheader "Status" [ref=f8e50]
+              - columnheader "Actions" [ref=f8e51]
+          - rowgroup [ref=f8e52]:
+            - row [ref=f8e53]:
+              - cell "EVSU-G-5555FD34D666" [ref=f8e54]
+              - cell "SYN 2048 Synthetic Simplified No Prerequisites" [ref=f8e55]:
+                - generic [ref=f8e56]: SYN 2048
+                - generic [ref=f8e57]: Synthetic Simplified No Prerequisites
+              - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f8e58]: Not yet assigned2023-2024 2nd Semester
+              - cell "—" [ref=f8e59]
+              - cell "₱1,383.04" [ref=f8e60]
+              - cell "₱1,383.04" [ref=f8e61]
+              - cell "PAID" [ref=f8e62]
+              - cell [ref=f8e65]:
+                - generic [ref=f8e66]:
+                  - link "View Receipt" [ref=f8e67] [cursor=pointer]:
+                    - /url: /student/payment_receipt.php?payment_id=65
+                  - link "View Slip" [ref=f8e69] [cursor=pointer]:
+                    - /url: download_assessment.php?id=38
+            - row [ref=f8e71]:
+              - cell "EVSU-G-06C26E46AFA9" [ref=f8e72]
+              - cell "SYN 2046 Synthetic Networking Target" [ref=f8e73]:
+                - generic [ref=f8e74]: SYN 2046
+                - generic [ref=f8e75]: Synthetic Networking Target
+              - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f8e76]: Not yet assigned2023-2024 2nd Semester
+              - cell "—" [ref=f8e77]
+              - cell "₱1,383.04" [ref=f8e78]
+              - cell "₱1,383.04" [ref=f8e79]
+              - cell "PROCESSING" [ref=f8e80]
+              - cell [ref=f8e83]:
+                - generic [ref=f8e84]:
+                  - button "Check Payment Status" [ref=f8e86] [cursor=pointer]
+                  - link "View Slip" [ref=f8e88] [cursor=pointer]:
+                    - /url: download_assessment.php?id=29
+            - row [ref=f8e90]:
+              - cell "EVSU-G-E4F39BD4A943" [ref=f8e91]
+              - cell "SYN 207 Synthetic Networking Target" [ref=f8e92]:
+                - generic [ref=f8e93]: SYN 207
+                - generic [ref=f8e94]: Synthetic Networking Target
+              - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f8e95]: Not yet assigned2023-2024 2nd Semester
+              - cell "—" [ref=f8e96]
+              - cell "₱1,383.04" [ref=f8e97]
+              - cell "₱1,383.04" [ref=f8e98]
+              - cell "UNPAID" [ref=f8e99]
+              - cell [ref=f8e102]:
+                - generic [ref=f8e103]:
+                  - button "Pay Now" [ref=f8e104]
+                  - link "View Slip" [ref=f8e106] [cursor=pointer]:
+                    - /url: download_assessment.php?id=28
+            - row [ref=f8e108]:
+              - cell "EVSU-G-06A8BB664653" [ref=f8e109]
+              - cell "CCNA 323 Connecting Networks" [ref=f8e110]:
+                - generic [ref=f8e111]: CCNA 323
+                - generic [ref=f8e112]: Connecting Networks
+              - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f8e113]: Not yet assigned2023-2024 2nd Semester
+              - cell "—" [ref=f8e114]
+              - cell "₱1,383.04" [ref=f8e115]
+              - cell "₱1,383.04" [ref=f8e116]
+              - cell "PAID" [ref=f8e117]
+              - cell [ref=f8e120]:
+                - generic [ref=f8e121]:
+                  - link "View Receipt" [ref=f8e122] [cursor=pointer]:
+                    - /url: /student/payment_receipt.php?payment_id=48
+                  - link "View Slip" [ref=f8e124] [cursor=pointer]:
+                    - /url: download_assessment.php?id=27
+            - row [ref=f8e126]:
+              - cell "EVSU-G-84ED876FE688" [ref=f8e127]
+              - cell "SYN 105 Synthetic Sequence No Prerequisites" [ref=f8e128]:
+                - generic [ref=f8e129]: SYN 105
+                - generic [ref=f8e130]: Synthetic Sequence No Prerequisites
+              - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f8e131]: Not yet assigned2023-2024 2nd Semester
+              - cell "—" [ref=f8e132]
+              - cell "₱1,383.04" [ref=f8e133]
+              - cell "₱1,383.04" [ref=f8e134]
+              - cell "UNPAID" [ref=f8e135]
+              - cell [ref=f8e138]:
+                - generic [ref=f8e139]:
+                  - button "Pay Now" [ref=f8e140]
+                  - link "View Slip" [ref=f8e142] [cursor=pointer]:
+                    - /url: download_assessment.php?id=26
+            - row [ref=f8e144]:
+              - cell "EVSU-G-587423D595BB" [ref=f8e145]
+              - cell "SYN 102 Synthetic No Prerequisites" [ref=f8e146]:
+                - generic [ref=f8e147]: SYN 102
+                - generic [ref=f8e148]: Synthetic No Prerequisites
+              - cell "Not yet assigned 2023-2024 2nd Semester" [ref=f8e149]: Not yet assigned2023-2024 2nd Semester
+              - cell "—" [ref=f8e150]
+              - cell "₱1,383.04" [ref=f8e151]
+              - cell "₱1,383.04" [ref=f8e152]
+              - cell "UNPAID" [ref=f8e153]
+              - cell [ref=f8e156]:
+                - generic [ref=f8e157]:
+                  - button "Pay Now" [ref=f8e158]
+                  - link "View Slip" [ref=f8e160] [cursor=pointer]:
+                    - /url: download_assessment.php?id=25

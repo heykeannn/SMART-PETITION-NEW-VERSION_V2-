@@ -1,0 +1,121 @@
+- generic [ref=f14e2]:
+  - banner [ref=f14e4]:
+    - generic [ref=f14e5]:
+      - img "evsulogo" [ref=f14e6]
+      - paragraph [ref=f14e7]: Smart Petitioned Subject Management System
+    - generic [ref=f14e8] [cursor=pointer]:
+      - generic [ref=f14e11]:
+        - paragraph [ref=f14e12]: Synthetic Reviewer
+        - generic [ref=f14e13]: ⌄
+      - generic [ref=f14e142]:
+        - generic [ref=f14e143]:
+          - paragraph [ref=f14e144]: phase5411.reviewer@example.invalid
+          - generic [ref=f14e145]: Department Head
+        - button "Logout" [ref=f14e148]
+  - generic [ref=f14e14]:
+    - complementary [ref=f14e15]:
+      - navigation "Department Head navigation" [ref=f14e16]:
+        - button "Dashboard" [ref=f14e17] [cursor=pointer]
+        - button "Petition Groups" [ref=f14e20] [cursor=pointer]
+        - button "Instructors" [ref=f14e23] [cursor=pointer]
+        - button "Subjects" [ref=f14e26] [cursor=pointer]
+        - button "Students" [ref=f14e29] [cursor=pointer]
+        - button "Reports" [ref=f14e32] [cursor=pointer]
+        - button "PAOS Documents" [ref=f14e35] [cursor=pointer]
+    - main [ref=f14e38]:
+      - generic [ref=f14e39]:
+        - link "Back to Petition Groups" [ref=f14e40] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/department_head/departHead_petition_groups.php
+        - generic [ref=f14e42]:
+          - generic [ref=f14e43]:
+            - generic [ref=f14e44]:
+              - heading "IT 200 — Synthetic no-prerequisite target" [level=2] [ref=f14e45]
+              - paragraph [ref=f14e46]:
+                - text: "Reference:"
+                - strong [ref=f14e47]: EVSU-G-7639D2CDF258
+                - text: "| Department: Synthetic Phase 5.4.1.1"
+            - generic [ref=f14e48]: • PENDING
+          - generic [ref=f14e49]:
+            - generic [ref=f14e50]:
+              - generic [ref=f14e51]: Academic Term
+              - strong [ref=f14e52]: 2098-2099 (1st Semester)
+            - generic [ref=f14e53]:
+              - generic [ref=f14e54]: Units
+              - strong [ref=f14e55]: 3.0 units
+            - generic [ref=f14e56]:
+              - generic [ref=f14e57]: Petitioners Count
+              - strong [ref=f14e58]: "2"
+            - generic [ref=f14e59]:
+              - generic [ref=f14e60]: Verified Documents
+              - strong [ref=f14e61]: 0 / 2
+        - generic [ref=f14e62]:
+          - heading "Assigned Instructor" [level=3] [ref=f14e63]
+          - paragraph [ref=f14e64]:
+            - strong [ref=f14e65]: Not yet assigned
+          - generic [ref=f14e66]:
+            - generic [ref=f14e67]:
+              - generic [ref=f14e68]: Active department instructor
+              - combobox "Active department instructor" [ref=f14e69]:
+                - option "Select instructor" [selected]
+            - button "Assign Instructor" [disabled] [ref=f14e70]
+            - paragraph [ref=f14e71]: No eligible active instructors are available for this subject in your department.
+        - generic [ref=f14e72]:
+          - heading "Student Applicants (2)" [level=3] [ref=f14e74]
+          - table [ref=f14e76]:
+            - rowgroup [ref=f14e77]:
+              - row [ref=f14e78]:
+                - columnheader "Student" [ref=f14e79]
+                - columnheader "Program" [ref=f14e80]
+                - columnheader "Declared Grade" [ref=f14e81]
+                - columnheader "Reason" [ref=f14e82]
+                - columnheader "Submitted Documents" [ref=f14e83]
+                - columnheader "Petition Status" [ref=f14e84]
+            - rowgroup [ref=f14e85]:
+              - row [ref=f14e86]:
+                - cell [ref=f14e87]:
+                  - strong [ref=f14e88]: Synthetic Student
+                  - text: SYN5411-001
+                - cell "P5411" [ref=f14e89]
+                - cell "5.00" [ref=f14e90]
+                - cell "Synthetic eligible no-prerequisite petition validation" [ref=f14e91]
+                - cell "synthetic-eligible-proof.pdf PENDING Verify Reject" [ref=f14e92]:
+                  - generic [ref=f14e93]:
+                    - link "synthetic-eligible-proof.pdf" [ref=f14e94] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/document.php?id=13
+                    - generic [ref=f14e96]: PENDING
+                    - button "Verify" [ref=f14e98] [cursor=pointer]
+                    - button "Reject" [ref=f14e101] [cursor=pointer]
+                - cell "PENDING" [ref=f14e103]
+              - row [ref=f14e104]:
+                - cell [ref=f14e105]:
+                  - strong [ref=f14e106]: Synthetic Student Two
+                  - text: SYN5411-002
+                - cell "P5411" [ref=f14e107]
+                - cell "5.00" [ref=f14e108]
+                - 'cell "Student classification: Transferee Student Petition reason: Transfer-related Academic Deficiency Explanation: Prior-school subject credit needs review for an academic deficiency." [ref=f14e109]'
+                - cell "synthetic_grade_proof.pdf PENDING Verify Reject" [ref=f14e110]:
+                  - generic [ref=f14e111]:
+                    - link "synthetic_grade_proof.pdf" [ref=f14e112] [cursor=pointer]:
+                      - /url: /SMART-PETITION-BACKUP/document.php?id=14
+                    - generic [ref=f14e114]: PENDING
+                    - button "Verify" [ref=f14e116] [cursor=pointer]
+                    - button "Reject" [ref=f14e119] [cursor=pointer]
+                - cell "PENDING" [ref=f14e121]
+        - generic [ref=f14e122]:
+          - heading "Department Head Evaluation" [level=3] [ref=f14e123]
+          - generic [ref=f14e124]:
+            - group "Suggested Remarks" [ref=f14e125]:
+              - generic [ref=f14e127]:
+                - button "Approved" [ref=f14e128] [cursor=pointer]
+                - button "Reviewed and approved" [ref=f14e129] [cursor=pointer]
+                - button "Verified and approved" [ref=f14e130] [cursor=pointer]
+                - button "Requirements are complete" [ref=f14e131] [cursor=pointer]
+                - button "Recommended for approval" [ref=f14e132] [cursor=pointer]
+                - button "No further concerns" [ref=f14e133] [cursor=pointer]
+            - generic [ref=f14e134]: "Evaluation Remarks / Recommendation:"
+            - textbox "Evaluation Remarks / Recommendation:" [ref=f14e135]:
+              - /placeholder: Enter evaluation notes, instructor recommendation, or reason if rejecting...
+            - paragraph [ref=f14e136]: Remarks are optional for approval but required for rejection.
+            - generic [ref=f14e137]:
+              - button "Approve Petition Group" [ref=f14e138] [cursor=pointer]
+              - button "Reject Petition Group" [ref=f14e140] [cursor=pointer]

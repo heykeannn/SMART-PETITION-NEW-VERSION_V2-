@@ -1,0 +1,158 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - img "evsulogo" [ref=f1e6]
+      - paragraph [ref=f1e7]: Smart Petitioned Subject Management System
+    - generic [ref=f1e11] [cursor=pointer]:
+      - paragraph [ref=f1e12]: Synthetic Campus Director
+      - generic [ref=f1e13]: ⌄
+  - generic [ref=f1e14]:
+    - complementary [ref=f1e15]:
+      - navigation [ref=f1e16]:
+        - button "Dashboard" [ref=f1e17] [cursor=pointer]
+    - main [ref=f1e20]:
+      - generic [ref=f1e22]:
+        - generic [ref=f1e23]:
+          - heading "EVSU Campus Director Approval Queue" [level=3] [ref=f1e24]
+          - paragraph [ref=f1e25]: Review petition requests requiring your approval or action.
+        - generic [ref=f1e26]:
+          - generic [ref=f1e27]:
+            - heading "Petition Overview" [level=4] [ref=f1e28]
+            - generic [ref=f1e29]:
+              - generic [ref=f1e30]:
+                - generic [ref=f1e31]: AWAITING MY APPROVAL
+                - heading "1" [level=2] [ref=f1e32]
+              - generic [ref=f1e33]:
+                - generic [ref=f1e34]: ACTED ON
+                - heading "11" [level=2] [ref=f1e35]
+              - generic [ref=f1e36]:
+                - generic [ref=f1e37]: STUDENTS AFFECTED
+                - heading "8" [level=2] [ref=f1e38]
+          - generic [ref=f1e39]:
+            - heading "Per-Subject Summary" [level=4] [ref=f1e40]
+            - generic [ref=f1e41]:
+              - generic [ref=f1e42]:
+                - textbox "Search reference or subject" [ref=f1e45]
+                - combobox "Filter petition status" [ref=f1e47] [cursor=pointer]:
+                  - option "All statuses" [selected]
+                  - option "Awaiting My Approval"
+                  - option "Fully Approved"
+                  - option "Acted On"
+                  - option "Rejected"
+                  - option "Class Activated"
+              - table [ref=f1e49]:
+                - rowgroup [ref=f1e50]:
+                  - row [ref=f1e51]:
+                    - columnheader "Reference" [ref=f1e52]
+                    - columnheader "Subject" [ref=f1e53]
+                    - columnheader "Petitioners" [ref=f1e54]
+                    - columnheader "Instructor" [ref=f1e55]
+                    - columnheader "Status" [ref=f1e56]
+                    - columnheader "Action" [ref=f1e57]
+                - rowgroup [ref=f1e58]:
+                  - row [ref=f1e59]:
+                    - cell "EVSU-TEST-G-e15f480fa1" [ref=f1e60]
+                    - cell "TEST-PAOS-e15f480fa1 PAOS regression subject" [ref=f1e61]:
+                      - generic [ref=f1e62]:
+                        - generic [ref=f1e63]: TEST-PAOS-e15f480fa1
+                        - generic [ref=f1e64]: PAOS regression subject
+                    - cell "8" [ref=f1e65]
+                    - cell "Synthetic Faculty" [ref=f1e66]
+                    - cell "AWAITING MY APPROVAL" [ref=f1e67]
+                    - cell [ref=f1e70]
+                  - row [ref=f1e71]:
+                    - cell "EVSU-TEST-G-ca8d1cdf5d" [ref=f1e72]
+                    - cell "TEST-PAOS-ca8d1cdf5d PAOS regression subject" [ref=f1e73]:
+                      - generic [ref=f1e74]:
+                        - generic [ref=f1e75]: TEST-PAOS-ca8d1cdf5d
+                        - generic [ref=f1e76]: PAOS regression subject
+                    - cell "8" [ref=f1e77]
+                    - cell "Synthetic Faculty" [ref=f1e78]
+                    - cell "FULLY APPROVED" [ref=f1e79]
+                    - cell [ref=f1e82]
+                  - row [ref=f1e83]:
+                    - cell "EVSU-TEST-G-5b05710c7f" [ref=f1e84]
+                    - cell "TEST-PAOS-5b05710c7f PAOS regression subject" [ref=f1e85]:
+                      - generic [ref=f1e86]:
+                        - generic [ref=f1e87]: TEST-PAOS-5b05710c7f
+                        - generic [ref=f1e88]: PAOS regression subject
+                    - cell "8" [ref=f1e89]
+                    - cell "Synthetic Faculty" [ref=f1e90]
+                    - cell "FULLY APPROVED" [ref=f1e91]
+                    - cell [ref=f1e94]
+                  - row [ref=f1e95]:
+                    - cell "EVSU-TEST-G-f0514f6363" [ref=f1e96]
+                    - cell "TEST-PAOS-f0514f6363 PAOS regression subject" [ref=f1e97]:
+                      - generic [ref=f1e98]:
+                        - generic [ref=f1e99]: TEST-PAOS-f0514f6363
+                        - generic [ref=f1e100]: PAOS regression subject
+                    - cell "8" [ref=f1e101]
+                    - cell "Synthetic Faculty" [ref=f1e102]
+                    - cell "FULLY APPROVED" [ref=f1e103]
+                    - cell [ref=f1e106]
+                  - row [ref=f1e107]:
+                    - cell "EVSU-TEST-G-eafa90e433" [ref=f1e108]
+                    - cell "TEST-PAOS-eafa90e433 PAOS regression subject" [ref=f1e109]:
+                      - generic [ref=f1e110]:
+                        - generic [ref=f1e111]: TEST-PAOS-eafa90e433
+                        - generic [ref=f1e112]: PAOS regression subject
+                    - cell "8" [ref=f1e113]
+                    - cell "Synthetic Faculty" [ref=f1e114]
+                    - cell "FULLY APPROVED" [ref=f1e115]
+                    - cell [ref=f1e118]
+                  - row [ref=f1e119]:
+                    - cell "EVSU-TEST-G-dc77fe52e3" [ref=f1e120]
+                    - cell "TEST-PAOS-dc77fe52e3 PAOS regression subject" [ref=f1e121]:
+                      - generic [ref=f1e122]:
+                        - generic [ref=f1e123]: TEST-PAOS-dc77fe52e3
+                        - generic [ref=f1e124]: PAOS regression subject
+                    - cell "8" [ref=f1e125]
+                    - cell "Synthetic Faculty" [ref=f1e126]
+                    - cell "FULLY APPROVED" [ref=f1e127]
+                    - cell [ref=f1e130]
+                  - row [ref=f1e131]:
+                    - cell "EVSU-TEST-G-df282edab8" [ref=f1e132]
+                    - cell "TEST-PAOS-df282edab8 PAOS regression subject" [ref=f1e133]:
+                      - generic [ref=f1e134]:
+                        - generic [ref=f1e135]: TEST-PAOS-df282edab8
+                        - generic [ref=f1e136]: PAOS regression subject
+                    - cell "8" [ref=f1e137]
+                    - cell "Synthetic Faculty" [ref=f1e138]
+                    - cell "FULLY APPROVED" [ref=f1e139]
+                    - cell [ref=f1e142]
+                  - row [ref=f1e143]:
+                    - cell "EVSU-TEST-G-02a12c724f" [ref=f1e144]
+                    - cell "TEST-PAOS-02a12c724f PAOS regression subject" [ref=f1e145]:
+                      - generic [ref=f1e146]:
+                        - generic [ref=f1e147]: TEST-PAOS-02a12c724f
+                        - generic [ref=f1e148]: PAOS regression subject
+                    - cell "10" [ref=f1e149]
+                    - cell "Synthetic Faculty" [ref=f1e150]
+                    - cell "FULLY APPROVED" [ref=f1e151]
+                    - cell [ref=f1e154]
+                  - row [ref=f1e155]:
+                    - cell "EVSU-TEST-G-a9939163eb" [ref=f1e156]
+                    - cell "TEST-PAOS-a9939163eb PAOS regression subject" [ref=f1e157]:
+                      - generic [ref=f1e158]:
+                        - generic [ref=f1e159]: TEST-PAOS-a9939163eb
+                        - generic [ref=f1e160]: PAOS regression subject
+                    - cell "13" [ref=f1e161]
+                    - cell "Synthetic Faculty" [ref=f1e162]
+                    - cell "FULLY APPROVED" [ref=f1e163]
+                    - cell [ref=f1e166]
+                  - row [ref=f1e167]:
+                    - cell "EVSU-TEST-G-fe38eff89c" [ref=f1e168]
+                    - cell "TEST-PAOS-fe38eff89c PAOS regression subject" [ref=f1e169]:
+                      - generic [ref=f1e170]:
+                        - generic [ref=f1e171]: TEST-PAOS-fe38eff89c
+                        - generic [ref=f1e172]: PAOS regression subject
+                    - cell "17" [ref=f1e173]
+                    - cell "Synthetic Faculty" [ref=f1e174]
+                    - cell "FULLY APPROVED" [ref=f1e175]
+                    - cell [ref=f1e178]
+              - generic [ref=f1e179]:
+                - generic [ref=f1e180]: Showing 10 of 12 petition group(s)
+                - generic [ref=f1e181]:
+                  - button "Previous page" [disabled] [ref=f1e182]
+                  - generic [ref=f1e184]: 1 / 2
+                  - button "Next page" [ref=f1e185] [cursor=pointer]

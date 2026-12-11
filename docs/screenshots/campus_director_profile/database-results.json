@@ -1,0 +1,22 @@
+{
+    "passed": 17,
+    "checks": [
+        "Personal name edits persisted for own employee",
+        "Approved correction changes only scope and increments credential version once",
+        "Protected field preserved: password_hash",
+        "Protected field preserved: role",
+        "Protected field preserved: is_active",
+        "Protected field preserved: must_change_password",
+        "Protected field preserved: email",
+        "Protected field preserved: username",
+        "Protected field preserved: employee_number",
+        "Other employee profiles unchanged",
+        "Other users retain passwords, roles, status, and authorization versions",
+        "Requests target signed-in employee and reviews record actual Super Admin",
+        "Both approved and declined decisions have append-only audit records",
+        "Duplicate review and unauthorized POST do not add decisions",
+        "Corrected account has an eligible Stage-3 group without a Director approval being fabricated",
+        "Published financial calculations unchanged",
+        "All pre-existing PAOS snapshots, actors, signatories and PDF hashes unchanged"
+    ]
+}

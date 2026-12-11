@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employeelogin.css')) ?>?v=<?= filemtime(dirname(__DIR__) . '/assets/css/employeelogin.css') ?>">
     <title>Employee Login | Smart Petitioned Subject Management System</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 
@@ -20,7 +21,9 @@
                 <h2>Sign In</h2>
                 <form action="employee_login.php" method="post">
 <?= csrf_field() ?>
+                    <label class="auth_field_label" for="user">Email or Username</label>
                     <input type="text" name="user" id="user" placeholder="Email or username" autocomplete="username" required>
+                    <label class="auth_field_label" for="password">Password</label>
                     <div class="password">
                         <input type="password" name="password" id="password" placeholder="Password" autocomplete="current-password" required>
                         <img class="toggle_password" src="<?= e(url('/assets/icons/showpass.png')) ?>" alt="Toggle password" onclick="togglePassword()">

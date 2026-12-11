@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+function check(bool $ok,string $name):void{if(!$ok){fwrite(STDERR,"FAIL: $name\n");exit(1);}echo "PASS: $name\n";}
+putenv('HITPAY_ENABLED=false'); putenv('HITPAY_MODE=sandbox'); putenv('HITPAY_LIVE_PAYMENTS_ENABLED=false');
+putenv('HITPAY_API_KEY='); putenv('HITPAY_WEBHOOK_SALT='); putenv('HITPAY_REDIRECT_URL='); putenv('HITPAY_WEBHOOK_URL=');
+require_once dirname(__DIR__).'/app/config.php';
+require_once dirname(__DIR__).'/app/hitpay.php';
+check(!hitpay_config()['enabled'],'disabled by default');
+putenv('HITPAY_ENABLED=true'); putenv('HITPAY_API_KEY=synthetic-key'); putenv('HITPAY_WEBHOOK_SALT=synthetic-salt');
+putenv('HITPAY_REDIRECT_URL=https://portal.example.test/student/hitpay_return.php');
+putenv('HITPAY_WEBHOOK_URL=https://portal.example.test/student/hitpay_webhook.php');
+putenv('HITPAY_SANDBOX_METHODS=card');
+check(hitpay_config()['enabled'] && hitpay_config()['configured'],'sandbox config separates live and sandbox');
+check(hitpay_config()['api_base']==='https://api.sandbox.hit-pay.com','sandbox endpoint selected');
+check(hitpay_checkout_url_is_valid('https://securecheckout.sandbox.hit-pay.com/payment-request/@sample/abc/checkout'),'official sandbox checkout host allowed');
+check(!hitpay_checkout_url_is_valid('https://evil.example/payment-request/abc'),'untrusted checkout host rejected');
+check(!hitpay_checkout_url_is_valid('http://securecheckout.sandbox.hit-pay.com/payment-request/abc'),'non-HTTPS checkout rejected');
+$body='{"id":"req-test","status":"completed"}'; $signature=hash_hmac('sha256',$body,'synthetic-salt');
+check(hitpay_verify_webhook($body,$signature),'raw-body HMAC accepted');
+check(!hitpay_verify_webhook($body.' ',$signature),'tampered webhook body rejected');
+check(!hitpay_verify_webhook($body,'invalid'),'malformed signature rejected');
+check(hitpay_resolve_status('completed')==='paid','provider completed maps to verified candidate');
+check(hitpay_resolve_status('pending')==='processing','pending provider status stays processing');
+check(hitpay_resolve_status('failed')==='failed' && hitpay_resolve_status('expired')==='expired','failure and expiry statuses preserved');
+$captured=null;
+[$status,$response]=hitpay_api('POST','/v1/payment-requests',['amount'=>'12.34','currency'=>'PHP','payment_methods'=>['card'],'reference_number'=>'EVSUH-SYNTHETIC'],function($method,$url,$payload,$key)use(&$captured){$captured=[$method,$url,$payload,$key];return [200,['id'=>'request-id']];});
+check($status===200 && $response['id']==='request-id','mock transport response parsed');
+check($captured[1]==='https://api.sandbox.hit-pay.com/v1/payment-requests' && $captured[3]==='synthetic-key','API key sent only to sandbox endpoint');
+check($captured[2]['payment_methods']===['card'] && !isset($captured[2]['webhook']),'sandbox method allowlist and dashboard webhook model');
+check(hitpay_encode_form_body(['currency'=>'PHP','payment_methods'=>['card']])==='currency=PHP&payment_methods%5B0%5D=card','official form-encoded request format');
+putenv('HITPAY_LIVE_PAYMENTS_ENABLED=true');
+check(!hitpay_config()['enabled'],'live-payment switch forces provider disabled');
+putenv('HITPAY_LIVE_PAYMENTS_ENABLED=false');
+$migration=file_get_contents(dirname(__DIR__).'/assets/database/migrations/041_hitpay_online_payment_attempts.sql');
+check(str_contains($migration,'CREATE TABLE IF NOT EXISTS hitpay_payment_attempts') && str_contains($migration,"INSERT IGNORE INTO schema_versions (version) VALUES (41)"),'additive isolated migration is idempotent');
+check(!str_contains($migration,'INSERT INTO payments'),'migration does not alter official payment records');
+echo "PASS: HitPay contract suite complete\n";

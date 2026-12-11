@@ -1,0 +1,13 @@
+- generic [active] [ref=e1]:
+  - heading "Access forbidden!" [level=1] [ref=e2]
+  - paragraph [ref=e3]: You don't have permission to access the requested object. It is either read-protected or not readable by the server.
+  - paragraph [ref=e4]:
+    - text: If you think this is a server error, please contact the
+    - link "webmaster" [ref=e5] [cursor=pointer]:
+      - /url: mailto:you@example.com
+    - text: .
+  - heading "Error 403" [level=2] [ref=e6]
+  - generic [ref=e7]:
+    - link "localhost" [ref=e8] [cursor=pointer]:
+      - /url: /
+    - text: Apache/2.4.71 (Unix) OpenSSL/3.6.5 PHP/8.3.37 mod_perl/2.0.13 Perl/v5.44.0

@@ -1,0 +1,71 @@
+- generic [ref=f25e2]:
+  - generic [ref=f25e3]:
+    - img "EVSU logo" [ref=f25e4]
+    - heading "Student Petition Portal" [level=2] [ref=f25e5]
+    - heading "Eastern Visayas State University" [level=4] [ref=f25e6]
+    - generic [ref=f25e7]:
+      - heading "Complete Registration" [level=2] [ref=f25e8]
+      - paragraph [ref=f25e9]: Email verified. Complete your student profile to finish signing up.
+      - generic [ref=f25e10]:
+        - generic [ref=f25e11]: First Name
+        - textbox "First Name" [ref=f25e12]
+        - generic [ref=f25e13]: Last Name
+        - textbox "Last Name" [ref=f25e14]
+        - generic [ref=f25e15]: Program
+        - combobox "Program" [ref=f25e16]:
+          - option "Select your program" [selected]
+          - option "Synthetic PaddleOCR Academic Test 8f90bda3 (PADDLE-8F90BDA3)"
+          - option "Bachelor of Science in Information Technology (BSIT)"
+          - option "Bachelor of Science in Civil Engineering (BSCE)"
+          - option "Bachelor of Science in Chemical Engineering (BSChE)"
+          - option "Bachelor of Science in Electrical Engineering (BSEE)"
+          - option "Bachelor of Science in Electronics Engineering (BSECE)"
+          - option "Bachelor of Science in Geodetic Engineering (BSGE)"
+          - option "Bachelor of Science in Industrial Engineering (BSIE)"
+          - option "Bachelor of Science in Mechanical Engineering (BSME)"
+          - option "Bachelor of Science in Architecture (BSAr)"
+          - option "Bachelor of Science in Interior Design (BSID)"
+          - option "Bachelor of Science in Accountancy (BSA-ACC)"
+          - option "Bachelor of Science in Entrepreneurship (BSE)"
+          - option "Bachelor of Science in Hospitality Management (BSHM)"
+          - option "Bachelor of Science in Marketing (BSM)"
+          - option "Bachelor of Science in Office Administration (BSOA)"
+          - option "Bachelor in Elementary Education (BEED)"
+          - option "Bachelor of Secondary Education (BSEd)"
+          - option "Bachelor of Culture & Arts Education (BCAEd)"
+          - option "Bachelor of Physical Education (BPEd)"
+          - option "Bachelor of Technical-Vocational Teacher Education (BTVTEd)"
+          - option "Bachelor of Technology & Livelihood Education (BTLEd)"
+          - option "Diploma in Teaching Secondary (DTS)"
+          - option "Bachelor of Arts in English Language (BAEL)"
+          - option "Batsilyer ng Sining sa Filipino (BAFil)"
+          - option "Bachelor in Human Services (BHumServ)"
+          - option "Bachelor of Science in Chemistry (BSChem)"
+          - option "Bachelor of Science in Economics (BSEcon)"
+          - option "Bachelor of Science in Environmental Science (BSES)"
+          - option "Bachelor of Science in Mathematics (BSMath)"
+          - option "Bachelor of Science in Statistics (BSStat)"
+          - option "Bachelor of Science in Nutrition & Dietetics (BSND)"
+          - option "Bachelor of Industrial Technology (BIndTech)"
+          - option "Bachelor of Science in Mechanical Technology (BSMT)"
+          - option "Bachelor of Science in Hotel and Restaurant Technology (BSHRT)"
+          - option "Bachelor of Science in Agriculture (BSA-AGR)"
+        - generic [ref=f25e17]: Current Year Level
+        - spinbutton "Current Year Level" [ref=f25e18]
+        - generic [ref=f25e19]: Target Petition Year Level
+        - combobox "Target Petition Year Level" [ref=f25e20]:
+          - option "Target petition year level" [selected]
+          - option "First Year"
+          - option "Second Year"
+          - option "Third Year"
+          - option "Fourth Year"
+        - generic [ref=f25e21]: Target Semester
+        - combobox "Target Semester" [ref=f25e22]:
+          - option "Target petition semester" [selected]
+          - option "1st Semester"
+          - option "2nd Semester"
+          - option "Summer"
+          - option "Midyear"
+        - button "Complete Registration" [ref=f25e24] [cursor=pointer]
+  - link "← Back to Homepage" [ref=f25e26] [cursor=pointer]:
+    - /url: /index.php

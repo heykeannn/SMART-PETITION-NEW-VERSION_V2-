@@ -9,6 +9,11 @@ if (!$document || ($user['role']==='student' && (int)$document['student_id'] !==
 if (!preg_match('/^[a-f0-9]{48}\.(pdf|png|jpg)$/D', $document['storage_key'])) { http_response_code(404); exit; }
 $path = upload_directory() . '/' . $document['storage_key'];
 if (!is_file($path)) { http_response_code(404); exit('Document not found.'); }
+if (($_GET['view'] ?? '') === '1') {
+    require_once __DIR__ . '/app/document_preview.php';
+    if (!petition_stream_document_preview($document, $path)) { http_response_code(404); exit('Document preview is unavailable.'); }
+    exit;
+}
 header('Content-Type: application/octet-stream');
 // Fixed safe download name; user-supplied original filenames never become headers.
 header('Content-Disposition: attachment; filename="grade-document.' . pathinfo($path, PATHINFO_EXTENSION) . '"');

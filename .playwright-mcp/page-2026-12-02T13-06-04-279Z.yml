@@ -1,0 +1,126 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "evsulogo" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e9]:
+      - strong [ref=f2e10]: Synthetic Layout Tester
+      - button "Student account menu" [ref=f2e11] [cursor=pointer]
+  - generic [ref=f2e12]:
+    - complementary [ref=f2e13]:
+      - heading "STUDENT" [level=3] [ref=f2e15]
+      - navigation [ref=f2e16]:
+        - button "Dashboard" [ref=f2e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f2e20] [cursor=pointer]
+        - button "My Petition" [ref=f2e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f2e26] [cursor=pointer]
+    - main [ref=f2e29]:
+      - generic [ref=f2e30]:
+        - heading "Apply for Petition" [level=3] [ref=f2e31]
+        - paragraph [ref=f2e32]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+      - generic [ref=f2e35]:
+        - generic [ref=f2e36]:
+          - generic [ref=f2e37]:
+            - heading "Petition Information" [level=4] [ref=f2e38]
+            - generic [ref=f2e39]: Academic Year
+            - combobox "Academic Year" [ref=f2e40]:
+              - option "Choose an academic year"
+              - option "2025-2026" [selected]
+            - paragraph [ref=f2e41]: Semester
+            - generic [ref=f2e43] [cursor=pointer]:
+              - radio "2nd Semester" [checked] [ref=f2e44]
+              - generic [ref=f2e45]: 2nd Semester
+            - generic [ref=f2e46]: Subject to Petition
+            - combobox "Subject to Petition" [ref=f2e48]: SYN-LAY-T200 — Synthetic Layout Petition Target
+            - paragraph [ref=f2e49]: Search subjects available to your registered program and selected academic year and semester.
+            - combobox [disabled] [aria-hidden] [ref=f2e50]
+          - generic [ref=f2e51]:
+            - heading "Academic Grade Evidence" [level=4] [ref=f2e52]
+            - generic [ref=f2e53] [cursor=pointer]:
+              - generic [ref=f2e57]: Upload your official grade record or screenshot
+              - generic [ref=f2e58]: PDF, JPG or PNG · up to 5 MB
+              - button "Upload your official grade record or screenshot PDF, JPG or PNG · up to 5 MB" [ref=f2e59]
+          - generic [ref=f2e60]:
+            - heading "Detected Academic Information" [level=4] [ref=f2e61]
+            - generic [ref=f2e62]:
+              - generic [ref=f2e63]:
+                - generic [ref=f2e64]:
+                  - term [ref=f2e65]: Subject code
+                  - definition [ref=f2e66]: SYN-LAY-T200
+                - generic [ref=f2e67]:
+                  - term [ref=f2e68]: Subject title
+                  - definition [ref=f2e69]: Synthetic Layout Petition Target
+                - generic [ref=f2e70]:
+                  - term [ref=f2e71]: Grade
+                  - definition [ref=f2e72]: "2.00"
+                - generic [ref=f2e73]:
+                  - term [ref=f2e74]: Academic year
+                  - definition [ref=f2e75]: 2025-2026
+                - generic [ref=f2e76]:
+                  - term [ref=f2e77]: Semester
+                  - definition [ref=f2e78]: Second Semester
+                - generic [ref=f2e79]:
+                  - term [ref=f2e80]: Section
+                  - definition [ref=f2e81]: SYN-A
+                - generic [ref=f2e82]:
+                  - term [ref=f2e83]: Academic program
+                  - definition [ref=f2e84]: Not available in this document
+                - generic [ref=f2e85]:
+                  - term [ref=f2e86]: OCR confidence
+                  - definition [ref=f2e87]: 93.3% (estimate)
+                - generic [ref=f2e88]:
+                  - term [ref=f2e89]: Academic review status
+                  - definition [ref=f2e90]: Awaiting authorized academic review
+              - paragraph [ref=f2e91]: OCR is a preliminary reading. It does not verify grades, completion, or equivalency.
+          - region "Prerequisite Grade Evidence" [ref=f2e92]:
+            - heading "Prerequisite Grade Evidence" [level=4] [ref=f2e93]
+            - article [ref=f2e95]:
+              - heading "SYN-LAY-P101 — Synthetic Layout Direct Prerequisite" [level=5] [ref=f2e96]
+              - paragraph [ref=f2e97]: Evidence submitted — pending academic verification.
+              - paragraph [ref=f2e98]: Detected prerequisite information
+              - generic [ref=f2e100]:
+                - generic [ref=f2e101]:
+                  - term [ref=f2e102]: Subject code
+                  - definition [ref=f2e103]: SYN-LAY-P101
+                - generic [ref=f2e104]:
+                  - term [ref=f2e105]: Subject title
+                  - definition [ref=f2e106]: Synthetic Layout Direct Prerequisite
+                - generic [ref=f2e107]:
+                  - term [ref=f2e108]: Grade
+                  - definition [ref=f2e109]: "1.75"
+                - generic [ref=f2e110]:
+                  - term [ref=f2e111]: Academic year
+                  - definition [ref=f2e112]: 2025-2026
+                - generic [ref=f2e113]:
+                  - term [ref=f2e114]: Semester
+                  - definition [ref=f2e115]: Second Semester
+                - generic [ref=f2e116]:
+                  - term [ref=f2e117]: Section
+                  - definition [ref=f2e118]: SYN-A
+                - generic [ref=f2e119]:
+                  - term [ref=f2e120]: Academic program
+                  - definition [ref=f2e121]: Not available in this document
+                - generic [ref=f2e122]:
+                  - term [ref=f2e123]: OCR confidence
+                  - definition [ref=f2e124]: 91.6% (estimate)
+              - button "Submit Evidence for Review" [disabled] [ref=f2e125]
+            - button "Refresh status" [ref=f2e126] [cursor=pointer]
+        - complementary "Petition application guidance" [ref=f2e127]:
+          - generic [ref=f2e128]:
+            - heading "Individual Petitions" [level=4] [ref=f2e129]
+            - paragraph [ref=f2e130]: You may submit an individual petition. Petitions are grouped by subject and term, then reviewed through the existing staff and approval process.
+          - generic [ref=f2e131]:
+            - heading "Eligibility Requirements" [level=4] [ref=f2e132]
+            - list [ref=f2e133]:
+              - listitem [ref=f2e134]: Your selected subject must belong to your program and be available for petition in the selected term.
+              - listitem [ref=f2e135]: You must be enrolled for the term and submit while the petition window is open.
+              - listitem [ref=f2e136]: Applicable prerequisites and academic requirements must be satisfied and verified.
+              - listitem [ref=f2e137]: Eligibility is checked again when you submit.
+          - generic [ref=f2e138]:
+            - heading "Grade Evidence Upload" [level=4] [ref=f2e139]
+            - list [ref=f2e140]:
+              - listitem [ref=f2e141]: Open the official EVSU Student Portal, choose Grades, and capture the account name, profile area, academic program, term, and complete subject row.
+              - listitem [ref=f2e142]: On mobile, use the browser menu to enable Desktop site before opening Grades. Normal mobile view may hide descriptions behind horizontal scrolling.
+              - listitem [ref=f2e143]: Upload a full-screen or scrolling screenshot. Keep the selected subject code, description, and grade readable; do not crop the row manually.
+              - listitem [ref=f2e144]: "Accepted files: PDF, JPG, JPEG or PNG, up to 5 MB."
+              - listitem [ref=f2e145]: OCR is preliminary. A reviewer checks identity context and academic evidence; OCR does not verify a grade or approve a petition.

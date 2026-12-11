@@ -1,0 +1,108 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - img "EVSU" [ref=f3e6]
+      - paragraph [ref=f3e7]: Smart Petitioned Subject Management System
+    - generic [ref=f3e9] [cursor=pointer]:
+      - paragraph [ref=f3e10]: Synthetic Reviewer
+      - generic [ref=f3e11]: Superadmin
+  - generic [ref=f3e12]:
+    - complementary [ref=f3e13]:
+      - navigation "Super Admin navigation" [ref=f3e14]:
+        - link "Dashboard" [ref=f3e15] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin.php
+        - link "Petition Management" [ref=f3e19] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin_petition_management.php
+        - link "User Management" [ref=f3e22] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f3e25] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f3e28] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f3e31] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin_report.php
+        - link "System Logs" [ref=f3e34] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/admin_logs.php
+        - link "Settings" [ref=f3e37] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/superadmin/settings.php
+        - link "PAOS Documents" [ref=f3e40] [cursor=pointer]:
+          - /url: /SMART-PETITION-BACKUP/paos_documents.php
+    - main [ref=f3e43]:
+      - generic [ref=f3e44]:
+        - generic [ref=f3e45]:
+          - generic [ref=f3e46]:
+            - paragraph [ref=f3e47]: ACADEMIC SETUP
+            - heading "Subject & Prerequisite Management" [level=1] [ref=f3e48]
+            - paragraph [ref=f3e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+          - link "＋ Add Subject" [ref=f3e50] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=subjects
+        - generic [ref=f3e51]:
+          - generic [ref=f3e52]:
+            - text: Academic program
+            - combobox "Academic program" [ref=f3e53]:
+              - option "TPRG — Synthetic Test Program" [selected]
+          - generic [ref=f3e54]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f3e55]: TST
+          - button "Search" [ref=f3e56] [cursor=pointer]
+        - group [ref=f3e57]:
+          - generic "Add exact standalone program identity" [ref=f3e58]
+          - option "Select subject" [selected]
+          - option "TST 100 — Synthetic Prerequisite"
+          - option "TST 101 — Synthetic Target"
+          - option "TST 102 — Synthetic No Prerequisite"
+        - table [ref=f3e60]:
+          - rowgroup [ref=f3e61]:
+            - row [ref=f3e62]:
+              - columnheader "Subject Code" [ref=f3e63]
+              - columnheader "Subject Title / Identity" [ref=f3e64]
+              - columnheader "Units" [ref=f3e65]
+              - columnheader "Prerequisites" [ref=f3e66]
+              - columnheader "Status" [ref=f3e67]
+              - columnheader "Actions" [ref=f3e68]
+          - rowgroup [ref=f3e69]:
+            - row [ref=f3e70]:
+              - cell [ref=f3e71]:
+                - strong [ref=f3e72]: TST 100
+              - cell "Synthetic Prerequisite Existing program subject association" [ref=f3e73]:
+                - text: Synthetic Prerequisite
+                - generic [ref=f3e74]: Existing program subject association
+              - cell "3.0" [ref=f3e75]
+              - cell "Not yet reviewed" [ref=f3e76]
+              - cell "Pending Review Identity — Verified" [ref=f3e77]:
+                - generic [ref=f3e78]: Pending Review
+                - generic [ref=f3e79]: Identity — Verified
+              - cell [ref=f3e80]:
+                - group [ref=f3e81]:
+                  - 'generic "Review exact identity #82" [ref=f3e82] [cursor=pointer]'
+                - button "Edit Prerequisites" [ref=f3e83] [cursor=pointer]
+            - row [ref=f3e84]:
+              - cell [ref=f3e85]:
+                - strong [ref=f3e86]: TST 101
+              - cell "Synthetic Target Existing program subject association" [ref=f3e87]:
+                - text: Synthetic Target
+                - generic [ref=f3e88]: Existing program subject association
+              - cell "3.0" [ref=f3e89]
+              - cell "TST 100 — Synthetic Prerequisite" [ref=f3e90]
+              - cell "Proposed — Pending Confirmation Identity — Verified" [ref=f3e92]:
+                - generic [ref=f3e93]: Proposed — Pending Confirmation
+                - generic [ref=f3e94]: Identity — Verified
+              - cell [ref=f3e95]:
+                - group [ref=f3e96]:
+                  - 'generic "Review exact identity #81" [ref=f3e97] [cursor=pointer]'
+                - button "Edit Prerequisites" [ref=f3e98] [cursor=pointer]
+            - row [ref=f3e99]:
+              - cell [ref=f3e100]:
+                - strong [ref=f3e101]: TST 102
+              - cell "Synthetic No Prerequisite Existing program subject association" [ref=f3e102]:
+                - text: Synthetic No Prerequisite
+                - generic [ref=f3e103]: Existing program subject association
+              - cell "3.0" [ref=f3e104]
+              - cell "None required" [ref=f3e105]
+              - cell "Verified — No Prerequisites Identity — Verified" [ref=f3e106]:
+                - generic [ref=f3e107]: Verified — No Prerequisites
+                - generic [ref=f3e108]: Identity — Verified
+              - cell [ref=f3e109]:
+                - group [ref=f3e110]:
+                  - 'generic "Review exact identity #83" [ref=f3e111] [cursor=pointer]'
+                - button "Edit Prerequisites" [ref=f3e112] [cursor=pointer]

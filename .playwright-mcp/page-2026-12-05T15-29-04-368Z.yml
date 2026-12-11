@@ -1,0 +1,207 @@
+- generic [ref=f11e2]:
+  - banner [ref=f11e4]:
+    - generic [ref=f11e5]:
+      - img "EVSU" [ref=f11e6]
+      - paragraph [ref=f11e7]: Smart Petitioned Subject Management System
+    - generic [ref=f11e8] [cursor=pointer]:
+      - generic "Notifications" [ref=f11e9]: "0"
+      - generic [ref=f11e12]:
+        - paragraph [ref=f11e13]: Synthetic Cashier
+        - generic [aria-hidden] [ref=f11e14]: ⌄
+  - generic [ref=f11e15]:
+    - complementary [ref=f11e16]:
+      - navigation "Cashier navigation" [ref=f11e17]:
+        - link "Dashboard" [ref=f11e18] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=f11e22] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Payment Monitoring" [ref=f11e26] [cursor=pointer]:
+          - /url: /cashier/payment_monitor.php
+    - main [ref=f11e30]:
+      - generic [ref=f11e31]:
+        - heading "Payment Monitoring" [level=3] [ref=f11e32]
+        - paragraph [ref=f11e33]: Read-only group balances and verified payment history for published assessments.
+      - article [ref=f11e34]:
+        - heading "EVSU-TEST-G-eafa90e433 — TEST-PAOS-eafa90e433 PAOS regression subject" [level=4] [ref=f11e35]
+        - paragraph [ref=f11e36]: "Instructor: Synthetic Faculty · Assessment: ₱4,149.11 · Verified: ₱4,149.11 · Outstanding: ₱0.00 · Fully Paid (100.0%)"
+        - region "Group Payment Certification" [ref=f11e37]:
+          - heading "Group Payment Certification" [level=5] [ref=f11e38]
+          - paragraph [ref=f11e39]:
+            - strong [ref=f11e40]: EVSU-GPC-2026-000007
+            - text: · Valid · Certified by Synthetic Cashier at 2026-12-05 15:03:34
+          - paragraph [ref=f11e41]: "Certified total: ₱4,149.11 · Verified collections: ₱4,149.11"
+          - link "View certification" [ref=f11e42] [cursor=pointer]:
+            - /url: /cashier/group_payment_certification.php?certification_id=7
+          - link "Download PDF" [active] [ref=f11e43] [cursor=pointer]:
+            - /url: /cashier/group_payment_certification.php?certification_id=7&download=1
+        - heading "Eligible payment obligations" [level=5] [ref=f11e44]
+        - table [ref=f11e47]:
+          - rowgroup [ref=f11e48]:
+            - row [ref=f11e49]:
+              - columnheader "Student" [ref=f11e50]
+              - columnheader "Student Reference" [ref=f11e51]
+              - columnheader "Assessment" [ref=f11e52]
+              - columnheader "Verified Paid" [ref=f11e53]
+              - columnheader "Outstanding" [ref=f11e54]
+              - columnheader "Status" [ref=f11e55]
+          - rowgroup [ref=f11e56]:
+            - row [ref=f11e57]:
+              - cell "Test Petitioner" [ref=f11e58]
+              - cell "PAOS-eafa90e433-1" [ref=f11e59]
+              - cell "₱518.64" [ref=f11e60]
+              - cell "₱518.64" [ref=f11e61]
+              - cell "₱0.00" [ref=f11e62]
+              - cell "Fully Paid" [ref=f11e63]
+            - row [ref=f11e64]:
+              - cell "Test Petitioner" [ref=f11e65]
+              - cell "PAOS-eafa90e433-2" [ref=f11e66]
+              - cell "₱518.64" [ref=f11e67]
+              - cell "₱518.64" [ref=f11e68]
+              - cell "₱0.00" [ref=f11e69]
+              - cell "Fully Paid" [ref=f11e70]
+            - row [ref=f11e71]:
+              - cell "Test Petitioner" [ref=f11e72]
+              - cell "PAOS-eafa90e433-3" [ref=f11e73]
+              - cell "₱518.64" [ref=f11e74]
+              - cell "₱518.64" [ref=f11e75]
+              - cell "₱0.00" [ref=f11e76]
+              - cell "Fully Paid" [ref=f11e77]
+            - row [ref=f11e78]:
+              - cell "Test Petitioner" [ref=f11e79]
+              - cell "PAOS-eafa90e433-4" [ref=f11e80]
+              - cell "₱518.64" [ref=f11e81]
+              - cell "₱518.64" [ref=f11e82]
+              - cell "₱0.00" [ref=f11e83]
+              - cell "Fully Paid" [ref=f11e84]
+            - row [ref=f11e85]:
+              - cell "Test Petitioner" [ref=f11e86]
+              - cell "PAOS-eafa90e433-5" [ref=f11e87]
+              - cell "₱518.64" [ref=f11e88]
+              - cell "₱518.64" [ref=f11e89]
+              - cell "₱0.00" [ref=f11e90]
+              - cell "Fully Paid" [ref=f11e91]
+            - row [ref=f11e92]:
+              - cell "Test Petitioner" [ref=f11e93]
+              - cell "PAOS-eafa90e433-6" [ref=f11e94]
+              - cell "₱518.64" [ref=f11e95]
+              - cell "₱518.64" [ref=f11e96]
+              - cell "₱0.00" [ref=f11e97]
+              - cell "Fully Paid" [ref=f11e98]
+            - row [ref=f11e99]:
+              - cell "Test Petitioner" [ref=f11e100]
+              - cell "PAOS-eafa90e433-7" [ref=f11e101]
+              - cell "₱518.64" [ref=f11e102]
+              - cell "₱518.64" [ref=f11e103]
+              - cell "₱0.00" [ref=f11e104]
+              - cell "Fully Paid" [ref=f11e105]
+            - row [ref=f11e106]:
+              - cell "Test Petitioner" [ref=f11e107]
+              - cell "PAOS-eafa90e433-8" [ref=f11e108]
+              - cell "₱518.63" [ref=f11e109]
+              - cell "₱518.63" [ref=f11e110]
+              - cell "₱0.00" [ref=f11e111]
+              - cell "Fully Paid" [ref=f11e112]
+        - heading "Payment transaction history" [level=5] [ref=f11e113]
+        - table [ref=f11e116]:
+          - rowgroup [ref=f11e117]:
+            - row [ref=f11e118]:
+              - columnheader "Student" [ref=f11e119]
+              - columnheader "Amount" [ref=f11e120]
+              - columnheader "Method" [ref=f11e121]
+              - columnheader "Payment reference" [ref=f11e122]
+              - columnheader "Status" [ref=f11e123]
+              - columnheader "Initiated" [ref=f11e124]
+              - columnheader "Verified" [ref=f11e125]
+              - columnheader "Confirmation" [ref=f11e126]
+          - rowgroup [ref=f11e127]:
+            - row [ref=f11e128]:
+              - cell "Test Petitioner (PAOS-eafa90e433-8)" [ref=f11e129]
+              - cell "₱518.63" [ref=f11e130]
+              - cell "Manual payment" [ref=f11e131]
+              - cell "TST-eafa90e433-P8" [ref=f11e132]
+              - cell "Paid" [ref=f11e133]
+              - cell "2026-12-05 14:01:44" [ref=f11e134]
+              - cell "2026-12-05 14:01:44" [ref=f11e135]
+              - cell [ref=f11e136]:
+                - link "View / Download" [ref=f11e137] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=231
+            - row [ref=f11e138]:
+              - cell "Test Petitioner (PAOS-eafa90e433-7)" [ref=f11e139]
+              - cell "₱518.64" [ref=f11e140]
+              - cell "Manual payment" [ref=f11e141]
+              - cell "TST-eafa90e433-P7" [ref=f11e142]
+              - cell "Paid" [ref=f11e143]
+              - cell "2026-12-05 14:01:44" [ref=f11e144]
+              - cell "2026-12-05 14:01:44" [ref=f11e145]
+              - cell [ref=f11e146]:
+                - link "View / Download" [ref=f11e147] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=230
+            - row [ref=f11e148]:
+              - cell "Test Petitioner (PAOS-eafa90e433-6)" [ref=f11e149]
+              - cell "₱518.64" [ref=f11e150]
+              - cell "Manual payment" [ref=f11e151]
+              - cell "TST-eafa90e433-P6" [ref=f11e152]
+              - cell "Paid" [ref=f11e153]
+              - cell "2026-12-05 14:01:44" [ref=f11e154]
+              - cell "2026-12-05 14:01:44" [ref=f11e155]
+              - cell [ref=f11e156]:
+                - link "View / Download" [ref=f11e157] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=229
+            - row [ref=f11e158]:
+              - cell "Test Petitioner (PAOS-eafa90e433-5)" [ref=f11e159]
+              - cell "₱518.64" [ref=f11e160]
+              - cell "Manual payment" [ref=f11e161]
+              - cell "TST-eafa90e433-P5" [ref=f11e162]
+              - cell "Paid" [ref=f11e163]
+              - cell "2026-12-05 14:01:44" [ref=f11e164]
+              - cell "2026-12-05 14:01:44" [ref=f11e165]
+              - cell [ref=f11e166]:
+                - link "View / Download" [ref=f11e167] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=228
+            - row [ref=f11e168]:
+              - cell "Test Petitioner (PAOS-eafa90e433-4)" [ref=f11e169]
+              - cell "₱518.64" [ref=f11e170]
+              - cell "Manual payment" [ref=f11e171]
+              - cell "TST-eafa90e433-P4" [ref=f11e172]
+              - cell "Paid" [ref=f11e173]
+              - cell "2026-12-05 14:01:44" [ref=f11e174]
+              - cell "2026-12-05 14:01:44" [ref=f11e175]
+              - cell [ref=f11e176]:
+                - link "View / Download" [ref=f11e177] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=227
+            - row [ref=f11e178]:
+              - cell "Test Petitioner (PAOS-eafa90e433-3)" [ref=f11e179]
+              - cell "₱518.64" [ref=f11e180]
+              - cell "Manual payment" [ref=f11e181]
+              - cell "TST-eafa90e433-P3" [ref=f11e182]
+              - cell "Paid" [ref=f11e183]
+              - cell "2026-12-05 14:01:44" [ref=f11e184]
+              - cell "2026-12-05 14:01:44" [ref=f11e185]
+              - cell [ref=f11e186]:
+                - link "View / Download" [ref=f11e187] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=226
+            - row [ref=f11e188]:
+              - cell "Test Petitioner (PAOS-eafa90e433-2)" [ref=f11e189]
+              - cell "₱518.64" [ref=f11e190]
+              - cell "Manual payment" [ref=f11e191]
+              - cell "TST-eafa90e433-P2" [ref=f11e192]
+              - cell "Paid" [ref=f11e193]
+              - cell "2026-12-05 14:01:44" [ref=f11e194]
+              - cell "2026-12-05 14:01:44" [ref=f11e195]
+              - cell [ref=f11e196]:
+                - link "View / Download" [ref=f11e197] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=225
+            - row [ref=f11e198]:
+              - cell "Test Petitioner (PAOS-eafa90e433-1)" [ref=f11e199]
+              - cell "₱518.64" [ref=f11e200]
+              - cell "Mock test" [ref=f11e201]
+              - cell "mock_txn_e35003099d55d8ac9efa7e04185cb09b" [ref=f11e202]
+              - cell "Paid" [ref=f11e203]
+              - cell "2026-12-05 14:01:44" [ref=f11e204]
+              - cell "2026-12-05 14:01:44" [ref=f11e205]
+              - cell [ref=f11e206]:
+                - link "View / Download" [ref=f11e207] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=224
+        - paragraph [ref=f11e208]:
+          - link "Back to payment groups" [ref=f11e209] [cursor=pointer]:
+            - /url: /cashier/payment_monitor.php

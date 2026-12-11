@@ -1,0 +1,97 @@
+- generic [ref=f4e2]:
+  - banner [ref=f4e4]:
+    - generic [ref=f4e5]:
+      - img "evsulogo" [ref=f4e6]
+      - paragraph [ref=f4e7]: Smart Petitioned Subject Management System
+    - generic [ref=f4e9]:
+      - strong [ref=f4e10]: Test Petitioner
+      - button "Student account menu" [ref=f4e11] [cursor=pointer]
+  - generic [ref=f4e12]:
+    - complementary [ref=f4e13]:
+      - navigation [ref=f4e14]:
+        - button "Dashboard" [ref=f4e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f4e18] [cursor=pointer]
+        - button "My Petition" [ref=f4e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f4e24] [cursor=pointer]
+    - main [ref=f4e27]:
+      - generic [ref=f4e28]:
+        - heading "Payment Assessment" [level=3] [ref=f4e29]
+        - paragraph [ref=f4e30]: Fees computed and confirmed by the Accounting Office.
+      - generic [ref=f4e31]:
+        - generic [ref=f4e32]:
+          - generic [ref=f4e33]:
+            - heading "Assessed Petitions" [level=4] [ref=f4e34]
+            - paragraph [ref=f4e35]: Issued assessments and verified payment balances
+          - generic [ref=f4e36]:
+            - generic [ref=f4e37]: OUTSTANDING
+            - generic [ref=f4e38]: ₱1,383.04
+        - table [ref=f4e40]:
+          - rowgroup [ref=f4e41]:
+            - row [ref=f4e42]:
+              - columnheader "Reference" [ref=f4e43]
+              - columnheader "Subject" [ref=f4e44]
+              - columnheader "Instructor / Term" [ref=f4e45]
+              - columnheader "Students Sharing" [ref=f4e46]
+              - columnheader "Total Compensation" [ref=f4e47]
+              - columnheader "My Share" [ref=f4e48]
+              - columnheader "Status" [ref=f4e49]
+              - columnheader "Documents" [ref=f4e50]
+          - rowgroup [ref=f4e51]:
+            - row [ref=f4e52]:
+              - cell "EVSU-TEST-G-819c671bb4" [ref=f4e53]
+              - cell "TEST-PAOS-819c671bb4 PAOS regression subject" [ref=f4e54]:
+                - generic [ref=f4e55]: TEST-PAOS-819c671bb4
+                - generic [ref=f4e56]: PAOS regression subject
+              - cell "Synthetic Faculty 2022-2023 1st Semester" [ref=f4e57]: Synthetic Faculty2022-2023 1st Semester
+              - cell "—" [ref=f4e58]
+              - cell "₱1,383.04" [ref=f4e59]
+              - cell "₱1,383.04" [ref=f4e60]
+              - cell "UNPAID" [ref=f4e61]
+              - cell [ref=f4e64]:
+                - link "View Slip" [ref=f4e65] [cursor=pointer]:
+                  - /url: download_assessment.php?id=42
+                - button "Check Maya sandbox status" [ref=f4e68] [cursor=pointer]
+      - region "Group Payment Tracker" [ref=f4e69]:
+        - heading "Group Payment Tracker" [level=4] [ref=f4e70]
+        - paragraph [ref=f4e71]: No published group assessment is currently available.
+      - region "Payment Transaction History" [ref=f4e72]:
+        - heading "Payment Transaction History" [level=4] [ref=f4e73]
+        - table [ref=f4e75]:
+          - rowgroup [ref=f4e76]:
+            - row [ref=f4e77]:
+              - columnheader "Transaction reference" [ref=f4e78]
+              - columnheader "Group / Subject" [ref=f4e79]
+              - columnheader "Amount" [ref=f4e80]
+              - columnheader "Method" [ref=f4e81]
+              - columnheader "Status" [ref=f4e82]
+              - columnheader "Initiated" [ref=f4e83]
+              - columnheader "Verified" [ref=f4e84]
+              - columnheader "Confirmation" [ref=f4e85]
+          - rowgroup [ref=f4e86]:
+            - row [ref=f4e87]:
+              - cell "EVSU-PAY-0000000073" [ref=f4e88]
+              - cell "EVSU-TEST-G-819c671bb4 / TEST-PAOS-819c671bb4" [ref=f4e89]
+              - cell "₱1,383.04" [ref=f4e90]
+              - cell "PayMongo test" [ref=f4e91]
+              - cell "Pending" [ref=f4e92]
+              - cell "2026-12-05 10:31:51" [ref=f4e93]
+              - cell "—" [ref=f4e94]
+              - cell "—" [ref=f4e95]
+            - row [ref=f4e96]:
+              - cell "EVSU-PAY-0000000072" [ref=f4e97]
+              - cell "EVSU-TEST-G-819c671bb4 / TEST-PAOS-819c671bb4" [ref=f4e98]
+              - cell "₱1,383.04" [ref=f4e99]
+              - cell "PayMongo test" [ref=f4e100]
+              - cell "Expired" [ref=f4e101]
+              - cell "2026-12-05 10:31:51" [ref=f4e102]
+              - cell "—" [ref=f4e103]
+              - cell "—" [ref=f4e104]
+            - row [ref=f4e105]:
+              - cell "EVSU-PAY-0000000071" [ref=f4e106]
+              - cell "EVSU-TEST-G-819c671bb4 / TEST-PAOS-819c671bb4" [ref=f4e107]
+              - cell "₱1,383.04" [ref=f4e108]
+              - cell "PayMongo test" [ref=f4e109]
+              - cell "Failed" [ref=f4e110]
+              - cell "2026-12-05 10:31:51" [ref=f4e111]
+              - cell "—" [ref=f4e112]
+              - cell "—" [ref=f4e113]

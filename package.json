@@ -1,0 +1,32 @@
+{
+  "name": "smart-petition-backup",
+  "version": "1.0.0",
+  "description": "<img width=\"1433\" height=\"953\" alt=\"image\" src=\"https://github.com/user-attachments/assets/95edf8d6-e211-4af1-92b2-881134ddf4e6\" />",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "browser-sync start --proxy \"http://localhost\" --files \"**/*.php,**/*.css,**/*.js,**/*.html\" --ignore \"node_modules/**\" --listen 127.0.0.1 --port 3000 --no-open --no-ui --no-ghost-mode"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heykeannn/SMART-PETITION.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/heykeannn/SMART-PETITION/issues"
+  },
+  "homepage": "https://github.com/heykeannn/SMART-PETITION#readme",
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  },
+  "overrides": {
+    "ws@^8": "^8.23.0"
+  }
+}

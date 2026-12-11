@@ -1,0 +1,52 @@
+- generic [ref=f18e2]:
+  - banner [ref=f18e4]:
+    - generic [ref=f18e5]:
+      - img "evsulogo" [ref=f18e6]
+      - paragraph [ref=f18e7]: Smart Petitioned Subject Management System
+    - generic [ref=f18e11] [cursor=pointer]:
+      - paragraph [ref=f18e12]: Synthetic Demo Admin
+      - generic [ref=f18e13]: ⌄
+  - generic [ref=f18e14]:
+    - complementary [ref=f18e15]:
+      - navigation "Super Admin navigation" [ref=f18e16]:
+        - link "Dashboard" [ref=f18e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f18e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f18e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Instructor Rates" [ref=f18e26] [cursor=pointer]:
+          - /url: /superadmin/instructor_rates.php
+        - link "Subject & Prerequisite Management" [ref=f18e29] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f18e32] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f18e35] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f18e38] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f18e41] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f18e44] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f18e47]:
+      - generic [ref=f18e49]:
+        - generic [ref=f18e50]:
+          - heading "Dashboard" [level=3] [ref=f18e51]
+          - paragraph [ref=f18e52]: Overview of petition activities and system operations.
+        - generic [ref=f18e53]:
+          - generic [ref=f18e55]:
+            - paragraph [ref=f18e56]: PETITIONS
+            - heading "3" [level=3] [ref=f18e57]: "0"
+          - generic [ref=f18e63]:
+            - paragraph [ref=f18e64]: STUDENTS
+            - heading "5" [level=3] [ref=f18e65]: "1"
+          - generic [ref=f18e72]:
+            - paragraph [ref=f18e73]: FACULTY
+            - heading "1" [level=3] [ref=f18e74]: "0"
+          - generic [ref=f18e79]:
+            - paragraph [ref=f18e80]: PENDING
+            - heading "3" [level=3] [ref=f18e81]: "0"
+          - generic [ref=f18e87]:
+            - paragraph [ref=f18e88]: SUBJECTS
+            - heading "2" [level=3] [ref=f18e89]: "0"

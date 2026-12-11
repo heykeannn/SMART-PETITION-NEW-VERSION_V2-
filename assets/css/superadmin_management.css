@@ -697,6 +697,11 @@ body{
     border-bottom: none;
 }
 
+/* Keep the small department-correction review within its employee-management card. */
+#departmentCorrections .mgt_table { table-layout:fixed; }
+#departmentCorrections .mgt_table td { white-space:normal; overflow-wrap:anywhere; vertical-align:top; }
+#departmentCorrections .mgt_table td form { display:flex; flex-wrap:wrap; gap:8px; }
+
 .mgt_table td form{
     display: inline;
 }
@@ -751,6 +756,155 @@ body{
     align-items: stretch;
     gap: 6px;
     width: 144px;
+}
+
+.student_actions{
+    display: flex;
+    gap: 8px;
+    width: max-content;
+    max-width: 100%;
+}
+
+.student_actions button{
+    display: inline-flex;
+    flex: 0 0 135px;
+    width: 135px;
+    min-width: 135px;
+    height: 36px;
+    padding: 0 8px;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+#studentRecordsCard h2{
+    margin-bottom: 14px;
+}
+
+#studentRecordsTable{
+    min-width: 960px;
+    table-layout: fixed;
+}
+
+#studentRecordsTable th,
+#studentRecordsTable td{
+    padding: 9px 10px;
+    vertical-align: middle;
+}
+
+#studentRecordsTable th:nth-child(1){ width: 13%; }
+#studentRecordsTable th:nth-child(2){ width: 19%; }
+#studentRecordsTable th:nth-child(3){ width: 19%; }
+#studentRecordsTable th:nth-child(4){ width: 8%; text-align: center; }
+#studentRecordsTable th:nth-child(5){ width: 9%; text-align: center; }
+#studentRecordsTable th:nth-child(6){ width: 32%; text-align: center; }
+
+#studentRecordsTable td:nth-child(4),
+#studentRecordsTable td:nth-child(5){
+    text-align: center;
+}
+
+#studentRecordsTable td:last-child{
+    text-align: center;
+    white-space: normal;
+}
+
+#studentRecordsTable .student_actions{
+    margin: 0 auto;
+}
+
+.student_details_content{
+    max-width: 720px;
+}
+
+.student_details_body{
+    max-height: 78vh;
+    overflow-y: auto;
+}
+
+.student_details_loading,
+.student_details_empty{
+    color: #666;
+    font-size: 13px;
+}
+
+.student_details_section + .student_details_section{
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+.student_details_section h3{
+    margin: 0 0 13px;
+    color: rgb(139, 18, 16);
+    font-size: 15px;
+}
+
+.student_details_section h3 span{
+    color: #777;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.student_details_grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+    margin: 0;
+}
+
+.student_details_grid div{
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgb(248, 245, 245);
+}
+
+.student_details_grid dt{
+    color: #666;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.student_details_grid dd{
+    color: #222;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.student_petitions_list{
+    display: grid;
+    gap: 8px;
+}
+
+.student_petition_item{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 12px;
+    padding: 10px 12px;
+    border: 1px solid #eadede;
+    border-left: 3px solid rgb(139, 18, 16);
+    border-radius: 6px;
+}
+
+.student_petition_item strong,
+.student_petition_item span,
+.student_petition_item small{
+    overflow-wrap: anywhere;
+}
+
+.student_petition_item strong{ color: #333; font-size: 13px; }
+.student_petition_item span{ color: #555; font-size: 12px; }
+.student_petition_item small{ grid-column: 1 / -1; color: #777; font-size: 11px; }
+
+@media (max-width: 600px){
+    .student_actions{ width: auto; flex-wrap: wrap; }
+    .student_actions button{ font-size: 11px; padding: 0 5px; }
+    .student_details_content{ width: calc(100% - 24px); }
+    .student_details_body{ padding: 16px; }
+    .student_details_grid{ grid-template-columns: 1fr; gap: 8px; }
+    .student_petition_item{ grid-template-columns: 1fr; }
 }
 
 .mgt_table .account_actions form{
@@ -911,13 +1065,13 @@ body{
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px;
-    background-color: #ffffff;
-    border-bottom: 1px solid #eeeeee;
+    background-color: rgb(139, 18, 16);
+    border-bottom: 1px solid rgb(109, 14, 13);
 }
 
 .reset_modal_header h2{
     margin: 0;
-    color: #222222;
+    color: #ffffff;
     font-size: 1.15rem;
     font-weight: 600;
     display: flex;
@@ -928,7 +1082,7 @@ body{
 .reset_modal_close{
     background: none;
     border: none;
-    color: #888888;
+    color: #ffffff;
     font-size: 24px;
     cursor: pointer;
     line-height: 1;
@@ -937,7 +1091,7 @@ body{
 }
 
 .reset_modal_close:hover{
-    color: #222222;
+    color: #f1dede;
 }
 
 .reset_modal_body{
@@ -1094,6 +1248,13 @@ body{
 }
 
 .reset_password_help{
+    margin: 4px 0 0;
+    color: #666666;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.temporary_password_help{
     margin: 4px 0 0;
     color: #666666;
     font-size: 12px;
@@ -1513,4 +1674,229 @@ body.reset_modal_open{
         text-align: center;
     }
 
+}
+
+/* Directors have campus scope; the shared label display must respect hidden. */
+.js_management_password_form [data-employee-department][hidden] { display: none; }
+
+/* Employee account form and row actions. */
+.employee_user_grid{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 16px;
+    row-gap: 14px;
+}
+
+.employee_user_grid > label,
+.employee_password_group{
+    min-width: 0;
+}
+
+.employee_password_group{
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px 16px;
+}
+
+.employee_password_group .temporary_password_help{
+    grid-column: 1 / -1;
+    margin: -6px 0 0;
+}
+
+.employee_form_actions{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.employee_form_actions .btn_primary,
+.employee_cancel_button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 126px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 6px;
+    font: 600 14px Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.employee_cancel_button{
+    border: 1px solid #9ca3af;
+    background: #fff;
+    color: #374151;
+}
+
+.employee_cancel_button:hover{
+    border-color: #6b7280;
+    background: #f9fafb;
+}
+
+.employee_form_actions .employee_save_button{
+    width: auto;
+    margin: 0;
+}
+
+#employeeAccountsTable td:last-child{
+    white-space: normal;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+#employeeAccountsTable .account_actions{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    max-width: 100%;
+    min-width: 150px;
+    margin: 0 auto;
+    gap: 6px;
+}
+
+.account_actions{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 150px;
+    min-width: 150px;
+    margin: 0 auto;
+}
+
+.mgt_table .account_actions form{
+    display: flex;
+    width: 150px;
+    margin: 0;
+}
+
+.employee_action_button,
+.account_actions .btn_reset_password,
+.account_actions .btn_danger,
+.account_actions .btn_success{
+    display: inline-flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 150px;
+    min-width: 150px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid #9ca3af;
+    border-radius: 5px;
+    background: #fff;
+    color: #374151;
+    font: 600 12px Arial, Helvetica, sans-serif;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+#employeeAccountsTable .account_actions .btn_reset_password,
+#employeeAccountsTable .account_actions .btn_danger,
+#employeeAccountsTable .account_actions .btn_success{
+    width: 150px;
+    min-width: 150px;
+    height: 34px;
+    padding: 0 10px;
+}
+
+.employee_action_button:hover{
+    background: #f3f4f6;
+    border-color: #6b7280;
+}
+
+.account_actions .btn_reset_password{
+    border-color: #8b1210;
+    color: #8b1210;
+}
+
+.account_actions .btn_reset_password:hover{
+    background: #8b1210;
+    color: #fff;
+}
+
+.account_actions .employee_deactivate_button{
+    --action_accent: #b42318;
+    --action_focus: rgba(180, 35, 24, 0.3);
+    border-color: #b42318;
+    color: #b42318;
+}
+
+.account_actions .employee_deactivate_button:hover{
+    background: #b42318;
+    border-color: #b42318;
+    color: #fff;
+}
+
+.account_actions .employee_activate_button{
+    border-color: #287846;
+    color: #287846;
+}
+
+@media (max-width: 900px){
+    .employee_user_grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .employee_password_group{
+        grid-column: 1 / -1;
+    }
+
+    #employeeAccountsTable{
+        min-width: 930px;
+        table-layout: fixed;
+    }
+
+    #employeeAccountsTable th:nth-child(1){ width: 90px; }
+    #employeeAccountsTable th:nth-child(2){ width: 130px; }
+    #employeeAccountsTable th:nth-child(3){ width: 180px; }
+    #employeeAccountsTable th:nth-child(4){ width: 110px; }
+    #employeeAccountsTable th:nth-child(5){ width: 100px; }
+    #employeeAccountsTable th:nth-child(6){ width: 90px; }
+    #employeeAccountsTable th:nth-child(7){ width: 230px; }
+}
+
+@media (max-width: 600px){
+    .employee_user_grid{
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .employee_password_group{
+        grid-template-columns: minmax(0, 1fr);
+        grid-column: 1;
+    }
+
+    .employee_password_group .temporary_password_help{
+        grid-column: 1;
+    }
+
+    .employee_form_actions{
+        gap: 8px;
+    }
+
+    .employee_form_actions .btn_primary,
+    .employee_cancel_button{
+        min-width: 0;
+        flex: 1 1 0;
+        padding: 0 10px;
+        font-size: 13px;
+    }
+
+    .account_actions{
+        width: 150px;
+        min-width: 150px;
+    }
 }

@@ -16,7 +16,7 @@ $subjectCount = (int) query('SELECT COUNT(*) FROM subjects')->fetchColumn();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_dashboard.css')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Super Admin Dashboard - EVSU Petition Portal</title>
@@ -24,6 +24,10 @@ $subjectCount = (int) query('SELECT COUNT(*) FROM subjects')->fetchColumn();
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_layout.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('/assets/css/skeleton_loading.css')) ?>">
     <script src="<?= e(asset_url('/assets/js/skeleton_loading.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_sidebar.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 
@@ -61,22 +65,7 @@ $subjectCount = (int) query('SELECT COUNT(*) FROM subjects')->fetchColumn();
             </header>
         </div>
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>SUPER ADMIN</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button class="dashboard">Dashboard</button>
-                    <button onclick="adminPmanagement()">Petition Management</button>
-                    <button onclick="adminManagement('users')">User Management </button>
-                    <button onclick="adminCurriculum()">Curriculum & Prerequisites</button>
-                    <button onclick="adminWorkflow()">Workflow Monitoring</button>
-                    <button onclick="adminReports()">Reports & Analytics </button>
-                    <button onclick="adminLogs()">System Logs</button>
-                    <button onclick="adminSettings()">Settings</button>
-                    <button onclick="paosDocuments()">PAOS Documents</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/superadmin_sidebar.php'; ?>
             <main class="content">
                 <div class="skeleton_scope" data-skeleton="superadmin">
                     <div class="skeleton_overlay skeleton_superadmin" aria-hidden="true">

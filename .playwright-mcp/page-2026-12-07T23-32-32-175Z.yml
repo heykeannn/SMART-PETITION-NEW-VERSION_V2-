@@ -1,0 +1,68 @@
+- generic [ref=f11e2]:
+  - banner [ref=f11e4]:
+    - generic [ref=f11e5]:
+      - img "evsulogo" [ref=f11e6]
+      - paragraph [ref=f11e7]: Smart Petitioned Subject Management System
+    - generic [ref=f11e8] [cursor=pointer]:
+      - generic [ref=f11e9]:
+        - strong [ref=f11e10]: Other Petitioner
+        - button "Student account menu" [expanded] [active] [ref=f11e11]
+      - generic [ref=f11e72]:
+        - generic [ref=f11e73]:
+          - paragraph [ref=f11e74]: batch_97e1f010@example.test
+          - generic [ref=f11e75]: SYN-BATCH-97e1f010
+        - link "My Profile" [ref=f11e77]:
+          - /url: /student/student_profile.php
+        - group [ref=f11e80]:
+          - generic "Notifications" [ref=f11e81]
+        - link "Settings" [ref=f11e84]:
+          - /url: /student/student_settings.php
+        - button "Logout" [ref=f11e88]
+  - generic [ref=f11e12]:
+    - complementary [ref=f11e13]:
+      - navigation [ref=f11e14]:
+        - button "Dashboard" [ref=f11e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f11e18] [cursor=pointer]
+        - button "My Petition" [ref=f11e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f11e24] [cursor=pointer]
+    - main [ref=f11e27]:
+      - generic [ref=f11e28]:
+        - heading "Payment Assessment" [level=3] [ref=f11e29]
+        - paragraph [ref=f11e30]: Fees computed and confirmed by the Accounting Office.
+      - generic [ref=f11e31]:
+        - generic [ref=f11e32]:
+          - generic [ref=f11e33]:
+            - heading "Assessed Petitions" [level=4] [ref=f11e34]
+            - paragraph [ref=f11e35]: Issued assessments and verified payment balances
+          - generic [ref=f11e36]:
+            - generic [ref=f11e37]: OUTSTANDING
+            - generic [ref=f11e38]: ₱1,383.04
+        - status [ref=f11e39]: MAYA SANDBOX · Test mode only. No real money will be charged.
+        - status [ref=f11e40]: The Maya sandbox checkout was cancelled. No payment was recorded.
+        - table [ref=f11e42]:
+          - rowgroup [ref=f11e43]:
+            - row [ref=f11e44]:
+              - columnheader "Reference" [ref=f11e45]
+              - columnheader "Subject" [ref=f11e46]
+              - columnheader "Instructor / Term" [ref=f11e47]
+              - columnheader "Students Sharing" [ref=f11e48]
+              - columnheader "Total Compensation" [ref=f11e49]
+              - columnheader "My Share" [ref=f11e50]
+              - columnheader "Status" [ref=f11e51]
+              - columnheader "Actions" [ref=f11e52]
+          - rowgroup [ref=f11e53]:
+            - row [ref=f11e54]:
+              - cell "EVSU-G-212A40BBCB28" [ref=f11e55]
+              - cell "CCNA 223 Routing and Switching Essentials" [ref=f11e56]:
+                - generic [ref=f11e57]: CCNA 223
+                - generic [ref=f11e58]: Routing and Switching Essentials
+              - cell "Synthetic Faculty 2023-2024 2nd Semester" [ref=f11e59]: Synthetic Faculty2023-2024 2nd Semester
+              - cell "3" [ref=f11e60]
+              - cell "₱4,149.11" [ref=f11e61]
+              - cell "₱1,383.04" [ref=f11e62]
+              - cell "CHECKOUT CANCELLED" [ref=f11e63]
+              - cell [ref=f11e66]:
+                - generic [ref=f11e67]:
+                  - button "Retry Pay Now" [ref=f11e68]
+                  - link "View Slip" [ref=f11e70] [cursor=pointer]:
+                    - /url: download_assessment.php?id=14

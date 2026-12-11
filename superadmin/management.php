@@ -1,14 +1,62 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/bootstrap.php';
+require_once dirname(__DIR__) . '/app/temporary_employee_password.php';
 require_once dirname(__DIR__) . '/app/academic_setup.php';
 require_once dirname(__DIR__) . '/app/student_records.php';
 $pageRole = 'superadmin'; require dirname(__DIR__) . '/app/page.php';
+$studentDetailsId = filter_var($_GET['student_details'] ?? '', FILTER_VALIDATE_INT);
+if ($studentDetailsId) {
+    $studentDetails = query("SELECT s.student_id,s.student_number,s.first_name,s.middle_name,s.last_name,s.year_level,
+            u.email,u.is_active,u.email_verified_at,p.program_code,p.program_name,
+            (SELECT COUNT(*) FROM petitions pt WHERE pt.student_id=s.student_id) AS petition_count,
+            (SELECT COUNT(*) FROM student_term_enrollments en WHERE en.student_id=s.student_id AND en.status='verified') AS verified_enrollments,
+            (SELECT COUNT(*) FROM student_term_enrollments en WHERE en.student_id=s.student_id AND en.status='pending') AS pending_enrollments
+        FROM students s
+        JOIN users u ON u.user_id=s.user_id AND u.role='student'
+        JOIN programs p ON p.program_id=s.program_id
+        WHERE s.student_id=? AND s.is_deleted=0", [$studentDetailsId])->fetch();
+    if (!$studentDetails) { http_response_code(404); header('Content-Type: application/json; charset=UTF-8'); echo json_encode(['error'=>'Student record not found.']); exit; }
+    $petitions = query("SELECT p.reference_no,p.status,sub.subject_code,sub.subject_name,t.academic_year,t.semester
+        FROM petitions p
+        LEFT JOIN subjects sub ON sub.subject_id=p.subject_id
+        LEFT JOIN semesters t ON t.semester_id=p.semester_id
+        WHERE p.student_id=? ORDER BY p.petition_id DESC", [$studentDetailsId])->fetchAll();
+    $enrollmentStatus = (int)$studentDetails['verified_enrollments'] > 0 ? 'Verified' : ((int)$studentDetails['pending_enrollments'] > 0 ? 'Pending verification' : 'Not verified');
+    header('Content-Type: application/json; charset=UTF-8');
+    header('Cache-Control: private, no-store, max-age=0');
+    echo json_encode(['student'=>[
+        'student_number'=>$studentDetails['student_number'],
+        'full_name'=>trim(implode(' ', array_filter([$studentDetails['first_name'],$studentDetails['middle_name'],$studentDetails['last_name']]))),
+        'email'=>$studentDetails['email'],
+        'program'=>$studentDetails['program_code'] . (!empty($studentDetails['program_name']) ? ' — ' . $studentDetails['program_name'] : ''),
+        'year_level'=>$studentDetails['year_level'],
+        'account_status'=>(int)$studentDetails['is_active'] === 1 ? 'Active' : 'Inactive',
+        'email_verification'=>(string)$studentDetails['email_verified_at'] !== '' ? 'Verified' : 'Not verified',
+        'enrollment_verification'=>$enrollmentStatus,
+        'petition_count'=>(int)$studentDetails['petition_count'],
+        'petitions'=>array_map(static fn(array $petition): array => [
+            'reference_no'=>$petition['reference_no'] ?: '—',
+            'status'=>$petition['status'] ?: '—',
+            'subject'=>trim(($petition['subject_code'] ?? '') . (($petition['subject_code'] ?? '') !== '' && ($petition['subject_name'] ?? '') !== '' ? ' — ' : '') . ($petition['subject_name'] ?? '')) ?: '—',
+            'term'=>trim(($petition['academic_year'] ?? '') . (($petition['academic_year'] ?? '') !== '' && ($petition['semester'] ?? '') !== '' ? ' · ' : '') . ($petition['semester'] ?? '')) ?: '—',
+        ], $petitions),
+    ],], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit;
+}
 $section = in_array($_GET['section'] ?? 'users', ['users','students','subjects','instructors','academic','academic_setup'], true) ? ($_GET['section'] ?? 'users') : 'users';
 $departments = query('SELECT * FROM departments ORDER BY department_code')->fetchAll();
 $programs = query('SELECT p.*, d.department_code FROM programs p JOIN departments d ON d.department_id=p.department_id ORDER BY p.program_code')->fetchAll();
 $subjects = $section === 'subjects' ? query('SELECT s.*, d.department_code FROM subjects s JOIN departments d ON d.department_id=s.department_id ORDER BY s.subject_code')->fetchAll() : [];
 $users = $section === 'users' ? query("SELECT u.user_id,u.email,u.username,u.role,u.is_active,e.employee_number,e.first_name,e.last_name,d.department_code,d.department_name FROM users u JOIN employees e ON e.user_id=u.user_id LEFT JOIN departments d ON d.department_id=e.department_id WHERE u.role <> 'student' ORDER BY e.last_name,e.first_name")->fetchAll() : [];
+// Reuse save_user for authenticated account edits; never load credential hashes into the form.
+$editingUser = null;
+if ($section === 'users' && isset($_GET['edit_user'])) {
+    $editId = filter_var($_GET['edit_user'], FILTER_VALIDATE_INT);
+    $editingUser = $editId ? query("SELECT u.user_id,u.email,u.username,u.role,e.employee_number,e.first_name,e.last_name,e.department_id
+        FROM users u JOIN employees e ON e.user_id=u.user_id WHERE u.user_id=? AND u.role IN ('department_head','superadmin','accounting','cashier','campus_director','vpaa','university_president')", [$editId])->fetch() : null;
+    if (!$editingUser) { http_response_code(404); exit('Employee account not found.'); }
+}
+$editRole = $editingUser['role'] ?? 'department_head';
 $instructors = $section === 'instructors' ? query("SELECT e.employee_id,e.user_id,e.employee_number,e.first_name,e.last_name,u.email,u.username,u.is_active,d.department_code,f.academic_rank,f.hourly_rate,f.external_load_count FROM employees e JOIN users u ON u.user_id=e.user_id JOIN faculty_profiles f ON f.faculty_id=e.employee_id LEFT JOIN departments d ON d.department_id=e.department_id ORDER BY e.last_name,e.first_name")->fetchAll() : [];
 $semesters = $section === 'academic_setup' ? query('SELECT * FROM semesters ORDER BY academic_year DESC,semester_id DESC')->fetchAll() : [];
 $selectedSemesterId = $section === 'academic_setup' ? filter_var($_GET['semester_id'] ?? null, FILTER_VALIDATE_INT) : false;
@@ -18,6 +66,13 @@ $students = $section === 'academic_setup' ? query('SELECT s.student_id,s.student
 $studentRows = $section === 'students' ? query("SELECT s.student_id,s.student_number,s.first_name,s.last_name,s.year_level,s.is_deleted,p.program_code,
   (SELECT COUNT(*) FROM petition_group_members pgm WHERE pgm.student_id=s.student_id) AS petition_count
   FROM students s JOIN programs p ON p.program_id=s.program_id WHERE s.is_deleted=0 ORDER BY s.student_number")->fetchAll() : [];
+$pendingStudentActivations = $section === 'students' ? query("SELECT s.student_id,s.student_number,s.first_name,s.last_name,u.user_id,u.email,u.created_at,p.program_code
+  FROM students s JOIN users u ON u.user_id=s.user_id JOIN programs p ON p.program_id=s.program_id
+  WHERE s.is_deleted=0 AND u.role='student' AND u.is_active=0 AND u.email_verified_at IS NOT NULL
+    AND LOWER(SUBSTRING_INDEX(u.email,'@',-1))<>'evsu.edu.ph'
+    AND EXISTS (SELECT 1 FROM audit_logs a WHERE a.action='student_registration_pending_approval' AND a.entity_id=u.user_id)
+    AND NOT EXISTS (SELECT 1 FROM audit_logs a WHERE a.action='student_registration_approved' AND a.entity_id=u.user_id)
+  ORDER BY u.created_at,s.student_id LIMIT 200") : [];
 $enrollments = $section === 'academic_setup' ? query("SELECT en.student_id,en.semester_id,en.status,en.verified_at,s.student_number,CONCAT(s.first_name,' ',s.last_name) name,p.program_code,t.academic_year,t.semester FROM student_term_enrollments en JOIN students s ON s.student_id=en.student_id JOIN programs p ON p.program_id=s.program_id JOIN semesters t ON t.semester_id=en.semester_id ORDER BY t.academic_year DESC,t.semester_id DESC,s.student_number LIMIT 200")->fetchAll() : [];
 $pendingEnrollments = $section === 'academic_setup' ? pending_enrollment_students() : [];
 $rosterAvailable = $section === 'academic_setup' ? official_roster_table_exists() : false;
@@ -35,7 +90,7 @@ if ($section === 'academic_setup') {
 }
 function action_form(string $action, string $section, array $fields = []): string { $html='<form method="post" action="'.e(url('/superadmin/management_action.php')).'">'.csrf_field().'<input type="hidden" name="action" value="'.e($action).'"/><input type="hidden" name="section" value="'.e($section).'"/>'; foreach($fields as $key=>$value) $html.='<input type="hidden" name="'.e($key).'" value="'.e($value).'"/>'; return $html; }
 function input(string $name, string $label, string $value = '', bool $required = true, string $type = 'text'): string {
-    $field = '<input type="'.e($type).'" name="'.e($name).'" value="'.e($value).'" '.($type === 'number' ? 'step="any" ' : '').($required?'required':'').'>';
+    $field = '<input type="'.e($type).'" name="'.e($name).'" value="'.e($value).'" '.($type === 'number' ? 'step="any" ' : ($type === 'password' ? 'minlength="8" maxlength="72" autocomplete="new-password" ' : '')).($required?'required':'').'>';
     if ($type === 'password') {
         $field = '<span class="employee_password_field">'.$field.'<button type="button" class="employee_password_toggle" aria-label="Show password" aria-pressed="false"><img src="'.e(url('/assets/icons/showpass.png')).'" alt="" aria-hidden="true"></button></span>';
     }
@@ -48,13 +103,18 @@ function input(string $name, string $label, string $value = '', bool $required =
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="app-base" content="<?= e(base_path()) ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <meta name="temporary-password-blocklist" content="<?= e(json_encode(temporary_employee_password_blocklist(), JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_HEX_TAG)) ?>">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_management.css')) ?>?v=<?= filemtime(dirname(__DIR__) . '/assets/css/superadmin_management.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <link rel="stylesheet" href="<?= e(url('/assets/css/auth.css')) ?>">
     <title>Super Admin Management - EVSU Petition Portal</title>
     <link rel="stylesheet" href="<?= e(url('/assets/css/admin_password.css')) ?>?v=<?= filemtime(dirname(__DIR__) . '/assets/css/admin_password.css') ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_sidebar.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
     <div class="main">
@@ -96,20 +156,7 @@ function input(string $name, string $label, string $value = '', bool $required =
         </div>
 
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>SUPER ADMIN</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button type="button" onclick="adminDashboard()">Dashboard</button>
-                    <button type="button" onclick="adminPmanagement()">Petition Management</button>
-                    <button type="button" class="<?= $section === 'users' ? 'active_page' : '' ?>" onclick="<?= $section !== 'users' ? "adminManagement('users')" : '' ?>">User Management</button>
-                    <button type="button" onclick="adminWorkflow()">Workflow Monitoring</button>
-                    <button type="button" onclick="adminReports()">Reports &amp; Analytics</button>
-                    <button type="button" onclick="adminLogs()">System Logs</button>
-                    <button type="button" onclick="adminSettings()">Settings</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/superadmin_sidebar.php'; ?>
 
             <main class="content">
                 <div class="admin_welcome">
@@ -132,37 +179,44 @@ function input(string $name, string $label, string $value = '', bool $required =
                 <?php if($section === 'users'): ?>
                 <!-- ===================== USERS SECTION ===================== -->
                 <div class="mgt_card">
-                    <h2><i class="fa-solid fa-user-plus"></i>Add Employee Account</h2>
-                    <form method="post" action="<?= e(url('/superadmin/management_action.php')) ?>">
+                    <h2><i class="fa-solid fa-user-plus"></i><?= $editingUser ? 'Edit Employee Account' : 'Add Employee Account' ?></h2>
+                    <form method="post" action="<?= e(url('/superadmin/management_action.php')) ?>" class="js_management_password_form employee_user_form">
                         <?= csrf_field() ?>
                         <input type="hidden" name="action" value="save_user">
                         <input type="hidden" name="section" value="users">
-                        <div class="formgrid">
-                            <?= input('employee_number', 'Employee No.') ?>
-                            <?= input('first_name', 'First Name') ?>
-                            <?= input('last_name', 'Last Name') ?>
-                            <?= input('email', 'Email', '', true, 'email') ?>
-                            <?= input('username', 'Username') ?>
-                            <?= input('password', 'Initial Password', '', true, 'password') ?>
+                        <?php if ($editingUser): ?><input type="hidden" name="user_id" value="<?= e($editingUser['user_id']) ?>"><?php endif; ?>
+                        <div class="formgrid employee_user_grid">
+                            <?= input('employee_number', 'Employee No.', $editingUser['employee_number'] ?? '') ?>
+                            <?= input('first_name', 'First Name', $editingUser['first_name'] ?? '') ?>
+                            <?= input('last_name', 'Last Name', $editingUser['last_name'] ?? '') ?>
+                            <?= input('email', 'Email', $editingUser['email'] ?? '', true, 'email') ?>
+                            <?= input('username', 'Username', $editingUser['username'] ?? '') ?>
                             <label>Role
-                                <select name="role" required>
-                    <?php foreach(['department_head','superadmin','accounting','campus_director','vpaa','university_president'] as $r): ?>
-                                    <option value="<?= $r ?>"><?= e(ucwords(str_replace('_', ' ', $r))) ?></option>
+                                <select name="role" required <?= $editingUser ? 'disabled' : '' ?>>
+                    <?php foreach(['department_head','superadmin','accounting','cashier','campus_director','vpaa','university_president'] as $r): ?>
+                                    <option value="<?= $r ?>" <?= $editRole === $r ? 'selected' : '' ?>><?= e(ucwords(str_replace('_', ' ', $r))) ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </label>
-                            <label>Department
-                                <select name="department_id">
+                            <?php if ($editingUser): ?><input type="hidden" name="role" value="<?= e($editRole) ?>"><?php endif; ?>
+                            <label data-employee-department <?= $editRole === 'campus_director' ? 'hidden' : '' ?>>Department
+                                <select name="department_id" <?= $editRole === 'campus_director' ? 'disabled' : ($editRole === 'department_head' ? 'required' : '') ?>>
                                     <option value="">None</option>
                                     <?php foreach($departments as $d): ?>
-                                    <option value="<?= $d['department_id'] ?>"><?= e($d['department_code'] . ' — ' . $d['department_name']) ?></option>
+                                    <option value="<?= $d['department_id'] ?>" <?= $editRole !== 'campus_director' && (int)($editingUser['department_id'] ?? 0) === (int)$d['department_id'] ? 'selected' : '' ?>><?= e($d['department_code'] . ' — ' . $d['department_name']) ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </label>
+                            <div class="employee_password_group">
+                                <?= input('password', $editingUser ? 'New Temporary Password (optional)' : 'New Temporary Password', '', !$editingUser, 'password') ?>
+                                <?= input('confirm_password', 'Confirm Password', '', !$editingUser, 'password') ?>
+                                <p class="temporary_password_help">Temporary password must contain at least 8 characters. The employee will be required to change it upon login.</p>
+                            </div>
                         </div>
-                        <button type="submit" class="btn_primary">
-                            <i class="fa-solid fa-floppy-disk"></i> Save User
-                        </button>
+                        <div class="employee_form_actions">
+                            <?php if ($editingUser): ?><a class="employee_cancel_button" href="<?= e(url('/superadmin/management.php?section=users')) ?>"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel Edit</a><?php endif; ?>
+                            <button type="submit" class="btn_primary employee_save_button"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save User</button>
+                        </div>
                     </form>
                 </div>
 
@@ -210,6 +264,9 @@ function input(string $name, string $label, string $value = '', bool $required =
                                     </td>
                                     <td>
                                         <div class="account_actions">
+                                        <?php if ($row['role'] !== 'faculty'): ?>
+                                        <a class="employee_action_button employee_edit_button" href="<?= e(url('/superadmin/management.php?section=users&edit_user='.$row['user_id'])) ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i> Edit</a>
+                                        <?php endif; ?>
                                         <?php if($row['role'] !== 'superadmin'): ?>
                                         <button type="button" class="btn_reset_password js_reset_password"
                                             data-user-id="<?= e($row['user_id']) ?>"
@@ -219,7 +276,7 @@ function input(string $name, string $label, string $value = '', bool $required =
                                         </button>
                                         <?php endif; ?>
                                         <?= action_form('toggle_user', 'users', ['user_id' => $row['user_id']]) ?>
-                                        <button type="submit" class="<?= $row['is_active'] ? 'btn_danger' : 'btn_success' ?>">
+                                        <button type="submit" class="<?= $row['is_active'] ? 'btn_danger employee_deactivate_button' : 'btn_success employee_activate_button' ?>">
                                             <i class="fa-solid <?= $row['is_active'] ? 'fa-ban' : 'fa-check' ?>"></i>
                                             <?= $row['is_active'] ? 'Deactivate' : 'Activate' ?>
                                         </button>
@@ -270,17 +327,17 @@ function input(string $name, string $label, string $value = '', bool $required =
                             </div>
                             <label class="reset_password_label" for="resetTemporaryPassword">New Temporary Password
                                 <span class="employee_password_field">
-                                    <input type="password" name="password" id="resetTemporaryPassword" autocomplete="new-password" minlength="12" maxlength="72" required>
+                                    <input type="password" name="password" id="resetTemporaryPassword" autocomplete="new-password" minlength="8" maxlength="72" required>
                                     <button type="button" class="employee_password_toggle" aria-label="Show password" aria-pressed="false"><img src="<?= e(url('/assets/icons/showpass.png')) ?>" alt="" aria-hidden="true"></button>
                                 </span>
                             </label>
                             <label class="reset_password_label" for="resetConfirmPassword">Confirm Temporary Password
                                 <span class="employee_password_field">
-                                    <input type="password" name="confirm_password" id="resetConfirmPassword" autocomplete="new-password" minlength="12" maxlength="72" required>
+                                    <input type="password" name="confirm_password" id="resetConfirmPassword" autocomplete="new-password" minlength="8" maxlength="72" required>
                                     <button type="button" class="employee_password_toggle" aria-label="Show password" aria-pressed="false"><img src="<?= e(url('/assets/icons/showpass.png')) ?>" alt="" aria-hidden="true"></button>
                                 </span>
                             </label>
-                            <p class="reset_password_help"><strong>Password requirement:</strong> 12&ndash;72 characters, including uppercase, lowercase, a number, and a special character.</p>
+                            <p class="reset_password_help">Temporary password must contain at least 8 characters. The employee will be required to change it upon login.</p>
                             <p class="reset_password_error" id="resetPasswordError" role="alert" hidden></p>
                             <div class="reset_modal_footer">
                                 <button type="button" class="btn_reset_cancel js_close_reset">Cancel</button>
@@ -292,9 +349,27 @@ function input(string $name, string $label, string $value = '', bool $required =
 
                 <?php elseif($section === 'students'): ?>
                 <div class="mgt_card">
+                    <h2><i class="fa-solid fa-user-clock"></i>Personal Email Account Approvals</h2>
+                    <p>These students verified ownership of a personal email address. Approving an account enables login; enrollment and academic eligibility still require their existing reviews.</p>
+                    <div class="table_wrapper"><table class="mgt_table">
+                        <thead><tr><th>Student No.</th><th>Name</th><th>Email</th><th>Program</th><th>Registered</th><th>Action</th></tr></thead>
+                        <tbody>
+                        <?php foreach ($pendingStudentActivations as $pending): ?>
+                        <tr>
+                            <td><?= e($pending['student_number']) ?></td><td><?= e($pending['first_name'].' '.$pending['last_name']) ?></td>
+                            <td><?= e($pending['email']) ?></td><td><?= e($pending['program_code']) ?></td>
+                            <td><?= e(app_display_datetime((string)$pending['created_at'])) ?></td>
+                            <td><?= action_form('approve_personal_student','students',['student_id'=>$pending['student_id']]) ?><button type="submit" class="btn_success">Approve Account</button></form></td>
+                        </tr>
+                        <?php endforeach; ?>
+                        <?php if (!$pendingStudentActivations): ?><tr><td colspan="6">No personal-email accounts are awaiting approval.</td></tr><?php endif; ?>
+                        </tbody>
+                    </table></div>
+                </div>
+                <div class="mgt_card" id="studentRecordsCard">
                     <h2><i class="fa-solid fa-user-graduate"></i>Student Records</h2>
                     <div class="table_wrapper">
-                    <table class="mgt_table">
+                    <table class="mgt_table" id="studentRecordsTable">
                         <thead><tr><th>Student No.</th><th>Name</th><th>Program</th><th>Year</th><th>Petitions</th><th>Action</th></tr></thead>
                         <tbody>
                         <?php foreach($studentRows as $row): $impact = student_deletion_impact((int)$row['student_id']) ?? []; ?>
@@ -305,6 +380,10 @@ function input(string $name, string $label, string $value = '', bool $required =
                             <td><?= (int)$row['year_level'] ?></td>
                             <td><?= (int)$row['petition_count'] ?></td>
                             <td>
+                                <div class="student_actions">
+                                <button type="button" class="btn_primary js_view_student" data-student-id="<?= (int)$row['student_id'] ?>">
+                                    <i class="fa-solid fa-eye" aria-hidden="true"></i> View Details
+                                </button>
                                 <button type="button" class="btn_danger js_delete_student"
                                     data-student-id="<?= (int)$row['student_id'] ?>"
                                     data-student-name="<?= e($row['first_name'] . ' ' . $row['last_name']) ?>"
@@ -323,6 +402,7 @@ function input(string $name, string $label, string $value = '', bool $required =
                                     data-notifications="<?= (int)($impact['notifications'] ?? 0) ?>">
                                     <i class="fa-solid fa-trash"></i> Delete
                                 </button>
+                                </div>
                             </td>
                         </tr>
                         <?php endforeach; ?>
@@ -331,6 +411,46 @@ function input(string $name, string $label, string $value = '', bool $required =
                         <?php endif; ?>
                         </tbody>
                     </table>
+                    </div>
+                </div>
+
+                <div class="student_details_modal reset_modal" id="studentDetailsModal" role="dialog" aria-modal="true" aria-labelledby="studentDetailsTitle" hidden>
+                    <div class="reset_modal_content student_details_content">
+                        <div class="reset_modal_header">
+                            <h2 id="studentDetailsTitle"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Student Details</h2>
+                            <button type="button" class="reset_modal_close js_close_student_details" aria-label="Close student details">&times;</button>
+                        </div>
+                        <div class="reset_modal_body student_details_body">
+                            <p class="student_details_loading" id="studentDetailsLoading">Loading student details…</p>
+                            <p class="reset_password_error" id="studentDetailsError" role="alert" hidden></p>
+                            <div id="studentDetailsContent" hidden>
+                                <section class="student_details_section" aria-labelledby="studentPersonalTitle">
+                                    <h3 id="studentPersonalTitle">Personal Information</h3>
+                                    <dl class="student_details_grid">
+                                        <div><dt>Student Number</dt><dd id="sd_number"></dd></div>
+                                        <div><dt>Full Name</dt><dd id="sd_name"></dd></div>
+                                        <div><dt>Email Address</dt><dd id="sd_email"></dd></div>
+                                        <div><dt>Account Status</dt><dd id="sd_account"></dd></div>
+                                        <div><dt>Email Verification</dt><dd id="sd_email_verification"></dd></div>
+                                    </dl>
+                                </section>
+                                <section class="student_details_section" aria-labelledby="studentAcademicTitle">
+                                    <h3 id="studentAcademicTitle">Academic Information</h3>
+                                    <dl class="student_details_grid">
+                                        <div><dt>Program</dt><dd id="sd_program"></dd></div>
+                                        <div><dt>Year Level</dt><dd id="sd_year"></dd></div>
+                                        <div><dt>Enrollment Verification</dt><dd id="sd_enrollment"></dd></div>
+                                    </dl>
+                                </section>
+                                <section class="student_details_section" aria-labelledby="studentPetitionsTitle">
+                                    <h3 id="studentPetitionsTitle">Petition Records <span id="sd_petition_count"></span></h3>
+                                    <div class="student_petitions_list" id="sd_petitions"></div>
+                                </section>
+                            </div>
+                            <div class="reset_modal_footer">
+                                <button type="button" class="btn_reset_cancel js_close_student_details">Close</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -415,6 +535,78 @@ function input(string $name, string $label, string $value = '', bool $required =
                     const errorMessage = document.getElementById('ds_error');
                     let opener = null;
                     let isSubmitting = false;
+
+                    const detailsModal = document.getElementById('studentDetailsModal');
+                    const detailsLoading = document.getElementById('studentDetailsLoading');
+                    const detailsError = document.getElementById('studentDetailsError');
+                    const detailsContent = document.getElementById('studentDetailsContent');
+                    let detailsOpener = null;
+
+                    function setDetails(id, value) { document.getElementById(id).textContent = value || '—'; }
+                    function openDetails() {
+                        detailsModal.hidden = false;
+                        detailsModal.classList.add('show');
+                        document.body.classList.add('reset_modal_open');
+                    }
+                    function closeDetails() {
+                        detailsModal.classList.remove('show');
+                        detailsModal.hidden = true;
+                        if (!document.querySelector('.reset_modal.show')) document.body.classList.remove('reset_modal_open');
+                        if (detailsOpener) detailsOpener.focus();
+                    }
+                    function renderDetails(payload) {
+                        const student = payload.student || {};
+                        setDetails('sd_number', student.student_number);
+                        setDetails('sd_name', student.full_name);
+                        setDetails('sd_email', student.email);
+                        setDetails('sd_account', student.account_status);
+                        setDetails('sd_email_verification', student.email_verification);
+                        setDetails('sd_program', student.program);
+                        setDetails('sd_year', student.year_level ? 'Year ' + student.year_level : '—');
+                        setDetails('sd_enrollment', student.enrollment_verification);
+                        document.getElementById('sd_petition_count').textContent = '(' + (student.petition_count || 0) + ')';
+                        const list = document.getElementById('sd_petitions');
+                        list.replaceChildren();
+                        (student.petitions || []).forEach(function (petition) {
+                            const item = document.createElement('article');
+                            item.className = 'student_petition_item';
+                            const heading = document.createElement('strong');
+                            heading.textContent = petition.reference_no + ' · ' + petition.status;
+                            const subject = document.createElement('span');
+                            subject.textContent = petition.subject;
+                            const term = document.createElement('small');
+                            term.textContent = petition.term;
+                            item.append(heading, subject, term);
+                            list.appendChild(item);
+                        });
+                        if (!list.children.length) list.innerHTML = '<p class="student_details_empty">No petition records found.</p>';
+                    }
+                    document.querySelectorAll('.js_view_student').forEach(function (button) {
+                        button.addEventListener('click', async function () {
+                            detailsOpener = button;
+                            detailsLoading.hidden = false;
+                            detailsError.hidden = true;
+                            detailsContent.hidden = true;
+                            openDetails();
+                            try {
+                                const response = await fetch('<?= e(url('/superadmin/management.php')) ?>?student_details=' + encodeURIComponent(button.dataset.studentId), {headers: {'Accept': 'application/json'}, credentials: 'same-origin'});
+                                const payload = await response.json();
+                                if (!response.ok) throw new Error(payload.error || 'Student details could not be loaded.');
+                                renderDetails(payload);
+                                detailsLoading.hidden = true;
+                                detailsContent.hidden = false;
+                            } catch (error) {
+                                detailsLoading.hidden = true;
+                                detailsError.textContent = error.message || 'Student details could not be loaded.';
+                                detailsError.hidden = false;
+                            }
+                        });
+                    });
+                    document.querySelectorAll('.js_close_student_details').forEach(function (button) { button.addEventListener('click', closeDetails); });
+                    detailsModal.addEventListener('click', function (event) { if (event.target === detailsModal) closeDetails(); });
+                    document.addEventListener('keydown', function (event) {
+                        if (event.key === 'Escape' && detailsModal.classList.contains('show')) closeDetails();
+                    });
 
                     function openModal(modal) {
                         modal.hidden = false;
@@ -621,7 +813,7 @@ function input(string $name, string $label, string $value = '', bool $required =
                 <!-- ===================== INSTRUCTORS SECTION ===================== -->
                 <div class="mgt_card">
                     <h2><i class="fa-solid fa-chalkboard-user"></i>Add Instructor</h2>
-                    <form method="post" action="<?= e(url('/superadmin/management_action.php')) ?>">
+                    <form method="post" action="<?= e(url('/superadmin/management_action.php')) ?>" class="js_management_password_form">
                         <?= csrf_field() ?>
                         <input type="hidden" name="action" value="save_instructor">
                         <input type="hidden" name="section" value="instructors">
@@ -632,6 +824,8 @@ function input(string $name, string $label, string $value = '', bool $required =
                             <?= input('email', 'Email', '', true, 'email') ?>
                             <?= input('username', 'Username') ?>
                             <?= input('password', 'Initial Password', '', true, 'password') ?>
+                            <?= input('confirm_password', 'Confirm Initial Password', '', true, 'password') ?>
+                            <p class="temporary_password_help">Temporary password must contain at least 8 characters. The employee will be required to change it upon login.</p>
                             <?= input('academic_rank', 'Academic Rank') ?>
                             <?= input('external_load_count', 'External Load Count', '0', true, 'number') ?>
                             <label>Department
@@ -709,8 +903,8 @@ function input(string $name, string $label, string $value = '', bool $required =
                                     <?php foreach(['1st Semester','2nd Semester','Summer'] as $termName): ?><option value="<?= e($termName) ?>"><?= e($termName) ?></option><?php endforeach; ?>
                                 </select>
                             </label>
-                            <?= input('petition_open_at', 'Petition Opens (UTC)', '', true, 'datetime-local') ?>
-                            <?= input('petition_close_at', 'Petition Closes (UTC)', '', true, 'datetime-local') ?>
+                            <?= input('petition_open_at', 'Petition Opens (PHT)', '', true, 'datetime-local') ?>
+                            <?= input('petition_close_at', 'Petition Closes (PHT)', '', true, 'datetime-local') ?>
                             <label class="checkbox_field"><input type="checkbox" name="is_active" value="1"> Active</label>
                         </div>
                         <button type="submit" class="btn_primary"><i class="fa-solid fa-plus"></i> Save Semester</button>
@@ -720,7 +914,7 @@ function input(string $name, string $label, string $value = '', bool $required =
                 <div class="mgt_card">
                     <h2><i class="fa-solid fa-calendar-check"></i>Semesters</h2>
                     <div class="table_wrapper"><table class="mgt_table">
-                        <thead><tr><th>Academic Year</th><th>Semester</th><th>Petition Window (UTC)</th><th>Status</th><th>Actions</th></tr></thead>
+                        <thead><tr><th>Academic Year</th><th>Semester</th><th>Petition Window (PHT)</th><th>Status</th><th>Actions</th></tr></thead>
                         <tbody>
                         <?php foreach($semesters as $term): ?>
                         <tr>
@@ -730,8 +924,8 @@ function input(string $name, string $label, string $value = '', bool $required =
                                     <div class="formgrid">
                                         <label>Academic Year<input name="academic_year" maxlength="20" value="<?= e($term['academic_year']) ?>" required></label>
                                         <label>Semester<select name="semester" required><?php foreach(['1st Semester','2nd Semester','Summer'] as $termName): ?><option value="<?= e($termName) ?>" <?= $term['semester']===$termName?'selected':'' ?>><?= e($termName) ?></option><?php endforeach; ?></select></label>
-                                        <label>Opens<input type="datetime-local" name="petition_open_at" value="<?= e(str_replace(' ','T',substr($term['petition_open_at'],0,16))) ?>" required></label>
-                                        <label>Closes<input type="datetime-local" name="petition_close_at" value="<?= e(str_replace(' ','T',substr($term['petition_close_at'],0,16))) ?>" required></label>
+                                        <label>Opens<input type="datetime-local" name="petition_open_at" value="<?= e(app_datetime_local_input((string)$term['petition_open_at'])) ?>" required></label>
+                                        <label>Closes<input type="datetime-local" name="petition_close_at" value="<?= e(app_datetime_local_input((string)$term['petition_close_at'])) ?>" required></label>
                                         <label class="checkbox_field"><input type="checkbox" name="is_active" value="1" <?= $term['is_active']?'checked':'' ?>> Active</label>
                                     </div>
                                     <button type="submit" class="btn_primary"><i class="fa-solid fa-floppy-disk"></i> Update</button>
@@ -784,7 +978,7 @@ function input(string $name, string $label, string $value = '', bool $required =
                                 <td><?= e($pending['email']) ?></td>
                                 <td><?= e($pending['program_code'] . ' — ' . $pending['program_name']) ?></td>
                                 <td>Year <?= (int)$pending['year_level'] ?></td>
-                                <td><?= e(gmdate('M j, Y g:i A', strtotime((string)$pending['created_at']))) ?> UTC</td>
+                                <td><?= e(app_display_datetime((string)$pending['created_at'])) ?></td>
                                 <td><span class="status_badge pending">Pending</span></td>
                                 <td>
                                     <form method="post" action="<?= e(url('/superadmin/management_action.php')) ?>" class="enrollment_verify_form">
@@ -861,7 +1055,7 @@ function input(string $name, string $label, string $value = '', bool $required =
                 <div class="mgt_card">
                     <h2><i class="fa-solid fa-list-check"></i>Recent Enrollments</h2>
                     <div class="table_wrapper"><table class="mgt_table"><thead><tr><th>Student</th><th>Name</th><th>Program</th><th>Semester</th><th>Status</th><th>Verified</th></tr></thead><tbody>
-                    <?php foreach($enrollments as $entry): ?><tr><td><?= e($entry['student_number']) ?></td><td><?= e($entry['name']) ?></td><td><?= e($entry['program_code']) ?></td><td><?= e($entry['academic_year'].' — '.$entry['semester']) ?></td><td><?= e($entry['status']) ?></td><td><?= e($entry['verified_at']) ?></td></tr><?php endforeach; ?>
+                    <?php foreach($enrollments as $entry): ?><tr><td><?= e($entry['student_number']) ?></td><td><?= e($entry['name']) ?></td><td><?= e($entry['program_code']) ?></td><td><?= e($entry['academic_year'].' — '.$entry['semester']) ?></td><td><?= e($entry['status']) ?></td><td><?= e(app_display_datetime((string)$entry['verified_at'])) ?></td></tr><?php endforeach; ?>
                     <?php if(!$enrollments): ?><tr><td colspan="6">No verified term enrollments found.</td></tr><?php endif; ?>
                     </tbody></table></div>
                 </div>
@@ -1005,6 +1199,8 @@ function input(string $name, string $label, string $value = '', bool $required =
     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/admin_password.js')) ?>?v=<?= filemtime(dirname(__DIR__) . '/assets/js/admin_password.js') ?>"></script>
     <script src="<?= e(url('/assets/js/admin_reset_password.js')) ?>?v=<?= filemtime(dirname(__DIR__) . '/assets/js/admin_reset_password.js') ?>"></script>
+    <script src="<?= e(asset_url('/assets/js/admin_employee_scope.js')) ?>"></script>
+    <script src="<?= e(url('/assets/js/admin_temporary_password.js')) ?>?v=<?= filemtime(dirname(__DIR__) . '/assets/js/admin_temporary_password.js') ?>"></script>
     <script src="<?= e(url('/assets/js/admin_dropdown.js')) ?>"></script>
     <script>
         // management.php does not use petitionManagementButton/Menu dropdowns,

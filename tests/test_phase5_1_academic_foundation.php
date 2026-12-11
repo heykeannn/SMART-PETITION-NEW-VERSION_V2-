@@ -1,0 +1,87 @@
+<?php
+declare(strict_types=1);
+require_once dirname(__DIR__) . '/app/bootstrap.php';
+require_once dirname(__DIR__) . '/app/curriculum_management.php';
+require_once dirname(__DIR__) . '/app/student_settings.php';
+set_exception_handler(static function(Throwable $error):void { fwrite(STDERR,get_class($error).': '.$error->getMessage().PHP_EOL); exit(1); });
+if (env('PHASE5_1_ISOLATED_TEST','0')!=='1' || (int)env('DB_PORT','3306')===3306) throw new RuntimeException('Refusing non-isolated academic foundation test.');
+function f51(bool $ok,string $label):void { if(!$ok) throw new RuntimeException('FAIL: '.$label); echo 'PASS: '.$label.PHP_EOL; }
+$pdo=db();
+$student=query('SELECT s.*,u.user_id,u.auth_version FROM students s JOIN users u ON u.user_id=s.user_id ORDER BY s.student_id LIMIT 1')->fetch();
+$actor=query("SELECT u.user_id,u.auth_version FROM users u JOIN employees e ON e.user_id=u.user_id WHERE u.role='superadmin' AND u.is_active=1 ORDER BY u.user_id LIMIT 1")->fetch();
+$subjectId=(int)query('SELECT subject_id FROM subjects WHERE is_active=1 ORDER BY subject_id LIMIT 1')->fetchColumn();
+if(!$student||!$actor||!$subjectId) throw new RuntimeException('Disposable DB requires a student, employee, and subject.');
+$studentId=(int)$student['student_id']; $programId=(int)$student['program_id'];
+$protected=['students','petitions','petition_groups','subjects','curriculums','subject_prerequisites','audit_logs']; $before=[];
+foreach($protected as $table)$before[$table]=(int)query("SELECT COUNT(*) FROM $table")->fetchColumn();
+$pdo->beginTransaction();
+try {
+    f51(academic_foundation_schema_ready(),'Migration 024 schema and version marker are present');
+    $_SESSION=['user_id'=>(int)$student['user_id'],'auth_version'=>(int)$student['auth_version'],'last_seen'=>time()];
+    update_student_settings(['first_name'=>$student['first_name'],'middle_name'=>'','last_name'=>$student['last_name'],'year_level'=>'4','target_year_level'=>'4','target_semester'=>'Summer']);
+    $savedTarget=query('SELECT target_petition_year_level,target_petition_semester FROM student_academic_profiles WHERE student_id=?',[$studentId])->fetch();
+    f51((int)$savedTarget['target_petition_year_level']===4 && $savedTarget['target_petition_semester']==='Summer','Student settings accept Fourth Year and Summer curriculum targets');
+    $year='2190-2191'; $name='Phase 5.1 isolated '.bin2hex(random_bytes(3));
+    query('INSERT INTO curriculums(program_id,curriculum_name,curriculum_version,effective_academic_year,is_active) VALUES(?,?,?,?,1)',[$programId,$name,'test-v1',$year]);
+    $curriculumId=(int)$pdo->lastInsertId();
+    f51(str_contains(implode(' ',curriculum_activation_issues($curriculumId)),'cohort'),'Activation is blocked until curriculum applicability is verified');
+    query('INSERT INTO curriculums(program_id,curriculum_name,curriculum_version,effective_academic_year,is_active) VALUES(?,?,?,?,1)',[$programId,$name.' v2','test-v2','2191-2192']);
+    $otherId=(int)$pdo->lastInsertId();
+    query("INSERT INTO curriculum_applicable_cohorts(curriculum_id,program_id,admission_academic_year,review_status,source_reference) VALUES(?,?,?,'VERIFIED','fixture')",[$curriculumId,$programId,$year]);
+    query("INSERT INTO curriculum_applicable_cohorts(curriculum_id,program_id,admission_academic_year,review_status,source_reference) VALUES(?,?,?,'VERIFIED','fixture')",[$otherId,$programId,$year]);
+    query("INSERT INTO curriculum_subjects(curriculum_id,subject_id,curriculum_year_level,curriculum_semester,subject_classification,prerequisite_verification_status) VALUES(?,?,1,'Summer','required','VERIFIED_NO_PREREQUISITES')",[$curriculumId,$subjectId]);
+    $csId=(int)$pdo->lastInsertId();
+    query("INSERT INTO curriculum_subject_requirements(curriculum_id,curriculum_subject_id,requirement_kind,requirement_text,review_status) VALUES(?,?,'special','Fourth Year Standing','VERIFIED')",[$curriculumId,$csId]);
+    f51(str_contains(implode(' ',curriculum_activation_issues($curriculumId)),'Fourth Year Standing'),'Unsupported standing policy remains an activation blocker');
+    query("INSERT INTO student_academic_profiles(student_id,curriculum_id,target_petition_year_level,target_petition_semester) VALUES(?,?,1,'Summer') ON DUPLICATE KEY UPDATE curriculum_id=VALUES(curriculum_id),target_petition_year_level=VALUES(target_petition_year_level),target_petition_semester=VALUES(target_petition_semester),curriculum_assignment_status='UNVERIFIED',admission_academic_year=NULL",[$studentId,$curriculumId]);
+    $unverified=query('SELECT curriculum_assignment_status,standing_verification_status FROM student_academic_profiles WHERE student_id=?',[$studentId])->fetch();
+    f51($unverified['curriculum_assignment_status']==='UNVERIFIED' && $unverified['standing_verification_status']==='UNVERIFIED','Existing or new profiles default to unverified academic facts');
+    f51(student_petition_profile($studentId)['state']==='curriculum_assignment_unverified','Unverified admission cohort blocks eligibility');
+    $_SESSION=['user_id'=>(int)$actor['user_id'],'auth_version'=>(int)$actor['auth_version'],'last_seen'=>time()];
+    putenv('ACADEMIC_FOUNDATION_VERIFIER_ROLES=superadmin');
+    curriculum_cohort_verify($curriculumId,$year,'isolated policy source');
+    query("INSERT INTO academic_proofs(student_id,storage_key,original_filename,mime_type,file_size,sha256,verification_status,evidence_purpose) VALUES(?,?,'admission.pdf','application/pdf',10,?,'verified','admission_cohort')",[$studentId,'phase51-cohort-'.bin2hex(random_bytes(6)),str_repeat('b',64)]);
+    student_curriculum_assignment_verify($studentId,$curriculumId,$year,'isolated admission record');
+    f51((int)query("SELECT COUNT(*) FROM audit_logs WHERE action IN ('curriculum_admission_cohort_verified','student_curriculum_assignment_verified')")->fetchColumn()>=2,'Cohort and assignment reviews are audited');
+    f51(student_petition_profile($studentId)['state']==='ready','Verified cohort assignment enables applicable curriculum');
+    f51((int)student_academic_profile_get($studentId)['curriculum_id']===$curriculumId && $curriculumId!==$otherId,'Curriculum versions remain separately assigned');
+    $otherProgram=(int)query('SELECT program_id FROM programs WHERE program_id<>? ORDER BY program_id LIMIT 1',[$programId])->fetchColumn();
+    if($otherProgram) {
+        query('UPDATE students SET program_id=? WHERE student_id=?',[$otherProgram,$studentId]);
+        f51(student_petition_profile($studentId)['state']==='profile_mismatch','Incorrect program/curriculum assignment is rejected');
+        query('UPDATE students SET program_id=? WHERE student_id=?',[$programId,$studentId]);
+    }
+    query("INSERT INTO academic_proofs(student_id,storage_key,original_filename,mime_type,file_size,sha256,verification_status,evidence_purpose) VALUES(?,?,'transcript.pdf','application/pdf',10,?,'verified','fourth_year_standing')",[$studentId,'phase51-'.bin2hex(random_bytes(8)),str_repeat('a',64)]);
+    $proofId=(int)$pdo->lastInsertId();
+    student_fourth_year_standing_verify($studentId,true,$proofId,'isolated registrar evidence');
+    f51((int)query("SELECT COUNT(*) FROM audit_logs WHERE action='student_fourth_year_standing_verified'")->fetchColumn()>=1,'Standing review is audited');
+    f51(student_curriculum_subject_eligibility($studentId,$curriculumId,$csId)['eligible'],'Explicit verified Fourth Year Standing satisfies the handler');
+    query("UPDATE student_academic_profiles SET standing_verification_status='UNVERIFIED',fourth_year_standing_met=NULL,standing_evidence_proof_id=NULL WHERE student_id=?",[$studentId]);
+    f51(!student_curriculum_subject_eligibility($studentId,$curriculumId,$csId)['eligible'],'Unverified standing is rejected');
+    query("UPDATE student_academic_profiles SET standing_verification_status='VERIFIED',fourth_year_standing_met=1,standing_evidence_proof_id=? WHERE student_id=?",[$proofId,$studentId]);
+    query('UPDATE students SET year_level=4 WHERE student_id=?',[$studentId]);
+    f51(student_curriculum_subject_eligibility($studentId,$curriculumId,$csId)['eligible'],'Editable year level does not control verified standing');
+    query("UPDATE student_term_enrollments SET status='withdrawn' WHERE student_id=?",[$studentId]);
+    query("INSERT INTO semesters(academic_year,semester,is_active,petition_open_at,petition_close_at) VALUES('2193-2194','Midyear',1,DATE_SUB(UTC_TIMESTAMP(),INTERVAL 1 DAY),DATE_ADD(UTC_TIMESTAMP(),INTERVAL 1 DAY))");
+    $termId=(int)$pdo->lastInsertId();
+    query('INSERT INTO subject_offerings(subject_id,semester_id,accepts_petitions,is_regular_offered,min_petitioners) VALUES(?,?,1,0,1)',[$subjectId,$termId]);
+    query("INSERT INTO student_term_enrollments(student_id,semester_id,verified_at,status) VALUES(?,?,UTC_TIMESTAMP(),'enrolled')",[$studentId,$termId]);
+    query('INSERT IGNORE INTO subject_programs(subject_id,program_id) VALUES(?,?)',[$subjectId,$programId]);
+    $rows=student_curriculum_petition_subjects($studentId);
+    f51((bool)array_filter($rows,fn(array $r):bool=>(int)$r['curriculum_subject_id']===$csId && (int)$r['semester_id']===$termId && $r['semester']==='Midyear'),'Summer curriculum mapping is distinct from active Midyear petition term');
+    $currentYear=(int)query('SELECT year_level FROM students WHERE student_id=?',[$studentId])->fetchColumn();
+    f51($currentYear===4 && (bool)array_filter($rows,fn(array $r):bool=>(int)$r['curriculum_subject_id']===$csId),'Higher-year student can target an earlier curriculum year when academic review passes');
+    f51(!student_petition_subject_is_eligible($studentId,$subjectId,$termId+999),'Direct eligibility check rejects a forged petition term');
+    query('DELETE FROM student_term_enrollments WHERE student_id=? AND semester_id=?',[$studentId,$termId]);
+    f51(student_curriculum_petition_subjects($studentId)===[],'Missing term enrollment blocks petition target');
+    query("INSERT INTO student_term_enrollments(student_id,semester_id,verified_at,status) VALUES(?,?,UTC_TIMESTAMP(),'enrolled')",[$studentId,$termId]);
+    query('UPDATE semesters SET petition_open_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 2 DAY),petition_close_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 3 DAY) WHERE semester_id=?',[$termId]);
+    f51(student_curriculum_petition_subjects($studentId)===[],'Closed petition window blocks the target');
+    unset($_SESSION['user_id']); putenv('ACADEMIC_FOUNDATION_VERIFIER_ROLES');
+    $denied=false; try { curriculum_cohort_verify($curriculumId,$year,'unauthorized'); } catch(DomainException $e) { $denied=true; }
+    f51($denied,'Unauthenticated direct cohort review is rejected');
+    $pdo->rollBack();
+    echo "PASS: isolated fixture transaction rolled back\n";
+} catch(Throwable $e) { if($pdo->inTransaction())$pdo->rollBack(); throw $e; }
+$after=[]; foreach($protected as $table)$after[$table]=(int)query("SELECT COUNT(*) FROM $table")->fetchColumn();
+f51($before===$after,'Protected student, petition, group, subject, curriculum, and prerequisite counts are preserved');

@@ -1,0 +1,139 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - img "evsulogo" [ref=f9e6]
+      - paragraph [ref=f9e7]: Smart Petitioned Subject Management System
+    - generic [ref=f9e8] [cursor=pointer]:
+      - generic [ref=f9e9]: 
+      - generic [ref=f9e11]:
+        - paragraph [ref=f9e12]: Synthetic Accounting
+        - generic [ref=f9e13]: ⌄
+  - generic [ref=f9e14]:
+    - complementary [ref=f9e15]:
+      - navigation "Accounting navigation" [ref=f9e16]:
+        - button "Dashboard" [ref=f9e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f9e20] [cursor=pointer]
+        - button "Assessments" [ref=f9e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f9e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f9e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f9e32] [cursor=pointer]
+    - main [ref=f9e35]:
+      - generic [ref=f9e36]:
+        - heading "Payment Verification" [level=3] [ref=f9e37]
+        - paragraph [ref=f9e38]: Record verified official receipts against individual student assessments
+      - table [ref=f9e41]:
+        - rowgroup [ref=f9e42]:
+          - row [ref=f9e43]:
+            - columnheader "Student" [ref=f9e44]
+            - columnheader "Student ID" [ref=f9e45]
+            - columnheader "Petition / Subject" [ref=f9e46]
+            - columnheader "Assessed" [ref=f9e47]
+            - columnheader "Paid" [ref=f9e48]
+            - columnheader "Balance" [ref=f9e49]
+            - columnheader "Status" [ref=f9e50]
+            - columnheader "Record OR" [ref=f9e51]
+        - rowgroup [ref=f9e52]:
+          - row [ref=f9e53]:
+            - cell "Synthetic Petitioner" [ref=f9e54]
+            - cell "SYNTH-001" [ref=f9e55]
+            - cell "PET-2026-0002 / SYN 111" [ref=f9e56]
+            - cell "₱691.52" [ref=f9e57]
+            - cell "₱0.00" [ref=f9e58]
+            - cell "₱691.52" [ref=f9e59]
+            - cell "Unpaid" [ref=f9e60]
+            - cell [ref=f9e62]:
+              - generic [ref=f9e63]:
+                - textbox "Verified payment amount" [ref=f9e64]: "691.52"
+                - textbox "OR number" [ref=f9e65]
+                - button "Verify" [ref=f9e66] [cursor=pointer]
+          - row [ref=f9e67]:
+            - cell "Other Petitioner" [ref=f9e68]
+            - cell "SYNTH-002" [ref=f9e69]
+            - cell "PET-2026-0002 / SYN 111" [ref=f9e70]
+            - cell "₱691.52" [ref=f9e71]
+            - cell "₱0.00" [ref=f9e72]
+            - cell "₱691.52" [ref=f9e73]
+            - cell "Unpaid" [ref=f9e74]
+            - cell [ref=f9e76]:
+              - generic [ref=f9e77]:
+                - textbox "Verified payment amount" [ref=f9e78]: "691.52"
+                - textbox "OR number" [ref=f9e79]
+                - button "Verify" [ref=f9e80] [cursor=pointer]
+          - row [ref=f9e81]:
+            - cell "Other Petitioner" [ref=f9e82]
+            - cell "SYN-ACTUAL-af5aa9a2" [ref=f9e83]
+            - cell "PET-2026-0002 / SYN 111" [ref=f9e84]
+            - cell "₱691.52" [ref=f9e85]
+            - cell "₱0.00" [ref=f9e86]
+            - cell "₱691.52" [ref=f9e87]
+            - cell "Unpaid" [ref=f9e88]
+            - cell [ref=f9e90]:
+              - generic [ref=f9e91]:
+                - textbox "Verified payment amount" [ref=f9e92]: "691.52"
+                - textbox "OR number" [ref=f9e93]
+                - button "Verify" [ref=f9e94] [cursor=pointer]
+          - row [ref=f9e95]:
+            - cell "Other Petitioner" [ref=f9e96]
+            - cell "SYN-ACTUAL-3c9e039d" [ref=f9e97]
+            - cell "PET-2026-0002 / SYN 111" [ref=f9e98]
+            - cell "₱691.52" [ref=f9e99]
+            - cell "₱0.00" [ref=f9e100]
+            - cell "₱691.52" [ref=f9e101]
+            - cell "Unpaid" [ref=f9e102]
+            - cell [ref=f9e104]:
+              - generic [ref=f9e105]:
+                - textbox "Verified payment amount" [ref=f9e106]: "691.52"
+                - textbox "OR number" [ref=f9e107]
+                - button "Verify" [ref=f9e108] [cursor=pointer]
+          - row [ref=f9e109]:
+            - cell "Other Petitioner" [ref=f9e110]
+            - cell "SYN-OFFER-5e270865" [ref=f9e111]
+            - cell "PET-2026-0002 / SYN 111" [ref=f9e112]
+            - cell "₱691.52" [ref=f9e113]
+            - cell "₱0.00" [ref=f9e114]
+            - cell "₱691.52" [ref=f9e115]
+            - cell "Unpaid" [ref=f9e116]
+            - cell [ref=f9e118]:
+              - generic [ref=f9e119]:
+                - textbox "Verified payment amount" [ref=f9e120]: "691.52"
+                - textbox "OR number" [ref=f9e121]
+                - button "Verify" [ref=f9e122] [cursor=pointer]
+          - row [ref=f9e123]:
+            - cell "Other Petitioner" [ref=f9e124]
+            - cell "SYN-BATCH-97e1f010" [ref=f9e125]
+            - cell "PET-2026-0002 / SYN 111" [ref=f9e126]
+            - cell "₱691.52" [ref=f9e127]
+            - cell "₱0.00" [ref=f9e128]
+            - cell "₱691.52" [ref=f9e129]
+            - cell "Unpaid" [ref=f9e130]
+            - cell [ref=f9e132]:
+              - generic [ref=f9e133]:
+                - textbox "Verified payment amount" [ref=f9e134]: "691.52"
+                - textbox "OR number" [ref=f9e135]
+                - button "Verify" [ref=f9e136] [cursor=pointer]
+          - row [ref=f9e137]:
+            - cell "Other Petitioner" [ref=f9e138]
+            - cell "SYN-BATCH-b1d439d0" [ref=f9e139]
+            - cell "PET-2026-0002 / SYN 111" [ref=f9e140]
+            - cell "₱691.51" [ref=f9e141]
+            - cell "₱0.00" [ref=f9e142]
+            - cell "₱691.51" [ref=f9e143]
+            - cell "Unpaid" [ref=f9e144]
+            - cell [ref=f9e146]:
+              - generic [ref=f9e147]:
+                - textbox "Verified payment amount" [ref=f9e148]: "691.51"
+                - textbox "OR number" [ref=f9e149]
+                - button "Verify" [ref=f9e150] [cursor=pointer]
+          - row [ref=f9e151]:
+            - cell "Other Petitioner" [ref=f9e152]
+            - cell "SYN-BATCH-578d99e8" [ref=f9e153]
+            - cell "PET-2026-0002 / SYN 111" [ref=f9e154]
+            - cell "₱691.51" [ref=f9e155]
+            - cell "₱0.00" [ref=f9e156]
+            - cell "₱691.51" [ref=f9e157]
+            - cell "Unpaid" [ref=f9e158]
+            - cell [ref=f9e160]:
+              - generic [ref=f9e161]:
+                - textbox "Verified payment amount" [ref=f9e162]: "691.51"
+                - textbox "OR number" [ref=f9e163]
+                - button "Verify" [ref=f9e164] [cursor=pointer]

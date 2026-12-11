@@ -1,0 +1,151 @@
+- generic [ref=f7e1]:
+  - generic [ref=f7e2]:
+    - banner [ref=f7e4]:
+      - generic [ref=f7e5]:
+        - img "EVSU" [ref=f7e6]
+        - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+      - generic [ref=f7e9] [cursor=pointer]:
+        - paragraph [ref=f7e10]: Synthetic Reviewer
+        - generic [ref=f7e11]: Superadmin
+    - generic [ref=f7e12]:
+      - complementary [ref=f7e13]:
+        - navigation "Super Admin navigation" [ref=f7e14]:
+          - link "Dashboard" [ref=f7e15] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin.php
+          - link "Petition Management" [ref=f7e19] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_petition_management.php
+          - link "User Management" [ref=f7e22] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=users
+          - link "Subject & Prerequisite Management" [ref=f7e25] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php
+          - link "Workflow Monitoring" [ref=f7e28] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_workflow.php
+          - link "Reports & Analytics" [ref=f7e31] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_report.php
+          - link "System Logs" [ref=f7e34] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_logs.php
+          - link "Settings" [ref=f7e37] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/settings.php
+          - link "PAOS Documents" [ref=f7e40] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/paos_documents.php
+      - main [ref=f7e43]:
+        - generic [ref=f7e44]:
+          - generic [ref=f7e45]:
+            - generic [ref=f7e46]:
+              - paragraph [ref=f7e47]: ACADEMIC SETUP
+              - heading "Subject & Prerequisite Management" [level=1] [ref=f7e48]
+              - paragraph [ref=f7e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+            - link "＋ Add Subject" [ref=f7e50] [cursor=pointer]:
+              - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=subjects
+          - status [ref=f7e51]: Verified With Prerequisites. The source-backed configuration is saved for student eligibility.
+          - generic [ref=f7e52]:
+            - generic [ref=f7e53]:
+              - text: Academic program
+              - combobox "Academic program" [ref=f7e54]:
+                - option "TPRG — Synthetic Test Program" [selected]
+            - generic [ref=f7e55]:
+              - text: Search subject
+              - searchbox "Search subject" [ref=f7e56]: TST
+            - button "Search" [ref=f7e57] [cursor=pointer]
+          - group [ref=f7e58]:
+            - generic "Add exact standalone program identity" [ref=f7e59]
+            - option "Select subject" [selected]
+            - option "TST 100 — Synthetic Prerequisite"
+            - option "TST 101 — Synthetic Target"
+            - option "TST 102 — Synthetic No Prerequisite"
+          - table [ref=f7e61]:
+            - rowgroup [ref=f7e62]:
+              - row [ref=f7e63]:
+                - columnheader "Subject Code" [ref=f7e64]
+                - columnheader "Subject Title / Identity" [ref=f7e65]
+                - columnheader "Units" [ref=f7e66]
+                - columnheader "Prerequisites" [ref=f7e67]
+                - columnheader "Status" [ref=f7e68]
+                - columnheader "Actions" [ref=f7e69]
+            - rowgroup [ref=f7e70]:
+              - row [ref=f7e71]:
+                - cell [ref=f7e72]:
+                  - strong [ref=f7e73]: TST 100
+                - cell "Synthetic Prerequisite Existing program subject association" [ref=f7e74]:
+                  - text: Synthetic Prerequisite
+                  - generic [ref=f7e75]: Existing program subject association
+                - cell "3.0" [ref=f7e76]
+                - cell "Not yet reviewed" [ref=f7e77]
+                - cell "Pending Review Identity — Verified" [ref=f7e78]:
+                  - generic [ref=f7e79]: Pending Review
+                  - generic [ref=f7e80]: Identity — Verified
+                - cell [ref=f7e81]:
+                  - group [ref=f7e82]:
+                    - 'generic "Review exact identity #82" [ref=f7e83] [cursor=pointer]'
+                  - button "Edit Prerequisites" [ref=f7e84] [cursor=pointer]
+              - row [ref=f7e85]:
+                - cell [ref=f7e86]:
+                  - strong [ref=f7e87]: TST 101
+                - cell "Synthetic Target Existing program subject association" [ref=f7e88]:
+                  - text: Synthetic Target
+                  - generic [ref=f7e89]: Existing program subject association
+                - cell "3.0" [ref=f7e90]
+                - cell "TST 100 — Synthetic Prerequisite" [ref=f7e91]
+                - cell "Verified With Prerequisites Identity — Verified" [ref=f7e93]:
+                  - generic [ref=f7e94]: Verified With Prerequisites
+                  - generic [ref=f7e95]: Identity — Verified
+                - cell [ref=f7e96]:
+                  - group [ref=f7e97]:
+                    - 'generic "Review exact identity #81" [ref=f7e98] [cursor=pointer]'
+                  - button "Edit Prerequisites" [ref=f7e99] [cursor=pointer]
+              - row [ref=f7e100]:
+                - cell [ref=f7e101]:
+                  - strong [ref=f7e102]: TST 102
+                - cell "Synthetic No Prerequisite Existing program subject association" [ref=f7e103]:
+                  - text: Synthetic No Prerequisite
+                  - generic [ref=f7e104]: Existing program subject association
+                - cell "3.0" [ref=f7e105]
+                - cell "None required" [ref=f7e106]
+                - cell "Verified — No Prerequisites Identity — Verified" [ref=f7e107]:
+                  - generic [ref=f7e108]: Verified — No Prerequisites
+                  - generic [ref=f7e109]: Identity — Verified
+                - cell [ref=f7e110]:
+                  - group [ref=f7e111]:
+                    - 'generic "Review exact identity #83" [ref=f7e112] [cursor=pointer]'
+                  - button "Edit Prerequisites" [ref=f7e113] [cursor=pointer]
+  - dialog "Subject details" [ref=f7e114]:
+    - generic [ref=f7e115]:
+      - generic [ref=f7e117]:
+        - paragraph [ref=f7e118]: EDIT SUBJECT
+        - heading "Subject details" [level=2] [ref=f7e119]
+      - generic [ref=f7e120]:
+        - generic [ref=f7e121]:
+          - generic [ref=f7e122]:
+            - generic [ref=f7e123]: Academic Program
+            - strong [ref=f7e124]: TPRG — Synthetic Test Program
+          - generic [ref=f7e125]:
+            - generic [ref=f7e126]: Subject Code
+            - strong [ref=f7e127]: TST 102
+          - generic [ref=f7e128]:
+            - generic [ref=f7e129]: Subject Title
+            - strong [ref=f7e130]: Synthetic No Prerequisite
+          - generic [ref=f7e131]:
+            - generic [ref=f7e132]: Academic Units
+            - strong [ref=f7e133]: "3.0"
+          - generic [ref=f7e134]:
+            - generic [ref=f7e135]: Identity Source
+            - strong [ref=f7e136]: Existing program subject association
+        - group "Does this subject have prerequisites?" [ref=f7e137]:
+          - generic [ref=f7e139]:
+            - radio "Yes, it has prerequisites." [ref=f7e140]
+            - text: Yes, it has prerequisites.
+          - generic [ref=f7e141]:
+            - radio "No prerequisites required." [checked] [ref=f7e142]
+            - text: No prerequisites required.
+        - paragraph [ref=f7e149]: Confirm that the official academic source explicitly states no prerequisite is required.
+        - generic [ref=f7e143]: Official academic source reference
+        - textbox "Official academic source reference" [ref=f7e144]:
+          - /placeholder: Catalog or curriculum title, page, or official circular number
+          - text: Approved synthetic catalog, page 13
+        - generic [ref=f7e150]:
+          - checkbox "I confirm this information matches the official academic source and is accurate." [active] [ref=f7e151]
+          - generic [ref=f7e152]: I confirm this information matches the official academic source and is accurate.
+      - generic [ref=f7e145]:
+        - button "Cancel" [ref=f7e146] [cursor=pointer]
+        - button "Save Proposal" [ref=f7e147] [cursor=pointer]
+        - button "Save & Confirm" [ref=f7e148] [cursor=pointer]

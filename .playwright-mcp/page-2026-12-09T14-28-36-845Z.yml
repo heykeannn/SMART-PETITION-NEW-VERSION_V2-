@@ -1,0 +1,69 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - img "evsulogo" [ref=f5e6]
+      - paragraph [ref=f5e7]: Smart Petitioned Subject Management System
+    - generic [ref=f5e9]:
+      - strong [ref=f5e10]: Jhoncarlo Nudalo
+      - button "Student account menu" [ref=f5e11] [cursor=pointer]
+  - generic [ref=f5e12]:
+    - complementary [ref=f5e13]:
+      - navigation [ref=f5e14]:
+        - button "Dashboard" [ref=f5e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f5e18] [cursor=pointer]
+        - button "My Petition" [ref=f5e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f5e24] [cursor=pointer]
+    - main [ref=f5e27]:
+      - generic [ref=f5e28]:
+        - heading "Payment Assessment" [level=3] [ref=f5e29]
+        - paragraph [ref=f5e30]: Fees computed and confirmed by the Accounting Office.
+      - generic [ref=f5e31]:
+        - generic [ref=f5e32]:
+          - generic [ref=f5e33]:
+            - heading "Assessed Petitions" [level=4] [ref=f5e34]
+            - paragraph [ref=f5e35]: Issued assessments and verified payment balances
+          - generic [ref=f5e36]:
+            - generic [ref=f5e37]: OUTSTANDING
+            - generic [ref=f5e38]: ₱28,450.56
+        - table [ref=f5e40]:
+          - rowgroup [ref=f5e41]:
+            - row [ref=f5e42]:
+              - columnheader "Reference" [ref=f5e43]
+              - columnheader "Subject" [ref=f5e44]
+              - columnheader "Instructor / Term" [ref=f5e45]
+              - columnheader "Students Sharing" [ref=f5e46]
+              - columnheader "Total Compensation" [ref=f5e47]
+              - columnheader "My Share" [ref=f5e48]
+              - columnheader "Status" [ref=f5e49]
+              - columnheader "Actions" [ref=f5e50]
+          - rowgroup [ref=f5e51]:
+            - row [ref=f5e52]:
+              - cell "EVSU-G-CC81B00DDB03" [ref=f5e53]
+              - cell "CCNA 323 Connecting Networks" [ref=f5e54]:
+                - generic [ref=f5e55]: CCNA 323
+                - generic [ref=f5e56]: Connecting Networks
+              - cell "Edward Bertulfo 2024-2025 2nd Semester" [ref=f5e57]: Edward Bertulfo2024-2025 2nd Semester
+              - cell "—" [ref=f5e58]
+              - cell "₱1,234.56" [ref=f5e59]
+              - cell "₱1,234.56" [ref=f5e60]
+              - cell "UNPAID" [ref=f5e61]
+              - cell [ref=f5e64]:
+                - generic [ref=f5e65]:
+                  - button "Pay Now" [ref=f5e66]
+                  - link "View Slip" [ref=f5e67] [cursor=pointer]:
+                    - /url: download_assessment.php?id=18
+            - row [ref=f5e69]:
+              - cell "PET-2026-0011" [ref=f5e70]
+              - cell "CCNA 223 Routing and Switching Essentials" [ref=f5e71]:
+                - generic [ref=f5e72]: CCNA 223
+                - generic [ref=f5e73]: Routing and Switching Essentials
+              - cell "Wilferd Jude A. Perante 2025-2026 Summer" [ref=f5e74]: Wilferd Jude A. Perante2025-2026 Summer
+              - cell "1" [ref=f5e75]
+              - cell "₱27,216.00" [ref=f5e76]
+              - cell "₱27,216.00" [ref=f5e77]
+              - cell "UNPAID" [ref=f5e78]
+              - cell [ref=f5e81]:
+                - generic [ref=f5e82]:
+                  - button "Pay Now" [ref=f5e83]
+                  - link "View Slip" [ref=f5e84] [cursor=pointer]:
+                    - /url: download_assessment.php?id=17

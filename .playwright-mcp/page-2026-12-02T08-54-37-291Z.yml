@@ -1,0 +1,5 @@
+- generic [ref=f25e3]:
+  - img "evsulogo" [ref=f25e4]
+  - heading "Forgot Password" [level=2] [ref=f25e5]
+  - paragraph [ref=f25e6]: Contact your system administrator to reset your employee password.
+  - button "Back to login" [ref=f25e9] [cursor=pointer]

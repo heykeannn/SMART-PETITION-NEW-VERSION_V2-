@@ -76,7 +76,35 @@ function verify_registration_otp(string $challenge, string $otp): bool {
         return true;
     } catch (Throwable $error) { $pdo->rollBack(); throw $error; }
 }
-function complete_student_registration(string $first, string $last, int $program, int $year, ?int $curriculumId = null, ?int $targetYear = null, ?string $targetSemester = null): array {
+
+/**
+ * Suggest registration names only after the registration OTP has been verified.
+ * This is a convenience for the form, not an identity assertion.
+ */
+function student_registration_name_suggestion(): array {
+    $pending = $_SESSION['student_pending'] ?? [];
+    if (($pending['purpose'] ?? '') !== 'registration'
+        || !is_numeric($pending['verified_until'] ?? null)
+        || (int)$pending['verified_until'] <= time()) {
+        return [];
+    }
+
+    $email = is_string($pending['email'] ?? null) ? trim($pending['email']) : '';
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) return [];
+
+    $at = strrpos($email, '@');
+    if ($at === false || strtolower(substr($email, $at + 1)) !== 'evsu.edu.ph') return [];
+
+    $localPart = substr($email, 0, $at);
+    if (!preg_match('/\A([a-z]+)\.([a-z]+)\z/iD', $localPart, $matches)) return [];
+
+    return [
+        'first_name' => ucfirst(strtolower($matches[1])),
+        'last_name' => ucfirst(strtolower($matches[2])),
+    ];
+}
+
+function complete_student_registration(string $first, string $last, int $program, int $year, ?int $curriculumId = null): array {
     $pending = $_SESSION['student_pending'] ?? [];
     if (($pending['purpose'] ?? '') !== 'registration' || ($pending['verified_until'] ?? 0) <= time()) throw new DomainException('Verify your email again before completing registration.');
     if (!valid_registration_email((string)($pending['email'] ?? ''))) {
@@ -84,33 +112,36 @@ function complete_student_registration(string $first, string $last, int $program
             ? 'Registration requires an official EVSU email address (@evsu.edu.ph).'
             : 'Enter a valid email address.');
     }
-    if ($first === '' || $last === '' || strlen($first) > 100 || strlen($last) > 100 || $year < 1 || $year > 32767
+    if ($first === '' || $last === '' || strlen($first) > 100 || strlen($last) > 100
+        || preg_match('/[\x00-\x1F\x7F]/u', $first) !== 0 || preg_match('/[\x00-\x1F\x7F]/u', $last) !== 0
+        || $year < 1 || $year > 32767
         || !query('SELECT 1 FROM programs WHERE program_id=? AND is_active=1', [$program])->fetchColumn()) throw new DomainException('Enter your name, select a valid active program, and enter a positive year level.');
-    if ($curriculumId !== null) {
-        $cur = query('SELECT 1 FROM curriculums WHERE curriculum_id=? AND program_id=? AND is_active=1', [$curriculumId, $program])->fetchColumn();
-        if (!$cur) throw new DomainException('Select a valid curriculum for the selected program.');
+    $foundationReady = function_exists('academic_foundation_schema_ready') && academic_foundation_schema_ready();
+    if ($foundationReady && $curriculumId !== null) {
+        throw new DomainException('Curriculum assignment is completed by authorized academic personnel after admission-cohort verification.');
     }
-    if ($targetYear !== null && ($targetYear < 1 || $targetYear > 3)) throw new DomainException('Target petition year level must be First through Third Year.');
-    if ($targetSemester !== null && !in_array($targetSemester, ['1st Semester','2nd Semester'], true)) throw new DomainException('Target petition semester must be First or Second Semester.');
+    if (!$foundationReady && $curriculumId !== null) {
+        if (!function_exists('curriculum_is_applicable_for_program') || !curriculum_is_applicable_for_program($curriculumId, $program)) throw new DomainException('Select an active, academically reviewed curriculum for the selected program.');
+    }
     $pdo = db(); $pdo->beginTransaction();
     try {
         $otp = query("SELECT * FROM student_otps WHERE challenge_id=? AND purpose='registration' FOR UPDATE", [$pending['challenge']])->fetch();
         if (!$otp || !$otp['consumed_at'] || $otp['revoked_at'] || $otp['email'] !== $pending['email'] || strtotime($otp['consumed_at']) + 900 <= time()) throw new DomainException('Email verification expired. Start registration again.');
-        query("INSERT INTO users (email,password_hash,role,email_verified_at) VALUES (?,?,'student',UTC_TIMESTAMP())", [$pending['email'], $pending['password_hash']]);
+        $emailDomain = strtolower(substr((string)$pending['email'], strrpos((string)$pending['email'], '@') + 1));
+        $isEvsuEmail = $emailDomain === 'evsu.edu.ph';
+        query("INSERT INTO users (email,password_hash,role,is_active,email_verified_at) VALUES (?,?,'student',?,UTC_TIMESTAMP())", [$pending['email'], $pending['password_hash'], $isEvsuEmail ? 1 : 0]);
         $id = (int)$pdo->lastInsertId();
         query('INSERT INTO students (user_id,student_number,first_name,last_name,program_id,year_level) VALUES (?,?,?,?,?,?)', [$id,$pending['number'],$first,$last,$program,$year]);
         $studentId = (int)query('SELECT student_id FROM students WHERE user_id=?', [$id])->fetchColumn();
-        if ($curriculumId !== null || $targetYear !== null || $targetSemester !== null) {
-            query('INSERT INTO student_academic_profiles (student_id, curriculum_id, target_petition_year_level, target_petition_semester) VALUES (?,?,?,?)',
-                [$studentId, $curriculumId, $targetYear, $targetSemester]);
-        }
+        if ($curriculumId !== null) query('INSERT INTO student_academic_profiles (student_id, curriculum_id) VALUES (?,?)',[$studentId,$curriculumId]);
         query('UPDATE student_otps SET revoked_at=UTC_TIMESTAMP() WHERE challenge_id=?', [$pending['challenge']]);
         audit('student_registered', $id);
+        if (!$isEvsuEmail) audit('student_registration_pending_approval', $id);
         $user = query('SELECT * FROM users WHERE user_id=?', [$id])->fetch();
         $studentId = (int)query('SELECT student_id FROM students WHERE user_id=?', [$id])->fetchColumn();
         $pdo->commit();
         unset($_SESSION['student_pending']);
-        if ($studentId > 0) {
+        if ($studentId > 0 && !empty($user['is_active'])) {
             try {
                 notify_pending_enrollment($studentId);
             } catch (Throwable $notificationError) {

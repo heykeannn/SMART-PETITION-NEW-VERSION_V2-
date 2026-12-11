@@ -1,0 +1,85 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - img "evsulogo" [ref=f9e6]
+      - paragraph [ref=f9e7]: Smart Petitioned Subject Management System
+    - generic [ref=f9e9]:
+      - strong [ref=f9e10]: Synthetic Student Two
+      - button "Student account menu" [ref=f9e11] [cursor=pointer]
+  - generic [ref=f9e12]:
+    - complementary [ref=f9e13]:
+      - navigation [ref=f9e14]:
+        - button "Dashboard" [ref=f9e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f9e18] [cursor=pointer]
+        - button "My Petition" [ref=f9e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f9e24] [cursor=pointer]
+    - main [ref=f9e27]:
+      - generic [ref=f9e28]:
+        - heading "Apply for Petition" [level=3] [ref=f9e29]
+        - paragraph [ref=f9e30]: Choose an eligible subject for your program and target, then upload the required petition grade proof.
+        - paragraph [ref=f9e31]:
+          - text: "Target: Second Year · 1st Semester ·"
+          - link "Change in Student Settings" [ref=f9e32] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/student/student_settings.php
+        - paragraph [ref=f9e33]: "Eligible to petition: the subjects listed below passed verified identity, prerequisite, and applicable requirement checks."
+        - region "Academic eligibility review" [ref=f9e34]:
+          - strong [ref=f9e35]: Subjects needing academic review
+          - list [ref=f9e36]:
+            - listitem [ref=f9e37]:
+              - strong [ref=f9e38]: IT 201
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 102: Academic record exists but has not been verified as passed.."
+            - listitem [ref=f9e39]:
+              - strong [ref=f9e40]: IT 202
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 102: Academic record exists but has not been verified as passed.; IT 103: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e41]:
+              - strong [ref=f9e42]: IT 203
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 209: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e43]:
+              - strong [ref=f9e44]: IT 204
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 103: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e45]:
+              - strong [ref=f9e46]: IT 205
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 104: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e47]:
+              - strong [ref=f9e48]: IT 206
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 105: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e49]:
+              - strong [ref=f9e50]: IT 207
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 106: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e51]:
+              - strong [ref=f9e52]: IT 208
+              - text: ": Prerequisite information for this subject has not been academically verified."
+          - paragraph [ref=f9e53]: Upload official academic proof for the exact prerequisite subject when evidence is missing. Pending or rejected evidence does not make a subject eligible; an authorized reviewer must verify the academic outcome.
+      - generic [ref=f9e56]:
+        - generic [ref=f9e57]:
+          - generic "Application progress" [ref=f9e58]: Step 3 of 5
+          - region "Step 3 — Reason for Petition" [ref=f9e96]:
+            - heading "Step 3 — Reason for Petition" [level=4] [ref=f9e97]
+            - generic [ref=f9e98]: Reason for Petition
+            - combobox "Reason for Petition" [ref=f9e99]:
+              - option "Choose a reason" [selected]
+              - option "Failed Subject"
+              - option "Subject Not Currently Offered"
+              - option "Missed Subject"
+              - option "Academic Deficiency"
+              - option "Transfer-related Academic Deficiency"
+              - option "Graduation Requirement"
+              - option "Other Reason"
+            - generic [ref=f9e100]: Select a reason to see the records or steps that may be relevant.
+            - generic [ref=f9e101]: Explain why you need this petition
+            - textbox "Explain why you need this petition" [ref=f9e102]
+          - generic [ref=f9e69]:
+            - button "Back" [ref=f9e95] [cursor=pointer]
+            - button "Continue" [active] [ref=f9e70] [cursor=pointer]
+        - generic [ref=f9e71]:
+          - generic [ref=f9e72]:
+            - heading "Individual Petitions" [level=4] [ref=f9e73]
+            - paragraph [ref=f9e74]: Eligible students may submit a petition individually. There is no minimum group size for review or approval. Petitions are grouped by subject and academic term and remain subject to staff eligibility review and the normal approval process.
+          - generic [ref=f9e75]:
+            - heading "Eligibility Requirements" [level=4] [ref=f9e76]
+            - list [ref=f9e77]:
+              - listitem [ref=f9e78]: Subject must match your verified program and saved target year level and semester.
+              - listitem [ref=f9e79]: Subject must be within the First–Third Year, First or Second Semester petition scope.
+              - listitem [ref=f9e80]: Subject is not offered in the current term's regular block.
+              - listitem [ref=f9e81]: Uploaded proof must match the encoded grade.
+              - listitem [ref=f9e82]: Student must be officially enrolled for the term.

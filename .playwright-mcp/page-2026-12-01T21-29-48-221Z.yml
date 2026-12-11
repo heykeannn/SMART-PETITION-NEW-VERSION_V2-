@@ -1,0 +1,33 @@
+- generic [ref=f2e3]:
+  - img "evsulogo" [ref=f2e4]
+  - heading "Change Password" [level=2] [ref=f2e5]
+  - paragraph [ref=f2e6]: ⚠ You must set a new password before you can access the system.
+  - generic [ref=f2e7]:
+    - status [ref=f2e8]: You must change your password before continuing.
+    - generic [ref=f2e9]:
+      - generic [ref=f2e10]:
+        - generic [ref=f2e11]:
+          - textbox "Current Password" [ref=f2e12]
+          - img "Toggle password" [ref=f2e13] [cursor=pointer]
+        - paragraph
+      - generic [ref=f2e14]:
+        - generic [ref=f2e15]:
+          - textbox "New Password" [ref=f2e16]
+          - img "Toggle password" [ref=f2e17] [cursor=pointer]
+        - paragraph
+      - generic [ref=f2e18]:
+        - paragraph [ref=f2e19]: "Password must contain:"
+        - list [ref=f2e20]:
+          - listitem [ref=f2e21]: ✓ 12+ characters
+          - listitem [ref=f2e22]: ✓ One uppercase
+          - listitem [ref=f2e23]: ✓ One lowercase
+          - listitem [ref=f2e24]: ✓ One number
+          - listitem [ref=f2e25]: ✓ One special character
+        - generic [ref=f2e26]: Password strength
+      - generic [ref=f2e29]:
+        - generic [ref=f2e30]:
+          - textbox "Confirm New Password" [ref=f2e31]
+          - img "Toggle password" [ref=f2e32] [cursor=pointer]
+        - paragraph
+      - button "Change Password" [ref=f2e34] [cursor=pointer]
+    - button "Cancel" [ref=f2e36] [cursor=pointer]

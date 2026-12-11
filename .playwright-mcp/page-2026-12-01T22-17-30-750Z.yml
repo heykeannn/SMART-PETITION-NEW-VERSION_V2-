@@ -1,0 +1,55 @@
+- generic [ref=f88e2]:
+  - banner [ref=f88e4]:
+    - generic [ref=f88e5]:
+      - img "evsulogo" [ref=f88e6]
+      - paragraph [ref=f88e7]: Smart Petitioned Subject Management System
+    - generic [ref=f88e9]:
+      - strong [ref=f88e10]: Synthetic Paddle Student Test
+      - button "Student account menu" [ref=f88e11] [cursor=pointer]
+  - generic [ref=f88e12]:
+    - complementary [ref=f88e13]:
+      - navigation [ref=f88e14]:
+        - button "Dashboard" [ref=f88e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f88e18] [cursor=pointer]
+        - button "My Petition" [ref=f88e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f88e24] [cursor=pointer]
+    - main [ref=f88e27]:
+      - status [ref=f88e28]: Petition submitted successfully. Your grade record is pending staff review.
+      - generic [ref=f88e29]:
+        - heading "My Petitions" [level=3] [ref=f88e30]
+        - paragraph [ref=f88e31]: Manage your active subject petitions.
+      - generic [ref=f88e32]:
+        - generic [ref=f88e33]:
+          - textbox "Search reference or subject" [ref=f88e36]
+          - combobox [ref=f88e38] [cursor=pointer]:
+            - option "All status" [selected]
+            - option "Under Review"
+            - option "Approved"
+            - option "Pending"
+        - table [ref=f88e40]:
+          - rowgroup [ref=f88e41]:
+            - row [ref=f88e42]:
+              - columnheader "Reference" [ref=f88e43]
+              - columnheader "Subject" [ref=f88e44]
+              - columnheader "Petitioners" [ref=f88e45]
+              - columnheader "Instructor" [ref=f88e46]
+              - columnheader "Status" [ref=f88e47]
+              - columnheader "Action" [ref=f88e48]
+          - rowgroup [ref=f88e49]:
+            - row [ref=f88e50]:
+              - cell "EVSU-P-6C8017CD88AD" [ref=f88e51]
+              - cell "SYN-OCR200 Synthetic target petition subject" [ref=f88e52]:
+                - generic [ref=f88e53]: SYN-OCR200
+                - generic [ref=f88e54]: Synthetic target petition subject
+              - cell "1" [ref=f88e55]
+              - cell "Not yet assigned" [ref=f88e56]
+              - cell "PENDING" [ref=f88e57]
+              - cell [ref=f88e60]:
+                - link "Open" [ref=f88e61] [cursor=pointer]:
+                  - /url: view_petition.php?id=22
+        - generic [ref=f88e62]:
+          - generic [ref=f88e63]: Showing 1 of 1 petition group(s)
+          - generic [ref=f88e64]:
+            - button [disabled] [ref=f88e65]
+            - generic [ref=f88e67]: 1 / 1
+            - button [disabled] [ref=f88e68]

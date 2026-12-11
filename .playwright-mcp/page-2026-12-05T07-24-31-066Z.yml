@@ -1,0 +1,99 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "EVSU" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e8] [cursor=pointer]:
+      - generic "Notifications" [ref=f2e9]: "0"
+      - generic [ref=f2e12]:
+        - paragraph [ref=f2e15]: Synthetic Cashier
+        - generic [aria-hidden] [ref=f2e16]: ⌄
+  - generic [ref=f2e17]:
+    - complementary [ref=f2e18]:
+      - navigation "Cashier navigation" [ref=f2e19]:
+        - link "Dashboard" [ref=f2e20] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=f2e24] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Account Settings" [ref=f2e28] [cursor=pointer]:
+          - /url: /employee/employee_changepass.php
+    - main [ref=f2e32]:
+      - generic [ref=f2e33]:
+        - heading "Assessment Queue" [level=3] [ref=f2e34]
+        - paragraph [ref=f2e35]: Review Accounting computations and publish unchanged assessments for student payment.
+      - link "← Back to queue" [ref=f2e36] [cursor=pointer]:
+        - /url: /cashier/assessment_queue.php
+      - article [ref=f2e37]:
+        - heading "EVSU-TEST-G-fe38eff89c — TEST-PAOS-fe38eff89c PAOS regression subject" [level=4] [ref=f2e38]
+        - generic [ref=f2e39]:
+          - generic [ref=f2e40]:
+            - term [ref=f2e41]: Assigned instructor
+            - definition [ref=f2e42]: Synthetic Faculty
+          - generic [ref=f2e43]:
+            - term [ref=f2e44]: Assessment status
+            - definition [ref=f2e45]:
+              - generic [ref=f2e46]: Published
+          - generic [ref=f2e47]:
+            - term [ref=f2e48]: Instructor rate snapshot
+            - definition [ref=f2e49]: ₱200.44
+          - generic [ref=f2e50]:
+            - term [ref=f2e51]: Subject units / weeks
+            - definition [ref=f2e52]: 3.0 / 6
+          - generic [ref=f2e53]:
+            - term [ref=f2e54]: Subject type / multiplier
+            - definition [ref=f2e55]: LEC / 1.15
+          - generic [ref=f2e56]:
+            - term [ref=f2e57]: Petitioners
+            - definition [ref=f2e58]: "8"
+          - generic [ref=f2e59]:
+            - term [ref=f2e60]: Total assessment
+            - definition [ref=f2e61]: ₱4,149.11
+        - heading "Existing issued assessments and verified payments" [level=5] [ref=f2e62]
+        - table [ref=f2e65]:
+          - rowgroup [ref=f2e66]:
+            - row [ref=f2e67]:
+              - columnheader "Student" [ref=f2e68]
+              - columnheader "Student Reference" [ref=f2e69]
+              - columnheader "Amount Due" [ref=f2e70]
+              - columnheader "Verified Paid" [ref=f2e71]
+          - rowgroup [ref=f2e72]:
+            - row [ref=f2e73]:
+              - cell "Test Petitioner" [ref=f2e74]
+              - cell "PAOS-fe38eff89c-1" [ref=f2e75]
+              - cell "₱518.64" [ref=f2e76]
+              - cell "₱518.64" [ref=f2e77]
+            - row [ref=f2e78]:
+              - cell "Test Petitioner" [ref=f2e79]
+              - cell "PAOS-fe38eff89c-2" [ref=f2e80]
+              - cell "₱518.64" [ref=f2e81]
+              - cell "₱518.64" [ref=f2e82]
+            - row [ref=f2e83]:
+              - cell "Test Petitioner" [ref=f2e84]
+              - cell "PAOS-fe38eff89c-3" [ref=f2e85]
+              - cell "₱518.64" [ref=f2e86]
+              - cell "₱518.64" [ref=f2e87]
+            - row [ref=f2e88]:
+              - cell "Test Petitioner" [ref=f2e89]
+              - cell "PAOS-fe38eff89c-4" [ref=f2e90]
+              - cell "₱518.64" [ref=f2e91]
+              - cell "₱518.64" [ref=f2e92]
+            - row [ref=f2e93]:
+              - cell "Test Petitioner" [ref=f2e94]
+              - cell "PAOS-fe38eff89c-5" [ref=f2e95]
+              - cell "₱518.64" [ref=f2e96]
+              - cell "₱518.64" [ref=f2e97]
+            - row [ref=f2e98]:
+              - cell "Test Petitioner" [ref=f2e99]
+              - cell "PAOS-fe38eff89c-6" [ref=f2e100]
+              - cell "₱518.64" [ref=f2e101]
+              - cell "₱518.64" [ref=f2e102]
+            - row [ref=f2e103]:
+              - cell "Test Petitioner" [ref=f2e104]
+              - cell "PAOS-fe38eff89c-7" [ref=f2e105]
+              - cell "₱518.64" [ref=f2e106]
+              - cell "₱518.64" [ref=f2e107]
+            - row [ref=f2e108]:
+              - cell "Test Petitioner" [ref=f2e109]
+              - cell "PAOS-fe38eff89c-8" [ref=f2e110]
+              - cell "₱518.63" [ref=f2e111]
+              - cell "₱518.63" [ref=f2e112]

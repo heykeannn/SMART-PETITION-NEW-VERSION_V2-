@@ -1,0 +1,58 @@
+- generic [ref=f66e2]:
+  - banner [ref=f66e4]:
+    - generic [ref=f66e5]:
+      - img "evsulogo" [ref=f66e6]
+      - paragraph [ref=f66e7]: Smart Petitioned Subject Management System
+    - generic [ref=f66e8] [cursor=pointer]:
+      - generic [ref=f66e11]:
+        - paragraph [ref=f66e12]: Synthetic Paddle Fixture Admin
+        - generic [ref=f66e13]: ⌄
+      - generic [ref=f66e91]:
+        - generic [ref=f66e92]:
+          - paragraph [ref=f66e93]: paddle.fixture.admin.3d0af58902@example.test
+          - generic [ref=f66e94]: Superadmin
+        - link "My Profile" [ref=f66e96]:
+          - /url: "#"
+        - button "Logout" [ref=f66e98]
+  - generic [ref=f66e14]:
+    - complementary [ref=f66e15]:
+      - navigation "Super Admin navigation" [ref=f66e16]:
+        - link "Dashboard" [ref=f66e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f66e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f66e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f66e26] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f66e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f66e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f66e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f66e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f66e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f66e44]:
+      - generic [ref=f66e46]:
+        - generic [ref=f66e47]:
+          - heading "Dashboard" [level=3] [ref=f66e48]
+          - paragraph [ref=f66e49]: Overview of petition activities and system operations.
+        - generic [ref=f66e50]:
+          - generic [ref=f66e52]:
+            - paragraph [ref=f66e53]: PETITIONS
+            - heading "0" [level=3] [ref=f66e54]
+          - generic [ref=f66e60]:
+            - paragraph [ref=f66e61]: STUDENTS
+            - heading "2" [level=3] [ref=f66e62]
+          - generic [ref=f66e69]:
+            - paragraph [ref=f66e70]: FACULTY
+            - heading "5" [level=3] [ref=f66e71]
+          - generic [ref=f66e76]:
+            - paragraph [ref=f66e77]: PENDING
+            - heading "0" [level=3] [ref=f66e78]
+          - generic [ref=f66e84]:
+            - paragraph [ref=f66e85]: SUBJECTS
+            - heading "82" [level=3] [ref=f66e86]

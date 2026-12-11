@@ -12,11 +12,14 @@ $students = $departmentGroups;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= e(url('/assets/css/department_groups.css')) ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Department Head | Petition Groups</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 
@@ -53,20 +56,7 @@ $students = $departmentGroups;
             </header>
         </div>
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>DEPARTMENT HEAD</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button onclick="departDashboard()">Dashboard</button>
-                    <button class="dashboard">Petition Groups</button>
-                    <button onclick="departIntructors()">Instructors</button>
-                    <button onclick="departSubjects()">Subjects</button>
-                    <button onclick="departStudents()">Students</button>
-                    <button onclick="departReports()">Reports</button>
-                    <button onclick="paosDocuments()">PAOS Documents</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/department_head_sidebar.php'; ?>
             <main class="content">
                 <div class="studentwelcome">
                     <h3>Student Records</h3>
@@ -118,15 +108,21 @@ $students = $departmentGroups;
                                                 <?php echo !empty($row['instructor']) ? htmlspecialchars($row['instructor']) : 'Not yet assigned'; ?>
                                             </td>
                                             <td>
-                                                <?php 
-                                                    $status = $row['status'];
-                                                    $badgeClass = 'badge_orange'; // default
-                                                    if ($status == 'CLASS ACTIVATED') $badgeClass = 'badge_green';
-                                                    elseif ($status == 'FULLY APPROVED') $badgeClass = 'badge_green_filled';
-                                                    elseif ($status == 'AWAITING PAYMENT') $badgeClass = 'badge_yellow';
-                                                    elseif ($status == 'REJECTED') $badgeClass = 'badge_red';
+                                                <?php
+                                                    $status = trim((string)$row['status']);
+                                                    $statusKey = strtolower((string)preg_replace('/[\s-]+/', '_', $status));
+                                                    $statusLabel = ucwords(str_replace('_', ' ', $statusKey));
+                                                    $statusTone = match ($statusKey) {
+                                                        'pending', 'awaiting_payment' => 'pending',
+                                                        'under_review', 'for_department_head_review' => 'under-review',
+                                                        'approved', 'fully_approved' => 'approved',
+                                                        'rejected' => 'rejected',
+                                                        'cancelled', 'canceled' => 'cancelled',
+                                                        'completed', 'class_activated' => 'completed',
+                                                        default => 'unknown',
+                                                    };
                                                 ?>
-                                                <span class="status_badge <?php echo $badgeClass; ?>">• <?php echo htmlspecialchars($status); ?></span>
+                                                <span class="status_badge status-<?= e($statusTone) ?>"><?= e($statusLabel) ?></span>
                                             </td>
                                             <td>
                                                 <a href="view_petition.php?id=<?php echo $row['id']; ?>" class="action_btn">Open</a>

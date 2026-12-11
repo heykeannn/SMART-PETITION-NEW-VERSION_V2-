@@ -1,0 +1,63 @@
+- generic [ref=f21e2]:
+  - banner [ref=f21e4]:
+    - generic [ref=f21e5]:
+      - img "evsulogo" [ref=f21e6]
+      - paragraph [ref=f21e7]: Smart Petitioned Subject Management System
+    - generic [ref=f21e9]:
+      - strong [ref=f21e10]: Synthetic FailedEvidenceControl
+      - button "Student account menu" [ref=f21e11] [cursor=pointer]
+  - generic [ref=f21e12]:
+    - complementary [ref=f21e13]:
+      - heading "STUDENT" [level=3] [ref=f21e15]
+      - navigation [ref=f21e16]:
+        - button "Dashboard" [ref=f21e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f21e20] [cursor=pointer]
+        - button "My Petition" [ref=f21e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f21e26] [cursor=pointer]
+    - main [ref=f21e29]:
+      - generic [ref=f21e31]:
+        - generic [ref=f21e32]:
+          - heading "Welcome, Synthetic FailedEvidenceControl" [level=3] [ref=f21e33]
+          - paragraph [ref=f21e34]: Synthetic PaddleOCR Academic Test 8f90bda3 / Year 1
+          - paragraph [ref=f21e35]: "Student ID: PADDLE-FAIL-6E35F442"
+        - region "Academic Petition Profile" [ref=f21e36]:
+          - generic [ref=f21e37]:
+            - generic [ref=f21e38]:
+              - heading "Academic Petition Profile" [level=3] [ref=f21e39]
+              - paragraph [ref=f21e40]: Your program, current year level, and petition target.
+            - link "Edit Academic Preferences" [ref=f21e41] [cursor=pointer]:
+              - /url: /student/student_settings.php
+          - generic [ref=f21e42]:
+            - generic [ref=f21e43]:
+              - generic [ref=f21e44]: Academic Program
+              - strong [ref=f21e45]: Synthetic PaddleOCR Academic Test 8f90bda3
+            - generic [ref=f21e46]:
+              - generic [ref=f21e47]: Current Year Level
+              - strong [ref=f21e48]: First Year
+            - generic [ref=f21e49]:
+              - generic [ref=f21e50]: Target Academic Year Level
+              - strong [ref=f21e51]: Second Year
+            - generic [ref=f21e52]:
+              - generic [ref=f21e53]: Target Semester
+              - strong [ref=f21e54]: 2nd Semester
+        - region "Available Petition Subjects" [ref=f21e55]:
+          - generic [ref=f21e57]:
+            - heading "Available Petition Subjects" [level=3] [ref=f21e58]
+            - paragraph [ref=f21e59]: Current petition availability for your saved target.
+          - paragraph [ref=f21e60]: No petition subjects are currently available for your target. Unresolved subject identity or prerequisite reviews remain blocked until an authorized administrator resolves them.
+        - region "Enrollment verification status" [ref=f21e61]:
+          - generic [ref=f21e64]:
+            - strong [ref=f21e65]: "Enrollment Verification: Verified"
+            - paragraph [ref=f21e66]: Your academic enrollment is verified. You can now apply for eligible petition subjects in Apply for Petition.
+            - paragraph [ref=f21e67]: "Verified term: 2025-2026 — 2nd Semester"
+          - button "Dismiss enrollment verification notification" [ref=f21e68] [cursor=pointer]
+        - generic [ref=f21e71]:
+          - generic [ref=f21e73]:
+            - paragraph [ref=f21e74]: MY PETITIONS
+            - heading "0" [level=3] [ref=f21e75]
+          - generic [ref=f21e80]:
+            - paragraph [ref=f21e81]: APPROVED
+            - heading "0" [level=3] [ref=f21e82]
+          - generic [ref=f21e87]:
+            - paragraph [ref=f21e88]: AMOUNT PAYABLE
+            - heading "₱0.00" [level=3] [ref=f21e89]

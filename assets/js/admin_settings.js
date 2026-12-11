@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         status.className = 'setting_status ' + (enabled ? 'enabled' : 'disabled');
         status.textContent = enabled
             ? 'Enabled: Only official EVSU email addresses are accepted.'
-            : 'Disabled: Official EVSU and personal email addresses are accepted.';
+            : 'Disabled: Official EVSU and personal email addresses are accepted; personal-email accounts require Super Admin approval.';
     };
 
     toggle.addEventListener('change', async () => {

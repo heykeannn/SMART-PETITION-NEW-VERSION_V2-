@@ -1,0 +1,19 @@
+- generic [ref=f44e3]:
+  - img "evsulogo" [ref=f44e4]
+  - heading "Petition Management Portal" [level=2] [ref=f44e5]
+  - heading "Eastern Visayas State University" [level=4] [ref=f44e6]
+  - generic [ref=f44e7]:
+    - heading "Sign In" [level=2] [ref=f44e8]
+    - generic [ref=f44e9]:
+      - generic [ref=f44e10]: Email or Username
+      - textbox "Email or Username" [ref=f44e11]:
+        - /placeholder: Email or username
+      - generic [ref=f44e12]: Password
+      - generic [ref=f44e13]:
+        - textbox "Password" [ref=f44e14]
+        - img "Toggle password" [ref=f44e15] [cursor=pointer]
+      - link "Forgot password?" [ref=f44e17] [cursor=pointer]:
+        - /url: employee_forgotpass.php
+      - button "Login" [ref=f44e19] [cursor=pointer]
+  - link "⬅ Back to Homepage" [ref=f44e21] [cursor=pointer]:
+    - /url: /index.php

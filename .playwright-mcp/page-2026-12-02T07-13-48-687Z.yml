@@ -1,0 +1,16 @@
+- generic [ref=f17e3]:
+  - img "EVSU logo" [ref=f17e4]
+  - heading "Verify Your Email" [level=2] [ref=f17e5]
+  - heading "Student Password Recovery" [level=4] [ref=f17e6]
+  - generic [ref=f17e7]:
+    - status [ref=f17e8]: If this is an active registered student email, a code will arrive shortly. Check your inbox and spam folder.
+    - generic [ref=f17e9]:
+      - paragraph [ref=f17e10]: Enter the six-digit code sent to paddle.fail.6e35f442@evsu.edu.ph. Codes expire after five minutes and allow up to five attempts.
+      - generic [ref=f17e11]: Verification Code
+      - textbox "Verification Code" [ref=f17e12]
+      - paragraph [ref=f17e13]: Code expires in 05:00. Wait at least 60 seconds between requests; hourly limits also apply.
+      - button "Verify Code" [ref=f17e15] [cursor=pointer]
+    - button "Resend Code" [ref=f17e18] [cursor=pointer]
+    - button "Start Again" [ref=f17e21] [cursor=pointer]
+  - link "Back to Student Login" [ref=f17e23] [cursor=pointer]:
+    - /url: /student/student_login.php

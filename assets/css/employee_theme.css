@@ -1,0 +1,189 @@
+/* Employee-only palette. This file is linked only from authenticated employee pages. */
+:root {
+    --theme-primary: #800020;
+    --theme-primary-hover: #660019;
+    --theme-header: #800020;
+    --theme-sidebar: #1E293B;
+    --theme-sidebar-hover: #334155;
+    --theme-sidebar-active: #800020;
+    --theme-sidebar-border: #334155;
+    --theme-sidebar-text: #FFFFFF;
+    --theme-sidebar-icon: #CBD5E1;
+    --theme-sidebar-active-text: #FFFFFF;
+    --theme-sidebar-active-icon: #FFFFFF;
+    --theme-background: #F1F5F9;
+    --theme-surface: #FFFFFF;
+    --theme-text-primary: #1E293B;
+    --theme-text-secondary: #475569;
+    --theme-muted: #94A3B8;
+    --theme-border: #E2E8F0;
+}
+
+body { background-color: var(--theme-background); color: var(--theme-text-primary); }
+.auth_card,
+.forgotpass { background-color: var(--theme-surface); color: var(--theme-text-primary); }
+.auth_card h1,
+.auth_card h2,
+.auth_card h3,
+.forgotpass h1,
+.forgotpass h2,
+.forgotpass h3 { color: var(--theme-text-primary); }
+
+/* Keep existing header geometry and branding while standardizing employee header color. */
+.main2 > header {
+    background-color: var(--theme-header);
+    color: #fff;
+}
+.main2 > header .brand p,
+.main2 > header .student_container p,
+.main2 > header .dropdown_arrow,
+.main2 > header .notification,
+.main2 > header .notification > i { color: #fff; }
+.main2 > header .notification_dropdown { color: var(--theme-text-primary); }
+.main2 > header .notification_header button { color: var(--theme-primary); }
+
+/* Sidebar color and icon alignment; dimensions and each role's existing nav order stay intact. */
+.sidebar {
+    background-color: var(--theme-sidebar);
+    border-color: var(--theme-sidebar-border);
+    color: var(--theme-sidebar-text);
+}
+.sidebar_header { border-color: var(--theme-sidebar-border); }
+.sidebar_header h3 { color: var(--theme-sidebar-text); }
+.sidebar_nav button,
+.sidebar_nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--theme-sidebar-text);
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+.sidebar_nav button:hover,
+.sidebar_nav a:hover,
+.sidebar_nav .workflow_nav_link:hover {
+    background-color: var(--theme-sidebar-hover);
+    color: var(--theme-sidebar-text);
+}
+.sidebar_nav button.dashboard,
+.sidebar_nav button.active_page,
+.sidebar_nav a.is_active,
+.sidebar_nav .workflow_nav_link.is_active,
+.sidebar_nav .superadmin_nav_link.is_active {
+    background-color: var(--theme-sidebar-active);
+    color: var(--theme-sidebar-active-text);
+}
+.sidebar_nav button:focus-visible,
+.sidebar_nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.employee_nav_icon {
+    display: inline-flex;
+    flex: 0 0 20px;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+}
+.employee_nav_icon img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: invert(89%) sepia(8%) saturate(411%) hue-rotate(177deg) brightness(94%) contrast(91%);
+}
+.sidebar_nav button.dashboard .employee_nav_icon img,
+.sidebar_nav button.active_page .employee_nav_icon img,
+.sidebar_nav a.is_active .employee_nav_icon img,
+.sidebar_nav .workflow_nav_link.is_active .employee_nav_icon img { filter: brightness(0) invert(1); }
+.employee_nav_label { flex: 1 1 auto; min-width: 0; }
+
+/* Neutral employee content surfaces and controls. Petition Activity is intentionally excluded. */
+.content { background-color: var(--theme-background); color: var(--theme-text-primary); }
+.content .admin_welcome h1,
+.content .admin_welcome h2,
+.content .admin_welcome h3,
+.content .studentwelcome h1,
+.content .studentwelcome h2,
+.content .studentwelcome h3,
+.content .content_title h1,
+.content .content_title h2,
+.content .content_title h3,
+.content .section_title,
+.content .header_title h2 { color: var(--theme-text-primary); }
+.content .admin_welcome p,
+.content .studentwelcome p,
+.content .content_title p,
+.content .workflow_eyebrow,
+.content .info_item small,
+.content .table_empty_state,
+.content .table_empty { color: var(--theme-text-secondary); }
+.content .dashboard_card,
+.content .review_card,
+.content .table_card_container,
+.content .students_table_card,
+.content .payment_card,
+.content .assessment_card,
+.content .petition_table_container,
+.content .paos_card,
+.content .settings_card,
+.content .header_card,
+.content .decision_card,
+.content .auth_card,
+.content .report_panel:not(.activity_panel) {
+    background-color: var(--theme-surface);
+    border-color: var(--theme-border);
+}
+.content table { border-color: var(--theme-border); color: var(--theme-text-primary); }
+.content table th {
+    border-color: var(--theme-border);
+    background-color: #E2E8F0;
+    color: var(--theme-text-primary);
+}
+.content table td { border-color: var(--theme-border); }
+.content table td:not([class*="status"]):not([class*="approved"]):not([class*="rejected"]):not([class*="pending"]):not([class*="success"]):not([class*="warning"]):not([class*="error"]) { color: var(--theme-text-primary); }
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    border-color: var(--theme-border);
+    background-color: var(--theme-surface);
+    color: var(--theme-text-primary);
+}
+input:focus,
+select:focus,
+textarea:focus { border-color: var(--theme-primary); }
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.assessment_card :is(a, button, input, select, summary):focus-visible,
+.decision_buttons button:focus-visible,
+.back_link:focus-visible { outline-color: var(--theme-primary); }
+
+button[type="submit"]:not(.btn_approve):not(.btn_reject):not([class*="approve"]):not([class*="success"]):not([class*="warning"]):not([class*="danger"]):not([class*="delete"]):not([class*="reject"]):not([class*="cancel"]):not([class*="error"]) {
+    background-color: var(--theme-primary);
+    border-color: var(--theme-primary);
+    color: #fff;
+}
+button[type="submit"]:not(.btn_approve):not(.btn_reject):not([class*="approve"]):not([class*="success"]):not([class*="warning"]):not([class*="danger"]):not([class*="delete"]):not([class*="reject"]):not([class*="cancel"]):not([class*="error"]):hover {
+    background-color: var(--theme-primary-hover);
+    border-color: var(--theme-primary-hover);
+}
+.reset_modal_header,
+.modal_header,
+.modal-header { background-color: var(--theme-primary); color: #fff; }
+.assessment_button,
+.generate_report_button,
+.export_pdf_button,
+.export_excel_button,
+.primary_button,
+.btn_primary { background-color: var(--theme-primary); border-color: var(--theme-primary); color: #fff; }
+.assessment_button:hover,
+.generate_report_button:hover,
+.export_pdf_button:hover,
+.export_excel_button:hover,
+.primary_button:hover,
+.btn_primary:hover { background-color: var(--theme-primary-hover); border-color: var(--theme-primary-hover); }
+.subjects_panel .subject_progress > div { background-color: var(--theme-primary); }
+
+/* Petition Activity on Super Admin reports is protected: no rules target its panel or descendants. */

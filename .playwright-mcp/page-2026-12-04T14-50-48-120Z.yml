@@ -1,0 +1,212 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - img "evsulogo" [ref=f3e6]
+      - paragraph [ref=f3e7]: Smart Petitioned Subject Management System
+    - generic [ref=f3e11] [cursor=pointer]:
+      - paragraph [ref=f3e12]: Synthetic Superadmin
+      - generic [ref=f3e13]: ⌄
+  - generic [ref=f3e14]:
+    - complementary [ref=f3e15]:
+      - navigation "Super Admin navigation" [ref=f3e16]:
+        - link "Dashboard" [ref=f3e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f3e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f3e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Instructor Rates" [ref=f3e26] [cursor=pointer]:
+          - /url: /superadmin/instructor_rates.php
+        - link "Subject & Prerequisite Management" [ref=f3e29] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f3e32] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f3e35] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f3e38] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f3e41] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f3e44] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f3e47]:
+      - generic [ref=f3e48]:
+        - heading "Management" [level=3] [ref=f3e49]
+        - paragraph [ref=f3e50]: Manage users, subjects, instructors, departments, and programs.
+      - navigation [ref=f3e51]:
+        - link "Users" [ref=f3e52] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Students" [ref=f3e53] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=students
+        - link "Subjects" [ref=f3e54] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=subjects
+        - link "Instructors" [ref=f3e55] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=instructors
+        - link "Departments & Programs" [ref=f3e56] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic
+        - link "Academic Setup" [ref=f3e57] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic_setup
+      - status [ref=f3e58]: Management record saved successfully.
+      - generic [ref=f3e59]:
+        - heading "Add Employee Account" [level=2] [ref=f3e60]
+        - generic [ref=f3e62]:
+          - generic [ref=f3e63]:
+            - generic [ref=f3e64]:
+              - text: Employee No.
+              - textbox "Employee No." [ref=f3e65]
+            - generic [ref=f3e66]:
+              - text: First Name
+              - textbox "First Name" [ref=f3e67]
+            - generic [ref=f3e68]:
+              - text: Last Name
+              - textbox "Last Name" [ref=f3e69]
+            - generic [ref=f3e70]:
+              - text: Email
+              - textbox "Email" [ref=f3e71]
+            - generic [ref=f3e72]:
+              - text: Username
+              - textbox "Username" [ref=f3e73]
+            - generic [ref=f3e74]:
+              - text: Initial Password
+              - generic [ref=f3e75]:
+                - textbox "Initial Password Show password" [ref=f3e76]
+                - button "Show password" [ref=f3e77] [cursor=pointer]
+            - generic [ref=f3e79]:
+              - text: Confirm Password
+              - generic [ref=f3e80]:
+                - textbox "Confirm Password Show password" [ref=f3e81]
+                - button "Show password" [ref=f3e82] [cursor=pointer]
+            - paragraph [ref=f3e84]: Temporary password must contain at least 8 characters. The employee will be required to change it upon login.
+            - generic [ref=f3e85]:
+              - text: Role
+              - combobox "Role" [ref=f3e86] [cursor=pointer]:
+                - option "Department Head" [selected]
+                - option "Superadmin"
+                - option "Accounting"
+                - option "Cashier"
+                - option "Campus Director"
+                - option "Vpaa"
+                - option "University President"
+            - generic [ref=f3e87]:
+              - text: Department
+              - combobox "Department" [ref=f3e88] [cursor=pointer]:
+                - option "None" [selected]
+                - option "SYN-IT — Synthetic Information Technology"
+          - button "Save User" [ref=f3e89] [cursor=pointer]
+      - generic [ref=f3e91]:
+        - heading "Employee Accounts" [level=2] [ref=f3e92]
+        - generic [ref=f3e94]:
+          - generic [ref=f3e95]: Search employee accounts
+          - searchbox "Search employee accounts" [ref=f3e96]
+        - table [ref=f3e98]:
+          - rowgroup [ref=f3e99]:
+            - row [ref=f3e100]:
+              - columnheader "Employee No." [ref=f3e101]
+              - columnheader "Name" [ref=f3e102]
+              - columnheader "Email" [ref=f3e103]
+              - columnheader "Role" [ref=f3e104]
+              - columnheader "Department" [ref=f3e105]
+              - columnheader "Status" [ref=f3e106]
+              - columnheader "Action" [ref=f3e107]
+          - rowgroup [ref=f3e108]:
+            - row [ref=f3e109]:
+              - cell "SYN-E-2" [ref=f3e110]
+              - cell "Synthetic Accounting" [ref=f3e111]
+              - cell "synthetic_accounting@example.test" [ref=f3e112]
+              - cell "Accounting" [ref=f3e113]
+              - cell "SYN-IT" [ref=f3e114]
+              - cell "Active" [ref=f3e115]
+              - cell [ref=f3e117]:
+                - generic [ref=f3e118]:
+                  - link "Edit Account" [ref=f3e119] [cursor=pointer]:
+                    - /url: /superadmin/management.php?section=users&edit_user=28
+                  - button "Reset Password" [ref=f3e120] [cursor=pointer]
+                  - button "Deactivate" [ref=f3e123] [cursor=pointer]
+            - row [ref=f3e125]:
+              - cell "SYN-E-3" [ref=f3e126]
+              - cell "Synthetic Campus Director" [ref=f3e127]
+              - cell "synthetic_campus_director@example.test" [ref=f3e128]
+              - cell "Campus Director" [ref=f3e129]
+              - cell "SYN-IT" [ref=f3e130]
+              - cell "Active" [ref=f3e131]
+              - cell [ref=f3e133]:
+                - generic [ref=f3e134]:
+                  - link "Edit Account" [ref=f3e135] [cursor=pointer]:
+                    - /url: /superadmin/management.php?section=users&edit_user=29
+                  - button "Reset Password" [ref=f3e136] [cursor=pointer]
+                  - button "Deactivate" [ref=f3e139] [cursor=pointer]
+            - row [ref=f3e141]:
+              - cell "SYN-P33-CASHIER" [ref=f3e142]
+              - cell "Synthetic Cashier" [ref=f3e143]
+              - cell "p33cashier@example.test" [ref=f3e144]
+              - cell "Cashier" [ref=f3e145]
+              - cell "—" [ref=f3e146]
+              - cell "Active" [ref=f3e147]
+              - cell [ref=f3e149]:
+                - generic [ref=f3e150]:
+                  - link "Edit Account" [ref=f3e151] [cursor=pointer]:
+                    - /url: /superadmin/management.php?section=users&edit_user=41
+                  - button "Reset Password" [ref=f3e152] [cursor=pointer]
+                  - button "Deactivate" [ref=f3e155] [cursor=pointer]
+            - row [ref=f3e157]:
+              - cell "SYN-E-1" [ref=f3e158]
+              - cell "Synthetic Department Head" [ref=f3e159]
+              - cell "synthetic_department_head@example.test" [ref=f3e160]
+              - cell "Department Head" [ref=f3e161]
+              - cell "SYN-IT" [ref=f3e162]
+              - cell "Active" [ref=f3e163]
+              - cell [ref=f3e165]:
+                - generic [ref=f3e166]:
+                  - link "Edit Account" [ref=f3e167] [cursor=pointer]:
+                    - /url: /superadmin/management.php?section=users&edit_user=27
+                  - button "Reset Password" [ref=f3e168] [cursor=pointer]
+                  - button "Deactivate" [ref=f3e171] [cursor=pointer]
+            - row [ref=f3e173]:
+              - cell "SYN-E-6" [ref=f3e174]
+              - cell "Synthetic Faculty" [ref=f3e175]
+              - cell "synthetic_faculty@example.test" [ref=f3e176]
+              - cell "Faculty" [ref=f3e177]
+              - cell "SYN-IT" [ref=f3e178]
+              - cell "Active" [ref=f3e179]
+              - cell [ref=f3e181]:
+                - generic [ref=f3e182]:
+                  - button "Reset Password" [ref=f3e183] [cursor=pointer]
+                  - button "Deactivate" [ref=f3e186] [cursor=pointer]
+            - row [ref=f3e188]:
+              - cell "SYN-E-0" [ref=f3e189]
+              - cell "Synthetic Superadmin" [ref=f3e190]
+              - cell "synthetic_superadmin@example.test" [ref=f3e191]
+              - cell "Superadmin" [ref=f3e192]
+              - cell "SYN-IT" [ref=f3e193]
+              - cell "Active" [ref=f3e194]
+              - cell [ref=f3e196]:
+                - generic [ref=f3e197]:
+                  - link "Edit Account" [ref=f3e198] [cursor=pointer]:
+                    - /url: /superadmin/management.php?section=users&edit_user=26
+                  - button "Deactivate" [ref=f3e200] [cursor=pointer]
+            - row [ref=f3e202]:
+              - cell "SYN-E-5" [ref=f3e203]
+              - cell "Synthetic University President" [ref=f3e204]
+              - cell "synthetic_university_president@example.test" [ref=f3e205]
+              - cell "University President" [ref=f3e206]
+              - cell "SYN-IT" [ref=f3e207]
+              - cell "Active" [ref=f3e208]
+              - cell [ref=f3e210]:
+                - generic [ref=f3e211]:
+                  - link "Edit Account" [ref=f3e212] [cursor=pointer]:
+                    - /url: /superadmin/management.php?section=users&edit_user=31
+                  - button "Reset Password" [ref=f3e213] [cursor=pointer]
+                  - button "Deactivate" [ref=f3e216] [cursor=pointer]
+            - row [ref=f3e218]:
+              - cell "SYN-E-4" [ref=f3e219]
+              - cell "Synthetic Vpaa" [ref=f3e220]
+              - cell "synthetic_vpaa@example.test" [ref=f3e221]
+              - cell "Vpaa" [ref=f3e222]
+              - cell "SYN-IT" [ref=f3e223]
+              - cell "Active" [ref=f3e224]
+              - cell [ref=f3e226]:
+                - generic [ref=f3e227]:
+                  - link "Edit Account" [ref=f3e228] [cursor=pointer]:
+                    - /url: /superadmin/management.php?section=users&edit_user=30
+                  - button "Reset Password" [ref=f3e229] [cursor=pointer]
+                  - button "Deactivate" [ref=f3e232] [cursor=pointer]

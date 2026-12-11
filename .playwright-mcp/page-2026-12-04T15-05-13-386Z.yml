@@ -1,0 +1,99 @@
+- generic [ref=f15e2]:
+  - banner [ref=f15e4]:
+    - generic [ref=f15e5]:
+      - img "EVSU" [ref=f15e6]
+      - paragraph [ref=f15e7]: Smart Petitioned Subject Management System
+    - generic [ref=f15e8] [cursor=pointer]:
+      - generic "Notifications" [ref=f15e9]: "0"
+      - generic [ref=f15e12]:
+        - paragraph [ref=f15e15]: Synthetic Cashier
+        - generic [aria-hidden] [ref=f15e16]: ⌄
+  - generic [ref=f15e17]:
+    - complementary [ref=f15e18]:
+      - navigation "Cashier navigation" [ref=f15e19]:
+        - link "Dashboard" [ref=f15e20] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=f15e24] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Account Settings" [ref=f15e28] [cursor=pointer]:
+          - /url: /employee/employee_changepass.php
+    - main [ref=f15e32]:
+      - generic [ref=f15e33]:
+        - heading "Assessment Queue" [level=3] [ref=f15e34]
+        - paragraph [ref=f15e35]: Review Accounting computations and publish unchanged assessments for student payment.
+      - link "← Back to queue" [ref=f15e36] [cursor=pointer]:
+        - /url: /cashier/assessment_queue.php
+      - article [ref=f15e37]:
+        - heading "PET-2026-0002 — SYN 111 SYNTHETIC Phase 1.1 Test Only" [level=4] [ref=f15e38]
+        - generic [ref=f15e39]:
+          - generic [ref=f15e40]:
+            - term [ref=f15e41]: Assigned instructor
+            - definition [ref=f15e42]: Synthetic Faculty
+          - generic [ref=f15e43]:
+            - term [ref=f15e44]: Assessment status
+            - definition [ref=f15e45]:
+              - generic [ref=f15e46]: Published
+          - generic [ref=f15e47]:
+            - term [ref=f15e48]: Instructor rate snapshot
+            - definition [ref=f15e49]: ₱200.44
+          - generic [ref=f15e50]:
+            - term [ref=f15e51]: Subject units / weeks
+            - definition [ref=f15e52]: 3.0 / 8
+          - generic [ref=f15e53]:
+            - term [ref=f15e54]: Subject type / multiplier
+            - definition [ref=f15e55]: LEC / 1.15
+          - generic [ref=f15e56]:
+            - term [ref=f15e57]: Petitioners
+            - definition [ref=f15e58]: "8"
+          - generic [ref=f15e59]:
+            - term [ref=f15e60]: Total assessment
+            - definition [ref=f15e61]: ₱5,532.14
+        - heading "Existing issued assessments and verified payments" [level=5] [ref=f15e62]
+        - table [ref=f15e65]:
+          - rowgroup [ref=f15e66]:
+            - row [ref=f15e67]:
+              - columnheader "Student" [ref=f15e68]
+              - columnheader "Student Reference" [ref=f15e69]
+              - columnheader "Amount Due" [ref=f15e70]
+              - columnheader "Verified Paid" [ref=f15e71]
+          - rowgroup [ref=f15e72]:
+            - row [ref=f15e73]:
+              - cell "Synthetic Petitioner" [ref=f15e74]
+              - cell "SYNTH-001" [ref=f15e75]
+              - cell "₱691.52" [ref=f15e76]
+              - cell "₱0.00" [ref=f15e77]
+            - row [ref=f15e78]:
+              - cell "Other Petitioner" [ref=f15e79]
+              - cell "SYNTH-002" [ref=f15e80]
+              - cell "₱691.52" [ref=f15e81]
+              - cell "₱0.00" [ref=f15e82]
+            - row [ref=f15e83]:
+              - cell "Other Petitioner" [ref=f15e84]
+              - cell "SYN-ACTUAL-af5aa9a2" [ref=f15e85]
+              - cell "₱691.52" [ref=f15e86]
+              - cell "₱0.00" [ref=f15e87]
+            - row [ref=f15e88]:
+              - cell "Other Petitioner" [ref=f15e89]
+              - cell "SYN-ACTUAL-3c9e039d" [ref=f15e90]
+              - cell "₱691.52" [ref=f15e91]
+              - cell "₱0.00" [ref=f15e92]
+            - row [ref=f15e93]:
+              - cell "Other Petitioner" [ref=f15e94]
+              - cell "SYN-OFFER-5e270865" [ref=f15e95]
+              - cell "₱691.52" [ref=f15e96]
+              - cell "₱0.00" [ref=f15e97]
+            - row [ref=f15e98]:
+              - cell "Other Petitioner" [ref=f15e99]
+              - cell "SYN-BATCH-97e1f010" [ref=f15e100]
+              - cell "₱691.52" [ref=f15e101]
+              - cell "₱0.00" [ref=f15e102]
+            - row [ref=f15e103]:
+              - cell "Other Petitioner" [ref=f15e104]
+              - cell "SYN-BATCH-b1d439d0" [ref=f15e105]
+              - cell "₱691.51" [ref=f15e106]
+              - cell "₱0.00" [ref=f15e107]
+            - row [ref=f15e108]:
+              - cell "Other Petitioner" [ref=f15e109]
+              - cell "SYN-BATCH-578d99e8" [ref=f15e110]
+              - cell "₱691.51" [ref=f15e111]
+              - cell "₱0.00" [ref=f15e112]

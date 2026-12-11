@@ -1,0 +1,38 @@
+- generic [ref=f3e2]:
+  - banner [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - img "evsulogo" [ref=f3e6]
+      - paragraph [ref=f3e7]: Smart Petitioned Subject Management System
+    - generic [ref=f3e9]:
+      - strong [ref=f3e10]: Devin Webhook
+      - button "Student account menu" [ref=f3e11] [cursor=pointer]
+  - generic [ref=f3e12]:
+    - complementary [ref=f3e13]:
+      - heading "STUDENT" [level=3] [ref=f3e15]
+      - navigation [ref=f3e16]:
+        - button "Dashboard" [ref=f3e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f3e20] [cursor=pointer]
+        - button "My Petition" [ref=f3e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f3e26] [cursor=pointer]
+    - main [ref=f3e29]:
+      - generic [ref=f3e31]:
+        - generic [ref=f3e32]:
+          - heading "Welcome, Devin Webhook" [level=3] [ref=f3e33]
+          - paragraph [ref=f3e34]: Synthetic Test Program / Year 2
+          - paragraph [ref=f3e35]: "Student ID: PM21-S004"
+        - generic [ref=f3e36]:
+          - generic [ref=f3e38]:
+            - paragraph [ref=f3e39]: MY PETITIONS
+            - heading "1" [level=3] [ref=f3e40]
+          - generic [ref=f3e45]:
+            - paragraph [ref=f3e46]: APPROVED
+            - heading "0" [level=3] [ref=f3e47]
+          - generic [ref=f3e52]:
+            - paragraph [ref=f3e53]: AMOUNT PAYABLE
+            - heading "₱0.00" [level=3] [ref=f3e54]
+        - region "Enrollment verification status" [ref=f3e57]:
+          - generic [ref=f3e60]:
+            - strong [ref=f3e61]: "Enrollment Verification: Verified"
+            - paragraph [ref=f3e62]: Your academic enrollment is verified. Browse available petition offerings across year levels and academic terms in Apply for Petition.
+            - paragraph [ref=f3e63]: "Verified term: 2026-2027 — 2nd Semester"
+          - button "Dismiss enrollment verification notification" [ref=f3e64] [cursor=pointer]

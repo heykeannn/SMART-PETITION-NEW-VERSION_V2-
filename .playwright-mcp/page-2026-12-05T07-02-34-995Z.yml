@@ -1,0 +1,23 @@
+- main [ref=f7e2]:
+  - paragraph [ref=f7e3]: ISOLATED TEST SIMULATION — NO FUNDS ARE TRANSFERRED
+  - heading "Mock Payment Checkout" [level=1] [ref=f7e4]
+  - paragraph [ref=f7e5]: This test-only provider does not connect to PayMongo, GCash, or any financial institution.
+  - generic [ref=f7e6]:
+    - term [ref=f7e7]: Assessment
+    - definition [ref=f7e8]: CCNA 223 — Routing and Switching Essentials
+    - term [ref=f7e9]: Petition group
+    - definition [ref=f7e10]: EVSU-G-212A40BBCB28
+    - term [ref=f7e11]: Amount
+    - definition [ref=f7e12]: ₱1,383.04 PHP
+    - term [ref=f7e13]: State
+    - definition [ref=f7e14]: PENDING
+  - generic [ref=f7e15]:
+    - generic [ref=f7e16]: Simulated provider outcome
+    - combobox "Simulated provider outcome" [ref=f7e17]:
+      - option "Successful test payment" [selected]
+      - option "Pending"
+      - option "Failed"
+      - option "Expired"
+    - button "Run isolated simulation" [ref=f7e18] [cursor=pointer]
+  - link "Return to Payment Assessment" [ref=f7e19] [cursor=pointer]:
+    - /url: /student/student_payment.php

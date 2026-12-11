@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') exit(1);
+require dirname(__DIR__) . '/app/bootstrap.php';
+require dirname(__DIR__) . '/app/standalone_subject_prerequisites.php';
+set_exception_handler(static function (Throwable $error): void { fwrite(STDERR, $error->getMessage() . "\n"); exit(1); });
+$database = (string) query('SELECT DATABASE()')->fetchColumn();
+if (env('APP_ENV') !== 'test' || !preg_match('/^evsu_phase11_test_[a-f0-9]{10}$/D', $database)) throw new RuntimeException('Isolated database required.');
+$actor = query("SELECT user_id,auth_version FROM users WHERE role='superadmin' AND is_active=1 ORDER BY user_id LIMIT 1")->fetch();
+if (!$actor || (string) query('SELECT DATABASE()')->fetchColumn() !== $database) throw new RuntimeException('Synthetic Super Admin or test database verification failed.');
+$_SESSION = ['user_id'=>$actor['user_id'],'auth_version'=>$actor['auth_version'],'last_seen'=>time()];
+$code = 'SYN' . strtoupper(bin2hex(random_bytes(3)));
+query("INSERT INTO subjects(subject_code,subject_name,units,department_id,is_active) VALUES(?,'SYNTHETIC Phase 2.2 Browser Batch',3,1,1)", [$code]);
+$subject = (int) db()->lastInsertId();
+query('INSERT INTO subject_programs(subject_id,program_id) VALUES(?,1)', [$subject]);
+query('INSERT INTO subject_offerings(subject_id,semester_id,accepts_petitions,is_regular_offered,min_petitioners) VALUES(?,7,1,0,1)', [$subject]);
+$identity = create_program_subject_identity(1,$subject,$code,'SYNTHETIC Phase 2.2 Browser Batch','3.0','3.0','0.0');
+save_program_subject_identity_review($identity,'SYNTHETIC Phase 2.2 isolated browser test',true);
+save_program_subject_identity_prerequisites(1,$identity,[],'no','SYNTHETIC Phase 2.2 isolated browser test','verified',true);
+save_program_subject_identity_offering(1,$identity,7,true,false,1);
+$faculty = (int) query("SELECT f.faculty_id FROM faculty_profiles f JOIN employees e ON e.employee_id=f.faculty_id JOIN users u ON u.user_id=e.user_id WHERE u.role='faculty' AND u.is_active=1 ORDER BY f.faculty_id LIMIT 1")->fetchColumn();
+file_put_contents(dirname(env('UPLOAD_DIR')).'/browser22.json', json_encode(['subject'=>$subject,'identity'=>$identity,'faculty'=>$faculty,'program'=>1,'semester'=>7,'code'=>$code], JSON_THROW_ON_ERROR));
+echo "PASS: created synthetic unbatched subject fixture in verified isolated database.\n";

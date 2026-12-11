@@ -1,0 +1,77 @@
+- generic [ref=f15e2]:
+  - banner [ref=f15e4]:
+    - generic [ref=f15e5]:
+      - img "evsulogo" [ref=f15e6]
+      - paragraph [ref=f15e7]: Smart Petitioned Subject Management System
+    - generic [ref=f15e9]:
+      - strong [ref=f15e10]: Synthetic Student
+      - button "Student account menu" [ref=f15e11] [cursor=pointer]
+  - generic [ref=f15e12]:
+    - complementary [ref=f15e13]:
+      - heading "STUDENT" [level=3] [ref=f15e15]
+      - navigation [ref=f15e16]:
+        - button "Dashboard" [ref=f15e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f15e20] [cursor=pointer]
+        - button "My Petition" [ref=f15e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f15e26] [cursor=pointer]
+    - main [ref=f15e29]:
+      - generic [ref=f15e31]:
+        - generic [ref=f15e32]:
+          - heading "Welcome, Synthetic Student" [level=3] [ref=f15e33]
+          - paragraph [ref=f15e34]: Synthetic BSIT Validation / Year 3
+          - paragraph [ref=f15e35]: "Student ID: SYN5411-001"
+        - region "Academic Petition Profile" [ref=f15e36]:
+          - generic [ref=f15e37]:
+            - generic [ref=f15e38]:
+              - heading "Academic Petition Profile" [level=3] [ref=f15e39]
+              - paragraph [ref=f15e40]: Subjects use your saved curriculum and petition target.
+            - link "Edit Academic Preferences" [ref=f15e41] [cursor=pointer]:
+              - /url: /student/student_settings.php
+          - generic [ref=f15e42]:
+            - generic [ref=f15e43]:
+              - generic [ref=f15e44]: Program
+              - strong [ref=f15e45]: Synthetic BSIT Validation
+            - generic [ref=f15e46]:
+              - generic [ref=f15e47]: Current Year Level
+              - strong [ref=f15e48]: Third Year
+            - generic [ref=f15e49]:
+              - generic [ref=f15e50]: Curriculum Version
+              - strong [ref=f15e51]: Synthetic BSIT Curriculum · A
+            - generic [ref=f15e52]:
+              - generic [ref=f15e53]: Target Petition
+              - strong [ref=f15e54]: Second Year · 1st Semester
+        - region "Available Petition Subjects" [ref=f15e55]:
+          - generic [ref=f15e57]:
+            - heading "Available Petition Subjects" [level=3] [ref=f15e58]
+            - paragraph [ref=f15e59]: Current petition availability for your saved target.
+          - table [ref=f15e61]:
+            - rowgroup [ref=f15e62]:
+              - row [ref=f15e63]:
+                - columnheader "Subject" [ref=f15e64]
+                - columnheader "Curriculum Placement" [ref=f15e65]
+                - columnheader "Units" [ref=f15e66]
+                - columnheader "Prerequisite Information" [ref=f15e67]
+            - rowgroup [ref=f15e68]:
+              - row [ref=f15e69]:
+                - cell [ref=f15e70]:
+                  - strong [ref=f15e71]: IT 200
+                  - text: Synthetic no-prerequisite target
+                - cell "2 Year · 1st Semester" [ref=f15e72]
+                - cell "3.0" [ref=f15e73]
+                - 'cell "Verified: No Prerequisites" [ref=f15e74]'
+        - region "Enrollment verification status" [ref=f15e76]:
+          - generic [ref=f15e79]:
+            - strong [ref=f15e80]: "Enrollment Verification: Verified"
+            - paragraph [ref=f15e81]: Your academic enrollment is verified. You can now apply for eligible petition subjects in Apply for Petition.
+            - paragraph [ref=f15e82]: "Verified term: 2098-2099 — 1st Semester"
+          - button "Dismiss enrollment verification notification" [ref=f15e83] [cursor=pointer]
+        - generic [ref=f15e86]:
+          - generic [ref=f15e88]:
+            - paragraph [ref=f15e89]: MY PETITIONS
+            - heading "0" [level=3] [ref=f15e90]
+          - generic [ref=f15e95]:
+            - paragraph [ref=f15e96]: APPROVED
+            - heading "0" [level=3] [ref=f15e97]
+          - generic [ref=f15e102]:
+            - paragraph [ref=f15e103]: AMOUNT PAYABLE
+            - heading "₱0.00" [level=3] [ref=f15e104]

@@ -1,0 +1,48 @@
+program_code,subject_code,subject_title,lecture_hours,laboratory_hours,academic_units,year_level,semester,classification,prerequisite_codes
+BSIT,IT 113,Information Technology Fundamentals,2,3,3,1,1st Semester,required,
+BSIT,IT 133,Computer Programming 1,2,3,3,1,1st Semester,required,
+BSIT,IT 153,Discrete Structures,3,0,3,1,1st Semester,required,
+BSIT,GEN ED 001,Purposive Communication,3,0,3,1,1st Semester,required,
+BSIT,GEN ED 002,Understanding the Self,3,0,3,1,1st Semester,required,
+BSIT,GEN ED 006,Ethics,3,0,3,1,1st Semester,required,
+BSIT,GEN EL 001,GE Elective 1,3,0,3,1,1st Semester,elective,
+BSIT,PE 112,(PATHFIT) Movement Competency Training,2,0,2,1,1st Semester,required,
+BSIT,IT 123,Human Computer Interaction,2,3,3,1,2nd Semester,required,IT 133
+BSIT,IT 143,Computer Programming 2,2,3,3,1,2nd Semester,required,IT 133
+BSIT,IT 163,Statistics and Probability,3,0,3,1,2nd Semester,required,
+BSIT,GEN ED 003,Readings in Philippine History,3,0,3,1,2nd Semester,required,
+BSIT,RIZAL 001,"Rizal, Life and Works",3,0,3,1,2nd Semester,required,
+BSIT,GEN EL 002,GE Elective 2,3,0,3,1,2nd Semester,elective,
+BSIT,PE 122,(PATHFIT) Fitness Training,2,0,2,1,2nd Semester,required,
+BSIT,IT 213,Data Structures and Algorithms,2,3,3,2,1st Semester,required,IT 133
+BSIT,IT 233,Object Oriented Programming,2,3,3,2,1st Semester,required,IT 143
+BSIT,IT 253,Platform Technologies,2,3,3,2,1st Semester,required,IT 143
+BSIT,NET 01,"Introduction to Networking and Network Protocols: Fundamental, Concepts, and Services",2,3,3,2,1st Semester,required,IT 113
+BSIT,GEN ED 004,Mathematics in the Modern World,3,0,3,2,1st Semester,required,
+BSIT,GEN ED 007,The Contemporary World,3,0,3,2,1st Semester,required,
+BSIT,GE EL 003,GE Elective 3,3,0,3,2,1st Semester,elective,
+BSIT,PE 212,"(PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities - 1",2,0,2,2,1st Semester,required,
+BSIT,IT 223,Fundamental of Information Management,2,3,3,2,2nd Semester,required,IT 213
+BSIT,IT 243,Quantitative Methods,3,0,3,2,2nd Semester,required,IT 163
+BSIT,IT 263,Event-Driven Programming,2,3,3,2,2nd Semester,required,IT 143;IT 233
+BSIT,IT 283,Fundamentals of Artificial Intelligence,2,3,3,2,2nd Semester,required,IT 113;IT 153
+BSIT,NET 02,"Routing, Switching, and Wireless Networks: Concept Configuration and Management",2,3,3,2,2nd Semester,required,NET 01
+BSIT,GEN ED 005,Art Appreciation,3,0,3,2,2nd Semester,required,
+BSIT,GEN ED 008,"Science, Technology and Society",3,0,3,2,2nd Semester,required,
+BSIT,PE 222,"(PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities - 2",2,0,2,2,2nd Semester,required,
+BSIT,IT 313,Advanced Database Systems,2,3,3,3,1st Semester,required,IT 223
+BSIT,IT 333,Data Mining and Analytics,2,3,3,3,1st Semester,required,IT 243;IT 283
+BSIT,IT 353,Systems Integration and Architecture,2,3,3,3,1st Semester,required,IT 263
+BSIT,IT 363,Information Assurance and Security,2,3,3,3,1st Semester,required,IT 253
+BSIT,IT 373,Web Systems and Technology,2,3,3,3,1st Semester,required,IT 263
+BSIT,IT 383,Integrative Programming and Technologies,2,3,3,3,1st Semester,required,IT 233
+BSIT,NET 03,Enterprise Networking Security and Automation,2,3,3,3,1st Semester,required,NET 02
+BSIT,IT 323,Project Management for IT,3,0,3,3,2nd Semester,required,IT 313
+BSIT,IT 343,Multimedia Systems,2,3,3,3,2nd Semester,required,
+BSIT,IT 353A,Virtualization and Cloud Platforms,2,3,3,3,2nd Semester,required,IT 353
+BSIT,IT 363A,Information Technology Strategy,3,0,3,3,2nd Semester,required,IT 363
+BSIT,IT 373A,Innovation and Technopreneurship,2,3,3,3,2nd Semester,required,IT 373
+BSIT,IT 383A,Mobile Application Development and Emerging Technologies,2,3,3,3,2nd Semester,required,IT 383
+BSIT,IT 393,IT Electives,3,0,3,3,2nd Semester,elective,
+BSIT,IT 303,Social and Professional Issues,3,0,3,3,Summer,required,
+BSIT,IT 413,System Administration and Maintenance,2,3,3,4,1st Semester,required,NET 03

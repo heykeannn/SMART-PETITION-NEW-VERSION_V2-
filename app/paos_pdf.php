@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/config.php';
 require_once dirname(__DIR__) . '/vendor/tcpdf/tcpdf.php';
 
 /** Recreates the approved EVSU-ACA-F-012 paper form with database snapshots. */
@@ -14,6 +15,7 @@ function paos_render_pdf(array $data): string {
     $pdf->SetAutoPageBreak(false);
     $pdf->setFontSubsetting(true);
     $pdf->AddPage();
+    paos_pdf_watermark($pdf);
 
     paos_pdf_header($pdf,$data);
     $pdf->SetFont('dejavusans','B',9);
@@ -72,6 +74,7 @@ function paos_render_pdf(array $data): string {
     $number = $rendered + 1;
     while ($remaining) {
         $pdf->AddPage();
+        paos_pdf_watermark($pdf);
         paos_pdf_header($pdf,$data);
         $pdf->SetXY(48,208);
         $pdf->SetFont('dejavusans','B',10);
@@ -91,19 +94,42 @@ function paos_render_pdf(array $data): string {
     return $pdf->Output('', 'S');
 }
 
+/** Draw the EVSU logo as a faint page-centered background before page content. */
+function paos_pdf_watermark(TCPDF $pdf): void {
+    $logo = dirname(__DIR__) . '/assets/icons/evsu_paos_watermark.png';
+    if (!is_file($logo)) return;
+
+    $pageWidth = 612.0;
+    $pageHeight = 1008.0;
+    $size = $pageWidth * 0.70;
+    $x = ($pageWidth - $size) / 2;
+    $y = ($pageHeight - $size) / 2;
+
+    $pdf->setAlpha(0.10);
+    $pdf->Image($logo,$x,$y,$size,$size,'PNG');
+    $pdf->setAlpha(1.0);
+}
+
 function paos_financial_text(array $data): string {
     $finance = $data['finance'] ?? null;
     if (!$finance) return '____________________________';
     $formula = (string)($finance['formula'] ?? '');
     $total = '₱' . paos_pdf_money($finance['total_amount']);
     $perStudent = (string)($finance['per_student'] ?? '');
+    $count = (int)($finance['student_count'] ?? 0);
     $text = $formula !== '' ? $formula . ' = ' . $total : 'certified total ' . $total;
-    if ($perStudent !== '') $text .= ' (' . $perStudent . ')';
+    if ($count > 0) $text .= '; ' . $count . ' petitioners';
+    if ($perStudent !== '') $text .= '; ' . $perStudent;
     return $text;
 }
 
 function paos_pdf_money(mixed $value): string {
-    return number_format((float)$value,2,'.',',');
+    $raw = trim((string)$value);
+    if (!preg_match('/^([0-9]{1,10})(?:\.([0-9]{1,2}))?$/D',$raw,$parts)) {
+        throw new DomainException('Invalid stored PAOS currency amount.');
+    }
+    $cents = str_pad($parts[2] ?? '',2,'0');
+    return number_format((int)$parts[1],0,'.',',') . '.' . $cents;
 }
 
 function paos_pdf_field(TCPDF $pdf, int $labelX, int $valueX, float $y, string $label, string $value): float {
@@ -122,7 +148,7 @@ function paos_pdf_field(TCPDF $pdf, int $labelX, int $valueX, float $y, string $
 function paos_pdf_petitioners(TCPDF $pdf, array $petitioners, int $x, int $y, int $start, int $width, int $bottom): int {
     $drawn = 0;
     foreach ($petitioners as $index=>$student) {
-        $line = ($start + $index) . '.  ' . $student['student_number'] . ' - ' . $student['name'];
+        $line = ($start + $index) . '. ' . $student['student_number'] . ' – ' . $student['name'];
         $pdf->SetFont('dejavusans','',7.6);
         $height = max(12,$pdf->getStringHeight($width,$line));
         if ($y + $height > $bottom) break;
@@ -178,7 +204,7 @@ function paos_pdf_header(TCPDF $pdf, array $data): void {
     $pdf->SetXY(138,116);
     $pdf->SetFont('dejavusans','B',10);
     $pdf->MultiCell(218,22,'Title of Form: Petition and Agreement to Offer A Course or Subject',0,'C');
-    $date = substr((string)($data['document_date'] ?? ''),0,10);
+    $date = app_display_date((string)($data['document_date'] ?? ''));
     $labels = [
         ['Control No.',(string)($data['form_id'] ?? 'EVSU-ACA-F-012')],
         ['Revision No.',(string)($data['form_revision'] ?? '0')],
@@ -204,10 +230,6 @@ function paos_pdf_header(TCPDF $pdf, array $data): void {
 function paos_pdf_footer(TCPDF $pdf, array $data): void {
     $pdf->SetXY(45,914);
     $pdf->SetFont('dejavusans','',6.8);
-    $pdf->Cell(522,11,'Copy Furnished   - HRMO      - Internal Audit      - Registrar      - Head');
-    $pdf->SetXY(45,926);
-    $pdf->Cell(522,11,'                 - Accounting      - Cashiering      - Dean      - Instructor/Professor');
-    $pdf->SetXY(45,943);
     $pdf->SetFont('dejavusans','I',7.2);
     $pdf->Cell(522,13,'“Building Globally Competitive Professionals”',0,0,'C');
     $pdf->SetXY(45,958);

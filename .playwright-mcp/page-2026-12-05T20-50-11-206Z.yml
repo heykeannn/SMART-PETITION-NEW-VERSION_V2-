@@ -1,0 +1,31 @@
+- generic [ref=f11e3]:
+  - complementary [ref=f11e4]: Super Admin navigation
+  - main [ref=f11e5]:
+    - generic [ref=f11e6]:
+      - generic [ref=f11e7]:
+        - heading "PAOS Documents" [level=3] [ref=f11e8]
+        - paragraph [ref=f11e9]: Registered Petition and Agreement to Offer A Course or Subject documents for your authorized scope.
+      - generic [ref=f11e10]:
+        - generic [ref=f11e11]: Exact PAOS control number
+        - textbox "EVSU-PAOS-2026-000001" [ref=f11e12]
+        - button "Verify / Search" [ref=f11e13] [cursor=pointer]
+      - generic [ref=f11e14]:
+        - heading "All registered PAOS documents" [level=3] [ref=f11e16]
+        - table [ref=f11e18]:
+          - rowgroup [ref=f11e19]:
+            - row [ref=f11e20]:
+              - columnheader "Control No." [ref=f11e21]
+              - columnheader "Status" [ref=f11e22]
+              - columnheader "Actions" [ref=f11e23]
+          - rowgroup [ref=f11e24]:
+            - row [ref=f11e25]:
+              - cell "EVSU-PAOS-2026-000042" [ref=f11e26]
+              - cell "FINALIZED" [ref=f11e27]
+              - cell [ref=f11e28]:
+                - generic [ref=f11e30]:
+                  - link "History" [active] [ref=f11e31] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_documents.php?group_id=42
+                  - link "View" [ref=f11e33] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=42&mode=view
+                  - link "Download" [ref=f11e35] [cursor=pointer]:
+                    - /url: /SMART-PETITION-BACKUP/paos_document.php?group_id=42&mode=download

@@ -34,6 +34,11 @@ try {
     $sql = str_replace('evsu_petition_system', $testDatabase, file_get_contents(dirname(__DIR__) . '/assets/database/schema/current_schema.sql'));
     $sql = preg_replace('/^--.*$/m', '', $sql);
     foreach (explode(';', $sql) as $statement) if (trim($statement) !== '') $admin->exec($statement);
+    $rosterMigration = preg_replace('/^--.*$/m', '', file_get_contents(dirname(__DIR__) . '/assets/database/migrations/009_official_student_roster.sql'));
+    $admin->exec($rosterMigration);
+    // current_schema.sql intentionally has no application-specific setting
+    // seed; this suite toggles the registration policy and needs its default.
+    $admin->exec("INSERT INTO `{$testDatabase}`.system_settings (setting_key, setting_value) VALUES ('require_evsu_email', '1')");
     require_once dirname(__DIR__) . '/app/auth.php';
     $_SERVER['REMOTE_ADDR'] = '127.0.0.1';
     session_save_path($temporaryDirectory);
@@ -114,8 +119,10 @@ try {
         throw new RuntimeException('Unapproved student email domain accepted');
     } catch (DomainException $error) { $passed[] = 'Unapproved student email domain rejected'; }
     require __DIR__ . '/student_registration_checks.php';
-    require __DIR__ . '/student_password_reset_checks.php';
-    require __DIR__ . '/student_http_checks.php';
+    if (env('LOGIN_TEST_REGISTRATION_ONLY') !== '1') {
+        require __DIR__ . '/student_password_reset_checks.php';
+        require __DIR__ . '/student_http_checks.php';
+    }
 } catch (Throwable $error) {
     $failed = true;
     fwrite(STDERR, 'FAIL: ' . $error->getMessage() . PHP_EOL);

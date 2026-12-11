@@ -1,0 +1,107 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "EVSU logo" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e8] [cursor=pointer]:
+      - generic [ref=f2e9]: "7"
+      - generic [ref=f2e12]:
+        - paragraph [ref=f2e13]: Synthetic Accounting
+        - generic [aria-hidden] [ref=f2e14]: ▾
+  - generic [ref=f2e15]:
+    - complementary [ref=f2e16]:
+      - navigation "Accounting navigation" [ref=f2e17]:
+        - button "Dashboard" [ref=f2e18] [cursor=pointer]
+        - button "Instructor Rates" [ref=f2e21] [cursor=pointer]
+        - button "Assessments" [ref=f2e24] [cursor=pointer]
+        - button "Payment Verification" [ref=f2e27] [cursor=pointer]
+        - button "PAOS Documents" [ref=f2e30] [cursor=pointer]
+        - button "Approval Queue" [ref=f2e33] [cursor=pointer]
+    - main [ref=f2e36]:
+      - generic [ref=f2e37]:
+        - generic [ref=f2e38]:
+          - heading "Accounting Approval Queue" [level=3] [ref=f2e39]
+          - paragraph [ref=f2e40]: Review petition requests requiring your approval or action.
+        - region "TEST-PAOS-eafa90e433 - PAOS regression subject" [ref=f2e41]:
+          - generic [ref=f2e42]:
+            - generic [ref=f2e43]:
+              - paragraph [ref=f2e44]: PETITION GROUP
+              - heading "TEST-PAOS-eafa90e433 - PAOS regression subject" [level=4] [ref=f2e45]
+            - generic [ref=f2e46]: Under Review
+          - generic [ref=f2e48]:
+            - generic [ref=f2e49]:
+              - generic [ref=f2e50]:
+                - generic [ref=f2e51]: Reference
+                - strong [ref=f2e52]: EVSU-TEST-G-eafa90e433
+              - generic [ref=f2e53]:
+                - generic [ref=f2e54]: Subject Code
+                - strong [ref=f2e55]: TEST-PAOS-eafa90e433
+              - generic [ref=f2e56]:
+                - generic [ref=f2e57]: Subject Description
+                - strong [ref=f2e58]: PAOS regression subject
+              - generic [ref=f2e59]:
+                - generic [ref=f2e60]: Department
+                - strong [ref=f2e61]: Synthetic Information Technology
+              - generic [ref=f2e62]:
+                - generic [ref=f2e63]: Petitioners
+                - strong [ref=f2e64]: "8"
+              - generic [ref=f2e65]:
+                - generic [ref=f2e66]: Current Approval Stage
+                - strong [ref=f2e67]: Accounting
+              - generic [ref=f2e68]:
+                - generic [ref=f2e69]: Current Status
+                - strong [ref=f2e70]: Under Review
+            - generic [ref=f2e71]: "Your approval stage: 2 of 5 - Accounting"
+            - region "Group Payment Certification review" [ref=f2e73]:
+              - generic [ref=f2e74]:
+                - generic [ref=f2e75]:
+                  - paragraph [ref=f2e76]: FINANCIAL VERIFICATION
+                  - heading "Group Payment Certification" [level=3] [ref=f2e77]
+                - generic [ref=f2e78]: Valid
+              - generic [ref=f2e80]:
+                - paragraph [ref=f2e81]:
+                  - strong [ref=f2e82]: EVSU-GPC-2026-000007
+                  - text: · valid
+                - paragraph [ref=f2e83]: Certified total 4,149.11 PHP · verified collections 4,149.11 PHP · 8 eligible petitioners
+                - link "View certification" [ref=f2e84] [cursor=pointer]:
+                  - /url: /cashier/group_payment_certification.php?certification_id=7
+            - generic [ref=f2e85]:
+              - generic [ref=f2e86]:
+                - generic [ref=f2e87]:
+                  - paragraph [ref=f2e88]: PAOS DOCUMENT
+                  - heading "Review the latest available version" [level=3] [ref=f2e89]
+                - generic [ref=f2e90]: Registered - Fully Approved
+              - generic [ref=f2e92]:
+                - generic [ref=f2e93]:
+                  - generic [ref=f2e94]:
+                    - term [ref=f2e95]: Control number
+                    - definition [ref=f2e96]: EVSU-PAOS-2026-000009
+                  - generic [ref=f2e97]:
+                    - term [ref=f2e98]: Current version
+                    - definition [ref=f2e99]: Version 6
+                  - generic [ref=f2e100]:
+                    - term [ref=f2e101]: Document status
+                    - definition [ref=f2e102]: Registered - Fully Approved
+                - generic [ref=f2e103]:
+                  - link "View PAOS" [ref=f2e104] [cursor=pointer]:
+                    - /url: /paos_document.php?group_id=52&mode=view
+                  - link "Download PDF" [ref=f2e106] [cursor=pointer]:
+                    - /url: /paos_document.php?group_id=52&mode=download
+                  - link "Version history" [ref=f2e108] [cursor=pointer]:
+                    - /url: /paos_documents.php?group_id=52
+            - generic [ref=f2e110]:
+              - group "Suggested Remarks" [ref=f2e111]:
+                - generic [ref=f2e113]:
+                  - button "Approved" [ref=f2e114] [cursor=pointer]
+                  - button "Reviewed and approved" [ref=f2e115] [cursor=pointer]
+                  - button "Verified and approved" [ref=f2e116] [cursor=pointer]
+                  - button "Requirements are complete" [ref=f2e117] [cursor=pointer]
+                  - button "Recommended for approval" [ref=f2e118] [cursor=pointer]
+                  - button "No further concerns" [ref=f2e119] [cursor=pointer]
+              - generic [ref=f2e120]: Remarks
+              - textbox "Remarks" [ref=f2e121]:
+                - /placeholder: Enter your evaluation or reason for rejection...
+              - paragraph [ref=f2e122]: Remarks are optional for approval but required for rejection.
+              - generic [ref=f2e123]:
+                - button "Approve" [ref=f2e124] [cursor=pointer]
+                - button "Reject" [ref=f2e126] [cursor=pointer]

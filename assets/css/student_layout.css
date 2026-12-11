@@ -3,54 +3,149 @@
  * Keeps the header and sidebar in place while only .content scrolls.
  * Mirrors assets/css/employee_layout.css so student pages behave like
  * the Employee and Super Admin dashboards.
+ * IMPORTANT: These rules use !important to override page-specific CSS files
+ * that incorrectly set conflicting layout values.
  */
 
 html,
 body{
-    height: 100%;
+    height: 100% !important;
+    min-height: 100% !important;
 }
 
 body{
-    overflow: hidden;
+    overflow: hidden !important;
+    position: static !important;
 }
 
 .main{
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    overflow: hidden !important;
 }
 
 .main2{
-    position: relative;
+    position: relative !important;
     z-index: 30;
-    flex: 0 0 auto;
+    flex: 0 0 auto !important;
 }
 
 .main2 header{
-    position: relative;
+    position: relative !important;
     z-index: 1;
 }
 
 .main_content{
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
 }
 
 .sidebar{
-    flex: 0 0 auto;
-    min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
 }
 
 .content{
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin-left: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+}
+
+/* Student sidebar navigation icons */
+.account_menu .account_avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.account_menu > .student_container { color: white; cursor: default; }
+.account_menu .account_toggle, .enrollment_dismiss {
+    display: inline-grid; place-items: center; flex: none; padding: 0;
+    border: 0; background: transparent; color: inherit; cursor: pointer;
+}
+.account_menu .account_toggle { width: 32px; height: 32px; }
+.account_toggle[aria-expanded="true"] img { transform: rotate(180deg); }
+.enrollment_status .enrollment_dismiss { width: 24px; height: 24px; margin-left: auto; align-self: flex-start; color: rgb(31, 100, 54); }
+.enrollment_status[hidden] { display: none; }
+.account_menu summary { list-style: none; cursor: pointer; }
+.account_menu summary::-webkit-details-marker { display: none; }
+.account_menu .profile_dropdown { overflow-y: auto; max-height: 75vh; max-width: 92vw; }
+.account_menu .profile_dropdown a, .account_menu .logout_button, .account_notifications summary {
+    display: flex; align-items: center; gap: 9px;
+}
+.account_notifications summary { padding: 12px 15px; font-size: 14px; color: rgb(50,50,50); }
+.account_notifications summary:hover { background-color: rgb(245,245,245); }
+
+.student_nav_icon {
+    display: inline-flex;
+    flex: 0 0 20px;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+}
+.student_nav_icon img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+.student_nav_label {
     flex: 1 1 auto;
     min-width: 0;
-    min-height: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+}
+.sidebar_nav button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 900px){
+    .main_content{
+        flex-direction: column !important;
+    }
+    
+    .sidebar{
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        min-height: auto !important;
+        border-right: none !important;
+        border-bottom: 1px solid rgb(194, 194, 194) !important;
+        padding: 15px !important;
+    }
+    
+    .content{
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 700px){
+    .main_content{
+        flex-direction: column !important;
+    }
+    
+    .sidebar{
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        min-height: auto !important;
+        border-right: none !important;
+        border-bottom: 1px solid rgb(194, 194, 194) !important;
+        padding: 15px !important;
+    }
+    
+    .content{
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
 }

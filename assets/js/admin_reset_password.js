@@ -12,6 +12,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const submitButton = document.getElementById('confirmPasswordReset');
     let opener = null;
     let isSubmitting = false;
+    const blockedPasswords = (() => {
+        try {
+            return JSON.parse(document.querySelector('meta[name="temporary-password-blocklist"]')?.content || '[]');
+        } catch (_) {
+            return [];
+        }
+    })();
 
     // Ensure modal starts hidden
     modal.hidden = true;
@@ -77,9 +84,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function validatePasswordPolicy() {
         const value = password.value;
-        if (value.length < 12 || value.length > 72 || !/[A-Z]/.test(value) || !/[a-z]/.test(value)
-            || !/[0-9]/.test(value) || !/[^A-Za-z0-9]/.test(value)) {
-            errorMessage.textContent = 'Use 12–72 characters with uppercase, lowercase, a number, and a special character.';
+        const characters = Array.from(value).length;
+        const bytes = new TextEncoder().encode(value).length;
+        const normalized = value.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const predictableSequences = ['01234567','12345678','23456789','98765432','87654321','76543210',
+            'abcdefgh','bcdefghi','cdefghij','ijklmnop','mnopqrst','qrstuvwx',
+            'zyxwvuts','ponmlkji','hgfedcba'];
+        if (characters === 0) {
+            errorMessage.textContent = 'Enter a temporary password.';
+            errorMessage.hidden = false;
+            return false;
+        }
+        if (characters < 8) {
+            errorMessage.textContent = 'Temporary password must contain at least 8 characters.';
+            errorMessage.hidden = false;
+            return false;
+        }
+        if (bytes > 72) {
+            errorMessage.textContent = 'Temporary password must be no more than 72 bytes.';
+            errorMessage.hidden = false;
+            return false;
+        }
+        if (blockedPasswords.includes(normalized) || /(.)\1{7,}/.test(normalized)
+            || /(?:password|welcome|letmein|qwerty|admin|changeme|temporary|evsu)/.test(normalized)
+            || predictableSequences.some(sequence => normalized.includes(sequence))) {
+            errorMessage.textContent = 'Choose a less common, predictable, or compromised password.';
             errorMessage.hidden = false;
             return false;
         }
@@ -95,11 +124,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     password.addEventListener('input', function () {
         validateConfirmation();
-        if (!errorMessage.hidden) validatePasswordPolicy();
+        validatePasswordPolicy();
     });
     confirmation.addEventListener('input', function () {
         validateConfirmation();
-        if (!errorMessage.hidden) validatePasswordPolicy();
+        validatePasswordPolicy();
     });
     form.addEventListener('submit', function (event) {
         if (isSubmitting) {

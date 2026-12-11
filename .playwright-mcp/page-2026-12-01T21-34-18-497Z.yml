@@ -1,0 +1,119 @@
+- generic [ref=f13e2]:
+  - banner [ref=f13e4]:
+    - generic [ref=f13e5]:
+      - img "EVSU" [ref=f13e6]
+      - paragraph [ref=f13e7]: Smart Petitioned Subject Management System
+    - generic [ref=f13e9] [cursor=pointer]:
+      - paragraph [ref=f13e10]: Synthetic Paddle Fixture Admin
+      - generic [ref=f13e11]: Superadmin
+  - generic [ref=f13e12]:
+    - complementary [ref=f13e13]:
+      - navigation "Super Admin navigation" [ref=f13e14]:
+        - link "Dashboard" [ref=f13e15] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f13e19] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f13e22] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f13e25] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f13e28] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f13e31] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f13e34] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f13e37] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f13e40] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f13e43]:
+      - generic [ref=f13e44]:
+        - generic [ref=f13e45]:
+          - generic [ref=f13e46]:
+            - paragraph [ref=f13e47]: ACADEMIC SETUP
+            - heading "Subject & Prerequisite Management" [level=1] [ref=f13e48]
+            - paragraph [ref=f13e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+          - link "＋ Add Subject" [ref=f13e50] [cursor=pointer]:
+            - /url: /superadmin/management.php?section=subjects
+        - generic [ref=f13e51]:
+          - generic [ref=f13e52]:
+            - text: Academic program
+            - combobox "Academic program" [ref=f13e53]:
+              - option "BAEL — Bachelor of Arts in English Language"
+              - option "BAFil — Batsilyer ng Sining sa Filipino"
+              - option "BCAEd — Bachelor of Culture & Arts Education"
+              - option "BEED — Bachelor in Elementary Education"
+              - option "BHumServ — Bachelor in Human Services"
+              - option "BIndTech — Bachelor of Industrial Technology"
+              - option "BPEd — Bachelor of Physical Education"
+              - option "BSA-ACC — Bachelor of Science in Accountancy"
+              - option "BSA-AGR — Bachelor of Science in Agriculture"
+              - option "BSAr — Bachelor of Science in Architecture"
+              - option "BSCE — Bachelor of Science in Civil Engineering"
+              - option "BSChE — Bachelor of Science in Chemical Engineering"
+              - option "BSChem — Bachelor of Science in Chemistry"
+              - option "BSE — Bachelor of Science in Entrepreneurship"
+              - option "BSECE — Bachelor of Science in Electronics Engineering"
+              - option "BSEcon — Bachelor of Science in Economics"
+              - option "BSEd — Bachelor of Secondary Education"
+              - option "BSEE — Bachelor of Science in Electrical Engineering"
+              - option "BSES — Bachelor of Science in Environmental Science"
+              - option "BSGE — Bachelor of Science in Geodetic Engineering"
+              - option "BSHM — Bachelor of Science in Hospitality Management"
+              - option "BSHRT — Bachelor of Science in Hotel and Restaurant Technology"
+              - option "BSID — Bachelor of Science in Interior Design"
+              - option "BSIE — Bachelor of Science in Industrial Engineering"
+              - option "BSIT — Bachelor of Science in Information Technology"
+              - option "BSM — Bachelor of Science in Marketing"
+              - option "BSMath — Bachelor of Science in Mathematics"
+              - option "BSME — Bachelor of Science in Mechanical Engineering"
+              - option "BSMT — Bachelor of Science in Mechanical Technology"
+              - option "BSND — Bachelor of Science in Nutrition & Dietetics"
+              - option "BSOA — Bachelor of Science in Office Administration"
+              - option "BSStat — Bachelor of Science in Statistics"
+              - option "BTLEd — Bachelor of Technology & Livelihood Education"
+              - option "BTVTEd — Bachelor of Technical-Vocational Teacher Education"
+              - option "DTS — Diploma in Teaching Secondary"
+              - option "PADDLE-8F90BDA3 — Synthetic PaddleOCR Academic Test 8f90bda3" [selected]
+          - generic [ref=f13e54]:
+            - text: Search subject
+            - searchbox "Search subject" [ref=f13e55]
+          - button "Search" [ref=f13e56] [cursor=pointer]
+        - group [ref=f13e57]:
+          - generic "Add exact standalone program identity" [ref=f13e58]
+          - option "Select subject" [selected]
+          - option "SYN-OCR100 — Synthetic prerequisite subject"
+          - option "SYN-OCR200 — Synthetic target petition subject"
+        - table [ref=f13e60]:
+          - rowgroup [ref=f13e61]:
+            - row [ref=f13e62]:
+              - columnheader "Subject Code" [ref=f13e63]
+              - columnheader "Subject Title / Identity" [ref=f13e64]
+              - columnheader "Units" [ref=f13e65]
+              - columnheader "Prerequisites" [ref=f13e66]
+              - columnheader "Status" [ref=f13e67]
+              - columnheader "Actions" [ref=f13e68]
+          - rowgroup [ref=f13e69]:
+            - row [ref=f13e70]:
+              - cell [ref=f13e71]:
+                - strong [ref=f13e72]: SYN-OCR100
+              - cell "Synthetic prerequisite subject Existing program subject association" [ref=f13e73]:
+                - text: Synthetic prerequisite subject
+                - generic [ref=f13e74]: Existing program subject association
+              - cell "3.0" [ref=f13e75]
+              - cell "Not yet reviewed" [ref=f13e76]
+              - cell "Pending Review" [ref=f13e77]
+              - cell [ref=f13e79]:
+                - button "Edit Prerequisites" [ref=f13e80] [cursor=pointer]
+            - row [ref=f13e81]:
+              - cell [ref=f13e82]:
+                - strong [ref=f13e83]: SYN-OCR200
+              - cell "Synthetic target petition subject Existing program subject association" [ref=f13e84]:
+                - text: Synthetic target petition subject
+                - generic [ref=f13e85]: Existing program subject association
+              - cell "3.0" [ref=f13e86]
+              - cell "Not yet reviewed" [ref=f13e87]
+              - cell "Pending Review" [ref=f13e88]
+              - cell [ref=f13e90]:
+                - button "Edit Prerequisites" [ref=f13e91] [cursor=pointer]

@@ -10,12 +10,16 @@ $petitions = superadmin_petitions();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_petition_management.css')) ?>?v=<?= (int) @filemtime(dirname(__DIR__) . '/assets/css/superadmin_petition_management.css') ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Super Admin Petition Management - EVSU Petition Portal</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_sidebar.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
     <div class="main">
@@ -52,32 +56,7 @@ $petitions = superadmin_petitions();
             </header>
         </div>
         <div class="main_content">
-            <aside class="sidebar">
-                <div class="sidebar_header">
-                    <h3>SUPER ADMIN</h3>
-                </div>
-                <nav class="sidebar_nav">
-                    <button type="button" onclick="adminDashboard()">Dashboard</button>
-                    <button type="button" class="dashboard" onclick="adminPmanagement()">Petition Management</button>
-                    <div class="sidebar_dropdown" hidden>
-                        <button type="button" class="dashboard" id="petitionManagementButton">
-                            <span>Petition Management</span>
-                            <span class="dropdown_arrow">⌄</span>
-                        </button>
-                        <div class="sidebar_dropdown_menu" id="petitionManagementMenu">
-                            <button type="button" class="all_petitions">All Petitions</button>
-                            <button type="button" onclick="adminPending()">Pending Petitions</button>
-                            <button type="button" onclick="adminApproved()">Approved Petitions</button>
-                            <button type="button" onclick="adminRejected()">Rejected Petitions</button>
-                        </div>
-                    </div>
-                    <button type="button" onclick="adminUmanagement()">User Management</button>
-                    <button type="button" onclick="adminWorkflow()">Workflow Monitorin</button>
-                    <button type="button" onclick="adminReports()">Reports & Analytic</button>
-                    <button type="button" onclick="adminLogs()">System Logs</button>
-                    <button type="button" onclick="adminSettings()">Settings</button>
-                </nav>
-            </aside>
+            <?php require __DIR__ . '/components/superadmin_sidebar.php'; ?>
             <main class="content">
                 <?php messages(); ?>
                 <div class="admin_welcome">
@@ -126,7 +105,9 @@ $petitions = superadmin_petitions();
                                     </span>
                                 </td>
                                 <td>
-                                    <button type="button" class="view_button" onclick="window.location.href='<?= e(url('/superadmin/view_petition.php?id=' . $petition['petition_id'])) ?>'">View</button>
+                                    <button type="button" class="view_button js_view_petition"
+                                        data-view-url="<?= e(url('/superadmin/view_petition.php?id=' . (int)$petition['petition_id'] . '&fragment=1')) ?>"
+                                        aria-haspopup="dialog" aria-controls="petitionViewModal">View</button>
                                     <?php if (in_array($petition['group_status'], ['pending','under_review'], true)): ?>
                                     <button type="button" class="view_button cancel_petition_button js_cancel_petition"
                                         data-petition-id="<?= (int)$petition['petition_id'] ?>"
@@ -174,12 +155,28 @@ $petitions = superadmin_petitions();
             </form>
         </div>
     </div>
+
+    <div class="petition_view_modal" id="petitionViewModal" role="dialog" aria-modal="true" aria-labelledby="petitionViewTitle" hidden>
+        <div class="petition_view_dialog" role="document">
+            <div class="petition_view_header">
+                <h3 id="petitionViewTitle">Petition Details</h3>
+                <button type="button" class="petition_view_close" data-close-petition-view aria-label="Close petition details">&times;</button>
+            </div>
+            <div class="petition_view_body" id="petitionViewContent" aria-live="polite">
+                <p class="petition_view_loading">Select a petition to view its details.</p>
+            </div>
+            <div class="petition_view_footer">
+                <button type="button" data-close-petition-view>Close</button>
+            </div>
+        </div>
+    </div>
     
     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/admin_dropdown.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/refresh.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/admin_petition_filter.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/admin_petition_cancel.js')) ?>"></script>
+    <script src="<?= e(asset_url('/assets/js/superadmin_petition_view_modal.js')) ?>"></script>
     
 </body>
 </html>

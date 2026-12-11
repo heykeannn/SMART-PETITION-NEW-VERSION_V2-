@@ -1,0 +1,412 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]:
+    - banner [ref=f5e4]:
+      - generic [ref=f5e5]:
+        - img "EVSU" [ref=f5e6]
+        - paragraph [ref=f5e7]: Smart Petitioned Subject Management System
+      - generic [ref=f5e9] [cursor=pointer]:
+        - paragraph [ref=f5e10]: Demo Super Admin
+        - generic [ref=f5e11]: Superadmin
+    - generic [ref=f5e12]:
+      - complementary [ref=f5e13]:
+        - navigation "Super Admin navigation" [ref=f5e14]:
+          - link "Dashboard" [ref=f5e15] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin.php
+          - link "Petition Management" [ref=f5e19] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_petition_management.php
+          - link "User Management" [ref=f5e22] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=users
+          - link "Subject & Prerequisite Management" [ref=f5e25] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php
+          - link "Workflow Monitoring" [ref=f5e28] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_workflow.php
+          - link "Reports & Analytics" [ref=f5e31] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_report.php
+          - link "System Logs" [ref=f5e34] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/admin_logs.php
+          - link "Settings" [ref=f5e37] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/superadmin/settings.php
+          - link "PAOS Documents" [ref=f5e40] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/paos_documents.php
+      - main [ref=f5e43]:
+        - generic [ref=f5e44]:
+          - generic [ref=f5e45]:
+            - generic [ref=f5e46]:
+              - paragraph [ref=f5e47]: ACADEMIC SETUP
+              - heading "Subject & Prerequisite Management" [level=1] [ref=f5e48]
+              - paragraph [ref=f5e49]: Search existing subject identities, review units, and configure prerequisite relationships.
+            - link "＋ Add Subject" [ref=f5e50] [cursor=pointer]:
+              - /url: /SMART-PETITION-BACKUP/superadmin/management.php?section=subjects
+          - status [ref=f5e51]: Prerequisite proposal saved. It remains pending academic confirmation and is not used for student eligibility.
+          - generic [ref=f5e52]:
+            - generic [ref=f5e53]:
+              - text: Academic program
+              - combobox "Academic program" [ref=f5e54]:
+                - option "BAEL — Bachelor of Arts in English Language"
+                - option "BAFil — Batsilyer ng Sining sa Filipino"
+                - option "BCAEd — Bachelor of Culture & Arts Education"
+                - option "BEED — Bachelor in Elementary Education"
+                - option "BHumServ — Bachelor in Human Services"
+                - option "BIndTech — Bachelor of Industrial Technology"
+                - option "BPEd — Bachelor of Physical Education"
+                - option "BSA-ACC — Bachelor of Science in Accountancy"
+                - option "BSA-AGR — Bachelor of Science in Agriculture"
+                - option "BSAr — Bachelor of Science in Architecture"
+                - option "BSCE — Bachelor of Science in Civil Engineering"
+                - option "BSChE — Bachelor of Science in Chemical Engineering"
+                - option "BSChem — Bachelor of Science in Chemistry"
+                - option "BSE — Bachelor of Science in Entrepreneurship"
+                - option "BSECE — Bachelor of Science in Electronics Engineering"
+                - option "BSEcon — Bachelor of Science in Economics"
+                - option "BSEd — Bachelor of Secondary Education"
+                - option "BSEE — Bachelor of Science in Electrical Engineering"
+                - option "BSES — Bachelor of Science in Environmental Science"
+                - option "BSGE — Bachelor of Science in Geodetic Engineering"
+                - option "BSHM — Bachelor of Science in Hospitality Management"
+                - option "BSHRT — Bachelor of Science in Hotel and Restaurant Technology"
+                - option "BSID — Bachelor of Science in Interior Design"
+                - option "BSIE — Bachelor of Science in Industrial Engineering"
+                - option "BSIT — Bachelor of Science in Information Technology" [selected]
+                - option "BSM — Bachelor of Science in Marketing"
+                - option "BSMath — Bachelor of Science in Mathematics"
+                - option "BSME — Bachelor of Science in Mechanical Engineering"
+                - option "BSMT — Bachelor of Science in Mechanical Technology"
+                - option "BSND — Bachelor of Science in Nutrition & Dietetics"
+                - option "BSOA — Bachelor of Science in Office Administration"
+                - option "BSStat — Bachelor of Science in Statistics"
+                - option "BTLEd — Bachelor of Technology & Livelihood Education"
+                - option "BTVTEd — Bachelor of Technical-Vocational Teacher Education"
+                - option "DTS — Diploma in Teaching Secondary"
+            - generic [ref=f5e55]:
+              - text: Search subject
+              - searchbox "Search subject" [ref=f5e56]: CCNA
+            - button "Search" [ref=f5e57] [cursor=pointer]
+          - table [ref=f5e59]:
+            - rowgroup [ref=f5e60]:
+              - row [ref=f5e61]:
+                - columnheader "Subject Code" [ref=f5e62]
+                - columnheader "Subject Title / Identity" [ref=f5e63]
+                - columnheader "Units" [ref=f5e64]
+                - columnheader "Prerequisites" [ref=f5e65]
+                - columnheader "Status" [ref=f5e66]
+                - columnheader "Availability" [ref=f5e67]
+                - columnheader "Actions" [ref=f5e68]
+            - rowgroup [ref=f5e69]:
+              - row [ref=f5e70]:
+                - cell [ref=f5e71]:
+                  - strong [ref=f5e72]: CCNA 213
+                - cell "Introduction to Networks Existing catalog identity · subject ID 33" [ref=f5e73]:
+                  - text: Introduction to Networks
+                  - generic [ref=f5e74]: Existing catalog identity · subject ID 33
+                - cell "3.0" [ref=f5e75]
+                - cell "Prerequisite decision pending" [ref=f5e76]
+                - cell "Pending Confirmation" [ref=f5e77]
+                - cell "Available 2023-2024 · 1st Semester" [ref=f5e79]:
+                  - generic [ref=f5e80]: Available
+                  - generic [ref=f5e81]: 2023-2024 · 1st Semester
+                - cell [ref=f5e82]:
+                  - button "Edit Prerequisites" [ref=f5e83] [cursor=pointer]
+              - row [ref=f5e84]:
+                - cell [ref=f5e85]:
+                  - strong [ref=f5e86]: CCNA 223
+                - cell "Routing and Switching Essentials Existing catalog identity · subject ID 22" [ref=f5e87]:
+                  - text: Routing and Switching Essentials
+                  - generic [ref=f5e88]: Existing catalog identity · subject ID 22
+                - cell "3.0" [ref=f5e89]
+                - cell "Not yet reviewed" [ref=f5e90]
+                - cell "Pending Review" [ref=f5e91]
+                - cell "Available 2023-2024 · 2nd Semester" [ref=f5e93]:
+                  - generic [ref=f5e94]: Available
+                  - generic [ref=f5e95]: 2023-2024 · 2nd Semester
+                - cell [ref=f5e96]:
+                  - button "Edit Prerequisites" [ref=f5e97] [cursor=pointer]
+              - row [ref=f5e98]:
+                - cell [ref=f5e99]:
+                  - strong [ref=f5e100]: CCNA 313
+                - cell "Scaling Networks Existing catalog identity · subject ID 15" [ref=f5e101]:
+                  - text: Scaling Networks
+                  - generic [ref=f5e102]: Existing catalog identity · subject ID 15
+                - cell "3.0" [ref=f5e103]
+                - cell "Not yet reviewed" [ref=f5e104]
+                - cell "Pending Review" [ref=f5e105]
+                - cell "Available 2024-2025 · 1st Semester" [ref=f5e107]:
+                  - generic [ref=f5e108]: Available
+                  - generic [ref=f5e109]: 2024-2025 · 1st Semester
+                - cell [ref=f5e110]:
+                  - button "Edit Prerequisites" [ref=f5e111] [cursor=pointer]
+              - row [ref=f5e112]:
+                - cell [ref=f5e113]:
+                  - strong [ref=f5e114]: CCNA 323
+                - cell "Connecting Networks Existing catalog identity · subject ID 12" [ref=f5e115]:
+                  - text: Connecting Networks
+                  - generic [ref=f5e116]: Existing catalog identity · subject ID 12
+                - cell "3.0" [ref=f5e117]
+                - cell "Not yet reviewed" [ref=f5e118]
+                - cell "Pending Review" [ref=f5e119]
+                - cell "Available 2024-2025 · 2nd Semester" [ref=f5e121]:
+                  - generic [ref=f5e122]: Available
+                  - generic [ref=f5e123]: 2024-2025 · 2nd Semester
+                - cell [ref=f5e124]:
+                  - button "Edit Prerequisites" [ref=f5e125] [cursor=pointer]
+  - dialog "Subject details" [ref=f5e126]:
+    - generic [ref=f5e127]:
+      - generic [ref=f5e129]:
+        - paragraph [ref=f5e130]: EDIT SUBJECT
+        - heading "Subject details" [level=2] [ref=f5e131]
+      - generic [ref=f5e132]:
+        - generic [ref=f5e133]:
+          - generic [ref=f5e134]:
+            - generic [ref=f5e135]: Academic Program
+            - strong [ref=f5e136]: BSIT — Bachelor of Science in Information Technology
+          - generic [ref=f5e137]:
+            - generic [ref=f5e138]: Subject Code
+            - strong [ref=f5e139]: CCNA 223
+          - generic [ref=f5e140]:
+            - generic [ref=f5e141]: Subject Title
+            - strong [ref=f5e142]: Routing and Switching Essentials
+          - generic [ref=f5e143]:
+            - generic [ref=f5e144]: Academic Units
+            - strong [ref=f5e145]: "3.0"
+          - generic [ref=f5e146]:
+            - generic [ref=f5e147]: Identity Source
+            - strong [ref=f5e148]: Existing global catalog record
+        - group "Does this subject have prerequisites?" [ref=f5e149]:
+          - generic [ref=f5e151]:
+            - radio "Yes, it has prerequisites." [checked] [ref=f5e152]
+            - text: Yes, it has prerequisites.
+          - generic [ref=f5e153]:
+            - radio "No prerequisites required." [ref=f5e154]
+            - text: No prerequisites required.
+        - generic [ref=f5e169]:
+          - generic [ref=f5e170]: Find a prerequisite subject
+          - searchbox "Find a prerequisite subject" [ref=f5e171]
+          - generic [ref=f5e172]:
+            - button "CCNA 313 Scaling Networks" [ref=f5e386] [cursor=pointer]:
+              - strong [ref=f5e387]: CCNA 313
+              - generic [ref=f5e388]: Scaling Networks
+            - button "CCNA 323 Connecting Networks" [ref=f5e389] [cursor=pointer]:
+              - strong [ref=f5e390]: CCNA 323
+              - generic [ref=f5e391]: Connecting Networks
+            - button "DRR 113 Disaster Risk Reduction and Education in Emergencies" [ref=f5e392] [cursor=pointer]:
+              - strong [ref=f5e393]: DRR 113
+              - generic [ref=f5e394]: Disaster Risk Reduction and Education in Emergencies
+            - button "GE EL 003 GE Elective 3" [ref=f5e395] [cursor=pointer]:
+              - strong [ref=f5e396]: GE EL 003
+              - generic [ref=f5e397]: GE Elective 3
+            - button "GEN ED 001 Purposive Communication" [ref=f5e398] [cursor=pointer]:
+              - strong [ref=f5e399]: GEN ED 001
+              - generic [ref=f5e400]: Purposive Communication
+            - button "GEN ED 002 Understanding the Self" [ref=f5e401] [cursor=pointer]:
+              - strong [ref=f5e402]: GEN ED 002
+              - generic [ref=f5e403]: Understanding the Self
+            - button "GEN ED 003 Readings in Philippine History" [ref=f5e404] [cursor=pointer]:
+              - strong [ref=f5e405]: GEN ED 003
+              - generic [ref=f5e406]: Readings in Philippine History
+            - button "GEN ED 004 Mathematics in the Modern World" [ref=f5e407] [cursor=pointer]:
+              - strong [ref=f5e408]: GEN ED 004
+              - generic [ref=f5e409]: Mathematics in the Modern World
+            - button "GEN ED 005 Art Appreciation" [ref=f5e410] [cursor=pointer]:
+              - strong [ref=f5e411]: GEN ED 005
+              - generic [ref=f5e412]: Art Appreciation
+            - button "GEN ED 006 Ethics" [ref=f5e413] [cursor=pointer]:
+              - strong [ref=f5e414]: GEN ED 006
+              - generic [ref=f5e415]: Ethics
+            - button "GEN ED 007 The Contemporary World" [ref=f5e416] [cursor=pointer]:
+              - strong [ref=f5e417]: GEN ED 007
+              - generic [ref=f5e418]: The Contemporary World
+            - button "GEN ED 008 Science, Technology and Society" [ref=f5e419] [cursor=pointer]:
+              - strong [ref=f5e420]: GEN ED 008
+              - generic [ref=f5e421]: Science, Technology and Society
+            - button "GEN ED 009 The Entrepreneurial Mind" [ref=f5e422] [cursor=pointer]:
+              - strong [ref=f5e423]: GEN ED 009
+              - generic [ref=f5e424]: The Entrepreneurial Mind
+            - button "GEN EL 001 GE Elective 1" [ref=f5e425] [cursor=pointer]:
+              - strong [ref=f5e426]: GEN EL 001
+              - generic [ref=f5e427]: GE Elective 1
+            - button "GEN EL 002 GE Elective 2" [ref=f5e428] [cursor=pointer]:
+              - strong [ref=f5e429]: GEN EL 002
+              - generic [ref=f5e430]: GE Elective 2
+            - button "GEN. ED. 003 Readings in Philippine History" [ref=f5e431] [cursor=pointer]:
+              - strong [ref=f5e432]: GEN. ED. 003
+              - generic [ref=f5e433]: Readings in Philippine History
+            - button "GEN. ED. 005 Art Appreciation" [ref=f5e434] [cursor=pointer]:
+              - strong [ref=f5e435]: GEN. ED. 005
+              - generic [ref=f5e436]: Art Appreciation
+            - button "GEN. ED. 006 Ethics" [ref=f5e437] [cursor=pointer]:
+              - strong [ref=f5e438]: GEN. ED. 006
+              - generic [ref=f5e439]: Ethics
+            - button "GEN. ED. 007 The Contemporary World" [ref=f5e440] [cursor=pointer]:
+              - strong [ref=f5e441]: GEN. ED. 007
+              - generic [ref=f5e442]: The Contemporary World
+            - button "GEN. ED. 010 Living in the IT Era" [ref=f5e443] [cursor=pointer]:
+              - strong [ref=f5e444]: GEN. ED. 010
+              - generic [ref=f5e445]: Living in the IT Era
+            - button "GEN. ED. 011 Technical Writing" [ref=f5e446] [cursor=pointer]:
+              - strong [ref=f5e447]: GEN. ED. 011
+              - generic [ref=f5e448]: Technical Writing
+            - button "GEN. ED. 08 Science, Technology, and Society" [ref=f5e449] [cursor=pointer]:
+              - strong [ref=f5e450]: GEN. ED. 08
+              - generic [ref=f5e451]: Science, Technology, and Society
+            - button "IT 113 Introduction to Computing" [ref=f5e452] [cursor=pointer]:
+              - strong [ref=f5e453]: IT 113
+              - generic [ref=f5e454]: Introduction to Computing
+            - button "IT 123 Introduction to Human Computer Interaction" [ref=f5e455] [cursor=pointer]:
+              - strong [ref=f5e456]: IT 123
+              - generic [ref=f5e457]: Introduction to Human Computer Interaction
+            - button "IT 133 Computer Programming 1" [ref=f5e458] [cursor=pointer]:
+              - strong [ref=f5e459]: IT 133
+              - generic [ref=f5e460]: Computer Programming 1
+            - button "IT 134 Computer Programming 1" [ref=f5e461] [cursor=pointer]:
+              - strong [ref=f5e462]: IT 134
+              - generic [ref=f5e463]: Computer Programming 1
+            - button "IT 143 Discrete Mathematics" [ref=f5e464] [cursor=pointer]:
+              - strong [ref=f5e465]: IT 143
+              - generic [ref=f5e466]: Discrete Mathematics
+            - button "IT 153 Discrete Structures" [ref=f5e467] [cursor=pointer]:
+              - strong [ref=f5e468]: IT 153
+              - generic [ref=f5e469]: Discrete Structures
+            - button "IT 163 Computer Programming 2" [ref=f5e470] [cursor=pointer]:
+              - strong [ref=f5e471]: IT 163
+              - generic [ref=f5e472]: Computer Programming 2
+            - button "IT 213 Data Structures and Algorithms" [ref=f5e473] [cursor=pointer]:
+              - strong [ref=f5e474]: IT 213
+              - generic [ref=f5e475]: Data Structures and Algorithms
+            - button "IT 223 Information Management" [ref=f5e476] [cursor=pointer]:
+              - strong [ref=f5e477]: IT 223
+              - generic [ref=f5e478]: Information Management
+            - button "IT 233 Object Oriented Programming" [ref=f5e479] [cursor=pointer]:
+              - strong [ref=f5e480]: IT 233
+              - generic [ref=f5e481]: Object Oriented Programming
+            - button "IT 243 Quantitative Methods" [ref=f5e482] [cursor=pointer]:
+              - strong [ref=f5e483]: IT 243
+              - generic [ref=f5e484]: Quantitative Methods
+            - button "IT 253 Platform Technologies" [ref=f5e485] [cursor=pointer]:
+              - strong [ref=f5e486]: IT 253
+              - generic [ref=f5e487]: Platform Technologies
+            - button "IT 263 Integrative Programming and Technologies 1" [ref=f5e488] [cursor=pointer]:
+              - strong [ref=f5e489]: IT 263
+              - generic [ref=f5e490]: Integrative Programming and Technologies 1
+            - button "IT 283 Fundamentals of Artificial Intelligence" [ref=f5e491] [cursor=pointer]:
+              - strong [ref=f5e492]: IT 283
+              - generic [ref=f5e493]: Fundamentals of Artificial Intelligence
+            - button "IT 293 Statistics and Probability" [ref=f5e494] [cursor=pointer]:
+              - strong [ref=f5e495]: IT 293
+              - generic [ref=f5e496]: Statistics and Probability
+            - button "IT 303 Information Assurance and Security 2" [ref=f5e497] [cursor=pointer]:
+              - strong [ref=f5e498]: IT 303
+              - generic [ref=f5e499]: Information Assurance and Security 2
+            - button "IT 313 Advanced Database Systems" [ref=f5e500] [cursor=pointer]:
+              - strong [ref=f5e501]: IT 313
+              - generic [ref=f5e502]: Advanced Database Systems
+            - button "IT 323 Software Engineering" [ref=f5e503] [cursor=pointer]:
+              - strong [ref=f5e504]: IT 323
+              - generic [ref=f5e505]: Software Engineering
+            - button "IT 333 Systems Analysis and Design" [ref=f5e506] [cursor=pointer]:
+              - strong [ref=f5e507]: IT 333
+              - generic [ref=f5e508]: Systems Analysis and Design
+            - button "IT 343 Multimedia Systems" [ref=f5e509] [cursor=pointer]:
+              - strong [ref=f5e510]: IT 343
+              - generic [ref=f5e511]: Multimedia Systems
+            - button "IT 343A IT Electives" [ref=f5e512] [cursor=pointer]:
+              - strong [ref=f5e513]: IT 343A
+              - generic [ref=f5e514]: IT Electives
+            - button "IT 353 Data Mining and Analytics" [ref=f5e515] [cursor=pointer]:
+              - strong [ref=f5e516]: IT 353
+              - generic [ref=f5e517]: Data Mining and Analytics
+            - button "IT 353A Systems Integration and Architecture 1" [ref=f5e518] [cursor=pointer]:
+              - strong [ref=f5e519]: IT 353A
+              - generic [ref=f5e520]: Systems Integration and Architecture 1
+            - button "IT 363 Information Assurance and Security 1" [ref=f5e521] [cursor=pointer]:
+              - strong [ref=f5e522]: IT 363
+              - generic [ref=f5e523]: Information Assurance and Security 1
+            - button "IT 363A Application Development and Emerging Technologies" [ref=f5e524] [cursor=pointer]:
+              - strong [ref=f5e525]: IT 363A
+              - generic [ref=f5e526]: Application Development and Emerging Technologies
+            - button "IT 373 Web Systems and Technology 2" [ref=f5e527] [cursor=pointer]:
+              - strong [ref=f5e528]: IT 373
+              - generic [ref=f5e529]: Web Systems and Technology 2
+            - button "IT 373A Event-Driven Programming" [ref=f5e530] [cursor=pointer]:
+              - strong [ref=f5e531]: IT 373A
+              - generic [ref=f5e532]: Event-Driven Programming
+            - button "IT 383 Integrative Programming and Technologies 2" [ref=f5e533] [cursor=pointer]:
+              - strong [ref=f5e534]: IT 383
+              - generic [ref=f5e535]: Integrative Programming and Technologies 2
+            - button "IT 383A Systems Integration and Architecture 2" [ref=f5e536] [cursor=pointer]:
+              - strong [ref=f5e537]: IT 383A
+              - generic [ref=f5e538]: Systems Integration and Architecture 2
+            - button "IT 393 Social and Professional Issues" [ref=f5e539] [cursor=pointer]:
+              - strong [ref=f5e540]: IT 393
+              - generic [ref=f5e541]: Social and Professional Issues
+            - button "IT 413 System Administration and Maintenance" [ref=f5e542] [cursor=pointer]:
+              - strong [ref=f5e543]: IT 413
+              - generic [ref=f5e544]: System Administration and Maintenance
+            - button "IT213 Data Structures and Algorithms" [ref=f5e545] [cursor=pointer]:
+              - strong [ref=f5e546]: IT213
+              - generic [ref=f5e547]: Data Structures and Algorithms
+            - button "IT233 Object Oriented Programming" [ref=f5e548] [cursor=pointer]:
+              - strong [ref=f5e549]: IT233
+              - generic [ref=f5e550]: Object Oriented Programming
+            - button "IT253 Platform Technologies" [ref=f5e551] [cursor=pointer]:
+              - strong [ref=f5e552]: IT253
+              - generic [ref=f5e553]: Platform Technologies
+            - button "IT273 Web Systems Technologies" [ref=f5e554] [cursor=pointer]:
+              - strong [ref=f5e555]: IT273
+              - generic [ref=f5e556]: Web Systems Technologies
+            - button "MATH ENHANCE 1 College Algebra and Trigonometry" [ref=f5e557] [cursor=pointer]:
+              - strong [ref=f5e558]: MATH ENHANCE 1
+              - generic [ref=f5e559]: College Algebra and Trigonometry
+            - 'button "NET 01 Introduction to Networking and Network Protocols: Fundamental, Concepts, and Services" [ref=f5e560] [cursor=pointer]':
+              - strong [ref=f5e561]: NET 01
+              - generic [ref=f5e562]: "Introduction to Networking and Network Protocols: Fundamental, Concepts, and Services"
+            - 'button "NET 02 Routing, Switching, and Wireless Networks: Concept Configuration and Management" [ref=f5e563] [cursor=pointer]':
+              - strong [ref=f5e564]: NET 02
+              - generic [ref=f5e565]: "Routing, Switching, and Wireless Networks: Concept Configuration and Management"
+            - button "NET 03 Enterprise Networking Security and Automation" [ref=f5e566] [cursor=pointer]:
+              - strong [ref=f5e567]: NET 03
+              - generic [ref=f5e568]: Enterprise Networking Security and Automation
+            - button "PATHFIT 112 Movement Competency Training" [ref=f5e569] [cursor=pointer]:
+              - strong [ref=f5e570]: PATHFIT 112
+              - generic [ref=f5e571]: Movement Competency Training
+            - button "PATHFIT 122 Fitness Training" [ref=f5e572] [cursor=pointer]:
+              - strong [ref=f5e573]: PATHFIT 122
+              - generic [ref=f5e574]: Fitness Training
+            - button "PATHFIT 212 Dance, Sports, Group Exercise, Outdoor and Adventure Activities" [ref=f5e575] [cursor=pointer]:
+              - strong [ref=f5e576]: PATHFIT 212
+              - generic [ref=f5e577]: Dance, Sports, Group Exercise, Outdoor and Adventure Activities
+            - button "PATHFIT 222 Dance, Sport Group Exercise Outdoor & Adventure Activities" [ref=f5e578] [cursor=pointer]:
+              - strong [ref=f5e579]: PATHFIT 222
+              - generic [ref=f5e580]: Dance, Sport Group Exercise Outdoor & Adventure Activities
+            - button "PE 112 (PATHFIT) Movement Competency Training" [ref=f5e581] [cursor=pointer]:
+              - strong [ref=f5e582]: PE 112
+              - generic [ref=f5e583]: (PATHFIT) Movement Competency Training
+            - button "PE 122 (PATHFIT) Fitness Training" [ref=f5e584] [cursor=pointer]:
+              - strong [ref=f5e585]: PE 122
+              - generic [ref=f5e586]: (PATHFIT) Fitness Training
+            - button "PE 212 (PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities -1" [ref=f5e587] [cursor=pointer]:
+              - strong [ref=f5e588]: PE 212
+              - generic [ref=f5e589]: (PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities -1
+            - button "PE 222 (PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities - 2" [ref=f5e590] [cursor=pointer]:
+              - strong [ref=f5e591]: PE 222
+              - generic [ref=f5e592]: (PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities - 2
+            - button "RIZAL 001 Rizal's Life and Works" [ref=f5e593] [cursor=pointer]:
+              - strong [ref=f5e594]: RIZAL 001
+              - generic [ref=f5e595]: Rizal's Life and Works
+          - generic [ref=f5e597]:
+            - text: CCNA 213 — Introduction to Networks
+            - button "Remove CCNA 213" [ref=f5e598] [cursor=pointer]: ×
+        - group "Review status" [ref=f5e155]:
+          - generic [ref=f5e157]:
+            - radio "Save as a proposal for academic review." [checked] [ref=f5e158]
+            - text: Save as a proposal for academic review.
+          - generic [ref=f5e159]:
+            - radio "Verify against the official academic source." [ref=f5e160]
+            - text: Verify against the official academic source.
+        - generic [ref=f5e161]: Source reference
+        - textbox "Source reference" [ref=f5e162]:
+          - /placeholder: Curriculum, catalog, or academic review source
+        - generic [ref=f5e163]:
+          - checkbox "I confirm this information matches the official academic source and is accurate." [ref=f5e164]
+          - generic [ref=f5e165]: I confirm this information matches the official academic source and is accurate.
+      - generic [ref=f5e166]:
+        - button "Cancel" [ref=f5e167] [cursor=pointer]
+        - button "Save Changes" [ref=f5e168] [cursor=pointer]

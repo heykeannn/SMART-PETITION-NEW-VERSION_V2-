@@ -1,0 +1,31 @@
+- generic [ref=e1]:
+  - main [ref=e3]:
+    - heading "My Petitions" [level=1] [ref=e248]
+    - textbox "Search petitions" [ref=e249]: preserve-me
+    - table [ref=e6]:
+      - rowgroup [ref=e7]:
+        - row [ref=e250]:
+          - columnheader "Reference" [ref=e251]
+          - columnheader "Subject" [ref=e252]
+          - columnheader "Action" [ref=e253]
+      - rowgroup [ref=e12]:
+        - row [ref=e254]:
+          - cell "TEST-PENDING" [ref=e255]
+          - cell "IT 210 — Synthetic Pending Display" [ref=e256]
+          - cell [ref=e257]:
+            - link "Open" [ref=e258] [cursor=pointer]:
+              - /url: /fallback.php?id=pending
+        - row [ref=e259]:
+          - cell "TEST-APPROVED" [ref=e260]
+          - cell "IT 220 — Synthetic Approved Display" [ref=e261]
+          - cell [ref=e262]:
+            - link "Open" [ref=e263] [cursor=pointer]:
+              - /url: /fallback.php?id=approved
+        - row [ref=e264]:
+          - cell "TEST-CANCELLED" [ref=e265]
+          - cell "IT 230 — Synthetic Cancelled Display" [ref=e266]
+          - cell [ref=e267]:
+            - link "Open" [active] [ref=e268] [cursor=pointer]:
+              - /url: /fallback.php?id=cancelled
+    - paragraph [ref=e28]: Search and page state fixture
+  - paragraph [ref=e29]: Synthetic layout fixture only

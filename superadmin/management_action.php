@@ -3,6 +3,9 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/app/bootstrap.php';
 require_once dirname(__DIR__) . '/app/academic_setup.php';
 require_once dirname(__DIR__) . '/app/student_records.php';
+require_once dirname(__DIR__) . '/app/temporary_employee_password.php';
+require_once dirname(__DIR__) . '/app/cashier_schema.php';
+require_once dirname(__DIR__) . '/app/subject_identity.php';
 $user = require_role('superadmin');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405); header('Allow: POST'); exit('POST required.');
@@ -11,6 +14,16 @@ function management_password(string $password): void {
     if (strlen($password) < 12 || strlen($password) > 72 || !preg_match('/[A-Z]/', $password)
         || !preg_match('/[a-z]/', $password) || !preg_match('/[0-9]/', $password) || !preg_match('/[^A-Za-z0-9]/', $password))
         throw new DomainException('Use 12-72 characters with uppercase, lowercase, a number and a special character.');
+}
+
+function temporary_management_password(string $password): void {
+    $error = temporary_employee_password_error($password);
+    if ($error !== null) throw new DomainException($error);
+}
+
+function matching_password_confirmation(string $password): void {
+    $confirmation = is_string($_POST['confirm_password'] ?? null) ? $_POST['confirm_password'] : '';
+    if (!hash_equals($password, $confirmation)) throw new DomainException('Temporary passwords do not match.');
 }
 
 function required_text(string $name, int $max = 150): string {
@@ -41,10 +54,9 @@ try {
         case 'reset_employee_password':
             $id = positive_id('user_id');
             $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
-            $confirmation = is_string($_POST['confirm_password'] ?? null) ? $_POST['confirm_password'] : '';
-            management_password($password);
-            if (!hash_equals($password, $confirmation)) throw new DomainException('Temporary passwords do not match.');
-            $target = query("SELECT u.user_id, u.role
+            temporary_management_password($password);
+            matching_password_confirmation($password);
+            $target = query("SELECT u.user_id, u.role, u.auth_version
                 FROM users u
                 JOIN employees e ON e.user_id=u.user_id
                 WHERE u.user_id=? AND u.role NOT IN ('student','superadmin')
@@ -53,6 +65,8 @@ try {
             query('UPDATE users SET password_hash=?, must_change_password=1, auth_version=auth_version+1 WHERE user_id=?',
                 [password_hash($password, PASSWORD_DEFAULT), $id]);
             audit('employee_password_reset', (int)$user['user_id'], $id);
+            audit('employee_temporary_password_issued', (int)$user['user_id'], $id,
+                json_encode(['credential_version'=>(int)$target['auth_version'] + 1], JSON_THROW_ON_ERROR));
             $successMessage = 'Employee password reset. Existing sessions were signed out and a password change is required at next login.';
             break;
         case 'save_department':
@@ -79,9 +93,22 @@ try {
             $units = filter_var($_POST['units'] ?? null, FILTER_VALIDATE_FLOAT);
             if ($units === false || $units <= 0 || $units > 99) throw new DomainException('Units must be greater than zero.');
             $program = optional_id('program_id');
-            if ($id) query('UPDATE subjects SET subject_code=?, subject_name=?, units=?, department_id=? WHERE subject_id=?', [$code, $name, $units, $department, $id]);
-            else { query('INSERT INTO subjects (subject_code, subject_name, units, department_id) VALUES (?, ?, ?, ?)', [$code, $name, $units, $department]); $id = (int)$pdo->lastInsertId(); }
-            if ($program) query('INSERT IGNORE INTO subject_programs (subject_id, program_id) VALUES (?, ?)', [$id, $program]);
+            if (!$program) {
+                if (!$id) throw new DomainException('Select a program so duplicate subject identities can be checked within the correct academic scope.');
+                $mappedPrograms = query('SELECT program_id FROM subject_programs WHERE subject_id=? ORDER BY program_id',[$id])->fetchAll(PDO::FETCH_COLUMN);
+                if (count($mappedPrograms) !== 1) throw new DomainException('Select one program to validate this subject identity.');
+                $program = (int)$mappedPrograms[0];
+            }
+            query('SELECT program_id FROM programs WHERE program_id=? FOR UPDATE',[$program])->fetchColumn();
+            try {
+                if ($id) query('UPDATE subjects SET subject_code=?, subject_name=?, units=?, department_id=? WHERE subject_id=?', [$code, $name, $units, $department, $id]);
+                else { query('INSERT INTO subjects (subject_code, subject_name, units, department_id) VALUES (?, ?, ?, ?)', [$code, $name, $units, $department]); $id = (int)$pdo->lastInsertId(); }
+                query('INSERT IGNORE INTO subject_programs (subject_id, program_id) VALUES (?, ?)', [$id, $program]);
+                subject_identity_reserve((int)$program,$code,$name,(float)$units,$id);
+            } catch(PDOException $error) {
+                if(subject_identity_duplicate_error($error))throw new DomainException('This subject already exists.');
+                throw $error;
+            }
             audit('phase3_subject_saved', (int)$user['user_id'], $id); break;
         case 'delete_subject':
             $id = positive_id('subject_id');
@@ -95,23 +122,42 @@ try {
             $id = optional_id('user_id'); $email = strtolower(required_text('email', 254));
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) throw new DomainException('Enter a valid email.');
             $username = strtolower(required_text('username', 100)); $role = post('role');
-            $roles = ['department_head','superadmin','accounting','campus_director','vpaa','university_president'];
+            $roles = ['department_head','superadmin','accounting','cashier','campus_director','vpaa','university_president'];
             if (!in_array($role, $roles, true)) throw new DomainException('Invalid employee role.');
-            $number = required_text('employee_number', 30); $first = required_text('first_name', 100); $last = required_text('last_name', 100); $department = optional_id('department_id');
+            if ($role === 'cashier' && !cashier_role_schema_ready()) throw new DomainException('Cashier account support requires migration 035. No account was created.');
+            $number = required_text('employee_number', 30); $first = required_text('first_name', 100); $last = required_text('last_name', 100);
+            $department = $role === 'campus_director' ? null : optional_id('department_id');
             $password = post('password');
-            if ($password !== '' || !$id) management_password($password);
+            if ($password !== '' || !$id) {
+                if ($role === 'superadmin') management_password($password);
+                else temporary_management_password($password);
+                matching_password_confirmation($password);
+            }
             if ($role === 'department_head' && !$department) throw new DomainException('Department Head requires a department.');
             if ($id) {
-                $existing = query('SELECT u.role FROM users u JOIN employees e ON e.user_id=u.user_id WHERE u.user_id=? FOR UPDATE', [$id])->fetch();
+                $existing = query('SELECT u.role,e.department_id FROM users u JOIN employees e ON e.user_id=u.user_id WHERE u.user_id=? FOR UPDATE', [$id])->fetch();
                 if (!$existing || $existing['role'] === 'faculty') throw new DomainException('Use Instructor Management for faculty profiles.');
                 if ($existing['role'] !== $role) throw new DomainException('Role conversion requires a separate reviewed workflow.');
                 query('UPDATE users SET email=?, username=?, auth_version=auth_version+1 WHERE user_id=?', [$email, $username, $id]);
                 query('UPDATE employees SET employee_number=?, first_name=?, last_name=?, department_id=? WHERE user_id=?', [$number, $first, $last, $department, $id]);
-                if ($password !== '') query('UPDATE users SET password_hash=?, must_change_password=1 WHERE user_id=?', [password_hash($password, PASSWORD_DEFAULT), $id]);
+                if ($role === 'campus_director' && $existing['department_id'] !== null) {
+                    audit('employee_director_department_removed', (int)$user['user_id'], $id,
+                        json_encode(['previous_department_id'=>(int)$existing['department_id'],'department_id'=>null], JSON_THROW_ON_ERROR));
+                }
+                if ($password !== '') {
+                    query('UPDATE users SET password_hash=?, must_change_password=1 WHERE user_id=?', [password_hash($password, PASSWORD_DEFAULT), $id]);
+                    if ($role !== 'superadmin') {
+                        $credentialVersion = (int)query('SELECT auth_version FROM users WHERE user_id=?', [$id])->fetchColumn();
+                        audit('employee_temporary_password_issued', (int)$user['user_id'], $id,
+                            json_encode(['credential_version'=>$credentialVersion], JSON_THROW_ON_ERROR));
+                    }
+                }
             } else {
                 query('INSERT INTO users (email, username, password_hash, role, must_change_password) VALUES (?, ?, ?, ?, 1)', [$email, $username, password_hash($password, PASSWORD_DEFAULT), $role]);
                 $id = (int)$pdo->lastInsertId();
                 query('INSERT INTO employees (user_id, employee_number, first_name, last_name, department_id) VALUES (?, ?, ?, ?, ?)', [$id, $number, $first, $last, $department]);
+                if ($role !== 'superadmin') audit('employee_temporary_password_issued', (int)$user['user_id'], $id,
+                    json_encode(['credential_version'=>1], JSON_THROW_ON_ERROR));
             }
             audit('phase3_user_saved', (int)$user['user_id'], $id); break;
         case 'toggle_user':
@@ -121,23 +167,33 @@ try {
             if ($target['role'] === 'superadmin') throw new DomainException('Administrator status changes require a separate reviewed workflow.');
             query('UPDATE users SET is_active=NOT is_active, auth_version=auth_version+1 WHERE user_id=?', [$id]); audit('phase3_user_toggled', (int)$user['user_id'], $id); break;
         case 'save_instructor':
-            if (array_key_exists('hourly_rate', $_POST)) throw new DomainException('Only Accounting can set instructor hourly rates.');
+            if (array_key_exists('hourly_rate', $_POST)) throw new DomainException('Only Super Admin can set instructor hourly rates.');
             $id = optional_id('employee_id'); $email = strtolower(required_text('email', 254));
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)) throw new DomainException('Enter a valid email.');
             $username = strtolower(required_text('username', 100)); $number = required_text('employee_number', 30); $first = required_text('first_name', 100); $last = required_text('last_name', 100); $department = positive_id('department_id'); $rank = required_text('academic_rank', 100);
             $load = filter_var($_POST['external_load_count'] ?? null, FILTER_VALIDATE_INT);
             if ($load === false || $load < 0 || $load > 2147483647) throw new DomainException('Invalid instructor load.');
             $password = post('password');
-            if ($password !== '' || !$id) management_password($password);
+            if ($password !== '' || !$id) {
+                temporary_management_password($password);
+                matching_password_confirmation($password);
+            }
             if ($id) {
                 $employee = query("SELECT e.user_id FROM employees e JOIN users u ON u.user_id=e.user_id JOIN faculty_profiles f ON f.faculty_id=e.employee_id WHERE e.employee_id=? AND u.role='faculty' FOR UPDATE", [$id])->fetch(); if (!$employee) throw new DomainException('Instructor not found.');
                 query('UPDATE users SET email=?, username=?, auth_version=auth_version+1 WHERE user_id=?', [$email, $username, $employee['user_id']]); query('UPDATE employees SET employee_number=?, first_name=?, last_name=?, department_id=? WHERE employee_id=?', [$number, $first, $last, $department, $id]);
                 query('UPDATE faculty_profiles SET academic_rank=?, external_load_count=? WHERE faculty_id=?', [$rank, $load, $id]);
-                if ($password !== '') query('UPDATE users SET password_hash=?, must_change_password=1 WHERE user_id=?', [password_hash($password, PASSWORD_DEFAULT), $employee['user_id']]);
+                if ($password !== '') {
+                    query('UPDATE users SET password_hash=?, must_change_password=1 WHERE user_id=?', [password_hash($password, PASSWORD_DEFAULT), $employee['user_id']]);
+                    $credentialVersion = (int)query('SELECT auth_version FROM users WHERE user_id=?', [$employee['user_id']])->fetchColumn();
+                    audit('employee_temporary_password_issued', (int)$user['user_id'], (int)$employee['user_id'],
+                        json_encode(['credential_version'=>$credentialVersion], JSON_THROW_ON_ERROR));
+                }
             } else {
                 query('INSERT INTO users (email, username, password_hash, role, must_change_password) VALUES (?, ?, ?, "faculty", 1)', [$email, $username, password_hash($password, PASSWORD_DEFAULT)]); $uid = (int)$pdo->lastInsertId();
                 query('INSERT INTO employees (user_id, employee_number, first_name, last_name, department_id) VALUES (?, ?, ?, ?, ?)', [$uid, $number, $first, $last, $department]); $id = (int)$pdo->lastInsertId();
                 query('INSERT INTO faculty_profiles (faculty_id, academic_rank, hourly_rate, external_load_count) VALUES (?, ?, NULL, ?)', [$id, $rank, $load]);
+                audit('employee_temporary_password_issued', (int)$user['user_id'], $uid,
+                    json_encode(['credential_version'=>1], JSON_THROW_ON_ERROR));
             }
             audit('phase3_instructor_saved', (int)$user['user_id'], $id); break;
         case 'save_semester':
@@ -231,6 +287,12 @@ try {
                 'year_level'=>(int)$yearLevel,
             ], JSON_THROW_ON_ERROR));
             $successMessage = 'Student enrollment verified and saved.';
+            break;
+        case 'approve_personal_student':
+            $studentId = positive_id('student_id');
+            approve_new_personal_student($studentId, (int)$user['user_id']);
+            notify_pending_enrollment($studentId);
+            $successMessage = 'Personal-email student account approved. Enrollment verification is still required.';
             break;
         case 'preview_enrollment_csv':
             unset($_SESSION['enrollment_csv_preview']);

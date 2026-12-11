@@ -3,6 +3,24 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/auth.php';
 
+/** Activate only a newly registered, verified personal-email student awaiting approval. */
+function approve_new_personal_student(int $studentId, int $actorUserId): void {
+    $student = query("SELECT s.student_id,s.user_id,u.email,u.role,u.is_active,u.email_verified_at
+        FROM students s JOIN users u ON u.user_id=s.user_id
+        WHERE s.student_id=? AND s.is_deleted=0 FOR UPDATE", [$studentId])->fetch();
+    if (!$student || $student['role'] !== 'student' || (int)$student['is_active'] !== 0
+        || !$student['email_verified_at']
+        || strtolower(substr((string)$student['email'], strrpos((string)$student['email'], '@') + 1)) === 'evsu.edu.ph'
+        || !query("SELECT 1 FROM audit_logs WHERE action='student_registration_pending_approval' AND entity_id=? LIMIT 1", [(int)$student['user_id']])->fetchColumn()
+        || query("SELECT 1 FROM audit_logs WHERE action='student_registration_approved' AND entity_id=? LIMIT 1", [(int)$student['user_id']])->fetchColumn()) {
+        throw new DomainException('No newly registered, verified personal-email student is awaiting approval.');
+    }
+
+    $activated = query('UPDATE users SET is_active=1,auth_version=auth_version+1 WHERE user_id=? AND role=\'student\' AND is_active=0', [(int)$student['user_id']]);
+    if ($activated->rowCount() !== 1) throw new DomainException('Student account approval could not be completed.');
+    audit('student_registration_approved', $actorUserId, (int)$student['user_id']);
+}
+
 /**
  * Return the active/administrative impact of soft-deleting a student.
  * The counts are informational only; deletion never cascades into financial,

@@ -1,0 +1,95 @@
+- main [ref=f31e2]:
+  - heading "Academic Verification" [level=1] [ref=f31e3]
+  - paragraph [ref=f31e4]: Review source evidence before verifying student cohort, curriculum assignment, or standing. Do not apply unsupported university standing criteria.
+  - heading "Pending Student Evidence" [level=2] [ref=f31e5]
+  - table [ref=f31e6]:
+    - rowgroup [ref=f31e7]:
+      - row [ref=f31e8]:
+        - columnheader "Student" [ref=f31e9]
+        - columnheader "Type" [ref=f31e10]
+        - columnheader "Evidence" [ref=f31e11]
+        - columnheader "Submitted" [ref=f31e12]
+        - columnheader "Decision" [ref=f31e13]
+    - rowgroup [ref=f31e14]:
+      - row [ref=f31e15]:
+        - cell "Synthetic FailedEvidenceControl (ID 15)" [ref=f31e16]
+        - cell "subject record SYN-0CR100 — Synthetic prerequisite subject (curriculum subject ID 132)" [ref=f31e17]: subject recordSYN-0CR100 — Synthetic prerequisite subject (curriculum subject ID 132)
+        - cell [ref=f31e18]:
+          - link "View automatic-prerequisite-student15-grade.png" [ref=f31e19] [cursor=pointer]:
+            - /url: /employee/academic_evidence_file.php?proof_id=4
+          - group [ref=f31e20]:
+            - generic "Preliminary OCR information" [ref=f31e21]
+        - cell "2026-12-02 07:17:54" [ref=f31e22]
+        - cell [ref=f31e23]:
+          - generic [ref=f31e24]:
+            - combobox [ref=f31e25]:
+              - option "Decision" [selected]
+              - option "Verify"
+              - option "Reject"
+            - generic [ref=f31e26]:
+              - text: Verified academic outcome
+              - combobox "Verified academic outcome" [ref=f31e27]:
+                - option "Select outcome" [selected]
+                - option "Passed"
+                - option "Failed"
+                - option "Incomplete / INC"
+            - textbox "Evidence review notes" [ref=f31e28]
+            - button "Record Decision" [ref=f31e29]
+  - heading "Verify Curriculum Applicability Cohort" [level=2] [ref=f31e30]
+  - generic [ref=f31e31]:
+    - generic [ref=f31e32]:
+      - text: Curriculum
+      - combobox "Curriculum" [ref=f31e33]:
+        - option "Select" [selected]
+        - option "Bachelor of Science in Information Technology Curriculum — Board Resolution No. 76, series of 2020 (program 1)"
+    - generic [ref=f31e34]:
+      - text: Admission academic year
+      - textbox "Admission academic year" [ref=f31e35]:
+        - /placeholder: 2025-2026
+    - generic [ref=f31e36]:
+      - text: Official source reference
+      - textbox "Official source reference" [ref=f31e37]
+    - button "Verify Cohort Mapping" [ref=f31e38]
+  - heading "Verify Student Curriculum Assignment" [level=2] [ref=f31e39]
+  - generic [ref=f31e40]:
+    - generic [ref=f31e41]:
+      - text: Student ID
+      - spinbutton "Student ID" [ref=f31e42]
+    - generic [ref=f31e43]:
+      - text: Curriculum
+      - combobox "Curriculum" [ref=f31e44]:
+        - option "Select" [selected]
+        - option "Bachelor of Science in Information Technology Curriculum — Board Resolution No. 76, series of 2020 (program 1)"
+    - generic [ref=f31e45]:
+      - text: Admission academic year
+      - textbox "Admission academic year" [ref=f31e46]:
+        - /placeholder: 2025-2026
+    - generic [ref=f31e47]:
+      - text: Verified source reference
+      - textbox "Verified source reference" [ref=f31e48]
+    - button "Verify Assignment" [ref=f31e49]
+  - heading "Verify Fourth Year Standing" [level=2] [ref=f31e50]
+  - paragraph [ref=f31e51]: Only use approved academic evidence and institution-approved standing criteria. This form records the reviewer’s explicit determination; it does not define policy.
+  - generic [ref=f31e52]:
+    - generic [ref=f31e53]:
+      - text: Student ID
+      - spinbutton "Student ID" [ref=f31e54]
+    - generic [ref=f31e55]:
+      - text: Verified standing
+      - combobox "Verified standing" [ref=f31e56]:
+        - option "Select" [selected]
+        - option "Meets approved criteria"
+        - option "Does not meet approved criteria"
+    - generic [ref=f31e57]:
+      - text: Verified Fourth Year Standing proof ID
+      - spinbutton "Verified Fourth Year Standing proof ID" [ref=f31e58]
+    - generic [ref=f31e59]:
+      - text: Policy/source reference
+      - textbox "Policy/source reference" [ref=f31e60]
+    - button "Record Standing Decision" [ref=f31e61]
+  - heading "Review Curriculum Academic Note Applicability" [level=2] [ref=f31e62]
+  - paragraph [ref=f31e63]: Unreviewed scope blocks all petition subjects in that curriculum. Global requirements remain blocking. Subject-scoped notes block only their mapped exact identities. Mark a note resolved only after the affected subjects have separately verified subject-specific requirement records. These decisions require source-backed review; they do not create or verify prerequisite records.
+  - paragraph [ref=f31e64]: Migration 028 is required before note applicability can be reviewed. Existing eligibility remains fail-closed.
+  - paragraph [ref=f31e65]:
+    - link "Return" [ref=f31e66] [cursor=pointer]:
+      - /url: /

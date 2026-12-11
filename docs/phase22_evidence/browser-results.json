@@ -1,0 +1,162 @@
+[
+  {
+    "status": "PASS",
+    "name": "Browser runtime database identity"
+  },
+  {
+    "status": "PASS",
+    "name": "student2 authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Actual browser evidence check and petition submission persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "Student denied before final approval"
+  },
+  {
+    "status": "PASS",
+    "name": "department_head authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Department Head evidence review, instructor assignment and approval UI"
+  },
+  {
+    "status": "PASS",
+    "name": "Browser group has PAOS V1"
+  },
+  {
+    "status": "PASS",
+    "name": "accounting authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Accounting assessment publication UI persists"
+  },
+  {
+    "status": "PASS",
+    "name": "Existing manual payment verified through Accounting UI"
+  },
+  {
+    "status": "PASS",
+    "name": "accounting manual browser approval persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "campus_director authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "campus_director manual browser approval persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "vpaa authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "vpaa manual browser approval persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "university_president authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "university_president manual browser approval persisted"
+  },
+  {
+    "status": "PASS",
+    "name": "Browser approvals generated V6"
+  },
+  {
+    "status": "PASS",
+    "name": "Final approval automatically creates one notification before any student recovery visit"
+  },
+  {
+    "status": "PASS",
+    "name": "Automatic notification belongs to the correct petitioner"
+  },
+  {
+    "status": "PASS",
+    "name": "Final notification visible in authenticated student inbox"
+  },
+  {
+    "status": "PASS",
+    "name": "Notification link opens correct authenticated petition details"
+  },
+  {
+    "status": "PASS",
+    "name": "Repeated student recovery visits do not duplicate final notification"
+  },
+  {
+    "status": "PASS",
+    "name": "Actual student PAOS preview link opens"
+  },
+  {
+    "status": "PASS",
+    "name": "Authorized member downloads final PDF"
+  },
+  {
+    "status": "PASS",
+    "name": "HTTP PDF SHA-256 equals stored response hash"
+  },
+  {
+    "status": "PASS",
+    "name": "Student rejects stale/invalid version 1"
+  },
+  {
+    "status": "PASS",
+    "name": "Student rejects stale/invalid version 5"
+  },
+  {
+    "status": "PASS",
+    "name": "Student rejects stale/invalid version 7"
+  },
+  {
+    "status": "PASS",
+    "name": "Student rejects stale/invalid version -1"
+  },
+  {
+    "status": "PASS",
+    "name": "Member cannot access another finalized group"
+  },
+  {
+    "status": "PASS",
+    "name": "student authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Nonmember student cannot access final group"
+  },
+  {
+    "status": "PASS",
+    "name": "Unrelated student inbox excludes final notification"
+  },
+  {
+    "status": "PASS",
+    "name": "student2 authenticated through normal login on 8112"
+  },
+  {
+    "status": "PASS",
+    "name": "Distribution-disabled server denies authorized member"
+  },
+  {
+    "status": "PASS",
+    "name": "faculty authenticated through normal login on 8111"
+  },
+  {
+    "status": "PASS",
+    "name": "Faculty document access denied"
+  },
+  {
+    "status": "PASS",
+    "name": "Student cannot enter Accounting"
+  },
+  {
+    "status": "PASS",
+    "name": "Anonymous request requires authentication"
+  }
+]

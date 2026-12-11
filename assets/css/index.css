@@ -104,6 +104,7 @@ header img {
 }
 
 .student {
+    text-decoration: none;
     background-color: rgb(43, 151, 44);
 }
 
@@ -150,6 +151,51 @@ footer p {
     color: rgb(30, 41, 59);
     font-size: clamp(0.7rem, 1.2vw, 0.875rem);
     line-height: 1.25;
+}
+
+.login-preview:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100svh;
+    padding: 24px 16px;
+}
+body:has(.login-preview:not([hidden])) > .main { display: none; }
+.preview-card {
+    width: min(100%, 440px);
+    margin: auto 0;
+    padding: 28px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+.preview-card i {
+    display: block;
+    border-radius: 5px;
+    background: linear-gradient(100deg, #e8eaec 35%, #f5f6f7 50%, #e8eaec 65%) 100% 0 / 300% 100%;
+    animation: login-shimmer 1.8s linear infinite;
+}
+@keyframes login-shimmer { to { background-position: 0% 0; } }
+.preview-card .preview-logo { width: 76px; aspect-ratio: 1; border-radius: 50%; margin: 0 auto 16px; }
+.preview-title { width: 70%; height: 30px; margin: auto; }
+.preview-subtitle { width: 56%; height: 19px; margin: 8px auto 0; }
+.preview-tabs { display: flex; gap: 8px; margin: 24px 0 20px; }
+.preview-tabs i { flex: 1; height: 42px; }
+.preview-heading { width: 64px; height: 26px; margin-bottom: 20px; }
+.preview-label { width: 146px; height: 16px; margin-bottom: 7px; }
+.preview-label.short { width: 66px; }
+.preview-input { height: 48px; margin-bottom: 16px; }
+.preview-forgot { width: 104px; height: 18px; margin: 0 0 16px auto; }
+.preview-submit { height: 46px; }
+.preview-back { display: block; width: fit-content; margin: 20px auto 0; padding: 4px; color: maroon; font-size: 13px; line-height: 1.5; text-decoration: none; }
+.preview-back:hover { text-decoration: underline; }
+@media (max-width: 480px) {
+    .login-preview:not([hidden]) { padding: 16px 12px; }
+    .preview-card { padding: 24px 20px; }
+    .preview-card .preview-logo { width: 68px; }
+    .preview-title { height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .preview-card i { animation: none; }
 }
 
 /* Stack the choices when two comfortable columns no longer fit. */

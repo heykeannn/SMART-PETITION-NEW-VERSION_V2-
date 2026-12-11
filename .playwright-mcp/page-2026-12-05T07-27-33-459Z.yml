@@ -1,0 +1,38 @@
+- generic [ref=f6e2]:
+  - banner [ref=f6e4]:
+    - generic [ref=f6e5]:
+      - img "evsulogo" [ref=f6e6]
+      - paragraph [ref=f6e7]: Smart Petitioned Subject Management System
+    - generic [ref=f6e9]:
+      - strong [ref=f6e10]: Test Petitioner
+      - button "Student account menu" [ref=f6e11] [cursor=pointer]
+  - generic [ref=f6e12]:
+    - complementary [ref=f6e13]:
+      - heading "STUDENT" [level=3] [ref=f6e15]
+      - navigation [ref=f6e16]:
+        - button "Dashboard" [ref=f6e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f6e20] [cursor=pointer]
+        - button "My Petition" [ref=f6e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f6e26] [cursor=pointer]
+    - main [ref=f6e29]:
+      - generic [ref=f6e31]:
+        - generic [ref=f6e32]:
+          - heading "Welcome, Test Petitioner" [level=3] [ref=f6e33]
+          - paragraph [ref=f6e34]: Bachelor of Science in Information Technology / Year 1
+          - paragraph [ref=f6e35]: "Student ID: PAOS-fe38eff89c-1"
+        - generic [ref=f6e36]:
+          - generic [ref=f6e38]:
+            - paragraph [ref=f6e39]: MY PETITIONS
+            - heading "1" [level=3] [ref=f6e40]
+          - generic [ref=f6e45]:
+            - paragraph [ref=f6e46]: APPROVED
+            - heading "1" [level=3] [ref=f6e47]
+          - generic [ref=f6e52]:
+            - paragraph [ref=f6e53]: AMOUNT PAYABLE
+            - heading "₱0.00" [level=3] [ref=f6e54]
+        - region "Enrollment verification status" [ref=f6e57]:
+          - generic [ref=f6e60]:
+            - strong [ref=f6e61]: "Enrollment Verification: Verified"
+            - paragraph [ref=f6e62]: Your academic enrollment is verified. You can now apply for eligible petition subjects in Apply for Petition.
+            - paragraph [ref=f6e63]: "Verified term: 2022-2023 — 1st Semester"
+          - button "Dismiss enrollment verification notification" [ref=f6e64] [cursor=pointer]

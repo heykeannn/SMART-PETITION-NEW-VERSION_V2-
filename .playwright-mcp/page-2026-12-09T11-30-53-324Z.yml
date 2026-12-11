@@ -1,0 +1,71 @@
+- generic [ref=e2]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - img "EVSU" [ref=e6]
+      - paragraph [ref=e7]: Smart Petitioned Subject Management System
+    - generic [ref=e8]:
+      - generic "Notifications" [ref=e9]:
+        - generic [ref=e11]:
+          - strong [ref=e13]: Notifications
+          - generic [ref=e14]: No new notifications.
+      - generic [ref=e15]:
+        - paragraph [ref=e16]: Synthetic Cashier
+        - text: ⌄
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - paragraph [ref=e19]: pm21.cashier@example.invalid
+          - text: Cashier
+        - link "Account Settings" [ref=e20] [cursor=pointer]:
+          - /url: /employee/employee_changepass.php
+        - button "Logout" [ref=e23]
+  - generic [ref=e25]:
+    - complementary [ref=e26]:
+      - heading "CASHIER" [level=3] [ref=e28]
+      - navigation "Cashier navigation" [ref=e29]:
+        - link "Dashboard" [ref=e30] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=e33] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Payment Monitoring" [ref=e36] [cursor=pointer]:
+          - /url: /cashier/payment_monitor.php
+    - main [ref=e39]:
+      - generic [ref=e40]:
+        - heading "Assessment Queue" [level=3] [ref=e41]
+        - paragraph [ref=e42]: Review Accounting computations and publish unchanged assessments for student payment.
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - text: Search group or subject
+            - searchbox "Search group or subject" [ref=e46]
+          - button "Search" [ref=e47]
+        - table [ref=e49]:
+          - rowgroup [ref=e50]:
+            - row [ref=e51]:
+              - columnheader "Group Reference" [ref=e52]
+              - columnheader "Subject" [ref=e53]
+              - columnheader "Instructor" [ref=e54]
+              - columnheader "Petitioners" [ref=e55]
+              - columnheader "Assessment Total" [ref=e56]
+              - columnheader "Status" [ref=e57]
+              - columnheader "Action" [ref=e58]
+          - rowgroup [ref=e59]:
+            - row [ref=e60]:
+              - cell "PM21-G-WEBHOOK" [ref=e61]
+              - cell "—" [ref=e62]
+              - cell "Synthetic Instructor" [ref=e63]
+              - cell "1" [ref=e64]
+              - cell "₱1,000.00" [ref=e65]
+              - cell "Published" [ref=e66]
+              - cell [ref=e67]:
+                - link "View" [ref=e68] [cursor=pointer]:
+                  - /url: /cashier/assessment_queue.php?id=26
+            - row [ref=e70]:
+              - cell "PM21-G-MAIN" [ref=e71]
+              - cell "—" [ref=e72]
+              - cell "Synthetic Instructor" [ref=e73]
+              - cell "3" [ref=e74]
+              - cell "₱3,600.00" [ref=e75]
+              - cell "Published" [ref=e76]
+              - cell [ref=e77]:
+                - link "View" [ref=e78] [cursor=pointer]:
+                  - /url: /cashier/assessment_queue.php?id=25

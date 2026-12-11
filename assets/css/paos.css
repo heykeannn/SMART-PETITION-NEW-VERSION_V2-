@@ -1,8 +1,16 @@
 /* PAOS registry and progressive document UI. EVSU palette, existing component shapes. */
 .paos_page {
-    width: min(100%, 1320px);
+    width: 100%;
+    max-width: 1600px;
     margin: 0 auto;
-    padding: 22px 24px 40px;
+    padding: 24px clamp(18px, 2.4vw, 36px) 40px;
+}
+
+/* The dashboard stylesheet adds a left offset and padding meant for its own
+   pages. Let the PAOS workspace use the full area beside the sidebar. */
+.content.paos_content {
+    margin-left: 0;
+    padding: 0;
 }
 
 .paos_card,
@@ -200,20 +208,121 @@
 }
 
 .paos_table_wrap { padding: 0; overflow-x: auto; }
-.paos_table { min-width: 1180px; margin: 0; }
+.paos_table_wrap > .table_responsive {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+.paos_table {
+    width: 100%;
+    min-width: 1400px;
+    margin: 0;
+    table-layout: auto;
+}
 .paos_table th {
     white-space: nowrap;
     font-size: 10.5px;
     letter-spacing: .25px;
     text-transform: uppercase;
+    padding: 12px 14px;
 }
-.paos_table td { font-size: 12.5px; vertical-align: top; }
+.paos_table td {
+    padding: 13px 14px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    vertical-align: top;
+}
 .paos_table tbody tr:hover { background: #fcf8f8; }
 .paos_control { color: #8b1210; font-size: 12px; white-space: nowrap; }
 .paos_sub { display: block; margin-top: 2px; color: #777; font-size: 11px; font-weight: 500; }
 .paos_row_actions { display: flex; flex-wrap: wrap; gap: 8px; white-space: nowrap; }
 .paos_link { color: #8b1210; font-size: 12px; font-weight: 700; text-decoration: none; }
 .paos_link:hover { text-decoration: underline; }
+.accounting_paos_page .paos_actions_cell { min-width: 146px; white-space: nowrap; }
+.accounting_paos_page .paos_accounting_actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+.accounting_paos_page .paos_icon_button {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #800020;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.accounting_paos_page .paos_icon_button:hover {
+    border-color: #800020;
+    background: #800020;
+    color: #FFFFFF;
+}
+.accounting_paos_page .paos_icon_button:focus-visible {
+    outline: 2px solid #800020;
+    outline-offset: 2px;
+}
+.accounting_paos_page .paos_action_icon {
+    display: block;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+}
+.accounting_paos_page .paos_action_icon_history {
+    -webkit-mask-image: url('../icons/accounting/paos-history.svg');
+    mask-image: url('../icons/accounting/paos-history.svg');
+}
+.accounting_paos_page .paos_action_icon_view {
+    -webkit-mask-image: url('../icons/accounting/paos-view.svg');
+    mask-image: url('../icons/accounting/paos-view.svg');
+}
+.accounting_paos_page .paos_action_icon_download {
+    -webkit-mask-image: url('../icons/accounting/paos-download.svg');
+    mask-image: url('../icons/accounting/paos-download.svg');
+}
+.accounting_paos_page .paos_icon_button::after {
+    position: absolute;
+    z-index: 20;
+    right: 0;
+    bottom: calc(100% + 6px);
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: #1E293B;
+    color: #FFFFFF;
+    content: attr(data-tooltip);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(3px);
+    transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+}
+.accounting_paos_page .paos_icon_button:hover::after,
+.accounting_paos_page .paos_icon_button:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
 .paos_table code { padding: 2px 4px; border-radius: 4px; background: #f2f2f2; color: #444; font-size: 11px; }
 
 .paos_detail_actions { margin: -6px 0 18px; }
@@ -261,8 +370,30 @@
 }
 
 @media (max-width: 900px) {
-    .paos_page { padding: 16px 12px 32px; }
+    .paos_page { padding: 18px 16px 32px; }
     .paos_notice_head, .paos_card_head { flex-direction: column; }
     .paos_meta { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
-    .paos_table { min-width: 1050px; }
+    .paos_table { min-width: 1280px; }
+}
+
+@media (max-width: 480px) {
+    .paos_page { padding: 14px 12px 28px; }
+    .paos_card_head, .paos_card_body { padding: 15px; }
+    .paos_table_wrap { margin: 0 -15px; }
+    .paos_table th, .paos_table td { padding: 11px 12px; }
+}
+
+/* Match Accounting page gutters without shifting the registry for other roles. */
+.paos_page.accounting_paos_page { padding: 30px; }
+.paos_page.superadmin_paos_page { padding: 30px; }
+.paos_page.department_head_paos_page { padding: 30px; }
+@media (max-width: 900px) {
+    .paos_page.accounting_paos_page { padding: 20px; }
+    .paos_page.superadmin_paos_page { padding: 20px; }
+    .paos_page.department_head_paos_page { padding: 20px; }
+}
+@media (max-width: 480px) {
+    .paos_page.accounting_paos_page { padding: 15px 12px 28px; }
+    .paos_page.superadmin_paos_page { padding: 15px 12px 28px; }
+    .paos_page.department_head_paos_page { padding: 15px 12px 28px; }
 }

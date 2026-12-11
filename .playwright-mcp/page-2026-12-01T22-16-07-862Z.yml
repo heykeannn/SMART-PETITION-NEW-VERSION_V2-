@@ -1,0 +1,79 @@
+- generic [ref=f86e2]:
+  - banner [ref=f86e4]:
+    - generic [ref=f86e5]:
+      - img "evsulogo" [ref=f86e6]
+      - paragraph [ref=f86e7]: Smart Petitioned Subject Management System
+    - generic [ref=f86e9]:
+      - strong [ref=f86e10]: Synthetic Paddle Student Test
+      - button "Student account menu" [ref=f86e11] [cursor=pointer]
+  - generic [ref=f86e12]:
+    - complementary [ref=f86e13]:
+      - heading "STUDENT" [level=3] [ref=f86e15]
+      - navigation [ref=f86e16]:
+        - button "Dashboard" [ref=f86e17] [cursor=pointer]
+        - button "Apply for Petition" [ref=f86e20] [cursor=pointer]
+        - button "My Petition" [ref=f86e23] [cursor=pointer]
+        - button "Payment Assessment" [ref=f86e26] [cursor=pointer]
+    - main [ref=f86e29]:
+      - generic [ref=f86e31]:
+        - generic [ref=f86e32]:
+          - heading "Welcome, Synthetic Paddle Student Test" [level=3] [ref=f86e33]
+          - paragraph [ref=f86e34]: Synthetic PaddleOCR Academic Test 8f90bda3 / Year 1
+          - paragraph [ref=f86e35]: "Student ID: PADDLE-CAF8D904"
+        - region "Academic Petition Profile" [ref=f86e36]:
+          - generic [ref=f86e37]:
+            - generic [ref=f86e38]:
+              - heading "Academic Petition Profile" [level=3] [ref=f86e39]
+              - paragraph [ref=f86e40]: Your program, current year level, and petition target.
+            - link "Edit Academic Preferences" [ref=f86e41] [cursor=pointer]:
+              - /url: /student/student_settings.php
+          - generic [ref=f86e42]:
+            - generic [ref=f86e43]:
+              - generic [ref=f86e44]: Academic Program
+              - strong [ref=f86e45]: Synthetic PaddleOCR Academic Test 8f90bda3
+            - generic [ref=f86e46]:
+              - generic [ref=f86e47]: Current Year Level
+              - strong [ref=f86e48]: First Year
+            - generic [ref=f86e49]:
+              - generic [ref=f86e50]: Target Academic Year Level
+              - strong [ref=f86e51]: Second Year
+            - generic [ref=f86e52]:
+              - generic [ref=f86e53]: Target Semester
+              - strong [ref=f86e54]: 2nd Semester
+        - region "Available Petition Subjects" [ref=f86e55]:
+          - generic [ref=f86e57]:
+            - heading "Available Petition Subjects" [level=3] [ref=f86e58]
+            - paragraph [ref=f86e59]: Current petition availability for your saved target.
+          - table [ref=f86e61]:
+            - rowgroup [ref=f86e62]:
+              - row [ref=f86e63]:
+                - columnheader "Subject" [ref=f86e64]
+                - columnheader "Year / Semester" [ref=f86e65]
+                - columnheader "Units" [ref=f86e66]
+                - columnheader "Prerequisite Information" [ref=f86e67]
+            - rowgroup [ref=f86e68]:
+              - row [ref=f86e69]:
+                - cell [ref=f86e70]:
+                  - strong [ref=f86e71]: SYN-OCR200
+                  - text: Synthetic target petition subject
+                - cell "Year ·" [ref=f86e72]
+                - cell "3.0" [ref=f86e73]
+                - 'cell "Verified: Prerequisites Present SYN-0CR100 — Synthetic prerequisite subject" [ref=f86e74]':
+                  - generic [ref=f86e75]: "Verified: Prerequisites Present"
+                  - text: SYN-0CR100 — Synthetic prerequisite subject
+        - region "Enrollment verification status" [ref=f86e76]:
+          - generic [ref=f86e79]:
+            - strong [ref=f86e80]: "Enrollment Verification: Verified"
+            - paragraph [ref=f86e81]: Your academic enrollment is verified. You can now apply for eligible petition subjects in Apply for Petition.
+            - paragraph [ref=f86e82]: "Verified term: 2025-2026 — 2nd Semester"
+          - button "Dismiss enrollment verification notification" [ref=f86e83] [cursor=pointer]
+        - generic [ref=f86e86]:
+          - generic [ref=f86e88]:
+            - paragraph [ref=f86e89]: MY PETITIONS
+            - heading "0" [level=3] [ref=f86e90]
+          - generic [ref=f86e95]:
+            - paragraph [ref=f86e96]: APPROVED
+            - heading "0" [level=3] [ref=f86e97]
+          - generic [ref=f86e102]:
+            - paragraph [ref=f86e103]: AMOUNT PAYABLE
+            - heading "₱0.00" [level=3] [ref=f86e104]

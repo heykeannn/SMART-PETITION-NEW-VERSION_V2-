@@ -1,0 +1,25 @@
+61. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/js/subject_prerequisite_management.js?v=1796195687 => [200] OK
+66. [POST] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [303] See Other
+100. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [200] OK
+106. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/css/subject_prerequisite_management.css => [200] OK
+118. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/js/subject_prerequisite_management.js?v=1796195687 => [200] OK
+123. [POST] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [200] OK
+129. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/css/subject_prerequisite_management.css => [200] OK
+141. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/js/subject_prerequisite_management.js?v=1796195687 => [200] OK
+146. [POST] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [200] OK
+152. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/css/subject_prerequisite_management.css => [200] OK
+164. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/js/subject_prerequisite_management.js?v=1796195687 => [200] OK
+169. [GET] http://localhost/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?search=CCNA => [303] See Other
+178. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [303] See Other
+212. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [200] OK
+218. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/css/subject_prerequisite_management.css => [200] OK
+230. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/js/subject_prerequisite_management.js?v=1796195687 => [200] OK
+235. [POST] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [200] OK
+241. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/css/subject_prerequisite_management.css => [200] OK
+253. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/js/subject_prerequisite_management.js?v=1796195687 => [200] OK
+258. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [200] OK
+264. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/css/subject_prerequisite_management.css => [200] OK
+276. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/js/subject_prerequisite_management.js?v=1796195687 => [200] OK
+281. [POST] http://127.0.0.1:8088/SMART-PETITION-BACKUP/superadmin/subject_prerequisite_management.php?program_id=67&search=TST => [200] OK
+287. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/css/subject_prerequisite_management.css => [200] OK
+299. [GET] http://127.0.0.1:8088/SMART-PETITION-BACKUP/assets/js/subject_prerequisite_management.js?v=1796195687 => [200] OK

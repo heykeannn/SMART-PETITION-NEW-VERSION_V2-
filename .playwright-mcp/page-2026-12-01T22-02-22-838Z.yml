@@ -1,0 +1,214 @@
+- generic [ref=f53e2]:
+  - banner [ref=f53e4]:
+    - generic [ref=f53e5]:
+      - img "evsulogo" [ref=f53e6]
+      - paragraph [ref=f53e7]: Smart Petitioned Subject Management System
+    - generic [ref=f53e9]:
+      - strong [ref=f53e10]: Synthetic Paddle Student Test
+      - button "Student account menu" [ref=f53e11] [cursor=pointer]
+  - generic [ref=f53e12]:
+    - complementary [ref=f53e13]:
+      - navigation [ref=f53e14]:
+        - button "Dashboard" [ref=f53e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f53e18] [cursor=pointer]
+        - button "My Petition" [ref=f53e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f53e24] [cursor=pointer]
+    - main [ref=f53e27]:
+      - generic [ref=f53e28]:
+        - heading "Apply for Petition" [level=3] [ref=f53e29]
+        - paragraph [ref=f53e30]: Choose a subject to prepare an application. Final submission is enabled only after all eligibility checks pass.
+      - generic [ref=f53e33]:
+        - generic [ref=f53e34]:
+          - generic [ref=f53e35]:
+            - heading "Petition Information" [level=4] [ref=f53e36]
+            - generic [ref=f53e37]: Academic Year
+            - combobox "Academic Year" [ref=f53e38]:
+              - option "Choose an academic year"
+              - option "2025-2026" [selected]
+            - paragraph [ref=f53e39]: Semester
+            - generic [ref=f53e137] [cursor=pointer]:
+              - radio "2nd Semester" [checked] [ref=f53e138]
+              - generic [ref=f53e139]: 2nd Semester
+            - generic [ref=f53e40]: Subject to Petition
+            - combobox "Subject to Petition" [ref=f53e42]: SYN-OCR200 — Synthetic target petition subject
+            - paragraph [ref=f53e43]: Search subjects available to your registered program and selected academic year and semester.
+            - combobox [aria-hidden] [ref=f53e44]
+            - generic [ref=f53e145]:
+              - heading "Prerequisite check" [level=5] [ref=f53e146]
+              - paragraph [ref=f53e147]: "Verified: Prerequisites Present"
+          - generic [ref=f53e45]:
+            - heading "Academic Grade Evidence" [level=4] [ref=f53e46]
+            - generic [ref=f53e47] [cursor=pointer]:
+              - generic [ref=f53e51]: Upload your official grade record or screenshot
+              - generic [ref=f53e52]: PDF, JPG or PNG · up to 5 MB
+            - group "Grade record check" [ref=f53e162]:
+              - generic [ref=f53e163]:
+                - generic [ref=f53e164]:
+                  - strong [ref=f53e165]: paddle-synthetic-grade-evidence-v2.png
+                  - generic [ref=f53e166]: 70 KB
+                - generic [aria-hidden] [ref=f53e167]: 100%
+              - progressbar [ref=f53e168]
+              - generic [ref=f53e170]:
+                - generic [ref=f53e171]: 72 KB / 72 KB
+                - generic [ref=f53e172]: "Estimated time left: Complete"
+              - status [ref=f53e174]: Grade record checked.
+          - generic [ref=f53e53]:
+            - heading "Detected Academic Information" [level=4] [ref=f53e54]
+            - generic [ref=f53e55]:
+              - generic [ref=f53e56]:
+                - term [ref=f53e57]: Subject code
+                - definition [ref=f53e58]: SYN-OCR200
+              - generic [ref=f53e59]:
+                - term [ref=f53e60]: Subject title
+                - definition [ref=f53e61]: Synthetic target petition subject
+              - generic [ref=f53e62]:
+                - term [ref=f53e63]: Grade
+                - definition [ref=f53e64]: "2.00"
+              - generic [ref=f53e65]:
+                - term [ref=f53e66]: Grade interpretation
+                - definition [ref=f53e67]: Awaiting academic interpretation
+              - generic [ref=f53e68]:
+                - term [ref=f53e69]: Historical record term
+                - definition [ref=f53e70]: Second Semester 2025-2026
+              - generic [ref=f53e71]:
+                - term [ref=f53e72]: Subject match
+                - definition [ref=f53e73]: Exact subject code and description
+              - generic [ref=f53e74]:
+                - term [ref=f53e75]: Attempts
+                - definition [ref=f53e76]: 2.00 — Second Semester 2025-2026
+              - generic [ref=f53e77]:
+                - term [ref=f53e78]: Historical section
+                - definition [ref=f53e79]: E2E-01
+              - generic [ref=f53e80]:
+                - term [ref=f53e81]: Detected account name
+                - definition [ref=f53e82]: Synthetic Paddle Student Test
+              - generic [ref=f53e83]:
+                - term [ref=f53e84]: Name consistency
+                - definition [ref=f53e85]: Full name matched
+              - generic [ref=f53e86]:
+                - term [ref=f53e87]: Academic program
+                - definition [ref=f53e88]: PADDLE-8F90BDA3
+              - generic [ref=f53e89]:
+                - term [ref=f53e90]: Profile picture
+                - definition [ref=f53e91]: Visual review required
+              - generic [ref=f53e92]:
+                - term [ref=f53e93]: OCR confidence
+                - definition [ref=f53e94]: 99.3% (OCR estimate)
+              - generic [ref=f53e95]:
+                - term [ref=f53e96]: Review status
+                - definition [ref=f53e97]: Pending authorized academic review
+            - table [ref=f53e99]:
+              - rowgroup [ref=f53e100]:
+                - row [ref=f53e101]:
+                  - columnheader "Academic year" [ref=f53e102]
+                  - columnheader "Semester" [ref=f53e103]
+                  - columnheader "Grade" [ref=f53e104]
+                  - columnheader "Completion grade" [ref=f53e105]
+                  - columnheader "Code" [ref=f53e106]
+                  - columnheader "Section" [ref=f53e107]
+                  - columnheader "Description" [ref=f53e108]
+                  - columnheader "Confidence" [ref=f53e109]
+                  - columnheader "Review status" [ref=f53e110]
+              - rowgroup [ref=f53e177]:
+                - row [ref=f53e178]:
+                  - cell "—" [ref=f53e179]
+                  - cell "—" [ref=f53e180]
+                  - cell "—" [ref=f53e181]
+                  - cell "—" [ref=f53e182]
+                  - 'cell "Program: PADDLE-8F90BDA3 Synthetic PaddleOCR Academic Test" [ref=f53e183]'
+                  - cell "—" [ref=f53e184]
+                  - cell "—" [ref=f53e185]
+                  - cell "99%" [ref=f53e186]
+                  - cell "incomplete_or_ambiguous" [ref=f53e187]
+                - row [ref=f53e188]:
+                  - cell "2025-2026" [ref=f53e189]
+                  - cell "Second Semester" [ref=f53e190]
+                  - cell "1.75" [ref=f53e191]
+                  - cell "—" [ref=f53e192]
+                  - cell "SYN-0CR100" [ref=f53e193]
+                  - cell "E2E-01" [ref=f53e194]
+                  - cell "Synthetic prerequisite subject" [ref=f53e195]
+                  - cell "99.8%" [ref=f53e196]
+                  - cell "incomplete_or_ambiguous" [ref=f53e197]
+                - row [ref=f53e198]:
+                  - cell "2025-2026" [ref=f53e199]
+                  - cell "Second Semester" [ref=f53e200]
+                  - cell "2.00" [ref=f53e201]
+                  - cell "—" [ref=f53e202]
+                  - cell "SYN-OCR200" [ref=f53e203]
+                  - cell "E2E-01" [ref=f53e204]
+                  - cell "Synthetic target petition subject" [ref=f53e205]
+                  - cell "99.3%" [ref=f53e206]
+                  - cell "pending_authorized_review" [ref=f53e207]
+          - generic [ref=f53e111]:
+            - heading "Prerequisite Requirements" [level=4] [ref=f53e112]
+            - paragraph [ref=f53e113]: "Verified prerequisites for the selected subject:"
+            - list [ref=f53e148]:
+              - listitem [ref=f53e149]: SYN-0CR100 — Synthetic prerequisite subject — Missing academic evidence — No verified academic completion record is available. Submit official academic proof for authorized review.
+            - generic [ref=f53e150]:
+              - text: Prerequisite subject requiring evidence
+              - combobox "Prerequisite subject requiring evidence" [ref=f53e151]:
+                - option "Choose one of this subject's prerequisites"
+                - option "SYN-0CR100 — Synthetic prerequisite subject (evidence needed)" [selected]
+              - generic [ref=f53e152] [cursor=pointer]:
+                - generic [ref=f53e153]: Upload prerequisite grade screenshot or official record
+                - generic [ref=f53e154]: EVSU portal grade evidence or previous-school academic record · PDF, JPG or PNG · max 5MB
+              - generic [ref=f53e156]:
+                - strong [ref=f53e157]: Reading Preliminary Fields
+                - generic [ref=f53e158]: Extracting visible subject, grade, student ID, academic year, and semester.
+              - generic [ref=f53e208]:
+                - generic [ref=f53e209]:
+                  - generic [ref=f53e210]: Expected prerequisite
+                  - strong [ref=f53e211]: SYN-0CR100 - Synthetic prerequisite subject
+                - generic [ref=f53e212]:
+                  - generic [ref=f53e213]: Detected subject
+                  - strong [ref=f53e214]: "-"
+                - generic [ref=f53e215]:
+                  - generic [ref=f53e216]: Detected grade
+                  - strong [ref=f53e217]: "-"
+                - generic [ref=f53e218]:
+                  - generic [ref=f53e219]: Detected student ID
+                  - strong [ref=f53e220]: "-"
+                - generic [ref=f53e221]:
+                  - generic [ref=f53e222]: Detected academic year
+                  - strong [ref=f53e223]: "-"
+                - generic [ref=f53e224]:
+                  - generic [ref=f53e225]: Detected semester
+                  - strong [ref=f53e226]: "-"
+                - generic [ref=f53e227]: Preliminary only — an authorized reviewer records the verified outcome.
+              - paragraph [ref=f53e159]: Evidence is linked to the exact prerequisite subject and remains pending until an authorized reviewer records the academic outcome. OCR and matching subject codes never establish authenticity or equivalency.
+              - button "Submit Prerequisite Evidence for Review" [ref=f53e160]
+              - group "Prerequisite evidence upload progress" [ref=f53e230]:
+                - generic [ref=f53e231]:
+                  - generic [ref=f53e232]:
+                    - strong [ref=f53e233]: paddle-synthetic-grade-evidence-v2.png
+                    - generic [ref=f53e234]: 70 KB
+                  - generic [aria-hidden] [ref=f53e235]: 0%
+                - progressbar [ref=f53e236]
+                - generic [ref=f53e237]:
+                  - generic [ref=f53e238]: 0 B / 70 KB
+                  - generic [ref=f53e239]: "Estimated time left: Calculating..."
+                - status [ref=f53e241]: Ready to upload
+          - generic [ref=f53e114]:
+            - heading "Final Submission" [level=4] [ref=f53e115]
+            - paragraph [ref=f53e144]: A required prerequisite or academic requirement is not yet verified. Review the subject guidance and submit official proof if needed.
+            - button "Submit Petition" [disabled] [ref=f53e116]
+        - complementary "Petition application guidance" [ref=f53e117]:
+          - generic [ref=f53e118]:
+            - heading "Individual Petitions" [level=4] [ref=f53e119]
+            - paragraph [ref=f53e120]: You may submit an individual petition. Petitions are grouped by subject and term, then reviewed through the existing staff and approval process.
+          - generic [ref=f53e121]:
+            - heading "Eligibility Requirements" [level=4] [ref=f53e122]
+            - list [ref=f53e123]:
+              - listitem [ref=f53e124]: Your selected subject must belong to your program and be available for petition in the selected term.
+              - listitem [ref=f53e125]: You must be enrolled for the term and submit while the petition window is open.
+              - listitem [ref=f53e126]: Applicable prerequisites and academic requirements must be satisfied and verified.
+              - listitem [ref=f53e127]: Eligibility is checked again when you submit.
+          - generic [ref=f53e128]:
+            - heading "Grade Evidence Upload" [level=4] [ref=f53e129]
+            - list [ref=f53e130]:
+              - listitem [ref=f53e131]: Open the official EVSU Student Portal, choose Grades, and capture the account name, profile area, academic program, term, and complete subject row.
+              - listitem [ref=f53e132]: On mobile, use the browser menu to enable Desktop site before opening Grades. Normal mobile view may hide descriptions behind horizontal scrolling.
+              - listitem [ref=f53e133]: Upload a full-screen or scrolling screenshot. Keep the selected subject code, description, and grade readable; do not crop the row manually.
+              - listitem [ref=f53e134]: "Accepted files: PDF, JPG, JPEG or PNG, up to 5 MB."
+              - listitem [ref=f53e135]: OCR is preliminary. A reviewer checks identity context and academic evidence; OCR does not verify a grade or approve a petition.

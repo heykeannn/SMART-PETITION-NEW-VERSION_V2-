@@ -1,16 +1,24 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/app/bootstrap.php';
-$pageRole = ['department_head','accounting','superadmin'];
+$pageRole = ['department_head','accounting','superadmin','campus_director','vpaa','university_president'];
 require __DIR__ . '/app/page.php';
 require_once __DIR__ . '/app/paos.php';
 require_once __DIR__ . '/app/paos_view.php';
 
+if (in_array(workflow_step_for_role($user['role']),[3,4,5],true)) {
+    $executiveScope = executive_approval_scope($user);
+    if (!$executiveScope['ready']) { http_response_code(403); exit(e($executiveScope['error'])); }
+}
+
+$paosAvailable = paos_available();
 $error = '';
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $action = post('action');
     $groupId = filter_var(post('group_id'),FILTER_VALIDATE_INT) ?: 0;
-    if ($action === 'paos_retry') {
+    if (!$paosAvailable) {
+        $error = 'The PAOS registry is not available. Ask the administrator to apply the authorized PAOS migration before retrying or recording corrections.';
+    } elseif ($action === 'paos_retry') {
         if (!$groupId) { $error = 'Invalid petition group.'; }
         else {
             try {
@@ -57,15 +65,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 $search = is_string($_GET['control_no'] ?? null) ? strtoupper(trim($_GET['control_no'])) : '';
 $searchError = '';
-if ($search !== '' && !preg_match('/^EVSU-PAOS-[0-9]{4}-[0-9]{6}$/D',$search)) {
+if ($paosAvailable && $search !== '' && !preg_match('/^EVSU-PAOS-[0-9]{4}-[0-9]{6}$/D',$search)) {
     $searchError = 'Enter the complete PAOS control number in the format EVSU-PAOS-YYYY-NNNNNN.';
 }
-$verification = $search !== '' && $searchError === '' ? paos_verify_control($search) : null;
+$verification = $paosAvailable && $search !== '' && $searchError === '' ? paos_verify_control($search) : null;
+if (!empty($verification['document']) && !paos_can_view($user,(int)$verification['document']['group_id'])) {
+    $verification = ['result'=>'not_found','label'=>'Not found','document'=>null];
+}
 $selectedGroupId = filter_var($_GET['group_id'] ?? '',FILTER_VALIDATE_INT) ?: 0;
 if ($verification && $verification['document']) $selectedGroupId = (int)$verification['document']['group_id'];
 $selectedDetail = null;
 $versions = [];
-if ($selectedGroupId) {
+if ($paosAvailable && $selectedGroupId) {
     $candidate = paos_document_detail((int)$selectedGroupId);
     if ($candidate && paos_can_view($user,(int)$selectedGroupId)) {
         $selectedDetail = $candidate;
@@ -73,44 +84,21 @@ if ($selectedGroupId) {
     }
 }
 $page = max(1,(int)($_GET['page'] ?? 1));
-$registry = paos_registry($user,$searchError === '' ? $search : '',$page,15);
+$registry = $paosAvailable
+    ? paos_registry($user,$searchError === '' ? $search : '',$page,15)
+    : ['rows'=>[],'total'=>0,'page'=>1,'per_page'=>15,'pages'=>1];
 
 $roleCss = [
     'department_head'=>'/assets/css/department_dashboard.css',
     'accounting'=>'/assets/css/accounting_dashboard.css',
     'superadmin'=>'/assets/css/superadmin_dashboard.css',
+    'campus_director'=>'/assets/css/campusdirector_dashboard.css',
+    'vpaa'=>'/assets/css/vicepresident_dashboard.css',
+    'university_president'=>'/assets/css/president_dashboard.css',
 ][$user['role']];
-$roleName = ['department_head'=>'Department Head','accounting'=>'Accounting','superadmin'=>'Super Admin'][$user['role']];
-$nav = [
-    'department_head'=>[
-        ['Dashboard','/department_head/departHead_dashboard.php'],
-        ['Petition Groups','/department_head/departHead_petition_groups.php'],
-        ['Instructors','/department_head/departHead_instructors.php'],
-        ['Subjects','/department_head/departHead_subjects.php'],
-        ['Students','/department_head/departHead_students.php'],
-        ['Reports','/department_head/departHead_reports.php'],
-        ['PAOS Documents','/paos_documents.php'],
-        ['Approval Queue','/workflow.php'],
-    ],
-    'accounting'=>[
-        ['Dashboard','/accounting/accounting_dashboard.php'],
-        ['Instructor Rates','/accounting/accounting_dashboard.php#instructor-rates'],
-        ['Assessments','/accounting/accounting_assessments.php'],
-        ['Payment Verification','/accounting/accounting_payment.php'],
-        ['PAOS Documents','/paos_documents.php'],
-        ['Approval Queue','/workflow.php'],
-    ],
-    'superadmin'=>[
-        ['Dashboard','/superadmin/admin.php'],
-        ['Petition Management','/superadmin/admin_petition_management.php'],
-        ['User Management','/superadmin/management.php?section=users'],
-        ['Workflow Monitoring','/superadmin/admin_workflow.php'],
-        ['Reports & Analytics','/superadmin/admin_report.php'],
-        ['System Logs','/superadmin/admin_logs.php'],
-        ['Settings','/superadmin/settings.php'],
-        ['PAOS Documents','/paos_documents.php'],
-    ],
-][$user['role']];
+$roleName = ['department_head'=>'Department Head','accounting'=>'Accounting','superadmin'=>'Super Admin',
+    'campus_director'=>'Campus Director','vpaa'=>'VPAA','university_president'=>'University President'][$user['role']];
+$nav = [['Dashboard',DASHBOARDS[$user['role']]]];
 $verificationClass = $verification ? match ($verification['result']) {
     'fully_approved'=>'paos_verify_green',
     'incomplete'=>'paos_verify_yellow',
@@ -124,7 +112,7 @@ $verificationClass = $verification ? match ($verification['result']) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PAOS Documents | EVSU</title>
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="<?= e(url($roleCss)) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <meta name="app-base" content="<?= e(base_path()) ?>">
@@ -132,6 +120,10 @@ $verificationClass = $verification ? match ($verification['result']) {
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/workflow.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('/assets/css/paos.css')) ?>">
+    <?php if ($user['role'] === 'superadmin'): ?><link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_sidebar.css')) ?>"><?php endif; ?>
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 <div class="main">
@@ -157,29 +149,40 @@ $verificationClass = $verification ? match ($verification['result']) {
                 <div class="profile_dropdown" id="profileDropdown">
                     <div class="profile_info"><p><?= e($user['email']) ?></p><span><?= e($profileLabel) ?></span></div>
                     <div class="profile_divider"></div>
+                    <?php require __DIR__.'/app/campus_director_profile_link.php'; ?>
                     <form class="logout_form" method="post" action="<?= e(url('/logout.php')) ?>"><?= csrf_field() ?><button type="submit" class="logout_button">Logout</button></form>
                 </div>
             </div>
         </header>
     </div>
     <div class="main_content">
-        <aside class="sidebar">
-            <div class="sidebar_header"><h3><?= e(strtoupper($roleName)) ?></h3></div>
-            <nav class="sidebar_nav" aria-label="Employee navigation">
-                <?php foreach ($nav as [$label,$path]): ?>
-                    <a class="workflow_nav_link<?= $path === '/paos_documents.php' ? ' is_active' : '' ?>" href="<?= e(url($path)) ?>"<?= $path === '/paos_documents.php' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
-                <?php endforeach; ?>
-            </nav>
-        </aside>
-        <main class="content">
-            <div class="paos_page">
-                <a class="back_link" href="<?= e(url(DASHBOARDS[$user['role']])) ?>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Dashboard</a>
+        <?php if ($user['role'] === 'superadmin'): ?>
+            <?php require __DIR__ . '/superadmin/components/superadmin_sidebar.php'; ?>
+        <?php elseif ($user['role'] === 'department_head'): ?>
+            <?php require __DIR__ . '/department_head/components/department_head_sidebar.php'; ?>
+        <?php elseif ($user['role'] === 'accounting'): ?>
+            <?php require __DIR__ . '/accounting/components/accounting_sidebar.php'; ?>
+        <?php else: ?>
+            <aside class="sidebar">
+                <div class="sidebar_header"><h3><?= e(strtoupper($roleName)) ?></h3></div>
+                <nav class="sidebar_nav" aria-label="Employee navigation">
+                    <?php foreach ($nav as [$label,$path]): ?>
+                        <a class="workflow_nav_link<?= $path === '/paos_documents.php' ? ' is_active' : '' ?>" href="<?= e(url($path)) ?>"<?= $path === '/paos_documents.php' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+                    <?php endforeach; ?>
+                </nav>
+            </aside>
+        <?php endif; ?>
+        <main class="content paos_content">
+            <div class="paos_page<?= $user['role'] === 'accounting' ? ' accounting_paos_page' : ($user['role'] === 'superadmin' ? ' superadmin_paos_page' : ($user['role'] === 'department_head' ? ' department_head_paos_page' : '')) ?>">
+                <?php if (!in_array($user['role'], ['accounting','superadmin','department_head'], true)): ?>
+                    <a class="back_link" href="<?= e(url(DASHBOARDS[$user['role']])) ?>"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Dashboard</a>
+                <?php endif; ?>
                 <div class="studentwelcome">
                     <h3>PAOS Documents</h3>
                     <p>Registered Petition and Agreement to Offer A Course or Subject documents for your authorized scope.</p>
                 </div>
                 <?php messages($error); ?>
-                <?php if (!paos_available()): ?>
+                <?php if (!$paosAvailable): ?>
                     <div class="paos_card"><div class="paos_card_body"><p class="paos_empty">The PAOS registry migration has not been applied. Run <code>tools/migrate_paos.php</code> after an authorized backup.</p></div></div>
                 <?php else: ?>
                 <form method="get" action="<?= e(url('/paos_documents.php')) ?>" class="paos_search" role="search">
@@ -235,28 +238,48 @@ $verificationClass = $verification ? match ($verification['result']) {
                                         <td><?= e($row['reference_no']) ?></td>
                                         <td><strong><?= e($row['subject_code']) ?></strong><span class="paos_sub"><?= e($row['subject_name']) ?></span></td>
                                         <td><?= e($row['academic_year']) ?><span class="paos_sub"><?= e($row['semester']) ?></span></td>
-                                        <td><?= (int)$row['petitioner_count'] ?></td>
+                                        <td><?= e($row['petitioner_count'] ?? '—') ?></td>
                                         <td><?= e($row['instructor'] ?: 'Not yet assigned') ?></td>
                                         <td><?= e(paos_stage_label((int)$row['current_stage'])) ?></td>
                                         <td><?= paos_render_status_badge($row) ?></td>
                                         <td><?= (int)$row['current_version'] > 0 ? 'v' . (int)$row['current_version'] : '—' ?></td>
                                         <td><?= paos_format_datetime($row['first_generated_at']) ?></td>
                                         <td><?= paos_format_datetime($row['updated_at']) ?></td>
-                                        <td>
-                                            <div class="paos_row_actions">
+                                        <td<?= $user['role'] === 'accounting' ? ' class="paos_actions_cell"' : '' ?>>
+                                            <?php /* Local scope reuses Accounting's unchanged PAOS icon rules for Department Head and Super Admin actions. */ ?>
+                                            <?php if (in_array($user['role'], ['department_head','superadmin'], true)): ?><div class="accounting_paos_page"><?php endif; ?>
+                                            <div class="paos_row_actions<?= in_array($user['role'], ['accounting','department_head','superadmin'], true) ? ' paos_accounting_actions' : '' ?>">
                                                 <?php if ($canViewRow): ?>
-                                                    <a class="paos_link" href="<?= e(url('/paos_documents.php?group_id=' . (int)$row['group_id'])) ?>">History</a>
+                                                    <?php if ($user['role'] === 'accounting'): ?>
+                                                        <a class="paos_icon_button" href="<?= e(url('/paos_documents.php?group_id=' . (int)$row['group_id'])) ?>" data-tooltip="Version History" aria-label="Version History"><span class="paos_action_icon paos_action_icon_history" aria-hidden="true"></span></a>
+                                                    <?php elseif (in_array($user['role'], ['department_head','superadmin'], true)): ?>
+                                                        <a class="paos_icon_button" href="<?= e(url('/paos_documents.php?group_id=' . (int)$row['group_id'])) ?>" data-tooltip="History" aria-label="History"><span class="paos_action_icon paos_action_icon_history" aria-hidden="true"></span></a>
+                                                    <?php else: ?>
+                                                        <a class="paos_link" href="<?= e(url('/paos_documents.php?group_id=' . (int)$row['group_id'])) ?>">History</a>
+                                                    <?php endif; ?>
                                                 <?php endif; ?>
                                                 <?php if ($canViewRow && (int)$row['current_version'] > 0 && $row['status'] !== 'generation_failed'): ?>
-                                                    <a class="paos_link" target="_blank" rel="noopener" href="<?= e(paos_document_url((int)$row['group_id'],'view')) ?>">View</a>
-                                                    <a class="paos_link" href="<?= e(paos_document_url((int)$row['group_id'],'download')) ?>">Download</a>
+                                                    <?php if ($user['role'] === 'accounting'): ?>
+                                                        <a class="paos_icon_button" target="_blank" rel="noopener" href="<?= e(paos_document_url((int)$row['group_id'],'view')) ?>" data-tooltip="View PAOS" aria-label="View PAOS"><span class="paos_action_icon paos_action_icon_view" aria-hidden="true"></span></a>
+                                                        <a class="paos_icon_button" href="<?= e(paos_document_url((int)$row['group_id'],'download')) ?>" data-tooltip="Download PAOS" aria-label="Download PAOS"><span class="paos_action_icon paos_action_icon_download" aria-hidden="true"></span></a>
+                                                    <?php elseif (in_array($user['role'], ['department_head','superadmin'], true)): ?>
+                                                        <a class="paos_icon_button" target="_blank" rel="noopener" href="<?= e(paos_document_url((int)$row['group_id'],'view')) ?>" data-tooltip="View" aria-label="View"><span class="paos_action_icon paos_action_icon_view" aria-hidden="true"></span></a>
+                                                        <a class="paos_icon_button" href="<?= e(paos_document_url((int)$row['group_id'],'download')) ?>" data-tooltip="Download" aria-label="Download"><span class="paos_action_icon paos_action_icon_download" aria-hidden="true"></span></a>
+                                                    <?php else: ?>
+                                                        <a class="paos_link" target="_blank" rel="noopener" href="<?= e(paos_document_url((int)$row['group_id'],'view')) ?>">View</a>
+                                                        <a class="paos_link" href="<?= e(paos_document_url((int)$row['group_id'],'download')) ?>">Download</a>
+                                                    <?php endif; ?>
                                                 <?php elseif ($canViewRow && $row['status'] === 'generation_failed' && (int)$row['current_version'] > 0): ?>
-                                                    <a class="paos_link" target="_blank" rel="noopener" href="<?= e(paos_document_url((int)$row['group_id'],'view',(int)$row['current_version'])) ?>">Last good</a>
-                                                <?php endif; ?>
-                                                <?php if ($user['role'] === 'superadmin' && $canViewRow): ?>
-                                                    <button type="button" class="paos_link js_edit_paos" data-group-id="<?= (int)$row['group_id'] ?>" data-control="<?= e($row['control_no'] ?: '') ?>">Edit PAOS</button>
+                                                    <?php if ($user['role'] === 'accounting'): ?>
+                                                        <a class="paos_icon_button" target="_blank" rel="noopener" href="<?= e(paos_document_url((int)$row['group_id'],'view',(int)$row['current_version'])) ?>" data-tooltip="View PAOS" aria-label="View PAOS, last good version"><span class="paos_action_icon paos_action_icon_view" aria-hidden="true"></span></a>
+                                                    <?php elseif (in_array($user['role'], ['department_head','superadmin'], true)): ?>
+                                                        <a class="paos_icon_button" target="_blank" rel="noopener" href="<?= e(paos_document_url((int)$row['group_id'],'view',(int)$row['current_version'])) ?>" data-tooltip="View" aria-label="View"><span class="paos_action_icon paos_action_icon_view" aria-hidden="true"></span></a>
+                                                    <?php else: ?>
+                                                        <a class="paos_link" target="_blank" rel="noopener" href="<?= e(paos_document_url((int)$row['group_id'],'view',(int)$row['current_version'])) ?>">Last good</a>
+                                                    <?php endif; ?>
                                                 <?php endif; ?>
                                             </div>
+                                            <?php if (in_array($user['role'], ['department_head','superadmin'], true)): ?></div><?php endif; ?>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -319,5 +342,6 @@ $verificationClass = $verification ? match ($verification['result']) {
 <?php endif; ?>
 <script src="<?= e(url('/assets/js/student_dropdown.js')) ?>"></script>
 <script src="<?= e(asset_url('/assets/js/paos.js')) ?>"></script>
+<script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
 </body>
 </html>

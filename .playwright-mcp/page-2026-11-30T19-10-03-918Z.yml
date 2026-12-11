@@ -1,0 +1,115 @@
+- main [ref=f11e2]:
+  - heading "Academic Verification" [level=1] [ref=f11e3]
+  - paragraph [ref=f11e4]: Review source evidence before verifying student cohort, curriculum assignment, or standing. Do not apply unsupported university standing criteria.
+  - status [ref=f11e5]: Academic verification was recorded.
+  - heading "Pending Student Evidence" [level=2] [ref=f11e6]
+  - table [ref=f11e7]:
+    - rowgroup [ref=f11e8]:
+      - row [ref=f11e9]:
+        - columnheader "Student" [ref=f11e10]
+        - columnheader "Type" [ref=f11e11]
+        - columnheader "Evidence" [ref=f11e12]
+        - columnheader "Submitted" [ref=f11e13]
+        - columnheader "Decision" [ref=f11e14]
+    - rowgroup [ref=f11e15]:
+      - row [ref=f11e16]:
+        - cell "Synthetic Student (ID 13)" [ref=f11e17]
+        - cell "subject record Unlinked subject — (curriculum subject ID 0)" [ref=f11e18]: subject recordUnlinked subject — (curriculum subject ID 0)
+        - cell [ref=f11e19]:
+          - link "View synthetic-cross.pdf" [ref=f11e20] [cursor=pointer]:
+            - /url: /employee/academic_evidence_file.php?proof_id=7
+        - cell "2026-11-30 18:51:59" [ref=f11e21]
+        - cell [ref=f11e22]:
+          - generic [ref=f11e23]:
+            - combobox [ref=f11e24]:
+              - option "Decision" [selected]
+              - option "Verify"
+              - option "Reject"
+            - generic [ref=f11e25]:
+              - text: Verified academic outcome
+              - combobox "Verified academic outcome" [ref=f11e26]:
+                - option "Select outcome" [selected]
+                - option "Passed"
+                - option "Failed"
+                - option "Incomplete / INC"
+            - textbox "Evidence review notes" [ref=f11e27]
+            - button "Record Decision" [ref=f11e28]
+      - row [ref=f11e29]:
+        - cell "Synthetic Student (ID 13)" [ref=f11e30]
+        - cell "subject record IT 107 — Synthetic rollback prerequisite (curriculum subject ID 59)" [ref=f11e31]: subject recordIT 107 — Synthetic rollback prerequisite (curriculum subject ID 59)
+        - cell [ref=f11e32]:
+          - link "View synthetic-rollback.pdf" [ref=f11e33] [cursor=pointer]:
+            - /url: /employee/academic_evidence_file.php?proof_id=8
+        - cell "2026-11-30 18:51:59" [ref=f11e34]
+        - cell [ref=f11e35]:
+          - generic [ref=f11e36]:
+            - combobox [ref=f11e37]:
+              - option "Decision" [selected]
+              - option "Verify"
+              - option "Reject"
+            - generic [ref=f11e38]:
+              - text: Verified academic outcome
+              - combobox "Verified academic outcome" [ref=f11e39]:
+                - option "Select outcome" [selected]
+                - option "Passed"
+                - option "Failed"
+                - option "Incomplete / INC"
+            - textbox "Evidence review notes" [ref=f11e40]
+            - button "Record Decision" [ref=f11e41]
+  - heading "Verify Curriculum Applicability Cohort" [level=2] [ref=f11e42]
+  - generic [ref=f11e43]:
+    - generic [ref=f11e44]:
+      - text: Curriculum
+      - combobox "Curriculum" [ref=f11e45]:
+        - option "Select" [selected]
+        - option "Synthetic BSIT Curriculum — A (program 67)"
+        - option "Synthetic BSIT Curriculum — B (program 67)"
+    - generic [ref=f11e46]:
+      - text: Admission academic year
+      - textbox "Admission academic year" [ref=f11e47]:
+        - /placeholder: 2025-2026
+    - generic [ref=f11e48]:
+      - text: Official source reference
+      - textbox "Official source reference" [ref=f11e49]
+    - button "Verify Cohort Mapping" [ref=f11e50]
+  - heading "Verify Student Curriculum Assignment" [level=2] [ref=f11e51]
+  - generic [ref=f11e52]:
+    - generic [ref=f11e53]:
+      - text: Student ID
+      - spinbutton "Student ID" [ref=f11e54]
+    - generic [ref=f11e55]:
+      - text: Curriculum
+      - combobox "Curriculum" [ref=f11e56]:
+        - option "Select" [selected]
+        - option "Synthetic BSIT Curriculum — A (program 67)"
+        - option "Synthetic BSIT Curriculum — B (program 67)"
+    - generic [ref=f11e57]:
+      - text: Admission academic year
+      - textbox "Admission academic year" [ref=f11e58]:
+        - /placeholder: 2025-2026
+    - generic [ref=f11e59]:
+      - text: Verified source reference
+      - textbox "Verified source reference" [ref=f11e60]
+    - button "Verify Assignment" [ref=f11e61]
+  - heading "Verify Fourth Year Standing" [level=2] [ref=f11e62]
+  - paragraph [ref=f11e63]: Only use approved academic evidence and institution-approved standing criteria. This form records the reviewer’s explicit determination; it does not define policy.
+  - generic [ref=f11e64]:
+    - generic [ref=f11e65]:
+      - text: Student ID
+      - spinbutton "Student ID" [ref=f11e66]
+    - generic [ref=f11e67]:
+      - text: Verified standing
+      - combobox "Verified standing" [ref=f11e68]:
+        - option "Select" [selected]
+        - option "Meets approved criteria"
+        - option "Does not meet approved criteria"
+    - generic [ref=f11e69]:
+      - text: Verified Fourth Year Standing proof ID
+      - spinbutton "Verified Fourth Year Standing proof ID" [ref=f11e70]
+    - generic [ref=f11e71]:
+      - text: Policy/source reference
+      - textbox "Policy/source reference" [ref=f11e72]
+    - button "Record Standing Decision" [ref=f11e73]
+  - paragraph [ref=f11e74]:
+    - link "Return" [ref=f11e75] [cursor=pointer]:
+      - /url: /

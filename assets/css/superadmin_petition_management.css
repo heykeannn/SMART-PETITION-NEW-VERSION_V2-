@@ -689,6 +689,49 @@ body{
     text-align: center;
 }
 
+.petition_view_modal{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.56)}
+.petition_view_modal[hidden]{display:none}
+.petition_view_dialog{display:flex;flex-direction:column;width:min(760px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 20px 55px rgba(0,0,0,.3)}
+.petition_view_header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;background:#8b1210;color:#fff}
+.petition_view_header h3{margin:0;color:#fff;font-size:19px;font-weight:700}
+.petition_view_close{width:34px;height:34px;padding:0;border:0;border-radius:7px;background:transparent;color:#fff;font-size:27px;line-height:1;cursor:pointer}
+.petition_view_close:hover,.petition_view_close:focus-visible{background:rgba(255,255,255,.16);outline:2px solid #fff;outline-offset:2px}
+.petition_view_body{min-height:0;padding:22px;overflow-y:auto;background:#f8fafc}
+.petition_view_loading{margin:0;padding:28px 12px;text-align:center;color:#64748b}
+.petition_view_sections{display:grid;gap:14px}
+.petition_view_section{padding:17px 18px;border:1px solid #e2e8f0;border-radius:11px;background:#fff}
+.petition_view_section h4{margin:0 0 13px;color:#800020;font-size:14px;font-weight:750}
+.petition_view_section>p{margin:0;color:#334155;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.petition_view_grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0}
+.petition_view_grid>div{min-width:0}
+.petition_view_grid dt{margin-bottom:4px;color:#64748b;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.035em}
+.petition_view_grid dd{margin:0;color:#1e293b;font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.petition_view_grid .petition_view_wide{grid-column:1/-1}
+.petition_view_badge{display:inline-flex;align-items:center;min-height:23px;padding:3px 9px;border-radius:999px;background:#e2e8f0;color:#475569;font-size:11px;font-weight:700;line-height:1.2}
+.petition_view_badge.pending{background:#fef3c7;color:#92400e}
+.petition_view_badge.review{background:#dbeafe;color:#1d4ed8}
+.petition_view_badge.approved{background:#dcfce7;color:#166534}
+.petition_view_badge.rejected{background:#fee2e2;color:#991b1b}
+.petition_view_documents{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.petition_view_documents li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;color:#334155;font-size:13px}
+.petition_view_documents li>span:first-child{min-width:0;overflow-wrap:anywhere}
+.petition_view_footer{display:flex;justify-content:flex-end;padding:13px 22px;border-top:1px solid #e2e8f0;background:#fff}
+.petition_view_footer button{min-width:98px;padding:9px 17px;border:1px solid #8b1210;border-radius:7px;background:#8b1210;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.petition_view_footer button:hover{background:#6f0e0d}
+.petition_view_footer button:focus-visible{outline:2px solid #8b1210;outline-offset:2px}
+@media(max-width:600px){
+    .petition_view_modal{padding:12px}
+    .petition_view_dialog{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:11px}
+    .petition_view_header{padding:14px 16px}
+    .petition_view_header h3{font-size:17px}
+    .petition_view_body{padding:14px}
+    .petition_view_section{padding:14px}
+    .petition_view_grid{grid-template-columns:1fr;gap:11px}
+    .petition_view_grid .petition_view_wide{grid-column:auto}
+    .petition_view_footer{padding:12px 16px}
+    .petition_view_footer button{width:100%}
+}
+
 .no_petitions i{
     margin-bottom: 12px;
     color: rgb(170, 170, 170);

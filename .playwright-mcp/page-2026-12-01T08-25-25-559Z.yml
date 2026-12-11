@@ -1,0 +1,66 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - img "evsulogo" [ref=f9e6]
+      - paragraph [ref=f9e7]: Smart Petitioned Subject Management System
+    - generic [ref=f9e9]:
+      - strong [ref=f9e10]: Synthetic Student
+      - button "Student account menu" [ref=f9e11] [cursor=pointer]
+  - generic [ref=f9e12]:
+    - complementary [ref=f9e13]:
+      - navigation [ref=f9e14]:
+        - button "Dashboard" [ref=f9e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f9e18] [cursor=pointer]
+        - button "My Petition" [ref=f9e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f9e24] [cursor=pointer]
+    - main [ref=f9e27]:
+      - status [ref=f9e28]: Petition submitted successfully. Any attached reason-supporting document and your application are pending staff review.
+      - generic [ref=f9e29]:
+        - heading "My Petitions" [level=3] [ref=f9e30]
+        - paragraph [ref=f9e31]: Manage your active subject petitions.
+      - generic [ref=f9e32]:
+        - generic [ref=f9e33]:
+          - textbox "Search reference or subject" [ref=f9e36]
+          - combobox [ref=f9e38] [cursor=pointer]:
+            - option "All status" [selected]
+            - option "Under Review"
+            - option "Approved"
+            - option "Pending"
+        - table [ref=f9e40]:
+          - rowgroup [ref=f9e41]:
+            - row [ref=f9e42]:
+              - columnheader "Reference" [ref=f9e43]
+              - columnheader "Subject" [ref=f9e44]
+              - columnheader "Petitioners" [ref=f9e45]
+              - columnheader "Instructor" [ref=f9e46]
+              - columnheader "Status" [ref=f9e47]
+              - columnheader "Action" [ref=f9e48]
+          - rowgroup [ref=f9e49]:
+            - row [ref=f9e50]:
+              - cell "EVSU-P-7AC0574B7989" [ref=f9e51]
+              - cell "IT 200 Synthetic no-prerequisite target" [ref=f9e52]:
+                - generic [ref=f9e53]: IT 200
+                - generic [ref=f9e54]: Synthetic no-prerequisite target
+              - cell "1" [ref=f9e55]
+              - cell "Not yet assigned" [ref=f9e56]
+              - cell "PENDING" [ref=f9e57]
+              - cell [ref=f9e60]:
+                - link "Open" [ref=f9e61] [cursor=pointer]:
+                  - /url: view_petition.php?id=23
+            - row [ref=f9e62]:
+              - cell "EVSU-P-005A63F75492" [ref=f9e63]
+              - cell "IT 202 Synthetic multiple-prerequisite target" [ref=f9e64]:
+                - generic [ref=f9e65]: IT 202
+                - generic [ref=f9e66]: Synthetic multiple-prerequisite target
+              - cell "1" [ref=f9e67]
+              - cell "Not yet assigned" [ref=f9e68]
+              - cell "PENDING" [ref=f9e69]
+              - cell [ref=f9e72]:
+                - link "Open" [ref=f9e73] [cursor=pointer]:
+                  - /url: view_petition.php?id=22
+        - generic [ref=f9e74]:
+          - generic [ref=f9e75]: Showing 2 of 2 petition group(s)
+          - generic [ref=f9e76]:
+            - button [disabled] [ref=f9e77]
+            - generic [ref=f9e79]: 1 / 1
+            - button [disabled] [ref=f9e80]

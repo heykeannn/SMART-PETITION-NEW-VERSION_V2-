@@ -4,6 +4,71 @@
     box-sizing: border-box;
 }
 
+/* Student GCash payment preview. Submission remains unavailable until Phase 5.3. */
+.gcash_payment_modal{width:min(900px,calc(100vw - 28px));max-width:none;max-height:min(92vh,940px);max-height:min(92dvh,940px);margin:auto;padding:0;border:0;border-radius:16px;overflow:auto;box-shadow:0 24px 70px #0006;color:#242424;background:#fff}
+.gcash_payment_modal::backdrop{background:rgba(24,9,9,.68)}
+.gcash_modal_header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:24px 28px 20px;border-bottom:1px solid #e8e1e1}
+.gcash_eyebrow{display:block;margin-bottom:8px;color:#8b1210;font-size:11px;font-weight:800;letter-spacing:.12em}
+.gcash_modal_header h2{margin:0 0 6px;color:#721310;font-size:24px}
+.gcash_modal_header p{color:#666;line-height:1.4}
+.gcash_close{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:#f7eeee;color:#721310;font-size:27px;line-height:1;cursor:pointer}
+.gcash_close:hover{background:#eedede}
+.gcash_close:focus-visible,.gcash_download:focus-visible,.gcash_receipt_fields input:focus-visible{outline:2px solid #8b1210;outline-offset:2px}
+.gcash_modal_status{margin:18px 28px 0;padding:11px 14px;border-radius:8px;background:#f5f7fa;color:#475569;line-height:1.4}
+.gcash_modal_status.is_error{background:#fbf0ef;color:#8b1210}
+.gcash_modal_grid{display:grid;grid-template-columns:minmax(260px,.95fr) minmax(310px,1.15fr);gap:22px;padding:22px 28px 28px}
+.gcash_qr_panel{padding:20px;border:1px solid #e7e1e1;border-radius:12px;background:#fdfafa;text-align:center}
+.gcash_qr_frame{display:grid;place-items:center;min-height:230px;padding:10px;border:1px solid #e5e5e5;border-radius:10px;background:#fff}
+.gcash_qr_frame img{display:block;width:min(100%,210px);height:auto;max-height:210px;object-fit:contain}
+.gcash_qr_frame img[hidden]{display:none}
+.gcash_qr_hint{margin:12px 0;color:#5f5f5f;font-size:13px;line-height:1.4}
+.gcash_download{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:8px 14px;border:1px solid #8b1210;border-radius:8px;color:#8b1210;font-size:13px;font-weight:700;text-decoration:none}
+.gcash_download:hover{background:#fbf0ef}
+.gcash_download[hidden]{display:none}
+.gcash_account{display:grid;gap:6px;margin-top:18px;padding:14px;border-radius:8px;background:#fff;text-align:left}
+.gcash_account span,.gcash_assessment_details span{display:block;color:#6b7280;font-size:12px}
+.gcash_account strong{font-size:18px;letter-spacing:.04em}
+.gcash_details_panel{display:flex;flex-direction:column;min-width:0}
+.gcash_assessment_details{display:grid;gap:14px;padding:18px;border:1px solid #e7e1e1;border-radius:12px}
+.gcash_assessment_details strong{display:block;margin-top:5px;overflow-wrap:anywhere;font-size:15px}
+.gcash_assessment_details .gcash_amount{padding-top:14px;border-top:1px solid #e7e1e1}
+.gcash_amount strong{color:#8b1210;font-size:28px}
+.gcash_receipt_fields{display:grid;gap:9px;margin-top:18px}
+.gcash_receipt_fields label{font-size:13px;font-weight:700}
+.gcash_receipt_fields input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font:inherit;font-size:13px}
+.gcash_receipt_fields input:disabled{background:#f7f7f7;color:#777}
+.gcash_receipt_fields p{margin:1px 0 0;color:#6b7280;font-size:12px;line-height:1.4}
+.gcash_validate{width:100%;min-height:40px;margin-top:4px;border:1px solid #8b1210;border-radius:8px;background:#fff;color:#8b1210;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.gcash_validate:hover:not(:disabled){background:#fbf0ef}
+.gcash_validate:focus-visible{outline:2px solid #8b1210;outline-offset:2px}
+.gcash_validate:disabled{opacity:.55;cursor:not-allowed}
+.gcash_validation{margin:2px 0 0;padding:10px 12px;border-radius:8px;background:#f5f7fa;color:#475569;font-size:13px;line-height:1.4}
+.gcash_validation[hidden]{display:none}
+.gcash_validation.is_valid{background:#edf7ee;color:#1f5d2a}
+.gcash_validation.is_error{background:#fbf0ef;color:#8b1210}
+.gcash_validation_note{margin:10px 0 0;color:#6b7280;font-size:12px;line-height:1.4}
+.gcash_receipt_fields>#gcashPaymentForm{display:grid;gap:9px}
+#gcashPaymentForm[hidden]{display:none}
+.gcash_success{padding:4px 0 0;text-align:center}
+.gcash_success[hidden]{display:none}
+.gcash_success_icon{font-size:38px;line-height:1;color:#1f7a3a;margin:2px 0 8px}
+.gcash_success h3{margin:0 0 6px;font-size:17px;color:#1f2a37}
+.gcash_success p{margin:0 0 8px;color:#4b5563;font-size:13px;line-height:1.45}
+.gcash_success .gcash_success_reference{font-weight:700;color:#1f2a37;overflow-wrap:anywhere}
+.gcash_success_view{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:42px;margin-top:6px;padding:8px 14px;border:1px solid #8b1210;border-radius:8px;background:#8b1210;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.gcash_success_view:hover{background:#6f0e0d}
+.gcash_success_view:focus-visible{outline:2px solid #8b1210;outline-offset:2px}
+.gcash_success .gcash_validate{margin-top:8px}
+.gcash_success .gcash_success_note{margin:8px 0 0;font-size:12px;color:#6b7280}
+.gcash_submit{width:100%;min-height:42px;margin-top:20px;border:1px solid #8b1210;border-radius:8px;background:#8b1210;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.gcash_submit:hover:not(:disabled){background:#6f0e0d}
+.gcash_submit:focus-visible{outline:2px solid #8b1210;outline-offset:2px}
+.gcash_submit:disabled{min-height:42px;border:1px solid #8b1210;border-radius:8px;background:#8b1210;color:#fff;opacity:.55;cursor:not-allowed}
+.payment_actions .btn_pay{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 14px;border:1px solid #8b1210;border-radius:8px;background:#8b1210;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.payment_actions .btn_pay:hover{background:#6f0e0d}
+.payment_actions .btn_pay:focus-visible{outline:2px solid #8b1210;outline-offset:2px}
+@media(max-width:700px){.gcash_modal_header{padding:18px}.gcash_modal_header h2{font-size:21px}.gcash_modal_status{margin:14px 18px 0}.gcash_modal_grid{grid-template-columns:1fr;gap:14px;padding:16px 18px 20px}.gcash_qr_panel{padding:14px}.gcash_qr_frame{min-height:190px}.gcash_qr_frame img{max-height:180px;width:min(100%,180px)}.gcash_account{margin-top:12px}.gcash_payment_modal{width:calc(100vw - 20px);max-height:94vh;max-height:94dvh}}
+
 body{
     font-family: Arial, Helvetica, sans-serif;
     background-color: white;
@@ -467,6 +532,14 @@ td{
 .status_paid .dot{
     background-color: rgb(22, 163, 74);
 }
+.status_unpaid,.status_failed,.status_expired,.status_cancelled,.status_checkout_cancelled{background:#fff1f0;color:#861c17}
+.status_unpaid .dot,.status_failed .dot,.status_expired .dot,.status_cancelled .dot,.status_checkout_cancelled .dot{background:#b42318}
+.status_processing,.status_partially_paid{background:#eff6ff;color:#1d4ed8}
+.status_processing .dot,.status_partially_paid .dot{background:#2563eb}
+.status_pending_verification{background:#fff7e6;color:#9a5b00}
+.status_pending_verification .dot{background:#d97706}
+.status_sandbox_paid{background:#fff7d6;color:#725400}
+.status_sandbox_paid .dot{background:#b88700}
 
 .text_right{
     text-align: left;
@@ -730,6 +803,22 @@ td{
     .table_container{
         overflow-x: auto;
     }
+
+.payment_actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+.payment_actions form{margin:0}
+.btn_pay,.payment_actions .btn_doc{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 14px;border:1px solid transparent;border-radius:8px;text-decoration:none;font-weight:600;font-size:12px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.btn_pay{background:#8b1210;color:#fff}.btn_pay:hover:not(:disabled){background:#6f0e0d}.btn_pay:focus-visible,.payment_actions .btn_doc:focus-visible{outline:2px solid #8b1210;outline-offset:2px}.btn_pay:disabled{opacity:.6;cursor:not-allowed}
+.payment_actions .btn_doc{background:#fff;border-color:#cbd5e1;color:#334155}
+.sandbox_notice{margin:14px 18px;padding:11px 14px;border-left:4px solid #b88700;background:#fff8dc;color:#4e3a00;font-weight:700}
+.payment_unavailable{margin:14px 18px;padding:11px 14px;border-left:4px solid #8b1210;background:#fbf0ef;color:#67120f}
+.payment_unavailable_inline{font-size:12px;color:#7a261f}
+.maya_payment_modal{width:min(560px,calc(100vw - 28px));max-height:90vh;margin:auto;padding:24px;border:0;border-radius:10px;box-shadow:0 18px 55px #0005;color:#252525}
+.maya_payment_modal::backdrop{background:#16090999}
+.maya_payment_modal h2{margin:0 0 8px;color:#7b1512}.maya_payment_modal .sandbox_notice{margin:12px 0}
+.maya_payment_modal dl{display:grid;grid-template-columns:minmax(155px,1fr) 1.3fr;gap:10px 16px;margin:18px 0}
+.maya_payment_modal dt{font-weight:700;color:#555}.maya_payment_modal dd{margin:0;overflow-wrap:anywhere}
+.modal_buttons{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+@media(max-width:520px){.maya_payment_modal{padding:18px}.maya_payment_modal dl{grid-template-columns:1fr;gap:3px}.maya_payment_modal dd{margin-bottom:8px}.modal_buttons{flex-direction:column-reverse}.modal_buttons button{width:100%}.payment_actions{justify-content:flex-start}}
 
     table{
         min-width: 850px;

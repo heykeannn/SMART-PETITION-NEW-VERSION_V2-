@@ -1,0 +1,99 @@
+- generic [ref=f9e1]:
+  - generic [ref=f9e2]:
+    - banner [ref=f9e4]:
+      - generic [ref=f9e5]:
+        - img "evsulogo" [ref=f9e6]
+        - paragraph [ref=f9e7]: Smart Petitioned Subject Management System
+      - generic [ref=f9e9]:
+        - strong [ref=f9e10]: Ari Unpaid
+        - button "Student account menu" [ref=f9e11] [cursor=pointer]
+    - generic [ref=f9e12]:
+      - complementary [ref=f9e13]:
+        - navigation [ref=f9e14]:
+          - button "Dashboard" [ref=f9e15] [cursor=pointer]
+          - button "Apply for Petition" [ref=f9e18] [cursor=pointer]
+          - button "My Petition" [ref=f9e21] [cursor=pointer]
+          - button "Payment Assessment" [ref=f9e24] [cursor=pointer]
+      - main [ref=f9e27]:
+        - generic [ref=f9e28]:
+          - heading "Payment Assessment" [level=3] [ref=f9e29]
+          - paragraph [ref=f9e30]: Fees computed and confirmed by the Accounting Office.
+        - generic [ref=f9e31]:
+          - generic [ref=f9e32]:
+            - generic [ref=f9e33]:
+              - heading "Assessed Petitions" [level=4] [ref=f9e34]
+              - paragraph [ref=f9e35]: Issued assessments and verified payment balances
+            - generic [ref=f9e36]:
+              - generic [ref=f9e37]: OUTSTANDING
+              - generic [ref=f9e38]: ₱1,200.00
+          - status [ref=f9e39]: PAYMONGO GCASH TEST MODE · No real money will be charged.
+          - table [ref=f9e41]:
+            - rowgroup [ref=f9e42]:
+              - row [ref=f9e43]:
+                - columnheader "Reference" [ref=f9e44]
+                - columnheader "Subject" [ref=f9e45]
+                - columnheader "Instructor / Term" [ref=f9e46]
+                - columnheader "Students Sharing" [ref=f9e47]
+                - columnheader "Total Compensation" [ref=f9e48]
+                - columnheader "My Share" [ref=f9e49]
+                - columnheader "Status" [ref=f9e50]
+                - columnheader "Actions" [ref=f9e51]
+            - rowgroup [ref=f9e52]:
+              - row [ref=f9e53]:
+                - cell "PM21-G-MAIN" [ref=f9e54]
+                - cell [ref=f9e55]
+                - cell "Synthetic Instructor 2026-2027 1st Semester" [ref=f9e56]: Synthetic Instructor2026-2027 1st Semester
+                - cell "3" [ref=f9e57]
+                - cell "₱3,600.00" [ref=f9e58]
+                - cell "₱1,200.00" [ref=f9e59]
+                - cell "UNPAID" [ref=f9e60]
+                - cell [ref=f9e63]:
+                  - generic [ref=f9e64]:
+                    - button "Pay Now" [ref=f9e65]
+                    - link "View Slip" [ref=f9e67] [cursor=pointer]:
+                      - /url: download_assessment.php?id=17
+        - generic [ref=f9e69]:
+          - generic [ref=f9e71]:
+            - heading "Payment History" [level=4] [ref=f9e72]
+            - paragraph [ref=f9e73]: Transactions recorded for your issued assessments
+          - table [ref=f9e75]:
+            - rowgroup [ref=f9e76]:
+              - row [ref=f9e77]:
+                - columnheader "Reference" [ref=f9e78]
+                - columnheader "Subject" [ref=f9e79]
+                - columnheader "Amount" [ref=f9e80]
+                - columnheader "Provider" [ref=f9e81]
+                - columnheader "Status" [ref=f9e82]
+                - columnheader "Verified" [ref=f9e83]
+                - columnheader "Actions" [ref=f9e84]
+            - rowgroup [ref=f9e85]:
+              - row [ref=f9e86]:
+                - cell "EVSU-PAY-0000000025" [ref=f9e87]
+                - cell "PM21-PAY — Synthetic Petition Payment Subject" [ref=f9e88]
+                - cell "₱1,200.00" [ref=f9e89]
+                - cell "PayMongo GCash Test" [ref=f9e90]
+                - cell "FAILED" [ref=f9e91]
+                - cell "—" [ref=f9e92]
+                - cell [ref=f9e93]
+  - dialog "Confirm GCash test payment" [ref=f9e94]:
+    - generic [ref=f9e95]:
+      - heading "Confirm GCash test payment" [level=2] [ref=f9e96]
+      - paragraph [ref=f9e97]: TEST MODE · No real money will be charged.
+      - generic [ref=f9e98]:
+        - term [ref=f9e99]: Petition reference
+        - definition [ref=f9e100]: PM21-G-MAIN
+        - term [ref=f9e101]: Subject
+        - definition [ref=f9e102]: —
+        - term [ref=f9e103]: Assessment amount
+        - definition [ref=f9e104]: ₱1,200.00
+        - term [ref=f9e105]: Previously verified payments
+        - definition [ref=f9e106]: ₱0.00
+        - term [ref=f9e107]: Remaining balance
+        - definition [ref=f9e108]: ₱1,200.00
+        - term [ref=f9e109]: Amount to pay
+        - definition [ref=f9e110]: ₱1,200.00
+        - term [ref=f9e111]: Payment method
+        - definition [ref=f9e112]: GCash · PayMongo Hosted Checkout
+      - generic [ref=f9e113]:
+        - button "Cancel" [active] [ref=f9e114] [cursor=pointer]
+        - button "Continue to Payment" [ref=f9e115]

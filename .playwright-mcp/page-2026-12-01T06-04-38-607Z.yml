@@ -1,0 +1,47 @@
+- generic [ref=f8e2]:
+  - banner [ref=f8e4]:
+    - generic [ref=f8e5]:
+      - img "evsulogo" [ref=f8e6]
+      - paragraph [ref=f8e7]: Smart Petitioned Subject Management System
+    - generic [ref=f8e11] [cursor=pointer]:
+      - paragraph [ref=f8e12]: Synthetic Administrator
+      - generic [ref=f8e13]: ⌄
+  - generic [ref=f8e14]:
+    - complementary [ref=f8e15]:
+      - navigation "Super Admin navigation" [ref=f8e16]:
+        - link "Dashboard" [ref=f8e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f8e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f8e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Prerequisite Management" [ref=f8e26] [cursor=pointer]:
+          - /url: /superadmin/curriculum_management.php?tab=prerequisites
+        - link "Workflow Monitoring" [ref=f8e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f8e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f8e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f8e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f8e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f8e44]:
+      - generic [ref=f8e45]:
+        - status [ref=f8e46]: Prerequisites saved.
+        - generic [ref=f8e47]:
+          - heading "Prerequisite Management" [level=3] [ref=f8e48]
+          - paragraph [ref=f8e49]: Configure and verify prerequisite rules for subjects in an academic program. Subject identities remain curriculum-specific internally to protect historical academic records.
+        - navigation "Prerequisite management" [ref=f8e50]:
+          - link "Prerequisite Subjects" [ref=f8e51] [cursor=pointer]:
+            - /url: "?tab=prerequisites"
+        - generic [ref=f8e53]:
+          - heading "Subject Prerequisites" [level=3] [ref=f8e54]
+          - paragraph [ref=f8e55]: Only reviewed, exact subject identities and explicitly confirmed prerequisite definitions can authorize a petition. Unresolved records stay blocked.
+        - generic [ref=f8e57]:
+          - text: Academic Program
+          - combobox "Academic Program" [ref=f8e58]:
+            - option "All programs" [selected]
+            - option "P5411 — Synthetic BSIT Validation"
+        - paragraph [ref=f8e59]: Select an academic program to find its prerequisite subjects. If the program has multiple historical subject identity sets, choose the exact set for review; subject codes are never treated as equivalent across versions.

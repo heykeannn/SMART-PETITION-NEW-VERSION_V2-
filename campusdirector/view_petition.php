@@ -14,7 +14,8 @@ if (!$id) {
 }
 
 $directorProfile = profile($user);
-$directorDeptId = (int)($directorProfile['department_id'] ?? 0);
+$directorScope = executive_approval_scope($user);
+if (!$directorScope['ready']) { http_response_code(403); exit(e($directorScope['error'])); }
 
 $identity = academic_identity_sql('s', 'v', 'g');
 $group = query(
@@ -26,13 +27,17 @@ $group = query(
      {$identity['join']}
      JOIN semesters t ON t.semester_id = g.semester_id
      JOIN departments d ON d.department_id = s.department_id
-     WHERE g.group_id = ?" . ($directorDeptId > 0 ? ' AND s.department_id = ?' : ''),
-    $directorDeptId > 0 ? [$id, $directorDeptId] : [$id]
+     WHERE g.group_id = ?",
+    [$id]
 )->fetch();
 
 if (!$group) {
     http_response_code(404);
     exit('Petition group not found or you do not have permission to view it.');
+}
+$directorAccess = executive_group_visibility($user,(int)$id,$group);
+if (!$directorAccess['can_view']) {
+    http_response_code(403); exit(e($directorAccess['reason']));
 }
 
 $error = '';
@@ -42,7 +47,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         if ($action === 'decide_group') {
             $decision = post('decision');
             $remarks = post('remarks');
-            process_group_approval($id, 'campus_director', 3, $decision, $remarks, (int)$directorProfile['employee_id'], $directorDeptId > 0 ? $directorDeptId : null);
+            process_group_approval($id, 'campus_director', 3, $decision, $remarks, (int)$directorProfile['employee_id']);
             flash('Petition group decision recorded: ' . strtoupper($decision) . '.');
             redirect('/campusdirector/view_petition.php?id=' . $id . '&paos=1');
         }
@@ -114,7 +119,7 @@ if (in_array($group['status'], ['approved', 'completed'], true)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= e(url('/assets/css/campusdirector_dashboard.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('/assets/css/approval_remarks.css')) ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>Campus Director | Petition Review</title>
     <meta name="app-base" content="<?= e(base_path()) ?>">
@@ -148,6 +153,9 @@ if (in_array($group['status'], ['approved', 'completed'], true)) {
         .doc_link:hover { text-decoration: underline; }
         @media (max-width: 900px) { .review_container { padding: 0 12px; } }
     </style>
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 <div class="main">
@@ -167,6 +175,7 @@ if (in_array($group['status'], ['approved', 'completed'], true)) {
                         <p><?= e($user['email']) ?></p><span><?= e($profileLabel) ?></span>
                     </div>
                     <div class="profile_divider"></div>
+                    <?php require dirname(__DIR__).'/app/campus_director_profile_link.php'; ?>
                     <form class="logout_form" method="post" action="<?= e(url('/logout.php')) ?>"><?= csrf_field() ?><button type="submit" class="logout_button">Logout</button></form>
                 </div>
             </div>
@@ -230,7 +239,7 @@ if (in_array($group['status'], ['approved', 'completed'], true)) {
                                             <td><?= e($p['first_name'] . ' ' . $p['last_name']) ?></td>
                                             <td><?= e($p['student_number']) ?></td>
                                             <td><?= e($p['program_code'] ?: 'N/A') ?></td>
-                                            <td><?= e($p['declared_grade']) ?></td>
+                                            <td><?= e($p['declared_grade'] ?? 'Not applicable to this petition reason') ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
@@ -328,8 +337,7 @@ if (in_array($group['status'], ['approved', 'completed'], true)) {
                 </div>
 
                 <?php
-                $expectedStep = current_workflow_step((int)$group['group_id']);
-                if ($expectedStep === 3 && $group['status'] === 'under_review'):
+                if ($directorAccess['pending']):
                 ?>
                 <div class="review_card">
                     <div class="review_card_header"><h3>Campus Director Decision</h3></div>

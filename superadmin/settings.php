@@ -10,14 +10,18 @@ $requireEvsuEmail = require_evsu_email();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_dashboard.css')) ?>">
-    <link rel="stylesheet" href="<?= e(url('/assets/css/admin_settings.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/admin_settings.css')) ?>">
     <title>Super Admin Settings - EVSU Petition Portal</title>
     <meta name="app-base" content="<?= e(base_path()) ?>">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/auth.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_layout.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('/assets/css/superadmin_sidebar.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 <div class="main">
@@ -36,20 +40,10 @@ $requireEvsuEmail = require_evsu_email();
         </header>
     </div>
     <div class="main_content">
-        <aside class="sidebar">
-            <div class="sidebar_header"><h3>SUPER ADMIN</h3></div>
-            <nav class="sidebar_nav">
-                <button type="button" onclick="adminDashboard()">Dashboard</button>
-                <button type="button" onclick="adminPmanagement()">Petition Management</button>
-                <button type="button" onclick="adminManagement('users')">User Management</button>
-                <button type="button" onclick="adminWorkflow()">Workflow Monitoring</button>
-                <button type="button" onclick="adminReports()">Reports &amp; Analytics</button>
-                <button type="button" onclick="adminLogs()">System Logs</button>
-                <button type="button" class="dashboard" aria-current="page">Settings</button>
-            </nav>
-        </aside>
+        <?php require __DIR__ . '/components/superadmin_sidebar.php'; ?>
         <main class="content">
-            <div class="admin_welcome"><h3>Settings</h3><p>Manage system-wide registration preferences.</p></div>
+            <div class="admin_welcome"><h3>Settings</h3><p>Manage system-wide registration settings.</p></div>
+            <?php messages(); ?>
             <section class="settings_card" aria-labelledby="registration-settings-title">
                 <div class="settings_heading">
                     <div><h2 id="registration-settings-title">Student Registration Settings</h2><p>Configure which email addresses students may use for new accounts.</p></div>
@@ -57,8 +51,8 @@ $requireEvsuEmail = require_evsu_email();
                 <div class="setting_row">
                     <div class="setting_copy">
                         <label id="email-setting-label" for="requireEvsuEmail"><strong>Require EVSU Email Address</strong></label>
-                        <p>When enabled, students must register using an official @evsu.edu.ph email address. When disabled, students may also register using personal email addresses.</p>
-                        <p id="settingStatus" class="setting_status <?= $requireEvsuEmail ? 'enabled' : 'disabled' ?>" role="status"><?= $requireEvsuEmail ? 'Enabled: Only official EVSU email addresses are accepted.' : 'Disabled: Official EVSU and personal email addresses are accepted.' ?></p>
+                        <p>When enabled, students must register using an official @evsu.edu.ph email address. When disabled, students may also register using personal email addresses, which require Super Admin account approval after email verification.</p>
+                        <p id="settingStatus" class="setting_status <?= $requireEvsuEmail ? 'enabled' : 'disabled' ?>" role="status"><?= $requireEvsuEmail ? 'Enabled: Only official EVSU email addresses are accepted.' : 'Disabled: Official EVSU and personal email addresses are accepted; personal-email accounts require Super Admin approval.' ?></p>
                         <p id="saveMessage" class="save_message" aria-live="polite"></p>
                     </div>
                     <label class="toggle" aria-labelledby="email-setting-label">

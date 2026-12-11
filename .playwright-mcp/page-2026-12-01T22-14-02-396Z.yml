@@ -1,0 +1,696 @@
+- generic [ref=f80e2]:
+  - banner [ref=f80e4]:
+    - generic [ref=f80e5]:
+      - img "evsulogo" [ref=f80e6]
+      - paragraph [ref=f80e7]: Smart Petitioned Subject Management System
+    - generic [ref=f80e11] [cursor=pointer]:
+      - paragraph [ref=f80e12]: Synthetic Paddle Fixture Admin
+      - generic [ref=f80e13]: ⌄
+  - generic [ref=f80e14]:
+    - complementary [ref=f80e15]:
+      - navigation "Super Admin navigation" [ref=f80e16]:
+        - link "Dashboard" [ref=f80e17] [cursor=pointer]:
+          - /url: /superadmin/admin.php
+        - link "Petition Management" [ref=f80e20] [cursor=pointer]:
+          - /url: /superadmin/admin_petition_management.php
+        - link "User Management" [ref=f80e23] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Subject & Prerequisite Management" [ref=f80e26] [cursor=pointer]:
+          - /url: /superadmin/subject_prerequisite_management.php
+        - link "Workflow Monitoring" [ref=f80e29] [cursor=pointer]:
+          - /url: /superadmin/admin_workflow.php
+        - link "Reports & Analytics" [ref=f80e32] [cursor=pointer]:
+          - /url: /superadmin/admin_report.php
+        - link "System Logs" [ref=f80e35] [cursor=pointer]:
+          - /url: /superadmin/admin_logs.php
+        - link "Settings" [ref=f80e38] [cursor=pointer]:
+          - /url: /superadmin/settings.php
+        - link "PAOS Documents" [ref=f80e41] [cursor=pointer]:
+          - /url: /paos_documents.php
+    - main [ref=f80e44]:
+      - generic [ref=f80e45]:
+        - heading "Management" [level=3] [ref=f80e46]
+        - paragraph [ref=f80e47]: Manage users, subjects, instructors, departments, and programs.
+      - navigation [ref=f80e48]:
+        - link "Users" [ref=f80e49] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=users
+        - link "Students" [ref=f80e50] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=students
+        - link "Subjects" [ref=f80e51] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=subjects
+        - link "Instructors" [ref=f80e52] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=instructors
+        - link "Departments & Programs" [ref=f80e53] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic
+        - link "Academic Setup" [ref=f80e54] [cursor=pointer]:
+          - /url: /superadmin/management.php?section=academic_setup
+      - generic [ref=f80e55]:
+        - heading "Add Subject" [level=2] [ref=f80e56]
+        - generic [ref=f80e58]:
+          - generic [ref=f80e59]:
+            - generic [ref=f80e60]:
+              - text: Subject Code
+              - textbox "Subject Code" [ref=f80e61]
+            - generic [ref=f80e62]:
+              - text: Subject Name
+              - textbox "Subject Name" [ref=f80e63]
+            - generic [ref=f80e64]:
+              - text: Units
+              - spinbutton "Units" [ref=f80e65]
+            - generic [ref=f80e66]:
+              - text: Department
+              - combobox "Department" [ref=f80e67] [cursor=pointer]:
+                - option "ARCH — College of Architecture and Allied Disciplines" [selected]
+                - option "CAME — College of Accountancy, Management and Entrepreneurship"
+                - option "CAS — College of Arts and Sciences"
+                - option "COED — College of Education"
+                - option "CTA — College of Technology and Agriculture"
+                - option "DEMO-COMP — Computer Department"
+                - option "ENG — College of Engineering"
+                - option "PADDLE-E2E-8F90BDA3 — Synthetic PaddleOCR Acceptance 8f90bda3"
+            - generic [ref=f80e68]:
+              - text: Program (optional)
+              - combobox "Program (optional)" [ref=f80e69] [cursor=pointer]:
+                - option "None" [selected]
+                - option "BAEL — Bachelor of Arts in English Language"
+                - option "BAFil — Batsilyer ng Sining sa Filipino"
+                - option "BCAEd — Bachelor of Culture & Arts Education"
+                - option "BEED — Bachelor in Elementary Education"
+                - option "BHumServ — Bachelor in Human Services"
+                - option "BIndTech — Bachelor of Industrial Technology"
+                - option "BPEd — Bachelor of Physical Education"
+                - option "BSA-ACC — Bachelor of Science in Accountancy"
+                - option "BSA-AGR — Bachelor of Science in Agriculture"
+                - option "BSAr — Bachelor of Science in Architecture"
+                - option "BSCE — Bachelor of Science in Civil Engineering"
+                - option "BSChE — Bachelor of Science in Chemical Engineering"
+                - option "BSChem — Bachelor of Science in Chemistry"
+                - option "BSE — Bachelor of Science in Entrepreneurship"
+                - option "BSECE — Bachelor of Science in Electronics Engineering"
+                - option "BSEcon — Bachelor of Science in Economics"
+                - option "BSEd — Bachelor of Secondary Education"
+                - option "BSEE — Bachelor of Science in Electrical Engineering"
+                - option "BSES — Bachelor of Science in Environmental Science"
+                - option "BSGE — Bachelor of Science in Geodetic Engineering"
+                - option "BSHM — Bachelor of Science in Hospitality Management"
+                - option "BSHRT — Bachelor of Science in Hotel and Restaurant Technology"
+                - option "BSID — Bachelor of Science in Interior Design"
+                - option "BSIE — Bachelor of Science in Industrial Engineering"
+                - option "BSIT — Bachelor of Science in Information Technology"
+                - option "BSM — Bachelor of Science in Marketing"
+                - option "BSMath — Bachelor of Science in Mathematics"
+                - option "BSME — Bachelor of Science in Mechanical Engineering"
+                - option "BSMT — Bachelor of Science in Mechanical Technology"
+                - option "BSND — Bachelor of Science in Nutrition & Dietetics"
+                - option "BSOA — Bachelor of Science in Office Administration"
+                - option "BSStat — Bachelor of Science in Statistics"
+                - option "BTLEd — Bachelor of Technology & Livelihood Education"
+                - option "BTVTEd — Bachelor of Technical-Vocational Teacher Education"
+                - option "DTS — Diploma in Teaching Secondary"
+                - option "PADDLE-8F90BDA3 — Synthetic PaddleOCR Academic Test 8f90bda3"
+          - button "Save Subject" [ref=f80e70] [cursor=pointer]
+      - generic [ref=f80e72]:
+        - heading "Subjects" [level=2] [ref=f80e73]
+        - table [ref=f80e76]:
+          - rowgroup [ref=f80e77]:
+            - row [ref=f80e78]:
+              - columnheader "Code" [ref=f80e79]
+              - columnheader "Subject Name" [ref=f80e80]
+              - columnheader "Units" [ref=f80e81]
+              - columnheader "Department" [ref=f80e82]
+              - columnheader "Action" [ref=f80e83]
+          - rowgroup [ref=f80e84]:
+            - row [ref=f80e85]:
+              - cell "CCNA 213" [ref=f80e86]
+              - cell "Introduction to Networks" [ref=f80e87]
+              - cell "3.0" [ref=f80e88]
+              - cell "DEMO-COMP" [ref=f80e89]
+              - cell [ref=f80e90]:
+                - button "Delete" [ref=f80e92] [cursor=pointer]
+            - row [ref=f80e94]:
+              - cell "CCNA 223" [ref=f80e95]
+              - cell "Routing and Switching Essentials" [ref=f80e96]
+              - cell "3.0" [ref=f80e97]
+              - cell "DEMO-COMP" [ref=f80e98]
+              - cell [ref=f80e99]:
+                - button "Delete" [ref=f80e101] [cursor=pointer]
+            - row [ref=f80e103]:
+              - cell "CCNA 313" [ref=f80e104]
+              - cell "Scaling Networks" [ref=f80e105]
+              - cell "3.0" [ref=f80e106]
+              - cell "DEMO-COMP" [ref=f80e107]
+              - cell [ref=f80e108]:
+                - button "Delete" [ref=f80e110] [cursor=pointer]
+            - row [ref=f80e112]:
+              - cell "CCNA 323" [ref=f80e113]
+              - cell "Connecting Networks" [ref=f80e114]
+              - cell "3.0" [ref=f80e115]
+              - cell "DEMO-COMP" [ref=f80e116]
+              - cell [ref=f80e117]:
+                - button "Delete" [ref=f80e119] [cursor=pointer]
+            - row [ref=f80e121]:
+              - cell "DEMO-IT101" [ref=f80e122]
+              - cell "Demo Introduction to Computing" [ref=f80e123]
+              - cell "3.0" [ref=f80e124]
+              - cell "DEMO-COMP" [ref=f80e125]
+              - cell [ref=f80e126]:
+                - button "Delete" [ref=f80e128] [cursor=pointer]
+            - row [ref=f80e130]:
+              - cell "DEMO-IT102" [ref=f80e131]
+              - cell "Demo Computer Programming" [ref=f80e132]
+              - cell "3.0" [ref=f80e133]
+              - cell "DEMO-COMP" [ref=f80e134]
+              - cell [ref=f80e135]:
+                - button "Delete" [ref=f80e137] [cursor=pointer]
+            - row [ref=f80e139]:
+              - cell "DEMO-IT103" [ref=f80e140]
+              - cell "Demo Database Fundamentals" [ref=f80e141]
+              - cell "3.0" [ref=f80e142]
+              - cell "DEMO-COMP" [ref=f80e143]
+              - cell [ref=f80e144]:
+                - button "Delete" [ref=f80e146] [cursor=pointer]
+            - row [ref=f80e148]:
+              - cell "DRR 113" [ref=f80e149]
+              - cell "Disaster Risk Reduction and Education in Emergencies" [ref=f80e150]
+              - cell "3.0" [ref=f80e151]
+              - cell "DEMO-COMP" [ref=f80e152]
+              - cell [ref=f80e153]:
+                - button "Delete" [ref=f80e155] [cursor=pointer]
+            - row [ref=f80e157]:
+              - cell "GE EL 003" [ref=f80e158]
+              - cell "GE Elective 3" [ref=f80e159]
+              - cell "3.0" [ref=f80e160]
+              - cell "DEMO-COMP" [ref=f80e161]
+              - cell [ref=f80e162]:
+                - button "Delete" [ref=f80e164] [cursor=pointer]
+            - row [ref=f80e166]:
+              - cell "GEN ED 001" [ref=f80e167]
+              - cell "Purposive Communication" [ref=f80e168]
+              - cell "3.0" [ref=f80e169]
+              - cell "DEMO-COMP" [ref=f80e170]
+              - cell [ref=f80e171]:
+                - button "Delete" [ref=f80e173] [cursor=pointer]
+            - row [ref=f80e175]:
+              - cell "GEN ED 002" [ref=f80e176]
+              - cell "Understanding the Self" [ref=f80e177]
+              - cell "3.0" [ref=f80e178]
+              - cell "DEMO-COMP" [ref=f80e179]
+              - cell [ref=f80e180]:
+                - button "Delete" [ref=f80e182] [cursor=pointer]
+            - row [ref=f80e184]:
+              - cell "GEN ED 003" [ref=f80e185]
+              - cell "Readings in Philippine History" [ref=f80e186]
+              - cell "3.0" [ref=f80e187]
+              - cell "DEMO-COMP" [ref=f80e188]
+              - cell [ref=f80e189]:
+                - button "Delete" [ref=f80e191] [cursor=pointer]
+            - row [ref=f80e193]:
+              - cell "GEN ED 004" [ref=f80e194]
+              - cell "Mathematics in the Modern World" [ref=f80e195]
+              - cell "3.0" [ref=f80e196]
+              - cell "DEMO-COMP" [ref=f80e197]
+              - cell [ref=f80e198]:
+                - button "Delete" [ref=f80e200] [cursor=pointer]
+            - row [ref=f80e202]:
+              - cell "GEN ED 005" [ref=f80e203]
+              - cell "Art Appreciation" [ref=f80e204]
+              - cell "3.0" [ref=f80e205]
+              - cell "DEMO-COMP" [ref=f80e206]
+              - cell [ref=f80e207]:
+                - button "Delete" [ref=f80e209] [cursor=pointer]
+            - row [ref=f80e211]:
+              - cell "GEN ED 006" [ref=f80e212]
+              - cell "Ethics" [ref=f80e213]
+              - cell "3.0" [ref=f80e214]
+              - cell "DEMO-COMP" [ref=f80e215]
+              - cell [ref=f80e216]:
+                - button "Delete" [ref=f80e218] [cursor=pointer]
+            - row [ref=f80e220]:
+              - cell "GEN ED 007" [ref=f80e221]
+              - cell "The Contemporary World" [ref=f80e222]
+              - cell "3.0" [ref=f80e223]
+              - cell "DEMO-COMP" [ref=f80e224]
+              - cell [ref=f80e225]:
+                - button "Delete" [ref=f80e227] [cursor=pointer]
+            - row [ref=f80e229]:
+              - cell "GEN ED 008" [ref=f80e230]
+              - cell "Science, Technology and Society" [ref=f80e231]
+              - cell "3.0" [ref=f80e232]
+              - cell "DEMO-COMP" [ref=f80e233]
+              - cell [ref=f80e234]:
+                - button "Delete" [ref=f80e236] [cursor=pointer]
+            - row [ref=f80e238]:
+              - cell "GEN ED 009" [ref=f80e239]
+              - cell "The Entrepreneurial Mind" [ref=f80e240]
+              - cell "3.0" [ref=f80e241]
+              - cell "DEMO-COMP" [ref=f80e242]
+              - cell [ref=f80e243]:
+                - button "Delete" [ref=f80e245] [cursor=pointer]
+            - row [ref=f80e247]:
+              - cell "GEN EL 001" [ref=f80e248]
+              - cell "GE Elective 1" [ref=f80e249]
+              - cell "3.0" [ref=f80e250]
+              - cell "DEMO-COMP" [ref=f80e251]
+              - cell [ref=f80e252]:
+                - button "Delete" [ref=f80e254] [cursor=pointer]
+            - row [ref=f80e256]:
+              - cell "GEN EL 002" [ref=f80e257]
+              - cell "GE Elective 2" [ref=f80e258]
+              - cell "3.0" [ref=f80e259]
+              - cell "DEMO-COMP" [ref=f80e260]
+              - cell [ref=f80e261]:
+                - button "Delete" [ref=f80e263] [cursor=pointer]
+            - row [ref=f80e265]:
+              - cell "GEN. ED. 003" [ref=f80e266]
+              - cell "Readings in Philippine History" [ref=f80e267]
+              - cell "3.0" [ref=f80e268]
+              - cell "DEMO-COMP" [ref=f80e269]
+              - cell [ref=f80e270]:
+                - button "Delete" [ref=f80e272] [cursor=pointer]
+            - row [ref=f80e274]:
+              - cell "GEN. ED. 005" [ref=f80e275]
+              - cell "Art Appreciation" [ref=f80e276]
+              - cell "3.0" [ref=f80e277]
+              - cell "DEMO-COMP" [ref=f80e278]
+              - cell [ref=f80e279]:
+                - button "Delete" [ref=f80e281] [cursor=pointer]
+            - row [ref=f80e283]:
+              - cell "GEN. ED. 006" [ref=f80e284]
+              - cell "Ethics" [ref=f80e285]
+              - cell "3.0" [ref=f80e286]
+              - cell "DEMO-COMP" [ref=f80e287]
+              - cell [ref=f80e288]:
+                - button "Delete" [ref=f80e290] [cursor=pointer]
+            - row [ref=f80e292]:
+              - cell "GEN. ED. 007" [ref=f80e293]
+              - cell "The Contemporary World" [ref=f80e294]
+              - cell "3.0" [ref=f80e295]
+              - cell "DEMO-COMP" [ref=f80e296]
+              - cell [ref=f80e297]:
+                - button "Delete" [ref=f80e299] [cursor=pointer]
+            - row [ref=f80e301]:
+              - cell "GEN. ED. 010" [ref=f80e302]
+              - cell "Living in the IT Era" [ref=f80e303]
+              - cell "3.0" [ref=f80e304]
+              - cell "DEMO-COMP" [ref=f80e305]
+              - cell [ref=f80e306]:
+                - button "Delete" [ref=f80e308] [cursor=pointer]
+            - row [ref=f80e310]:
+              - cell "GEN. ED. 011" [ref=f80e311]
+              - cell "Technical Writing" [ref=f80e312]
+              - cell "3.0" [ref=f80e313]
+              - cell "DEMO-COMP" [ref=f80e314]
+              - cell [ref=f80e315]:
+                - button "Delete" [ref=f80e317] [cursor=pointer]
+            - row [ref=f80e319]:
+              - cell "GEN. ED. 08" [ref=f80e320]
+              - cell "Science, Technology, and Society" [ref=f80e321]
+              - cell "3.0" [ref=f80e322]
+              - cell "DEMO-COMP" [ref=f80e323]
+              - cell [ref=f80e324]:
+                - button "Delete" [ref=f80e326] [cursor=pointer]
+            - row [ref=f80e328]:
+              - cell "IT 113" [ref=f80e329]
+              - cell "Introduction to Computing" [ref=f80e330]
+              - cell "3.0" [ref=f80e331]
+              - cell "DEMO-COMP" [ref=f80e332]
+              - cell [ref=f80e333]:
+                - button "Delete" [ref=f80e335] [cursor=pointer]
+            - row [ref=f80e337]:
+              - cell "IT 123" [ref=f80e338]
+              - cell "Introduction to Human Computer Interaction" [ref=f80e339]
+              - cell "3.0" [ref=f80e340]
+              - cell "DEMO-COMP" [ref=f80e341]
+              - cell [ref=f80e342]:
+                - button "Delete" [ref=f80e344] [cursor=pointer]
+            - row [ref=f80e346]:
+              - cell "IT 133" [ref=f80e347]
+              - cell "Computer Programming 1" [ref=f80e348]
+              - cell "3.0" [ref=f80e349]
+              - cell "DEMO-COMP" [ref=f80e350]
+              - cell [ref=f80e351]:
+                - button "Delete" [ref=f80e353] [cursor=pointer]
+            - row [ref=f80e355]:
+              - cell "IT 134" [ref=f80e356]
+              - cell "Computer Programming 1" [ref=f80e357]
+              - cell "3.0" [ref=f80e358]
+              - cell "DEMO-COMP" [ref=f80e359]
+              - cell [ref=f80e360]:
+                - button "Delete" [ref=f80e362] [cursor=pointer]
+            - row [ref=f80e364]:
+              - cell "IT 143" [ref=f80e365]
+              - cell "Discrete Mathematics" [ref=f80e366]
+              - cell "3.0" [ref=f80e367]
+              - cell "DEMO-COMP" [ref=f80e368]
+              - cell [ref=f80e369]:
+                - button "Delete" [ref=f80e371] [cursor=pointer]
+            - row [ref=f80e373]:
+              - cell "IT 153" [ref=f80e374]
+              - cell "Discrete Structures" [ref=f80e375]
+              - cell "3.0" [ref=f80e376]
+              - cell "DEMO-COMP" [ref=f80e377]
+              - cell [ref=f80e378]:
+                - button "Delete" [ref=f80e380] [cursor=pointer]
+            - row [ref=f80e382]:
+              - cell "IT 163" [ref=f80e383]
+              - cell "Computer Programming 2" [ref=f80e384]
+              - cell "3.0" [ref=f80e385]
+              - cell "DEMO-COMP" [ref=f80e386]
+              - cell [ref=f80e387]:
+                - button "Delete" [ref=f80e389] [cursor=pointer]
+            - row [ref=f80e391]:
+              - cell "IT 213" [ref=f80e392]
+              - cell "Data Structures and Algorithms" [ref=f80e393]
+              - cell "3.0" [ref=f80e394]
+              - cell "DEMO-COMP" [ref=f80e395]
+              - cell [ref=f80e396]:
+                - button "Delete" [ref=f80e398] [cursor=pointer]
+            - row [ref=f80e400]:
+              - cell "IT 223" [ref=f80e401]
+              - cell "Information Management" [ref=f80e402]
+              - cell "3.0" [ref=f80e403]
+              - cell "DEMO-COMP" [ref=f80e404]
+              - cell [ref=f80e405]:
+                - button "Delete" [ref=f80e407] [cursor=pointer]
+            - row [ref=f80e409]:
+              - cell "IT 233" [ref=f80e410]
+              - cell "Object Oriented Programming" [ref=f80e411]
+              - cell "3.0" [ref=f80e412]
+              - cell "DEMO-COMP" [ref=f80e413]
+              - cell [ref=f80e414]:
+                - button "Delete" [ref=f80e416] [cursor=pointer]
+            - row [ref=f80e418]:
+              - cell "IT 243" [ref=f80e419]
+              - cell "Quantitative Methods" [ref=f80e420]
+              - cell "3.0" [ref=f80e421]
+              - cell "DEMO-COMP" [ref=f80e422]
+              - cell [ref=f80e423]:
+                - button "Delete" [ref=f80e425] [cursor=pointer]
+            - row [ref=f80e427]:
+              - cell "IT 253" [ref=f80e428]
+              - cell "Platform Technologies" [ref=f80e429]
+              - cell "3.0" [ref=f80e430]
+              - cell "DEMO-COMP" [ref=f80e431]
+              - cell [ref=f80e432]:
+                - button "Delete" [ref=f80e434] [cursor=pointer]
+            - row [ref=f80e436]:
+              - cell "IT 263" [ref=f80e437]
+              - cell "Integrative Programming and Technologies 1" [ref=f80e438]
+              - cell "3.0" [ref=f80e439]
+              - cell "DEMO-COMP" [ref=f80e440]
+              - cell [ref=f80e441]:
+                - button "Delete" [ref=f80e443] [cursor=pointer]
+            - row [ref=f80e445]:
+              - cell "IT 283" [ref=f80e446]
+              - cell "Fundamentals of Artificial Intelligence" [ref=f80e447]
+              - cell "3.0" [ref=f80e448]
+              - cell "DEMO-COMP" [ref=f80e449]
+              - cell [ref=f80e450]:
+                - button "Delete" [ref=f80e452] [cursor=pointer]
+            - row [ref=f80e454]:
+              - cell "IT 293" [ref=f80e455]
+              - cell "Statistics and Probability" [ref=f80e456]
+              - cell "3.0" [ref=f80e457]
+              - cell "DEMO-COMP" [ref=f80e458]
+              - cell [ref=f80e459]:
+                - button "Delete" [ref=f80e461] [cursor=pointer]
+            - row [ref=f80e463]:
+              - cell "IT 303" [ref=f80e464]
+              - cell "Information Assurance and Security 2" [ref=f80e465]
+              - cell "3.0" [ref=f80e466]
+              - cell "DEMO-COMP" [ref=f80e467]
+              - cell [ref=f80e468]:
+                - button "Delete" [ref=f80e470] [cursor=pointer]
+            - row [ref=f80e472]:
+              - cell "IT 303A" [ref=f80e473]
+              - cell "Capstone Project and Research 1" [ref=f80e474]
+              - cell "3.0" [ref=f80e475]
+              - cell "DEMO-COMP" [ref=f80e476]
+              - cell [ref=f80e477]:
+                - button "Delete" [ref=f80e479] [cursor=pointer]
+            - row [ref=f80e481]:
+              - cell "IT 313" [ref=f80e482]
+              - cell "Advanced Database Systems" [ref=f80e483]
+              - cell "3.0" [ref=f80e484]
+              - cell "DEMO-COMP" [ref=f80e485]
+              - cell [ref=f80e486]:
+                - button "Delete" [ref=f80e488] [cursor=pointer]
+            - row [ref=f80e490]:
+              - cell "IT 323" [ref=f80e491]
+              - cell "Software Engineering" [ref=f80e492]
+              - cell "3.0" [ref=f80e493]
+              - cell "DEMO-COMP" [ref=f80e494]
+              - cell [ref=f80e495]:
+                - button "Delete" [ref=f80e497] [cursor=pointer]
+            - row [ref=f80e499]:
+              - cell "IT 333" [ref=f80e500]
+              - cell "Systems Analysis and Design" [ref=f80e501]
+              - cell "3.0" [ref=f80e502]
+              - cell "DEMO-COMP" [ref=f80e503]
+              - cell [ref=f80e504]:
+                - button "Delete" [ref=f80e506] [cursor=pointer]
+            - row [ref=f80e508]:
+              - cell "IT 343" [ref=f80e509]
+              - cell "Multimedia Systems" [ref=f80e510]
+              - cell "3.0" [ref=f80e511]
+              - cell "DEMO-COMP" [ref=f80e512]
+              - cell [ref=f80e513]:
+                - button "Delete" [ref=f80e515] [cursor=pointer]
+            - row [ref=f80e517]:
+              - cell "IT 343A" [ref=f80e518]
+              - cell "IT Electives" [ref=f80e519]
+              - cell "3.0" [ref=f80e520]
+              - cell "DEMO-COMP" [ref=f80e521]
+              - cell [ref=f80e522]:
+                - button "Delete" [ref=f80e524] [cursor=pointer]
+            - row [ref=f80e526]:
+              - cell "IT 353" [ref=f80e527]
+              - cell "Data Mining and Analytics" [ref=f80e528]
+              - cell "3.0" [ref=f80e529]
+              - cell "DEMO-COMP" [ref=f80e530]
+              - cell [ref=f80e531]:
+                - button "Delete" [ref=f80e533] [cursor=pointer]
+            - row [ref=f80e535]:
+              - cell "IT 353A" [ref=f80e536]
+              - cell "Systems Integration and Architecture 1" [ref=f80e537]
+              - cell "3.0" [ref=f80e538]
+              - cell "DEMO-COMP" [ref=f80e539]
+              - cell [ref=f80e540]:
+                - button "Delete" [ref=f80e542] [cursor=pointer]
+            - row [ref=f80e544]:
+              - cell "IT 363" [ref=f80e545]
+              - cell "Information Assurance and Security 1" [ref=f80e546]
+              - cell "3.0" [ref=f80e547]
+              - cell "DEMO-COMP" [ref=f80e548]
+              - cell [ref=f80e549]:
+                - button "Delete" [ref=f80e551] [cursor=pointer]
+            - row [ref=f80e553]:
+              - cell "IT 363A" [ref=f80e554]
+              - cell "Application Development and Emerging Technologies" [ref=f80e555]
+              - cell "3.0" [ref=f80e556]
+              - cell "DEMO-COMP" [ref=f80e557]
+              - cell [ref=f80e558]:
+                - button "Delete" [ref=f80e560] [cursor=pointer]
+            - row [ref=f80e562]:
+              - cell "IT 373" [ref=f80e563]
+              - cell "Web Systems and Technology 2" [ref=f80e564]
+              - cell "3.0" [ref=f80e565]
+              - cell "DEMO-COMP" [ref=f80e566]
+              - cell [ref=f80e567]:
+                - button "Delete" [ref=f80e569] [cursor=pointer]
+            - row [ref=f80e571]:
+              - cell "IT 373A" [ref=f80e572]
+              - cell "Event-Driven Programming" [ref=f80e573]
+              - cell "3.0" [ref=f80e574]
+              - cell "DEMO-COMP" [ref=f80e575]
+              - cell [ref=f80e576]:
+                - button "Delete" [ref=f80e578] [cursor=pointer]
+            - row [ref=f80e580]:
+              - cell "IT 383" [ref=f80e581]
+              - cell "Integrative Programming and Technologies 2" [ref=f80e582]
+              - cell "3.0" [ref=f80e583]
+              - cell "DEMO-COMP" [ref=f80e584]
+              - cell [ref=f80e585]:
+                - button "Delete" [ref=f80e587] [cursor=pointer]
+            - row [ref=f80e589]:
+              - cell "IT 383A" [ref=f80e590]
+              - cell "Systems Integration and Architecture 2" [ref=f80e591]
+              - cell "3.0" [ref=f80e592]
+              - cell "DEMO-COMP" [ref=f80e593]
+              - cell [ref=f80e594]:
+                - button "Delete" [ref=f80e596] [cursor=pointer]
+            - row [ref=f80e598]:
+              - cell "IT 393" [ref=f80e599]
+              - cell "Social and Professional Issues" [ref=f80e600]
+              - cell "3.0" [ref=f80e601]
+              - cell "DEMO-COMP" [ref=f80e602]
+              - cell [ref=f80e603]:
+                - button "Delete" [ref=f80e605] [cursor=pointer]
+            - row [ref=f80e607]:
+              - cell "IT 413" [ref=f80e608]
+              - cell "System Administration and Maintenance" [ref=f80e609]
+              - cell "3.0" [ref=f80e610]
+              - cell "DEMO-COMP" [ref=f80e611]
+              - cell [ref=f80e612]:
+                - button "Delete" [ref=f80e614] [cursor=pointer]
+            - row [ref=f80e616]:
+              - cell "IT 426" [ref=f80e617]
+              - cell "Practicum (486 hours)" [ref=f80e618]
+              - cell "6.0" [ref=f80e619]
+              - cell "DEMO-COMP" [ref=f80e620]
+              - cell [ref=f80e621]:
+                - button "Delete" [ref=f80e623] [cursor=pointer]
+            - row [ref=f80e625]:
+              - cell "IT 433" [ref=f80e626]
+              - cell "Capstone Project and Research 2" [ref=f80e627]
+              - cell "3.0" [ref=f80e628]
+              - cell "DEMO-COMP" [ref=f80e629]
+              - cell [ref=f80e630]:
+                - button "Delete" [ref=f80e632] [cursor=pointer]
+            - row [ref=f80e634]:
+              - cell "IT213" [ref=f80e635]
+              - cell "Data Structures and Algorithms" [ref=f80e636]
+              - cell "3.0" [ref=f80e637]
+              - cell "DEMO-COMP" [ref=f80e638]
+              - cell [ref=f80e639]:
+                - button "Delete" [ref=f80e641] [cursor=pointer]
+            - row [ref=f80e643]:
+              - cell "IT233" [ref=f80e644]
+              - cell "Object Oriented Programming" [ref=f80e645]
+              - cell "3.0" [ref=f80e646]
+              - cell "DEMO-COMP" [ref=f80e647]
+              - cell [ref=f80e648]:
+                - button "Delete" [ref=f80e650] [cursor=pointer]
+            - row [ref=f80e652]:
+              - cell "IT253" [ref=f80e653]
+              - cell "Platform Technologies" [ref=f80e654]
+              - cell "3.0" [ref=f80e655]
+              - cell "DEMO-COMP" [ref=f80e656]
+              - cell [ref=f80e657]:
+                - button "Delete" [ref=f80e659] [cursor=pointer]
+            - row [ref=f80e661]:
+              - cell "IT273" [ref=f80e662]
+              - cell "Web Systems Technologies" [ref=f80e663]
+              - cell "3.0" [ref=f80e664]
+              - cell "DEMO-COMP" [ref=f80e665]
+              - cell [ref=f80e666]:
+                - button "Delete" [ref=f80e668] [cursor=pointer]
+            - row [ref=f80e670]:
+              - cell "MATH ENHANCE 1" [ref=f80e671]
+              - cell "College Algebra and Trigonometry" [ref=f80e672]
+              - cell "3.0" [ref=f80e673]
+              - cell "DEMO-COMP" [ref=f80e674]
+              - cell [ref=f80e675]:
+                - button "Delete" [ref=f80e677] [cursor=pointer]
+            - row [ref=f80e679]:
+              - cell "NET 01" [ref=f80e680]
+              - 'cell "Introduction to Networking and Network Protocols: Fundamental, Concepts, and Services" [ref=f80e681]'
+              - cell "3.0" [ref=f80e682]
+              - cell "DEMO-COMP" [ref=f80e683]
+              - cell [ref=f80e684]:
+                - button "Delete" [ref=f80e686] [cursor=pointer]
+            - row [ref=f80e688]:
+              - cell "NET 02" [ref=f80e689]
+              - 'cell "Routing, Switching, and Wireless Networks: Concept Configuration and Management" [ref=f80e690]'
+              - cell "3.0" [ref=f80e691]
+              - cell "DEMO-COMP" [ref=f80e692]
+              - cell [ref=f80e693]:
+                - button "Delete" [ref=f80e695] [cursor=pointer]
+            - row [ref=f80e697]:
+              - cell "NET 03" [ref=f80e698]
+              - cell "Enterprise Networking Security and Automation" [ref=f80e699]
+              - cell "3.0" [ref=f80e700]
+              - cell "DEMO-COMP" [ref=f80e701]
+              - cell [ref=f80e702]:
+                - button "Delete" [ref=f80e704] [cursor=pointer]
+            - row [ref=f80e706]:
+              - cell "NSTP 113" [ref=f80e707]
+              - cell "CWTS, LTS, MTS (Naval or Air Force)" [ref=f80e708]
+              - cell "3.0" [ref=f80e709]
+              - cell "DEMO-COMP" [ref=f80e710]
+              - cell [ref=f80e711]:
+                - button "Delete" [ref=f80e713] [cursor=pointer]
+            - row [ref=f80e715]:
+              - cell "NSTP 123" [ref=f80e716]
+              - cell "CWTS, LTS, MTS (Naval or Air Force)" [ref=f80e717]
+              - cell "3.0" [ref=f80e718]
+              - cell "DEMO-COMP" [ref=f80e719]
+              - cell [ref=f80e720]:
+                - button "Delete" [ref=f80e722] [cursor=pointer]
+            - row [ref=f80e724]:
+              - cell "PATHFIT 112" [ref=f80e725]
+              - cell "Movement Competency Training" [ref=f80e726]
+              - cell "3.0" [ref=f80e727]
+              - cell "DEMO-COMP" [ref=f80e728]
+              - cell [ref=f80e729]:
+                - button "Delete" [ref=f80e731] [cursor=pointer]
+            - row [ref=f80e733]:
+              - cell "PATHFIT 122" [ref=f80e734]
+              - cell "Fitness Training" [ref=f80e735]
+              - cell "3.0" [ref=f80e736]
+              - cell "DEMO-COMP" [ref=f80e737]
+              - cell [ref=f80e738]:
+                - button "Delete" [ref=f80e740] [cursor=pointer]
+            - row [ref=f80e742]:
+              - cell "PATHFIT 212" [ref=f80e743]
+              - cell "Dance, Sports, Group Exercise, Outdoor and Adventure Activities" [ref=f80e744]
+              - cell "3.0" [ref=f80e745]
+              - cell "DEMO-COMP" [ref=f80e746]
+              - cell [ref=f80e747]:
+                - button "Delete" [ref=f80e749] [cursor=pointer]
+            - row [ref=f80e751]:
+              - cell "PATHFIT 222" [ref=f80e752]
+              - cell "Dance, Sport Group Exercise Outdoor & Adventure Activities" [ref=f80e753]
+              - cell "3.0" [ref=f80e754]
+              - cell "DEMO-COMP" [ref=f80e755]
+              - cell [ref=f80e756]:
+                - button "Delete" [ref=f80e758] [cursor=pointer]
+            - row [ref=f80e760]:
+              - cell "PE 112" [ref=f80e761]
+              - cell "(PATHFIT) Movement Competency Training" [ref=f80e762]
+              - cell "2.0" [ref=f80e763]
+              - cell "DEMO-COMP" [ref=f80e764]
+              - cell [ref=f80e765]:
+                - button "Delete" [ref=f80e767] [cursor=pointer]
+            - row [ref=f80e769]:
+              - cell "PE 122" [ref=f80e770]
+              - cell "(PATHFIT) Fitness Training" [ref=f80e771]
+              - cell "2.0" [ref=f80e772]
+              - cell "DEMO-COMP" [ref=f80e773]
+              - cell [ref=f80e774]:
+                - button "Delete" [ref=f80e776] [cursor=pointer]
+            - row [ref=f80e778]:
+              - cell "PE 212" [ref=f80e779]
+              - cell "(PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities -1" [ref=f80e780]
+              - cell "2.0" [ref=f80e781]
+              - cell "DEMO-COMP" [ref=f80e782]
+              - cell [ref=f80e783]:
+                - button "Delete" [ref=f80e785] [cursor=pointer]
+            - row [ref=f80e787]:
+              - cell "PE 222" [ref=f80e788]
+              - cell "(PATHFIT) Dance, Sport, Group Exercise, Outdoor and Adventure Activities - 2" [ref=f80e789]
+              - cell "2.0" [ref=f80e790]
+              - cell "DEMO-COMP" [ref=f80e791]
+              - cell [ref=f80e792]:
+                - button "Delete" [ref=f80e794] [cursor=pointer]
+            - row [ref=f80e796]:
+              - cell "RIZAL 001" [ref=f80e797]
+              - cell "Rizal's Life and Works" [ref=f80e798]
+              - cell "3.0" [ref=f80e799]
+              - cell "DEMO-COMP" [ref=f80e800]
+              - cell [ref=f80e801]:
+                - button "Delete" [ref=f80e803] [cursor=pointer]
+            - row [ref=f80e805]:
+              - cell "SYN-OCR100" [ref=f80e806]
+              - cell "Synthetic prerequisite subject" [ref=f80e807]
+              - cell "3.0" [ref=f80e808]
+              - cell "PADDLE-E2E-8F90BDA3" [ref=f80e809]
+              - cell [ref=f80e810]:
+                - button "Delete" [ref=f80e812] [cursor=pointer]
+            - row [ref=f80e814]:
+              - cell "SYN-OCR200" [ref=f80e815]
+              - cell "Synthetic target petition subject" [ref=f80e816]
+              - cell "3.0" [ref=f80e817]
+              - cell "PADDLE-E2E-8F90BDA3" [ref=f80e818]
+              - cell [ref=f80e819]:
+                - button "Delete" [ref=f80e821] [cursor=pointer]

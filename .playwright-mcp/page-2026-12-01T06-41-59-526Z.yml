@@ -1,0 +1,94 @@
+- generic [ref=f7e2]:
+  - banner [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - img "evsulogo" [ref=f7e6]
+      - paragraph [ref=f7e7]: Smart Petitioned Subject Management System
+    - generic [ref=f7e9]:
+      - strong [ref=f7e10]: Synthetic Student
+      - button "Student account menu" [ref=f7e11] [cursor=pointer]
+  - generic [ref=f7e12]:
+    - complementary [ref=f7e13]:
+      - navigation [ref=f7e14]:
+        - button "Dashboard" [ref=f7e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f7e18] [cursor=pointer]
+        - button "My Petition" [ref=f7e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f7e24] [cursor=pointer]
+    - main [ref=f7e27]:
+      - status [ref=f7e28]: Petition submitted successfully. Your document and eligibility are pending staff review.
+      - generic [ref=f7e29]:
+        - heading "Apply for Petition" [level=3] [ref=f7e30]
+        - paragraph [ref=f7e31]: Choose an eligible subject for your program and target, then upload the required petition grade proof.
+        - paragraph [ref=f7e32]:
+          - text: "Target: Second Year · 1st Semester ·"
+          - link "Change in Student Settings" [ref=f7e33] [cursor=pointer]:
+            - /url: /student/student_settings.php
+        - paragraph [ref=f7e34]: "Eligible to petition: the subjects listed below passed verified identity, prerequisite, and applicable requirement checks."
+        - region "Academic eligibility review" [ref=f7e35]:
+          - strong [ref=f7e36]: Subjects needing academic review
+          - list [ref=f7e37]:
+            - listitem [ref=f7e38]:
+              - strong [ref=f7e39]: IT 202
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 103: The subject is incomplete (including INC) and does not count as completed.."
+            - listitem [ref=f7e40]:
+              - strong [ref=f7e41]: IT 203
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 209: A verified academic record reports failure.."
+            - listitem [ref=f7e42]:
+              - strong [ref=f7e43]: IT 204
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 103: The subject is incomplete (including INC) and does not count as completed.."
+            - listitem [ref=f7e44]:
+              - strong [ref=f7e45]: IT 205
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 104: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f7e46]:
+              - strong [ref=f7e47]: IT 208
+              - text: ": Prerequisite information for this subject has not been academically verified."
+          - paragraph [ref=f7e48]: Upload official academic proof for the exact prerequisite subject when evidence is missing. Pending or rejected evidence does not make a subject eligible; an authorized reviewer must verify the academic outcome.
+      - generic [ref=f7e51]:
+        - generic [ref=f7e52]:
+          - generic [ref=f7e53]:
+            - heading "Step 1" [level=4] [ref=f7e54]
+            - paragraph [ref=f7e55]: Select Semester
+            - generic [ref=f7e57] [cursor=pointer]:
+              - radio "2098-2099 — 1st Semester" [ref=f7e58]
+              - generic [ref=f7e59]: 2098-2099 — 1st Semester
+            - generic [ref=f7e60]: Select Subject to Petition
+            - combobox "Select Subject to Petition" [disabled] [ref=f7e61] [cursor=pointer]:
+              - option "Choose a subject" [selected]
+              - option "IT 200 - Synthetic no-prerequisite target"
+            - paragraph [ref=f7e62]: No subjects available for this semester.
+          - generic [ref=f7e63]:
+            - heading "Step 2" [level=4] [ref=f7e64]
+            - paragraph [ref=f7e65]: Your Grade for this Subject
+            - generic [ref=f7e66]:
+              - generic [ref=f7e67] [cursor=pointer]:
+                - radio "5.00" [ref=f7e68]
+                - generic [ref=f7e69]: "5.00"
+              - generic [ref=f7e70] [cursor=pointer]:
+                - radio "4.00" [ref=f7e71]
+                - generic [ref=f7e72]: "4.00"
+              - generic [ref=f7e73] [cursor=pointer]:
+                - radio "INC" [ref=f7e74]
+                - generic [ref=f7e75]: INC
+              - generic [ref=f7e76] [cursor=pointer]:
+                - radio "DRP" [ref=f7e77]
+                - generic [ref=f7e78]: DRP
+          - generic [ref=f7e80] [cursor=pointer]:
+            - generic [ref=f7e84]: Click to upload grade slip / certification
+            - generic [ref=f7e85]: PDF, JPG or PNG · max 5MB
+          - generic [ref=f7e86]:
+            - heading "Grade Document Review" [level=4] [ref=f7e87]
+            - generic [ref=f7e93]:
+              - strong [ref=f7e94]: Awaiting Upload
+              - generic [ref=f7e95]: Awaiting document upload.
+            - button "Submit Petition" [disabled] [ref=f7e96]
+        - generic [ref=f7e97]:
+          - generic [ref=f7e98]:
+            - heading "Individual Petitions" [level=4] [ref=f7e99]
+            - paragraph [ref=f7e100]: Eligible students may submit a petition individually. There is no minimum group size for review or approval. Petitions are grouped by subject and academic term and remain subject to staff eligibility review and the normal approval process.
+          - generic [ref=f7e101]:
+            - heading "Eligibility Requirements" [level=4] [ref=f7e102]
+            - list [ref=f7e103]:
+              - listitem [ref=f7e104]: Subject must match your verified program and saved target year level and semester.
+              - listitem [ref=f7e105]: Subject must be within the First–Third Year, First or Second Semester petition scope.
+              - listitem [ref=f7e106]: Subject is not offered in the current term's regular block.
+              - listitem [ref=f7e107]: Uploaded proof must match the encoded grade.
+              - listitem [ref=f7e108]: Student must be officially enrolled for the term.

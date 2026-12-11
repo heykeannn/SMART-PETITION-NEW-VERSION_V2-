@@ -1,0 +1,37 @@
+- generic [ref=f1e1]:
+  - main [ref=f1e3]:
+    - heading "My Petitions" [level=1] [ref=f1e73]
+    - textbox "Search petitions" [ref=f1e74]: preserve-me
+    - table [ref=f1e6]:
+      - rowgroup [ref=f1e7]:
+        - row [ref=f1e75]:
+          - columnheader "Reference" [ref=f1e76]
+          - columnheader "Subject" [ref=f1e77]
+          - columnheader "Action" [ref=f1e78]
+      - rowgroup [ref=f1e12]:
+        - row [ref=f1e79]:
+          - cell "TEST-PENDING" [ref=f1e80]
+          - cell "IT 210 — Synthetic Pending Display" [ref=f1e81]
+          - cell [ref=f1e82]:
+            - link "Open" [ref=f1e83] [cursor=pointer]:
+              - /url: /fallback.php?id=pending
+        - row [ref=f1e84]:
+          - cell "TEST-APPROVED" [ref=f1e85]
+          - cell "IT 220 — Synthetic Approved Display" [ref=f1e86]
+          - cell [ref=f1e87]:
+            - link "Open" [ref=f1e88] [cursor=pointer]:
+              - /url: /fallback.php?id=approved
+        - row [ref=f1e89]:
+          - cell "TEST-CANCELLED" [ref=f1e90]
+          - cell "IT 230 — Synthetic Cancelled Display" [ref=f1e91]
+          - cell [ref=f1e92]:
+            - link "Open" [ref=f1e93] [cursor=pointer]:
+              - /url: /fallback.php?id=cancelled
+        - row [ref=f1e94]:
+          - cell "TEST-ERROR" [ref=f1e95]
+          - cell "IT 299 — Error State Display" [ref=f1e96]
+          - cell [ref=f1e97]:
+            - link "Open" [active] [ref=f1e98] [cursor=pointer]:
+              - /url: /fallback.php?id=error
+    - paragraph [ref=f1e33]: Search and page state fixture
+  - paragraph [ref=f1e34]: Synthetic layout fixture only

@@ -1,0 +1,73 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "evsulogo" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e8] [cursor=pointer]:
+      - generic [ref=f2e9]: 
+      - generic [ref=f2e11]:
+        - paragraph [ref=f2e12]: Synthetic Accounting
+        - generic [ref=f2e13]: ⌄
+  - generic [ref=f2e14]:
+    - complementary [ref=f2e15]:
+      - navigation "Accounting navigation" [ref=f2e16]:
+        - button "Dashboard" [ref=f2e17] [cursor=pointer]
+        - button "Instructor Rates" [ref=f2e20] [cursor=pointer]
+        - button "Assessments" [ref=f2e23] [cursor=pointer]
+        - button "Payment Verification" [ref=f2e26] [cursor=pointer]
+        - button "PAOS Documents" [ref=f2e29] [cursor=pointer]
+        - button "Approval Queue" [ref=f2e32] [cursor=pointer]
+    - main [ref=f2e35]:
+      - generic [ref=f2e36]:
+        - heading "Payment Verification" [level=3] [ref=f2e37]
+        - paragraph [ref=f2e38]: Confirmed payment records and Cashier petition verification
+      - table [ref=f2e41]:
+        - rowgroup [ref=f2e42]:
+          - row [ref=f2e43]:
+            - columnheader "Student" [ref=f2e44]
+            - columnheader "Student ID" [ref=f2e45]
+            - columnheader "Petition / Subject" [ref=f2e46]
+            - columnheader "Assessed" [ref=f2e47]
+            - columnheader "Paid" [ref=f2e48]
+            - columnheader "Balance" [ref=f2e49]
+            - columnheader "Status" [ref=f2e50]
+            - columnheader "Payment records / Record payment" [ref=f2e51]
+        - rowgroup [ref=f2e52]:
+          - row [ref=f2e53]:
+            - cell "Ari Unpaid" [ref=f2e54]
+            - cell "PM21-S001" [ref=f2e55]
+            - cell "PM21-G-MAIN /" [ref=f2e56]
+            - cell "₱1,200.00" [ref=f2e57]
+            - cell "₱1,200.00" [ref=f2e58]
+            - cell "₱0.00" [ref=f2e59]
+            - cell "Paid Verified by Cashier EVSU-GPC-2026-000002 · Synthetic Cashier · 2026-12-09 11:29:31 UTC" [ref=f2e60]:
+              - generic [ref=f2e61]: Paid
+              - generic [ref=f2e62]: Verified by Cashier
+              - text: EVSU-GPC-2026-000002 · Synthetic Cashier · 2026-12-09 11:29:31 UTC
+            - cell "₱1,200.00 · OR SYNTH-PH5-20261209112657-427F00-OTC-A" [ref=f2e63]
+          - row [ref=f2e65]:
+            - cell "Bryn Partial" [ref=f2e66]
+            - cell "PM21-S002" [ref=f2e67]
+            - cell "PM21-G-MAIN /" [ref=f2e68]
+            - cell "₱1,200.00" [ref=f2e69]
+            - cell "₱1,200.00" [ref=f2e70]
+            - cell "₱0.00" [ref=f2e71]
+            - cell "Paid Verified by Cashier EVSU-GPC-2026-000002 · Synthetic Cashier · 2026-12-09 11:29:31 UTC" [ref=f2e72]:
+              - generic [ref=f2e73]: Paid
+              - generic [ref=f2e74]: Verified by Cashier
+              - text: EVSU-GPC-2026-000002 · Synthetic Cashier · 2026-12-09 11:29:31 UTC
+            - cell "₱500.00 · OR PM21-OR-002 ₱700.00 · OR SYNTH-PH5-20261209112657-427F00-OTC-B" [ref=f2e75]:
+              - generic [ref=f2e76]: ₱500.00 · OR PM21-OR-002
+              - generic [ref=f2e77]: ₱700.00 · OR SYNTH-PH5-20261209112657-427F00-OTC-B
+          - row [ref=f2e78]:
+            - cell "Casey Paid" [ref=f2e79]
+            - cell "PM21-S003" [ref=f2e80]
+            - cell "PM21-G-MAIN /" [ref=f2e81]
+            - cell "₱1,200.00" [ref=f2e82]
+            - cell "₱1,200.00" [ref=f2e83]
+            - cell "₱0.00" [ref=f2e84]
+            - cell "Paid Verified by Cashier EVSU-GPC-2026-000002 · Synthetic Cashier · 2026-12-09 11:29:31 UTC" [ref=f2e85]:
+              - generic [ref=f2e86]: Paid
+              - generic [ref=f2e87]: Verified by Cashier
+              - text: EVSU-GPC-2026-000002 · Synthetic Cashier · 2026-12-09 11:29:31 UTC
+            - cell "₱1,200.00 · OR PM21-OR-003" [ref=f2e88]

@@ -12,13 +12,16 @@ $subject_summary = $approvalDashboard['rows'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?= e(url('/assets/css/vicepresident_dashboard.css')) ?>">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <title>University Vice President | Dashboard</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
     <link rel="stylesheet" href="<?= e(url('/assets/css/employee_layout.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset_url('/assets/css/skeleton_loading.css')) ?>">
     <script src="<?= e(asset_url('/assets/js/skeleton_loading.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(url('/assets/css/employee_theme.css')) ?>">
+    <script defer src="<?= e(url('/assets/js/employee_sidebar_icons.js')) ?>"></script>
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 
@@ -117,6 +120,9 @@ $subject_summary = $approvalDashboard['rows'];
                     <div class="skeleton_content" data-skeleton-content>
                         <div class="studentwelcome">
                             <h3>Vice President for Academic Affairs Approval Queue</h3>
+                    <?php if($approvalDashboard['error']): ?><p class="auth_message" role="alert"><?= e($approvalDashboard['error']) ?></p><?php endif; ?>
+                    <?php if (env('APP_ENV') === 'test' && env('EVSU_MOCK_EXECUTIVE_APPROVAL_ENABLED', '0') === '1' && env('DB_DATABASE') === 'evsu_phase9_3_demo_a73a36f127'): ?><p class="auth_message" role="status">Automatic mock executive approval is enabled for this academic demonstration. Recorded mock decisions are test-only.</p><?php endif; ?>
+                    <?php if($approvalDashboard['error']): ?><p class="auth_message" role="alert"><?= e($approvalDashboard['error']) ?></p><?php endif; ?>
                     <p>Review petition requests requiring your approval or action.</p>
                 </div>
                 <div class="reports_container">
@@ -221,11 +227,11 @@ $subject_summary = $approvalDashboard['rows'];
                             </div>
                             <?php if (!empty($subject_summary)): ?>
                                 <div class="table_footer">
-                                    <span class="footer_info">Showing <?php echo count($subject_summary); ?> of 10 petition group(s)</span>
+                                    <span class="footer_info">Showing <?php echo count($subject_summary); ?> of <?php echo count($subject_summary); ?> petition group(s)</span>
                                     <div class="pagination">
                                         <button type="button" class="page_btn" disabled><i class="fa-solid fa-chevron-left"></i></button>
-                                        <span class="page_num">1 / 2</span>
-                                        <button type="button" class="page_btn"><i class="fa-solid fa-chevron-right"></i></button>
+                                        <span class="page_num">1 / 1</span>
+                                        <button type="button" class="page_btn" disabled><i class="fa-solid fa-chevron-right"></i></button>
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -240,6 +246,7 @@ $subject_summary = $approvalDashboard['rows'];
     
     <script src="<?= e(url('/assets/js/nextpage.js')) ?>"></script>
     <script src="<?= e(url('/assets/js/student_dropdown.js')) ?>"></script>
+    <script src="<?= e(asset_url('/assets/js/stakeholder_dashboard.js')) ?>"></script>
     
 </body>
 </html>

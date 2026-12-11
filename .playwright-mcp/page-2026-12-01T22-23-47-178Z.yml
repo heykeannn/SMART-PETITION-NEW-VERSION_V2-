@@ -1,0 +1,44 @@
+- generic [ref=f111e2]:
+  - banner [ref=f111e4]:
+    - generic [ref=f111e5]:
+      - img "evsulogo" [ref=f111e6]
+      - paragraph [ref=f111e7]: Smart Petitioned Subject Management System
+    - generic [ref=f111e11] [cursor=pointer]:
+      - paragraph [ref=f111e12]: Synthetic Reviewer Two
+      - generic [ref=f111e13]: ⌄
+  - generic [ref=f111e14]:
+    - complementary [ref=f111e15]:
+      - heading "DEPARTMENT HEAD" [level=3] [ref=f111e17]
+      - navigation "Department Head navigation" [ref=f111e18]:
+        - button "Dashboard" [ref=f111e19] [cursor=pointer]
+        - button "Petition Groups" [ref=f111e22] [cursor=pointer]
+        - button "Instructors" [ref=f111e25] [cursor=pointer]
+        - button "Subjects" [ref=f111e28] [cursor=pointer]
+        - button "Students" [ref=f111e31] [cursor=pointer]
+        - button "Reports" [ref=f111e34] [cursor=pointer]
+        - button "PAOS Documents" [ref=f111e37] [cursor=pointer]
+    - main [ref=f111e40]:
+      - generic [ref=f111e42]:
+        - generic [ref=f111e43]:
+          - heading "Welcome, Synthetic Reviewer Two" [level=3] [ref=f111e44]
+          - paragraph [ref=f111e45]: Petition demand, endorsements, and instructor capacity.
+        - generic [ref=f111e46]:
+          - generic [ref=f111e48]:
+            - paragraph [ref=f111e49]: FOR MY REVIEW
+            - heading "0" [level=3] [ref=f111e50]
+          - generic [ref=f111e53]:
+            - paragraph [ref=f111e54]: PENDING
+            - heading "0" [level=3] [ref=f111e55]
+          - generic [ref=f111e58]:
+            - paragraph [ref=f111e59]: ENDORSED / IN PROCESS
+            - heading "0" [level=3] [ref=f111e60]
+          - generic [ref=f111e63]:
+            - paragraph [ref=f111e64]: TOTAL PETITIONERS
+            - heading "0" [level=3] [ref=f111e65]
+        - generic [ref=f111e67]:
+          - generic [ref=f111e68]:
+            - heading "Instructor Loading" [level=4] [ref=f111e69]
+            - paragraph [ref=f111e70]: Current petition class assignments
+          - generic [ref=f111e73]:
+            - strong [ref=f111e74]: No active instructors yet
+            - generic [ref=f111e75]: Add and activate instructors in Instructor Management to see their teaching load.

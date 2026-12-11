@@ -1,0 +1,82 @@
+- generic [ref=f6e2]:
+  - banner [ref=f6e4]:
+    - generic [ref=f6e5]:
+      - img "EVSU" [ref=f6e6]
+      - paragraph [ref=f6e7]: Smart Petitioned Subject Management System
+    - generic [ref=f6e8] [cursor=pointer]:
+      - generic "Notifications" [ref=f6e9]: "0"
+      - generic [ref=f6e12]:
+        - paragraph [ref=f6e13]: Synthetic Cashier
+        - generic [aria-hidden] [ref=f6e14]: ⌄
+  - generic [ref=f6e15]:
+    - complementary [ref=f6e16]:
+      - navigation "Cashier navigation" [ref=f6e17]:
+        - link "Dashboard" [ref=f6e18] [cursor=pointer]:
+          - /url: /cashier/cashier_dashboard.php
+        - link "Assessment Queue" [ref=f6e22] [cursor=pointer]:
+          - /url: /cashier/assessment_queue.php
+        - link "Payment Monitoring" [ref=f6e26] [cursor=pointer]:
+          - /url: /cashier/payment_monitor.php
+    - main [ref=f6e30]:
+      - generic [ref=f6e31]:
+        - heading "Payment Monitoring" [level=3] [ref=f6e32]
+        - paragraph [ref=f6e33]: Read-only group balances and verified payment history for published assessments.
+      - article [ref=f6e34]:
+        - heading "PET-2026-0001 — SYN 106 Synthetic Sequence No Prerequisites" [level=4] [ref=f6e35]
+        - paragraph [ref=f6e36]: "Instructor: Synthetic Faculty · Assessment: ₱4,160.70 · Verified: ₱4,160.70 · Outstanding: ₱0.00 · Fully Paid (100.0%)"
+        - region "Group Payment Certification" [ref=f6e37]:
+          - heading "Group Payment Certification" [level=5] [ref=f6e38]
+          - paragraph [ref=f6e39]:
+            - strong [ref=f6e40]: EVSU-GPC-2026-000024
+            - text: · Valid · Certified by Synthetic Cashier at 2026-12-06 23:23:04
+          - paragraph [ref=f6e41]: "Certified total: ₱4,160.70 · Verified collections: ₱4,160.70"
+          - paragraph [ref=f6e42]: "Accounting review: Approved manually on 2026-12-06 23:23:58 UTC"
+          - link "View certification" [ref=f6e43] [cursor=pointer]:
+            - /url: /cashier/group_payment_certification.php?certification_id=27
+          - link "Download PDF" [ref=f6e44] [cursor=pointer]:
+            - /url: /cashier/group_payment_certification.php?certification_id=27&download=1
+        - heading "Eligible payment obligations" [level=5] [ref=f6e45]
+        - table [ref=f6e48]:
+          - rowgroup [ref=f6e49]:
+            - row [ref=f6e50]:
+              - columnheader "Student" [ref=f6e51]
+              - columnheader "Student Reference" [ref=f6e52]
+              - columnheader "Assessment" [ref=f6e53]
+              - columnheader "Verified Paid" [ref=f6e54]
+              - columnheader "Outstanding" [ref=f6e55]
+              - columnheader "Status" [ref=f6e56]
+          - rowgroup [ref=f6e57]:
+            - row [ref=f6e58]:
+              - cell "Other Petitioner" [ref=f6e59]
+              - cell "SYN-ACTUAL-3c9e039d" [ref=f6e60]
+              - cell "₱4,160.70" [ref=f6e61]
+              - cell "₱4,160.70" [ref=f6e62]
+              - cell "₱0.00" [ref=f6e63]
+              - cell "Fully Paid" [ref=f6e64]
+        - heading "Payment transaction history" [level=5] [ref=f6e65]
+        - table [ref=f6e68]:
+          - rowgroup [ref=f6e69]:
+            - row [ref=f6e70]:
+              - columnheader "Student" [ref=f6e71]
+              - columnheader "Amount" [ref=f6e72]
+              - columnheader "Method" [ref=f6e73]
+              - columnheader "Payment reference" [ref=f6e74]
+              - columnheader "Status" [ref=f6e75]
+              - columnheader "Initiated" [ref=f6e76]
+              - columnheader "Verified" [ref=f6e77]
+              - columnheader "Confirmation" [ref=f6e78]
+          - rowgroup [ref=f6e79]:
+            - row [ref=f6e80]:
+              - cell "Other Petitioner (SYN-ACTUAL-3c9e039d)" [ref=f6e81]
+              - cell "₱4,160.70" [ref=f6e82]
+              - cell "maya_sandbox" [ref=f6e83]
+              - cell "d4735018-8d23-4fce-b890-49e2ddf9f99c" [ref=f6e84]
+              - cell "Paid" [ref=f6e85]
+              - cell "2026-12-06 23:20:17" [ref=f6e86]
+              - cell "2026-12-06 23:20:17" [ref=f6e87]
+              - cell [ref=f6e88]:
+                - link "View / Download" [ref=f6e89] [cursor=pointer]:
+                  - /url: /cashier/payment_confirmation.php?payment_id=331
+        - paragraph [ref=f6e90]:
+          - link "Back to payment groups" [ref=f6e91] [cursor=pointer]:
+            - /url: /cashier/payment_monitor.php

@@ -1,0 +1,106 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e4]:
+    - generic [ref=f9e5]:
+      - img "evsulogo" [ref=f9e6]
+      - paragraph [ref=f9e7]: Smart Petitioned Subject Management System
+    - generic [ref=f9e9]:
+      - strong [ref=f9e10]: Synthetic Student Two
+      - button "Student account menu" [ref=f9e11] [cursor=pointer]
+  - generic [ref=f9e12]:
+    - complementary [ref=f9e13]:
+      - navigation [ref=f9e14]:
+        - button "Dashboard" [ref=f9e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f9e18] [cursor=pointer]
+        - button "My Petition" [ref=f9e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f9e24] [cursor=pointer]
+    - main [ref=f9e27]:
+      - generic [ref=f9e28]:
+        - heading "Apply for Petition" [level=3] [ref=f9e29]
+        - paragraph [ref=f9e30]: Choose an eligible subject for your program and target, then upload the required petition grade proof.
+        - paragraph [ref=f9e31]:
+          - text: "Target: Second Year · 1st Semester ·"
+          - link "Change in Student Settings" [ref=f9e32] [cursor=pointer]:
+            - /url: /SMART-PETITION-BACKUP/student/student_settings.php
+        - paragraph [ref=f9e33]: "Eligible to petition: the subjects listed below passed verified identity, prerequisite, and applicable requirement checks."
+        - region "Academic eligibility review" [ref=f9e34]:
+          - strong [ref=f9e35]: Subjects needing academic review
+          - list [ref=f9e36]:
+            - listitem [ref=f9e37]:
+              - strong [ref=f9e38]: IT 201
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 102: Academic record exists but has not been verified as passed.."
+            - listitem [ref=f9e39]:
+              - strong [ref=f9e40]: IT 202
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 102: Academic record exists but has not been verified as passed.; IT 103: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e41]:
+              - strong [ref=f9e42]: IT 203
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 209: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e43]:
+              - strong [ref=f9e44]: IT 204
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 103: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e45]:
+              - strong [ref=f9e46]: IT 205
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 104: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e47]:
+              - strong [ref=f9e48]: IT 206
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 105: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e49]:
+              - strong [ref=f9e50]: IT 207
+              - text: ": One or more required prerequisites are not verified as passed. Requirements: IT 106: No verified academic completion record is available. Submit official academic proof for authorized review.."
+            - listitem [ref=f9e51]:
+              - strong [ref=f9e52]: IT 208
+              - text: ": Prerequisite information for this subject has not been academically verified."
+          - paragraph [ref=f9e53]: Upload official academic proof for the exact prerequisite subject when evidence is missing. Pending or rejected evidence does not make a subject eligible; an authorized reviewer must verify the academic outcome.
+      - generic [ref=f9e56]:
+        - generic [ref=f9e57]:
+          - generic "Application progress" [ref=f9e58]: Step 5 of 5
+          - region "Step 5 — Petition Grade Evidence" [ref=f9e109]:
+            - heading "Step 5 — Petition Grade Evidence" [level=4] [ref=f9e110]
+            - paragraph [ref=f9e111]: Upload proof for the grade you declare for the petitioned subject. Staff will make the final document and eligibility review.
+            - generic [ref=f9e112]:
+              - generic [ref=f9e113] [cursor=pointer]:
+                - radio "5.00" [checked] [ref=f9e114]
+                - generic [ref=f9e115]: "5.00"
+              - generic [ref=f9e116] [cursor=pointer]:
+                - radio "4.00" [ref=f9e117]
+                - generic [ref=f9e118]: "4.00"
+              - generic [ref=f9e119] [cursor=pointer]:
+                - radio "INC" [ref=f9e120]
+                - generic [ref=f9e121]: INC
+              - generic [ref=f9e122] [cursor=pointer]:
+                - radio "DRP" [ref=f9e123]
+                - generic [ref=f9e124]: DRP
+            - generic [ref=f9e125] [cursor=pointer]: Click to upload grade slip / certification PDF, JPG or PNG · max 5MB
+            - generic [ref=f9e129]:
+              - heading "Grade Document Review" [level=4] [ref=f9e130]
+              - generic [ref=f9e136]:
+                - strong [ref=f9e137]: Manual Review Required
+                - generic [ref=f9e138]: Invalid PDF structure.
+              - generic [ref=f9e140]:
+                - generic [ref=f9e141]:
+                  - generic [ref=f9e142]: Selected Subject
+                  - strong [ref=f9e143]: IT 200 - Synthetic no-prerequisite target
+                - generic [ref=f9e144]:
+                  - generic [ref=f9e145]: Selected Grade
+                  - strong [ref=f9e146]: "5.00"
+                - generic [ref=f9e147]:
+                  - generic [ref=f9e148]: Detected Subject
+                  - strong [ref=f9e149]: Checking...
+                - generic [ref=f9e150]:
+                  - generic [ref=f9e151]: Detected Grade
+                  - strong [ref=f9e152]: Checking...
+                - generic [ref=f9e153]: OCR could not complete. Staff may review the uploaded document.
+          - generic [ref=f9e69]:
+            - button "Back" [ref=f9e95] [cursor=pointer]
+            - button "Submit Petition" [ref=f9e139] [cursor=pointer]
+        - generic [ref=f9e71]:
+          - generic [ref=f9e72]:
+            - heading "Individual Petitions" [level=4] [ref=f9e73]
+            - paragraph [ref=f9e74]: Eligible students may submit a petition individually. There is no minimum group size for review or approval. Petitions are grouped by subject and academic term and remain subject to staff eligibility review and the normal approval process.
+          - generic [ref=f9e75]:
+            - heading "Eligibility Requirements" [level=4] [ref=f9e76]
+            - list [ref=f9e77]:
+              - listitem [ref=f9e78]: Subject must match your verified program and saved target year level and semester.
+              - listitem [ref=f9e79]: Subject must be within the First–Third Year, First or Second Semester petition scope.
+              - listitem [ref=f9e80]: Subject is not offered in the current term's regular block.
+              - listitem [ref=f9e81]: Uploaded proof must match the encoded grade.
+              - listitem [ref=f9e82]: Student must be officially enrolled for the term.

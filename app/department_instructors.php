@@ -45,7 +45,7 @@ function department_instructor_loading(int $departmentId): array {
 
 function save_department_instructor(array $fields): int {
     $department = instructor_department();
-    if (array_key_exists('hourly_rate', $fields)) throw new DomainException('Only Accounting can set instructor hourly rates.');
+    if (array_key_exists('hourly_rate', $fields)) throw new DomainException('Only Super Admin can set instructor hourly rates.');
     $text = static function(string $key, int $max) use ($fields): string {
         $value = is_string($fields[$key] ?? null) ? trim($fields[$key]) : '';
         if ($value === '' || mb_strlen($value) > $max) throw new DomainException('Enter a valid ' . str_replace('_', ' ', $key) . '.');

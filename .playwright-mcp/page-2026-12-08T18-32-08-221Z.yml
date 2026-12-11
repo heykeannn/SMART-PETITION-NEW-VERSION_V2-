@@ -1,0 +1,79 @@
+- generic [ref=f2e2]:
+  - banner [ref=f2e4]:
+    - generic [ref=f2e5]:
+      - img "evsulogo" [ref=f2e6]
+      - paragraph [ref=f2e7]: Smart Petitioned Subject Management System
+    - generic [ref=f2e9]:
+      - strong [ref=f2e10]: Casey Paid
+      - button "Student account menu" [ref=f2e11] [cursor=pointer]
+  - generic [ref=f2e12]:
+    - complementary [ref=f2e13]:
+      - navigation [ref=f2e14]:
+        - button "Dashboard" [ref=f2e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f2e18] [cursor=pointer]
+        - button "My Petition" [ref=f2e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f2e24] [cursor=pointer]
+    - main [ref=f2e27]:
+      - generic [ref=f2e28]:
+        - heading "Payment Assessment" [level=3] [ref=f2e29]
+        - paragraph [ref=f2e30]: Fees computed and confirmed by the Accounting Office.
+      - generic [ref=f2e31]:
+        - generic [ref=f2e32]:
+          - generic [ref=f2e33]:
+            - heading "Assessed Petitions" [level=4] [ref=f2e34]
+            - paragraph [ref=f2e35]: Issued assessments and verified payment balances
+          - generic [ref=f2e36]:
+            - generic [ref=f2e37]: OUTSTANDING
+            - generic [ref=f2e38]: ₱0.00
+        - status [ref=f2e39]: PAYMONGO GCASH TEST MODE · No real money will be charged.
+        - table [ref=f2e41]:
+          - rowgroup [ref=f2e42]:
+            - row [ref=f2e43]:
+              - columnheader "Reference" [ref=f2e44]
+              - columnheader "Subject" [ref=f2e45]
+              - columnheader "Instructor / Term" [ref=f2e46]
+              - columnheader "Students Sharing" [ref=f2e47]
+              - columnheader "Total Compensation" [ref=f2e48]
+              - columnheader "My Share" [ref=f2e49]
+              - columnheader "Status" [ref=f2e50]
+              - columnheader "Actions" [ref=f2e51]
+          - rowgroup [ref=f2e52]:
+            - row [ref=f2e53]:
+              - cell "PM21-G-MAIN" [ref=f2e54]
+              - cell [ref=f2e55]
+              - cell "Synthetic Instructor 2026-2027 1st Semester" [ref=f2e56]: Synthetic Instructor2026-2027 1st Semester
+              - cell "3" [ref=f2e57]
+              - cell "₱3,600.00" [ref=f2e58]
+              - cell "₱1,200.00" [ref=f2e59]
+              - cell "PAID" [ref=f2e60]
+              - cell [ref=f2e63]:
+                - generic [ref=f2e64]:
+                  - link "View Receipt" [ref=f2e65] [cursor=pointer]:
+                    - /url: /student/payment_receipt.php?payment_id=16
+                  - link "View Slip" [ref=f2e67] [cursor=pointer]:
+                    - /url: download_assessment.php?id=14
+      - generic [ref=f2e69]:
+        - generic [ref=f2e71]:
+          - heading "Payment History" [level=4] [ref=f2e72]
+          - paragraph [ref=f2e73]: Transactions recorded for your issued assessments
+        - table [ref=f2e75]:
+          - rowgroup [ref=f2e76]:
+            - row [ref=f2e77]:
+              - columnheader "Reference" [ref=f2e78]
+              - columnheader "Subject" [ref=f2e79]
+              - columnheader "Amount" [ref=f2e80]
+              - columnheader "Provider" [ref=f2e81]
+              - columnheader "Status" [ref=f2e82]
+              - columnheader "Verified" [ref=f2e83]
+              - columnheader "Actions" [ref=f2e84]
+          - rowgroup [ref=f2e85]:
+            - row [ref=f2e86]:
+              - cell "EVSU-PAY-0000000016" [ref=f2e87]
+              - cell "PM21-PAY — Synthetic Petition Payment Subject" [ref=f2e88]
+              - cell "₱1,200.00" [ref=f2e89]
+              - cell "manual_or" [ref=f2e90]
+              - cell "PAID" [ref=f2e91]
+              - cell "2026-12-08 18:27:49" [ref=f2e92]
+              - cell [ref=f2e93]:
+                - link "View Record" [ref=f2e94] [cursor=pointer]:
+                  - /url: /student/payment_receipt.php?payment_id=16

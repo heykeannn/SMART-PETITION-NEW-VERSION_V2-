@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="<?= e(url('/assets/icons/evsu_logo.png')) ?>" type="image/x-icon">
-    <link rel="stylesheet" href="<?= e(url('/assets/css/otpVerify.css')) ?>">
+    <link rel="icon" type="image/png" href="<?= e(asset_url('/assets/icons/evsu_logo.png')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/otpVerify.css')) ?>">
     <title>Student | Code Verification</title>
 <meta name="app-base" content="<?= e(base_path()) ?>"><link rel="stylesheet" href="<?= e(url("/assets/css/auth.css")) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/action_buttons.css')) ?>">
 </head>
 <body>
 
@@ -39,9 +40,12 @@
                     </div>
                 </form>
             </div>
-        </div>
-        <div class="backpage">
-            <a href="<?= e(url('/student/student_login.php')) ?>">⬅ Back</a>
+            <div class="backpage">
+                <a href="<?= e(url('/student/student_login.php')) ?>">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                    Back
+                </a>
+            </div>
         </div>
     </div>
 

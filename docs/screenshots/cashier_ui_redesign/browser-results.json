@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "isolated Cashier login and dashboard",
+    "EVSU header branding",
+    "employee sidebar palette",
+    "profile avatar",
+    "profile dropdown opens",
+    "Account Settings and Logout menu",
+    "outside click closes profile dropdown",
+    "four original dashboard metrics render",
+    "existing assessment table renders",
+    "Assessment Queue navigation",
+    "queue active state",
+    "queue search input",
+    "existing View action opens detail",
+    "read-only assessment detail card",
+    "profile Account Settings navigation",
+    "Cashier settings employee header",
+    "original password form present",
+    "settings active navigation",
+    "mobile sidebar labels remain unwrapped",
+    "mobile header branding fits viewport",
+    "mobile page has no horizontal overflow",
+    "Accounting employee dashboard comparison",
+    "zero JavaScript console/page errors"
+  ],
+  "errors": [],
+  "classification": {
+    "PASS": 23,
+    "FAIL": 0
+  },
+  "environment": "isolated synthetic database; loopback PHP test server; no production session"
+}

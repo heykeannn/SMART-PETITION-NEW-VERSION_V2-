@@ -464,43 +464,52 @@ body{
 .status_badge{
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 11px;
+    justify-content: center;
+    min-height: 28px;
+    padding: 5px 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.3px;
+    line-height: 1.2;
     white-space: nowrap;
 }
 
-.badge_green{
-    background-color: rgb(228, 245, 236);
-    color: rgb(30, 130, 75);
-    border: 1px solid rgb(185, 228, 204);
+.status-pending{
+    background-color: #fef3c7;
+    color: #78350f;
+    border-color: #fcd34d;
 }
 
-.badge_green_filled{
-    background-color: rgb(220, 242, 228);
-    color: rgb(35, 120, 70);
-    border: 1px solid rgb(180, 220, 195);
+.status-under-review{
+    background-color: #dbeafe;
+    color: #1e40af;
+    border-color: #93c5fd;
 }
 
-.badge_yellow{
-    background-color: rgb(254, 246, 228);
-    color: rgb(160, 105, 20);
-    border: 1px solid rgb(242, 224, 180);
+.status-approved{
+    background-color: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
 }
 
-.badge_orange{
-    background-color: rgb(253, 240, 228);
-    color: rgb(170, 90, 20);
-    border: 1px solid rgb(245, 215, 185);
+.status-rejected{
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
 }
 
-.badge_red{
-    background-color: rgb(253, 232, 232);
-    color: rgb(180, 40, 40);
-    border: 1px solid rgb(240, 190, 190);
+.status-cancelled,
+.status-unknown{
+    background-color: #e2e8f0;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.status-completed{
+    background-color: #ccfbf1;
+    color: #115e59;
+    border-color: #5eead4;
 }
 
 .action_btn{

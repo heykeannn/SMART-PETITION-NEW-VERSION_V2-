@@ -1,0 +1,58 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - img "evsulogo" [ref=f5e6]
+      - paragraph [ref=f5e7]: Smart Petitioned Subject Management System
+    - generic [ref=f5e9]:
+      - strong [ref=f5e10]: Test Petitioner
+      - button "Student account menu" [ref=f5e11] [cursor=pointer]
+  - generic [ref=f5e12]:
+    - complementary [ref=f5e13]:
+      - navigation [ref=f5e14]:
+        - button "Dashboard" [ref=f5e15] [cursor=pointer]
+        - button "Apply for Petition" [ref=f5e18] [cursor=pointer]
+        - button "My Petition" [ref=f5e21] [cursor=pointer]
+        - button "Payment Assessment" [ref=f5e24] [cursor=pointer]
+    - main [ref=f5e27]:
+      - generic [ref=f5e28]:
+        - heading "My Petitions" [level=3] [ref=f5e29]
+        - paragraph [ref=f5e30]: Manage your active subject petitions.
+      - generic [ref=f5e31]:
+        - generic [ref=f5e32]:
+          - textbox "Search reference or subject" [ref=f5e35]
+          - combobox [ref=f5e37] [cursor=pointer]:
+            - option "All status" [selected]
+            - option "Under Review"
+            - option "Approved"
+            - option "Pending"
+        - table [ref=f5e39]:
+          - rowgroup [ref=f5e40]:
+            - row [ref=f5e41]:
+              - columnheader "Reference" [ref=f5e42]
+              - columnheader "Subject" [ref=f5e43]
+              - columnheader "Petitioners" [ref=f5e44]
+              - columnheader "Instructor" [ref=f5e45]
+              - columnheader "Status" [ref=f5e46]
+              - columnheader "Action" [ref=f5e47]
+          - rowgroup [ref=f5e48]:
+            - row [ref=f5e49]:
+              - 'cell "EVSU-TEST-P-7049db2e50-0 Group: EVSU-TEST-G-7049db2e50" [ref=f5e50]': "EVSU-TEST-P-7049db2e50-0Group: EVSU-TEST-G-7049db2e50"
+              - cell "TEST-PAOS-7049db2e50 PAOS regression subject" [ref=f5e51]:
+                - generic [ref=f5e52]: TEST-PAOS-7049db2e50
+                - generic [ref=f5e53]: PAOS regression subject
+              - cell "8" [ref=f5e54]
+              - cell "Synthetic Faculty" [ref=f5e55]
+              - cell [ref=f5e56]:
+                - generic [ref=f5e57]: SIMULATED TEST APPROVAL
+                - generic [ref=f5e59]:
+                  - strong [ref=f5e60]: "TEST ONLY:"
+                  - text: Simulated executive stages; NOT an institutional approval. Final PAOS release is disabled.
+              - cell [ref=f5e61]:
+                - link "Open" [ref=f5e62] [cursor=pointer]:
+                  - /url: view_petition.php?id=202
+        - generic [ref=f5e63]:
+          - generic [ref=f5e64]: Showing 1 of 1 petition group(s)
+          - generic [ref=f5e65]:
+            - button [disabled] [ref=f5e66]
+            - generic [ref=f5e68]: 1 / 1
+            - button [disabled] [ref=f5e69]

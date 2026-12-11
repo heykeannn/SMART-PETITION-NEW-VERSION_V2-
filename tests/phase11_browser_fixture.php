@@ -1,0 +1,27 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit(1);
+require dirname(__DIR__).'/app/bootstrap.php';
+require dirname(__DIR__).'/app/petitions.php';
+set_exception_handler(function(Throwable $e){fwrite(STDERR,$e->getMessage()."\n");exit(1);});
+if(env('APP_ENV')!=='test'||!preg_match('/^evsu_phase11_test_[a-f0-9]{10}$/D',env('DB_DATABASE'))||query('SELECT DATABASE()')->fetchColumn()!==env('DB_DATABASE'))throw new RuntimeException('Isolated identity required');
+$admin=query("SELECT user_id,auth_version FROM users WHERE role='superadmin' AND is_active=1")->fetch();
+$_SESSION=['user_id'=>$admin['user_id'],'auth_version'=>$admin['auth_version'],'last_seen'=>time()];
+query("INSERT INTO subjects(subject_code,subject_name,units,department_id,is_active) VALUES('SYN 111','SYNTHETIC Phase 1.1 Test Only',3,1,1)");
+$subject=(int)db()->lastInsertId();
+query('INSERT INTO subject_programs(subject_id,program_id) VALUES(?,1)',[$subject]);
+query('INSERT INTO subject_offerings(subject_id,semester_id,accepts_petitions,is_regular_offered,min_petitioners) VALUES(?,7,1,0,1)',[$subject]);
+$identity=create_program_subject_identity(1,$subject,'SYN 111','SYNTHETIC Phase 1.1 Test Only','3.0','3.0','0.0');
+save_program_subject_identity_review($identity,'SYNTHETIC fixture only',true);
+save_program_subject_identity_prerequisites(1,$identity,[],'no','SYNTHETIC fixture only','verified',true);
+save_program_subject_identity_offering(1,$identity,7,true,false,1);
+manage_petition_batch(1,$identity,7,'create');
+$faculty=(int)query('SELECT faculty_id FROM faculty_profiles LIMIT 1')->fetchColumn();
+query('INSERT IGNORE INTO faculty_subjects(faculty_id,subject_id) VALUES(?,?)',[$faculty,$subject]);
+$fixture=dirname(env('UPLOAD_DIR')).'/browser.json';
+file_put_contents($fixture,json_encode(['subject'=>$subject,'identity'=>$identity,'faculty'=>$faculty,'regression_group'=>(int)query('SELECT MAX(group_id) FROM paos_documents')->fetchColumn()]));
+require_once dirname(__DIR__).'/vendor/tcpdf/tcpdf.php';
+$pdf=new TCPDF(); $pdf->setPrintHeader(false); $pdf->setPrintFooter(false);$pdf->AddPage();$pdf->SetFont('helvetica','',14);
+$pdf->MultiCell(0,12,"SYNTHETIC TEST RECORD - NOT AN OFFICIAL ACADEMIC RECORD\nEVSU Student Portal\nStudent Name: Other Petitioner\nProgram: BSIT\n2023-2024 Second Semester\nSYN 111 SYNTHETIC Phase 1.1 Test Only 5.0");
+$pdf->Output(dirname(env('UPLOAD_DIR')).'/target.pdf','F');
+echo "PASS: fresh synthetic browser subject, offering and evidence prepared\n";
